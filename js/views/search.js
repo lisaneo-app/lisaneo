@@ -49,7 +49,8 @@ export async function searchView(el, [initial = '']) {
   let timer;
   input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 200); });
   el.append(h('h1', {}, t('Rechercher dans mes textes')),
-    h('div', { class: 'searchbox' }, icon('search', 20), input), out);
+    h('div', { class: 'searchbox' }, icon('search', 20), input),
+    h('p', { class: 'small' }, h('a', { href: '#/mot' }, icon('type', 16), ' ', t('Chercher un mot hébreu ou grec de la Bible (numéro Strong)'))), out);
   run();
   setTimeout(() => input.focus(), 50);
 }
