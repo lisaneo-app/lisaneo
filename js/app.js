@@ -10,11 +10,12 @@ import { reviewView } from './views/review.js';
 import { progressView } from './views/progress.js';
 import { settingsView } from './views/settings.js';
 import { guideView } from './views/guide.js';
+import { searchView } from './views/search.js';
 
-export const APP_VERSION = '0.3.2';
+export const APP_VERSION = '0.4.0';
 
 const NAV = [
-  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' },
+  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' },
   { href: '#/ajouter', label: 'Ajouter', icon: 'plus', match: r => r === 'ajouter' },
   { href: '#/reviser', label: 'Réviser', icon: 'cards', match: r => r === 'reviser', badge: true },
   { href: '#/progres', label: 'Progrès', icon: 'chart', match: r => r === 'progres' },
@@ -38,6 +39,11 @@ function buildNav(dueCount) {
   side.append(h('div', { style: { flex: 1 } }), h('a', { href: '#/guide' }, icon('help'), 'Guide v' + APP_VERSION));
 }
 
+// Pastille sur l'icône de l'application installée (Android, ordinateur ; ignoré ailleurs).
+function setBadge(n) {
+  try { if (n && navigator.setAppBadge) navigator.setAppBadge(n).catch(() => {}); else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); } catch {}
+}
+
 function parse() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   return { name: parts[0] || '', args: parts.slice(1) };
@@ -49,10 +55,11 @@ async function render() {
   const { name, args } = parse();
   const due = (await all('cards')).filter(c => isDue(c)).length;
   buildNav(due);
+  setBadge(due);
   const view = h('div', { class: 'view' });
   const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'));
   try {
-    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView };
+    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView };
     const fn = views[name] || libraryView;
     await fn(view, args);
   } catch (e) {
@@ -76,7 +83,7 @@ let badgeTimer;
 onChange(store => {
   if (store !== 'cards') return;
   clearTimeout(badgeTimer);
-  badgeTimer = setTimeout(async () => buildNav((await all('cards')).filter(c => isDue(c)).length), 300);
+  badgeTimer = setTimeout(async () => { const n = (await all('cards')).filter(c => isDue(c)).length; buildNav(n); setBadge(n); }, 300);
 });
 
 async function boot() {
