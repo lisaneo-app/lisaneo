@@ -10,6 +10,7 @@ import animation from './animation.js';
 import feynman from './feynman.js';
 import compare from './compare.js';
 import references from './references.js';
+import exporter from './export.js';
 
 // « only » (facultatif) : le module n'apparaît que pour certains textes (ex. passages bibliques).
-export const MODULES = [summary, quiz, flashcards, mindmap, sermon, animation, feynman, compare, references];
+export const MODULES = [summary, quiz, flashcards, mindmap, sermon, animation, feynman, compare, references, exporter];

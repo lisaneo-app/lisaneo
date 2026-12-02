@@ -46,7 +46,7 @@ const aiPrompt = doc => `${docContext(doc)}
 Construis une carte mentale de ce texte : une idée centrale, 4 à 7 branches principales, et 2 à 4 sous-idées par branche (libellés très courts, 2 à 6 mots).
 Réponds uniquement avec ce JSON : {"label":"idée centrale","children":[{"label":"branche","children":[{"label":"sous-idée","children":[]}]}]}`;
 
-function sanitize(n, d = 0) {
+export function sanitize(n, d = 0) {
   if (!n || typeof n !== 'object') return null;
   return { label: String(n.label || '').slice(0, 120) || '…', children: d > 3 ? [] : (n.children || []).map(c => sanitize(c, d + 1)).filter(Boolean).slice(0, 10) };
 }
