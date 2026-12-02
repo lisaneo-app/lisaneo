@@ -1,0 +1,108 @@
+// Point d'entrée : navigation, coquille de l'application, service worker.
+import { h, clear, icon, toast } from './core/ui.js';
+import { all, onChange, getSetting, persistStorage } from './core/store.js';
+import { isDue } from './core/srs.js';
+import { syncNow } from './core/sync.js';
+import { libraryView } from './views/library.js';
+import { importView } from './views/import.js';
+import { docView } from './views/doc.js';
+import { reviewView } from './views/review.js';
+import { progressView } from './views/progress.js';
+import { settingsView } from './views/settings.js';
+import { guideView } from './views/guide.js';
+
+export const APP_VERSION = '0.2.0';
+
+const NAV = [
+  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' },
+  { href: '#/ajouter', label: 'Ajouter', icon: 'plus', match: r => r === 'ajouter' },
+  { href: '#/reviser', label: 'Réviser', icon: 'cards', match: r => r === 'reviser', badge: true },
+  { href: '#/progres', label: 'Progrès', icon: 'chart', match: r => r === 'progres' },
+  { href: '#/reglages', label: 'Réglages', icon: 'gear', match: r => r === 'reglages' || r === 'guide' }
+];
+
+const main = h('main', { class: 'main', id: 'main' });
+const side = h('nav', { class: 'sidebar', 'aria-label': 'Navigation' });
+const bottom = h('nav', { class: 'bottomnav', 'aria-label': 'Navigation' });
+
+function buildNav(dueCount) {
+  const route = parse().name;
+  clear(side).append(h('div', { class: 'brand' }, h('img', { src: 'icons/logo.svg', alt: '' }), h('span', { class: 'wordmark' }, 'Lisaneo')));
+  clear(bottom);
+  for (const n of NAV) {
+    const active = n.match(route);
+    const b = n.badge && dueCount ? h('span', { class: 'badge' }, dueCount > 99 ? '99+' : dueCount) : null;
+    side.append(h('a', { href: n.href, class: active ? 'active' : '' }, icon(n.icon), n.label, b && b.cloneNode(true)));
+    bottom.append(h('a', { href: n.href, class: active ? 'active' : '', 'aria-current': active ? 'page' : null }, icon(n.icon, 22), n.label, b));
+  }
+  side.append(h('div', { style: { flex: 1 } }), h('a', { href: '#/guide' }, icon('help'), 'Guide v' + APP_VERSION));
+}
+
+function parse() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  return { name: parts[0] || '', args: parts.slice(1) };
+}
+
+let renderToken = 0;
+async function render() {
+  const token = ++renderToken;
+  const { name, args } = parse();
+  const due = (await all('cards')).filter(c => isDue(c)).length;
+  buildNav(due);
+  const view = h('div', { class: 'view' });
+  const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'));
+  try {
+    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView };
+    const fn = views[name] || libraryView;
+    await fn(view, args);
+  } catch (e) {
+    console.error(e);
+    view.append(h('div', { class: 'card' }, h('h2', {}, 'Oups'), h('p', {}, 'Une erreur est survenue : ' + e.message), h('a', { class: 'btn', href: '#/' }, 'Retour à l’accueil')));
+  }
+  if (token !== renderToken) return; // une navigation plus récente a eu lieu
+  clear(main).append(top, view);
+  window.scrollTo(0, 0);
+}
+
+async function applyTheme() {
+  const t = await getSetting('local:theme', 'auto');
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+}
+export { applyTheme };
+
+// Mise à jour des badges sans redessiner toute la page
+let badgeTimer;
+onChange(store => {
+  if (store !== 'cards') return;
+  clearTimeout(badgeTimer);
+  badgeTimer = setTimeout(async () => buildNav((await all('cards')).filter(c => isDue(c)).length), 300);
+});
+
+async function boot() {
+  document.body.append(h('div', { class: 'app' }, side, main), bottom);
+  await applyTheme();
+  window.addEventListener('hashchange', render);
+  await render();
+  persistStorage();
+  // Synchronisation automatique au démarrage si elle est configurée
+  if (await getSetting('local:sync:auto', false) && await getSetting('local:sync:token', '')) {
+    syncNow().then(r => { if (r.pulled) { toast('Synchronisé : ' + r.pulled + ' élément(s) reçu(s)', 'success'); render(); } })
+      .catch(e => toast('Synchronisation : ' + e.message, 'error', 5000));
+  }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js');
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        nw && nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller)
+            toast('Nouvelle version disponible : fermez puis rouvrez l’application.', 'success', 8000);
+        });
+      });
+    } catch (e) { /* hébergement sans service worker (aperçu) : l'appli fonctionne quand même */ }
+  }
+}
+
+export function rerender() { render(); }
+boot();
