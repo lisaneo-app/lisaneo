@@ -11,11 +11,12 @@ import { progressView } from './views/progress.js';
 import { settingsView } from './views/settings.js';
 import { guideView } from './views/guide.js';
 import { searchView } from './views/search.js';
+import { receiveView } from './views/receive.js';
 
-export const APP_VERSION = '0.6.0';
+export const APP_VERSION = '0.7.0';
 
 const NAV = [
-  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' },
+  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' },
   { href: '#/ajouter', label: 'Ajouter', icon: 'plus', match: r => r === 'ajouter' },
   { href: '#/reviser', label: 'Réviser', icon: 'cards', match: r => r === 'reviser', badge: true },
   { href: '#/progres', label: 'Progrès', icon: 'chart', match: r => r === 'progres' },
@@ -59,7 +60,7 @@ async function render() {
   const view = h('div', { class: 'view' });
   const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'));
   try {
-    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView };
+    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView };
     const fn = views[name] || libraryView;
     await fn(view, args);
   } catch (e) {
