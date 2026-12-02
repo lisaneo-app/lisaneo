@@ -1,14 +1,15 @@
-# Guide de Lisaneo — version 0.4
+# Guide de Lisaneo — version 0.5
 
-Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, prédication, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
+Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.5 (2 décembre 2026)** : outils Bible. **Comparateur de versions** (Segond 1910, Darby, Martin et votre propre texte, verset par verset, mots différents soulignés) ; **références croisées** pour chaque verset (passages liés classés par pertinence, à lire et ajouter à la bibliothèque en un clic) ; **lecture audio** de tout texte avec la voix de votre appareil (vitesse et voix réglables, verset ou phrase en cours surligné).
 - **v0.4 (2 décembre 2026)** : **surlignage et notes** dans le texte (4 couleurs, notes personnelles, liste récapitulative) ; **recherche d'un mot** dans tous vos textes (accents et majuscules ignorés) ; **mode examen chronométré** avec correction détaillée ; **quiz de rattrapage** sur vos erreurs ; **objectif quotidien** affiché sur l'accueil ; **rappel quotidien** à ajouter à votre agenda ; pastille du nombre de cartes à réviser sur l'icône de l'application installée (selon les appareils).
 - **v0.3.2 (2 décembre 2026)** : dans le quiz, le score se met à jour dès que vous répondez (et non plus à la question suivante).
 - **v0.3.1 (2 décembre 2026)** : si Gemini Flash est surchargé ou trop lent, Lisaneo bascule automatiquement sur Gemini Flash-Lite ; une demande ne peut plus rester bloquée plus d'une minute et demie ; message clair en cas de surcharge.
 - **v0.3 (2 décembre 2026)** : Lisaneo est en ligne sur https://lisaneo-app.github.io/lisaneo/. **Google Gemini (gratuit) devient le fournisseur d'IA par défaut** : modèles « Gemini Flash », « Flash-Lite » et « Pro » qui suivent automatiquement la dernière version, choix automatique d'un autre modèle si celui demandé est retiré, nouvelle tentative automatique quand le quota par minute est atteint, messages d'erreur plus clairs (quota, clé invalide, réponse coupée). Icône Android corrigée.
 - **v0.2 (2 décembre 2026)** : l'application prend son nom définitif, **Lisaneo** (nom vérifié : domaines libres, aucune marque déposée à l'INPI). Nom affiché dans l'application, l'icône installée et le guide. Les sauvegardes et la synchronisation de la v0.1 restent reconnues.
-- **v0.1 (1er décembre 2026)** : première version (nom de travail « Étude »). Bibliothèque, Bible en ligne (Segond 1910, Darby, Martin), fiches, quiz, flashcards à répétition espacée, carte mentale, plan de prédication, animation biblique, méthode Feynman, progrès, IA facultative (Claude, OpenAI, Gemini), sauvegarde et synchronisation gratuites, installation sur téléphone.
+- **v0.1 (1er décembre 2026)** : première version (nom de travail « Étude »). Bibliothèque, Bible en ligne (Segond 1910, Darby, Martin), fiches, quiz, flashcards à répétition espacée, carte mentale, animation biblique, méthode Feynman, progrès, IA facultative (Claude, OpenAI, Gemini), sauvegarde et synchronisation gratuites, installation sur téléphone.
 
 ## 1. Installer l'application
 - **Android (Chrome)** : ouvrez l'adresse de l'application, menu ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
@@ -28,11 +29,13 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 - **Quiz** : QCM. Sans IA : textes à trous tirés des phrases importantes. Avec IA : vraies questions de compréhension. Deux modes : **Entraînement** (correction immédiate, score mis à jour à chaque réponse) et **Examen chronométré** (30 secondes par question, pas de correction avant la fin, puis correction détaillée ; une question sans réponse compte comme une erreur). À la fin, le **quiz de rattrapage** reprend seulement vos erreurs ; il reste proposé en haut du quiz tant que vous ne l'avez pas refait. Vos erreurs peuvent devenir des flashcards en un clic.
 - **Flashcards** : recto/verso avec répétition espacée (comme Anki). Après chaque carte, notez-vous : À revoir, Difficile, Bien, Facile. Le délai avant la prochaine révision s'adapte.
 - **Carte mentale** : idées du texte en arbre coloré. Modifiable (une idée par ligne, deux espaces pour une sous-idée), téléchargeable en image SVG.
-- **Prédication** : plan en trois points avec explication, illustration, application, selon la durée et le contexte choisis.
 - **Animation** : séance clé en main pour enfants, ados, adultes ou familles : brise-glace, lecture vivante, questions, activité, prière, matériel.
 - **Feynman** : expliquez le texte avec vos mots ; l'application repère les notions oubliées (ou l'IA vous fait un retour détaillé avec une note sur 10).
+- **Écouter** (dans Lire) : bouton « Écouter » au-dessus du texte. La lecture utilise la voix intégrée à votre appareil : gratuite, sans compte, souvent hors ligne. Un passage biblique est lu verset par verset, un autre texte phrase par phrase ; le morceau en cours est surligné. Boutons Pause / Reprendre et Arrêter, choix de la vitesse et, s'il y en a plusieurs, de la voix française. Sur certains appareils, il faut d'abord installer une voix française dans les réglages du téléphone.
+- **Comparer** (passages bibliques) : le même passage dans les versions libres de droits (Segond 1910, Darby, Martin) et dans votre propre texte s'il s'agit d'une autre version (par exemple une Segond 21 collée par vous). Cochez ou décochez les versions à afficher. Les mots qui diffèrent de la première version affichée sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
+- **Références** (passages bibliques) : pour chaque verset, les passages liés de toute la Bible, les plus pertinents d'abord (jusqu'à 8 par verset). Touchez une référence pour lire le verset, puis « Ajouter à ma bibliothèque » pour l'étudier. Les références d'un livre se téléchargent une fois puis restent disponibles hors ligne. Source : OpenBible.info (licence CC-BY).
 
-Chaque module propose « Générer (sans IA) » et, si une clé est configurée, « Générer avec l'IA ».
+Les modules Fiche à Feynman proposent « Générer (sans IA) » et, si une clé est configurée, « Générer avec l'IA ».
 
 ## 4. Réviser et suivre ses progrès
 - **Rechercher un mot** : depuis l'accueil, bouton « Rechercher un mot ». Lisaneo cherche dans tous vos textes, sans tenir compte des accents ni des majuscules (« pere » trouve « père »), et indique le verset. Touchez un résultat pour ouvrir le texte avec le mot surligné.
@@ -62,6 +65,7 @@ Chaque module propose « Générer (sans IA) » et, si une clé est configurée,
 - Application web statique, sans compilation : HTML, CSS, JavaScript (modules ES).
 - `css/app.css` : toutes les couleurs de la charte en tête de fichier.
 - `js/core/` : stockage (IndexedDB), IA, Bible, répétition espacée, synchronisation, analyse de texte.
+- `data/xref/` : références croisées (un fichier par livre, 1 = Genèse … 66 = Apocalypse), tirées d'OpenBible.info (CC-BY).
 - `js/modules/` : un fichier par module d'étude. Pour en ajouter un, créer le fichier et l'inscrire dans `js/modules/index.js`.
 - `sw.js` : fonctionnement hors ligne. **À chaque nouvelle version, changer le numéro `VERSION` dans `sw.js` et `APP_VERSION` dans `js/app.js`**, et ajouter une ligne dans l'historique ci-dessus.
 - Les anciens identifiants internes de la v0.1 (base de données « etude-app ») sont volontairement conservés pour ne pas perdre de données.
