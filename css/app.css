@@ -449,3 +449,35 @@ html.show-on, html.show-on body { overflow: hidden; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .langsw button.on { color: #12141F; } }
 :root[data-theme="dark"] .langsw button.on { color: #12141F; }
 @media (min-width: 900px) { .topbar { justify-content: flex-end; } }
+
+/* v0.9 : mots hébreux et grecs */
+.words-verse { padding: 14px; }
+.words-head { margin-bottom: 10px; line-height: 1.5; }
+.words-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.word { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; min-width: 64px; max-width: 150px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); text-decoration: none; text-align: center; box-shadow: var(--shadow-btn); }
+a.word:hover, a.word:focus-visible { border-color: var(--primary); background: var(--primary-soft); }
+.w-orig { font-family: 'SBL Hebrew', 'Ezra SIL', 'Times New Roman', 'Noto Serif', serif; font-size: 1.45rem; line-height: 1.5; }
+.w-orig:lang(grc) { font-size: 1.2rem; }
+.w-x { font-size: .78rem; font-style: italic; color: var(--muted); }
+.w-g { font-size: .8rem; font-weight: 600; overflow-wrap: anywhere; }
+.w-s { font-size: .68rem; color: var(--primary); font-weight: 700; letter-spacing: .02em; }
+.word-results { display: grid; gap: 8px; }
+.word-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; text-decoration: none; color: var(--text); padding: 12px 14px; }
+.word-row .w-lemma, .word-chip span[lang=he], .word-chip span[lang=grc] { font-family: 'SBL Hebrew', 'Times New Roman', 'Noto Serif', serif; font-size: 1.3rem; }
+.word-row .w-info { flex: 1; min-width: 140px; }
+.word-chip { text-decoration: none; }
+.word-hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.word-hero h1 { margin: 0 0 8px; font-size: 1.5rem; }
+.w-big { font-family: 'SBL Hebrew', 'Ezra SIL', 'Times New Roman', 'Noto Serif', serif; font-size: 3.2rem; line-height: 1.3; color: var(--primary); padding: 4px 18px; border-radius: 16px; background: var(--primary-soft); }
+.w-hero-info { flex: 1; min-width: 200px; }
+.w-verse { font-family: 'SBL Hebrew', 'Times New Roman', 'Noto Serif', serif; font-size: 1.3rem; line-height: 1.8; }
+.lexdef { font-size: .92rem; line-height: 1.6; }
+.evo-row details { border-bottom: 1px solid var(--border); }
+.evo-row summary { display: grid; grid-template-columns: minmax(120px, 210px) 1fr 44px; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer; list-style: none; }
+.evo-row summary::-webkit-details-marker { display: none; }
+.evo-label { font-weight: 600; font-size: .92rem; }
+.evo-bar { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.evo-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--accent, #2EC4B6)); min-width: 0; }
+.evo-n { text-align: right; }
+@media (max-width: 480px) { .evo-row summary { grid-template-columns: 1fr 70px 36px; } .w-big { font-size: 2.6rem; } }
+@media print { .evo-row details { break-inside: avoid; } }
