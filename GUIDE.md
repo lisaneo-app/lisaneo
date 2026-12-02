@@ -1,8 +1,9 @@
-# Guide de Lisaneo — version 0.7
+# Guide de Lisaneo — version 0.8
 
 Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.8 (2 décembre 2026)** : Lisaneo parle **français et anglais**. Choix de la langue dans Réglages → Apparence (l'anglais est proposé automatiquement si votre appareil est en anglais). Interface, guide, fiches, quiz, flashcards, cartes mentales et réponses de l'IA sont préparés dans la langue choisie. Nouvelle Bible libre de droits : **King James Version** (anglais), disponible dans les deux langues, avec la lecture audio et le comparateur. Références bibliques reconnues en français comme en anglais (« Jean 3:16 » ou « John 3:16 »).
 - **v0.7 (2 décembre 2026)** : nouvel onglet **Exporter** dans chaque texte. **Dossier PDF** à composer (texte, surlignages et notes, fiche, plan, animation, carte mentale, quiz avec corrigé, flashcards), **diaporama plein écran** pour projeter le texte ou vos contenus, et **partage par lien, QR code ou fichier** : la personne qui l'ouvre retrouve le texte et tout ce que vous avez préparé dans sa propre bibliothèque, sans compte ni serveur.
 - **v0.6 (2 décembre 2026)** : **import de PDF et de photos**. Le texte d'un PDF est lu directement ; celui d'une photo ou d'un PDF scanné est reconnu automatiquement (plusieurs photos à la suite possibles, appareil photo du téléphone, 7 langues), puis vous le relisez avant de l'ajouter. Tout se fait sur votre appareil : le document n'est envoyé nulle part. Correction : le bouton « Arrêter » de la lecture audio ne s'affiche plus avant le début de la lecture.
 - **v0.5 (2 décembre 2026)** : outils Bible. **Comparateur de versions** (Segond 1910, Darby, Martin et votre propre texte, verset par verset, mots différents soulignés) ; **références croisées** pour chaque verset (passages liés classés par pertinence, à lire et ajouter à la bibliothèque en un clic) ; **lecture audio** de tout texte avec la voix de votre appareil (vitesse et voix réglables, verset ou phrase en cours surligné).
@@ -19,8 +20,14 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 - **Ordinateur (Chrome, Edge)** : icône d'installation à droite de la barre d'adresse.
 - Une fois installée, l'application s'ouvre en plein écran et fonctionne hors ligne (sauf IA, synchronisation et téléchargement de nouveaux passages bibliques).
 
-## 2. Ajouter un texte
-- **Bible** : choisissez la version, le livre, le chapitre et éventuellement les versets, ou tapez une référence (« Jean 3:16-21 », « Ps 23 », « 1 Co 13 »). Les chapitres lus restent disponibles hors ligne.
+## 2. Choisir la langue
+- Réglages → Apparence → **Langue / Language** : Français ou English. L'application se recharge dans la langue choisie.
+- Au premier lancement, Lisaneo suit la langue de l'appareil (français si l'appareil est en français, anglais sinon).
+- Les nouveaux contenus (fiches, quiz, flashcards, cartes mentales, animations, retours Feynman, réponses de l'IA) sont préparés dans la langue choisie. Ce qui existe déjà n'est pas traduit : regénérez-le si besoin.
+- Le choix de la langue est propre à chaque appareil.
+
+## 3. Ajouter un texte
+- **Bible** : choisissez la version (Segond 1910, Darby, Martin ou, en anglais, King James Version), le livre, le chapitre et éventuellement les versets, ou tapez une référence (« Jean 3:16-21 », « Ps 23 », « 1 Co 13 » ; les noms anglais comme « John 3:16 » sont aussi reconnus). Les chapitres lus restent disponibles hors ligne.
 - **Coller** : collez un texte (cours, article, livre, notes…).
 - **Segond 21 et versions sous droits** : elles ne sont jamais incluses. Si vous en possédez une, collez vous-même le passage (type « Passage biblique », version « Segond 21 »).
 - **PDF, photo** :
@@ -32,7 +39,7 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
   - Les outils de lecture (environ 5 Mo) se téléchargent au premier usage, puis restent sur l'appareil.
 - **Texte partagé avec vous** : ouvrez simplement le lien reçu ; ou, pour un fichier « .lisaneo », Ajouter → PDF, photo → « Choisir un fichier ». Un aperçu indique ce que contient le paquet ; rien n'est ajouté tant que vous n'avez pas touché « Ajouter à ma bibliothèque ». Le texte arrive comme un nouveau texte (vos propres textes ne sont jamais modifiés) et ses flashcards repartent à zéro.
 
-## 3. Étudier un texte : les modules
+## 4. Étudier un texte : les modules
 - **Lire** : texte avec numéros de versets, modification, impression. **Surligner** : sélectionnez un passage (appui long sur téléphone), puis touchez une couleur ou « Note ». Touchez un passage surligné pour changer sa couleur, écrire ou modifier sa note, ou le supprimer. Vos surlignages et notes sont listés sous le texte, se synchronisent avec vos autres appareils et apparaissent à l'impression.
 - **Fiche** : synthèse structurée (idée principale, idées clés, mots-clés, versets clés). Modifiable et imprimable en PDF.
 - **Quiz** : QCM. Sans IA : textes à trous tirés des phrases importantes. Avec IA : vraies questions de compréhension. Deux modes : **Entraînement** (correction immédiate, score mis à jour à chaque réponse) et **Examen chronométré** (30 secondes par question, pas de correction avant la fin, puis correction détaillée ; une question sans réponse compte comme une erreur). À la fin, le **quiz de rattrapage** reprend seulement vos erreurs ; il reste proposé en haut du quiz tant que vous ne l'avez pas refait. Vos erreurs peuvent devenir des flashcards en un clic.
@@ -40,8 +47,8 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 - **Carte mentale** : idées du texte en arbre coloré. Modifiable (une idée par ligne, deux espaces pour une sous-idée), téléchargeable en image SVG.
 - **Animation** : séance clé en main pour enfants, ados, adultes ou familles : brise-glace, lecture vivante, questions, activité, prière, matériel.
 - **Feynman** : expliquez le texte avec vos mots ; l'application repère les notions oubliées (ou l'IA vous fait un retour détaillé avec une note sur 10).
-- **Écouter** (dans Lire) : bouton « Écouter » au-dessus du texte. La lecture utilise la voix intégrée à votre appareil : gratuite, sans compte, souvent hors ligne. Un passage biblique est lu verset par verset, un autre texte phrase par phrase ; le morceau en cours est surligné. Boutons Pause / Reprendre et Arrêter, choix de la vitesse et, s'il y en a plusieurs, de la voix française. Sur certains appareils, il faut d'abord installer une voix française dans les réglages du téléphone.
-- **Comparer** (passages bibliques) : le même passage dans les versions libres de droits (Segond 1910, Darby, Martin) et dans votre propre texte s'il s'agit d'une autre version (par exemple une Segond 21 collée par vous). Cochez ou décochez les versions à afficher. Les mots qui diffèrent de la première version affichée sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
+- **Écouter** (dans Lire) : bouton « Écouter » au-dessus du texte. La lecture utilise la voix intégrée à votre appareil : gratuite, sans compte, souvent hors ligne. Un passage biblique est lu verset par verset, un autre texte phrase par phrase ; le morceau en cours est surligné. Boutons Pause / Reprendre et Arrêter, choix de la vitesse et, s'il y en a plusieurs, de la voix. La langue de lecture suit celle du texte (une King James est lue avec une voix anglaise). Sur certains appareils, il faut d'abord installer la voix de la langue voulue dans les réglages du téléphone.
+- **Comparer** (passages bibliques) : le même passage dans les versions libres de droits (Segond 1910, Darby, Martin, King James) et dans votre propre texte s'il s'agit d'une autre version (par exemple une Segond 21 collée par vous). Cochez ou décochez les versions à afficher. Les mots qui diffèrent de la première version affichée sont soulignés (seulement entre versions de la même langue). Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
 - **Références** (passages bibliques) : pour chaque verset, les passages liés de toute la Bible, les plus pertinents d'abord (jusqu'à 8 par verset). Touchez une référence pour lire le verset, puis « Ajouter à ma bibliothèque » pour l'étudier. Les références d'un livre se téléchargent une fois puis restent disponibles hors ligne. Source : OpenBible.info (licence CC-BY).
 - **Exporter** :
   - **Dossier PDF** : cochez ce que vous voulez (texte, surlignages et notes, fiche, plan, animation, carte mentale, quiz avec ou sans corrigé, flashcards), puis « Créer le PDF » et, dans la fenêtre d'impression, « Enregistrer au format PDF » (ou imprimez directement). La mise en page est toujours claire, même en mode sombre.
@@ -50,39 +57,40 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 
 Les modules Fiche à Feynman proposent « Générer (sans IA) » et, si une clé est configurée, « Générer avec l'IA ».
 
-## 4. Réviser et suivre ses progrès
+## 5. Réviser et suivre ses progrès
 - **Rechercher un mot** : depuis l'accueil, bouton « Rechercher un mot ». Lisaneo cherche dans tous vos textes, sans tenir compte des accents ni des majuscules (« pere » trouve « père »), et indique le verset. Touchez un résultat pour ouvrir le texte avec le mot surligné.
 - **Objectif du jour** : nombre de cartes révisées et de questions de quiz répondues dans la journée, affiché sur l'accueil (réglable dans Réglages → Objectif et rappel ; 0 pour le masquer).
 - **Rappel quotidien** : Réglages → Objectif et rappel → choisissez l'heure puis « Ajouter le rappel à mon agenda ». Ouvrez le fichier téléchargé : votre agenda (Google Agenda, Calendrier Apple, Outlook…) vous préviendra chaque jour, même application fermée. Pour l'arrêter, supprimez l'événement « Lisaneo : moment de révision ».
 - **Réviser** : toutes les cartes du jour, tous textes confondus. Le chiffre sur l'onglet indique les cartes en attente.
 - **Progrès** : jours d'affilée, moyenne aux quiz, cartes acquises, activité des 14 derniers jours.
 
-## 5. Connecter l'IA (facultatif)
+## 6. Connecter l'IA (facultatif)
 - Réglages → Intelligence artificielle → choisissez le fournisseur et collez votre clé, puis « Enregistrer » et « Tester la connexion ».
 - **Gemini (gratuit, recommandé pour commencer)** : sur aistudio.google.com, connecté avec votre compte Google, ouvrez « Get API key » puis « Create API key ». Aucune carte bancaire n'est demandée. Copiez la clé (elle commence par « AIza ») et collez-la dans Lisaneo. Modèle conseillé : **Gemini Flash**. Si le quota gratuit est atteint, patientez une minute ou passez à **Gemini Flash-Lite** (quota plus large).
 - **Claude** : la clé se crée sur console.anthropic.com (API Keys). Attention : l'API est facturée à l'usage, séparément de l'abonnement Claude Pro. Ajoutez quelques euros de crédit et fixez un plafond de dépenses. Modèles : Claude Opus 5.5 (le plus capable), Sonnet 5.5 (plus rapide, moins cher), Haiku 5.5 (très économique).
 - **OpenAI** : platform.openai.com (payant à l'usage).
 - La clé reste sur l'appareil, n'est jamais synchronisée, et n'est envoyée qu'au fournisseur choisi : collez-la sur chaque appareil (ordinateur, téléphone, tablette). Ne la partagez jamais.
 
-## 6. Sauvegarder et synchroniser
+## 7. Sauvegarder et synchroniser
 - **Exporter / Importer** : un fichier contient tout. L'import fusionne sans écraser les éléments plus récents.
 - **Synchronisation automatique (gratuite)** : via un Gist privé GitHub. Créez un jeton GitHub avec la seule permission « gist », collez-le dans Réglages sur chaque appareil, puis « Synchroniser maintenant ». Cochez la synchronisation à l'ouverture si vous le souhaitez.
 - En cas de modification sur deux appareils, la version la plus récente de chaque élément l'emporte.
 - « Tout effacer » vide uniquement cet appareil ; si la synchronisation est active, une prochaine synchronisation rapatriera les données du Gist.
 
-## 7. Confidentialité
+## 8. Confidentialité
 - Pas de compte, pas de publicité, pas de serveur : vos données restent dans votre navigateur (et dans votre Gist privé si vous activez la synchronisation).
 - Le texte n'est envoyé au fournisseur d'IA que lorsque vous appuyez sur un bouton IA.
 - Les PDF et photos importés sont lus sur votre appareil : ils ne sont envoyés à aucun service.
 - Un lien de partage contient le texte lui-même, compressé, après le signe « # » de l'adresse : cette partie n'est jamais transmise au site, elle ne passe que par la messagerie que vous choisissez. Toute personne qui a le lien peut lire le texte : partagez-le comme vous partageriez le document.
 
-## 8. Pour faire évoluer l'outil (développeurs)
+## 9. Pour faire évoluer l'outil (développeurs)
 - Application web statique, sans compilation : HTML, CSS, JavaScript (modules ES).
 - `css/app.css` : toutes les couleurs de la charte en tête de fichier.
 - `js/core/` : stockage (IndexedDB), IA, Bible, répétition espacée, synchronisation, analyse de texte.
 - `js/core/ocr.js` : lecture des PDF (pdf.js) et reconnaissance du texte des photos (Tesseract.js), chargés depuis cdn.jsdelivr.net en versions figées au premier usage, puis gardés en cache par `sw.js`.
 - `js/core/pack.js` : paquets de partage (lien compressé ou fichier .lisaneo, contrôle des paquets reçus). `js/core/slides.js` : diaporama. `js/modules/export.js` : onglet Exporter (dossier PDF via l'impression du navigateur). `js/views/receive.js` : réception d'un paquet. `js/lib/qrcode.mjs` : génération des QR codes (bibliothèque libre de Kazuhiko Arase, licence MIT). **Les liens et QR codes contiennent l'adresse du site : ne pas changer d'adresse (domaine, nom du dépôt) sans prévoir une redirection.**
 - `data/xref/` : références croisées (un fichier par livre, 1 = Genèse … 66 = Apocalypse), tirées d'OpenBible.info (CC-BY).
+- **Langues** : `js/core/i18n.js`. Le français est écrit directement dans le code (`t('Ajouter un texte')`) ; chaque autre langue est un fichier `js/i18n/<code>.js` qui associe chaque phrase française à sa traduction, chargé seulement si cette langue est choisie (le guide anglais y figure sous la clé `__guide`). Pour ajouter une langue : copier `js/i18n/en.js`, traduire les valeurs, l'inscrire dans `LANGS` (dans `i18n.js`) et dans `sw.js`. `js/boot.js` charge la langue avant le reste de l'application.
 - `js/modules/` : un fichier par module d'étude. Pour en ajouter un, créer le fichier et l'inscrire dans `js/modules/index.js`.
 - `sw.js` : fonctionnement hors ligne. **À chaque nouvelle version, changer le numéro `VERSION` dans `sw.js` et `APP_VERSION` dans `js/app.js`**, et ajouter une ligne dans l'historique ci-dessus.
 - Les anciens identifiants internes de la v0.1 (base de données « etude-app ») sont volontairement conservés pour ne pas perdre de données.

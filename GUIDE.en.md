@@ -1,0 +1,97 @@
+# Lisaneo guide — version 0.8
+
+Lisaneo is a free app for studying any kind of text, and the Bible in particular: summary sheets, quizzes, flashcards, mind maps, Bible group activities and the Feynman technique, with or without artificial intelligence.
+
+## Version history
+- **v0.8 (2 December 2026)**: Lisaneo speaks **French and English**. Choose the language in Settings → Appearance (English is offered automatically if your device is set to English). The interface, guide, sheets, quizzes, flashcards, mind maps and AI answers are prepared in the chosen language. New public-domain Bible: the **King James Version**, available in both languages, with audio reading and the version comparer. Bible references are recognised in English and French (“John 3:16” or “Jean 3:16”).
+- **v0.7 (2 December 2026)**: new **Export** tab in each text. A **PDF booklet** you put together (text, highlights and notes, sheet, outline, group activity, mind map, quiz with answer key, flashcards), a **full-screen slideshow** to project the text or your content, and **sharing by link, QR code or file**: the person who opens it finds the text and everything you prepared in their own library, with no account and no server.
+- **v0.6 (2 December 2026)**: **PDF and photo import**. The text of a PDF is read directly; the text of a photo or scanned PDF is recognised automatically (several photos in a row, phone camera, 7 languages), then you check it before adding it. Everything happens on your device: the document is sent nowhere. Fix: the audio “Stop” button no longer shows before reading starts.
+- **v0.5 (2 December 2026)**: Bible tools. **Version comparer** (Segond 1910, Darby, Martin and your own text, verse by verse, differing words underlined); **cross-references** for each verse (related passages ranked by relevance, to read and add to the library in one tap); **audio reading** of any text with your device's voice (adjustable speed and voice, current verse or sentence highlighted).
+- **v0.4 (2 December 2026)**: **highlights and notes** in the text (4 colours, personal notes, summary list); **word search** across all your texts (accents and capitals ignored); **timed exam mode** with detailed answers; **catch-up quiz** on your mistakes; **daily goal** shown on the home page; **daily reminder** to add to your calendar; badge with the number of cards due on the installed app icon (depending on the device).
+- **v0.3.2 (2 December 2026)**: in the quiz, the score updates as soon as you answer (no longer at the next question).
+- **v0.3.1 (2 December 2026)**: if Gemini Flash is overloaded or too slow, Lisaneo switches automatically to Gemini Flash-Lite; a request can no longer stay stuck for more than a minute and a half; clear message when overloaded.
+- **v0.3 (2 December 2026)**: Lisaneo is online at https://lisaneo-app.github.io/lisaneo/. **Google Gemini (free) becomes the default AI provider**: “Gemini Flash”, “Flash-Lite” and “Pro” models that automatically follow the latest version, automatic choice of another model if the requested one is retired, automatic retry when the per-minute quota is reached, clearer error messages (quota, invalid key, cut-off answer). Android icon fixed.
+- **v0.2 (2 December 2026)**: the app gets its final name, **Lisaneo** (name checked: domains free, no registered trademark). Name shown in the app, the installed icon and the guide. Backups and sync from v0.1 are still recognised.
+- **v0.1 (1 December 2026)**: first version (working name “Étude”). Library, online Bible (Segond 1910, Darby, Martin), sheets, quizzes, spaced-repetition flashcards, mind map, Bible group activity, Feynman technique, progress, optional AI (Claude, OpenAI, Gemini), free backup and sync, installation on phones.
+
+## 1. Install the app
+- **Android (Chrome)**: open the app's address, menu ⋮ → “Install app” (or “Add to Home screen”).
+- **iPhone / iPad (Safari)**: open the address in Safari, Share button → “Add to Home Screen”.
+- **Computer (Chrome, Edge)**: install icon on the right of the address bar.
+- Once installed, the app opens full screen and works offline (except AI, sync and downloading new Bible passages).
+
+## 2. Choose the language
+- Settings → Appearance → **Langue / Language**: Français or English. The app reloads in the chosen language.
+- On first launch, Lisaneo follows the device language (French if the device is in French, English otherwise).
+- New content (sheets, quizzes, flashcards, mind maps, group activities, Feynman feedback, AI answers) is prepared in the chosen language. Existing content is not translated: regenerate it if needed.
+- The language choice is specific to each device.
+
+## 3. Add a text
+- **Bible**: choose the version (King James Version, or in French Segond 1910, Darby, Martin), the book, the chapter and optionally the verses, or type a reference (“John 3:16-21”, “Ps 23”, “1 Cor 13”; French names such as “Jean 3:16” are recognised too). Chapters you have read stay available offline.
+- **Paste**: paste a text (lesson, article, book, notes…).
+- **Copyrighted versions (NIV, ESV, Segond 21…)**: they are never included. If you own one, paste the passage yourself (type “Bible passage”, and name the version).
+- **PDF, photo**:
+  - **PDF**: “Choose a file”. The PDF text is read directly, page by page. If the PDF is scanned (pages as images), the text is recognised automatically (up to 40 scanned pages per import).
+  - **Photos**: “Take a photo” (phone camera) or “Choose a file” for images already saved. Add as many pages as needed (a thumbnail appears for each one, the cross removes it), then “Read the text”. Choose the text language (French, English, German, Spanish, Italian, Portuguese).
+  - **Text file**: .txt or .md.
+  - The text appears in a form: **reread and correct it** (recognition can mix up letters, especially on a blurry photo or handwriting), give it a title, then “Add to my library”. The “Cancel” button stops a reading in progress.
+  - Photo tips: page lying flat, lighting without glare, photo taken straight on, one page per photo.
+  - The reading tools (about 5 MB) download on first use, then stay on the device.
+- **Text shared with you**: just open the link you received; or, for a “.lisaneo” file, Add → PDF, photo → “Choose a file”. A preview shows what the package contains; nothing is added until you tap “Add to my library”. The text arrives as a new text (your own texts are never changed) and its flashcards start from zero.
+
+## 4. Study a text: the modules
+- **Read**: text with verse numbers, editing, printing. **Highlight**: select a passage (long press on a phone), then tap a colour or “Note”. Tap a highlighted passage to change its colour, write or edit its note, or delete it. Your highlights and notes are listed under the text, sync with your other devices and appear when printed.
+- **Sheet**: structured summary (main idea, key ideas, key words, key verses). Editable and printable as PDF.
+- **Quiz**: multiple choice. Without AI: fill-in-the-blank questions drawn from important sentences. With AI: real comprehension questions. Two modes: **Practice** (instant feedback, score updated after each answer) and **Timed exam** (30 seconds per question, no feedback until the end, then detailed answers; an unanswered question counts as a mistake). At the end, the **catch-up quiz** only repeats your mistakes; it stays offered at the top of the quiz until you have redone it. Your mistakes can become flashcards in one tap.
+- **Flashcards**: front/back with spaced repetition (like Anki). After each card, rate yourself: Again, Hard, Good, Easy. The delay before the next review adapts.
+- **Mind map**: the text's ideas as a coloured tree. Editable (one idea per line, two spaces for a sub-idea), downloadable as an SVG image.
+- **Activity**: a ready-to-run session for children, teenagers, adults or families: icebreaker, lively reading, questions, activity, prayer, materials.
+- **Feynman**: explain the text in your own words; the app spots the ideas you left out (or the AI gives you detailed feedback with a mark out of 10).
+- **Listen** (in Read): “Listen” button above the text. Reading uses your device's built-in voice: free, no account, often offline. A Bible passage is read verse by verse, other texts sentence by sentence; the current part is highlighted. Pause / Resume and Stop buttons, choice of speed and, if there are several, of voice. The reading language follows the text (a King James passage is read with an English voice). On some devices you first need to install a voice for that language in the phone settings.
+- **Compare** (Bible passages): the same passage in the public-domain versions (Segond 1910, Darby, Martin, King James) and in your own text if it is another version (for example an NIV passage you pasted). Tick or untick the versions to show. Words that differ from the first version shown are underlined (only between versions in the same language). The passage is recognised from the text title (“John 3:16-18”).
+- **References** (Bible passages): for each verse, the related passages from the whole Bible, most relevant first (up to 8 per verse). Tap a reference to read the verse, then “Add to my library” to study it. A book's references download once and then stay available offline. Source: OpenBible.info (CC-BY licence).
+- **Export**:
+  - **PDF booklet**: tick what you want (text, highlights and notes, sheet, outline, group activity, mind map, quiz with or without answer key, flashcards), then “Create the PDF” and, in the print window, “Save as PDF” (or print directly). The layout is always clean, even in dark mode.
+  - **Slideshow**: choose the text or prepared content, then “Start the slideshow”. Next slide: right arrow, space, tap the screen or swipe left; previous: left arrow or swipe right. For the quiz and flashcards, the answer appears at the next step. Full-screen button (F key), Esc to leave. The text adjusts automatically to the screen size.
+  - **Share**: tick what you attach to the text, then “Copy the link” (to paste into a message or an email), “Send…” on a phone, “QR code” (to scan with a phone camera, can be shown large or saved as an image; created in the app, with no outside service) or “Download the file” (.lisaneo) for very long texts. A QR code can only hold a fairly short text: if it is too long, attach less content (the quiz and flashcards take the most space). Your highlights and notes are included only if you tick the box; your review progress is never shared. For a copyrighted Bible version (NIV, Segond 21…), only share with people who own it too.
+
+The modules from Sheet to Feynman offer “Generate (no AI)” and, if a key is set up, “Generate with AI”.
+
+## 5. Review and track your progress
+- **Search for a word**: from the home page, “Search for a word” button. Lisaneo searches all your texts, ignoring accents and capitals, and shows the verse. Tap a result to open the text with the word highlighted.
+- **Today's goal**: number of cards reviewed and quiz questions answered during the day, shown on the home page (set it in Settings → Goal and reminder; 0 to hide it).
+- **Daily reminder**: Settings → Goal and reminder → choose the time, then “Add the reminder to my calendar”. Open the downloaded file: your calendar (Google Calendar, Apple Calendar, Outlook…) will alert you every day, even with the app closed. To stop it, delete the “Lisaneo: review time” event.
+- **Review**: all of today's cards, across all texts. The number on the tab shows the cards waiting.
+- **Progress**: days in a row, quiz average, mastered cards, activity over the last 14 days.
+
+## 6. Connect AI (optional)
+- Settings → Artificial intelligence → choose the provider and paste your key, then “Save” and “Test the connection”.
+- **Gemini (free, recommended to start)**: at aistudio.google.com, signed in with your Google account, open “Get API key”, then “Create API key”. No credit card is required. Copy the key (it starts with “AIza”) and paste it into Lisaneo. Recommended model: **Gemini Flash**. If the free quota is reached, wait a minute or switch to **Gemini Flash-Lite** (larger quota).
+- **Claude**: create the key at console.anthropic.com (API Keys). Note: the API is billed per use, separately from the Claude Pro subscription. Add a little credit and set a spending cap. Models: Claude Opus 5.5 (most capable), Sonnet 5.5 (faster, cheaper), Haiku 5.5 (very economical).
+- **OpenAI**: platform.openai.com (pay-as-you-go).
+- The key stays on the device, is never synced, and is only sent to the chosen provider: paste it on each device (computer, phone, tablet). Never share it.
+
+## 7. Back up and sync
+- **Export / Import**: one file contains everything. Import merges without overwriting newer items.
+- **Automatic sync (free)**: through a private GitHub Gist. Create a GitHub token with only the “gist” permission, paste it in Settings on each device, then “Sync now”. Tick sync on opening if you wish.
+- If something is changed on two devices, the most recent version of each item wins.
+- “Erase everything” only empties this device; if sync is on, the next sync will bring the data back from the Gist.
+
+## 8. Privacy
+- No account, no ads, no server: your data stays in your browser (and in your private Gist if you turn on sync).
+- The text is only sent to the AI provider when you press an AI button.
+- Imported PDFs and photos are read on your device: they are not sent to any service.
+- A share link contains the text itself, compressed, after the “#” sign in the address: that part is never sent to the website, it only goes through the messaging app you choose. Anyone who has the link can read the text: share it as you would share the document.
+
+## 9. Developing the tool further (developers)
+- Static web app, no build step: HTML, CSS, JavaScript (ES modules).
+- `css/app.css`: all the brand colours at the top of the file.
+- `js/core/`: storage (IndexedDB), AI, Bible, spaced repetition, sync, text analysis.
+- **Languages**: `js/core/i18n.js`. French is written directly in the code (`t('Ajouter un texte')`); every other language is a `js/i18n/<code>.js` file mapping each French sentence to its translation, loaded only when that language is chosen (the English guide is stored there under the `__guide` key). To add a language: copy `js/i18n/en.js`, translate the values, add it to `LANGS` (in `i18n.js`) and to `sw.js`. `js/boot.js` loads the language before the rest of the app.
+- `js/core/ocr.js`: PDF reading (pdf.js) and photo text recognition (Tesseract.js), loaded from cdn.jsdelivr.net in pinned versions on first use, then cached by `sw.js`.
+- `js/core/pack.js`: share packages (compressed link or .lisaneo file, checks on received packages). `js/core/slides.js`: slideshow. `js/modules/export.js`: Export tab (PDF booklet through the browser's print). `js/views/receive.js`: receiving a package. `js/lib/qrcode.mjs`: QR code generation (free library by Kazuhiko Arase, MIT licence). **Links and QR codes contain the site address: do not change the address (domain, repository name) without planning a redirect.**
+- `data/xref/`: cross-references (one file per book, 1 = Genesis … 66 = Revelation), from OpenBible.info (CC-BY).
+- `js/modules/`: one file per study module. To add one, create the file and register it in `js/modules/index.js`.
+- `sw.js`: offline mode. **For each new version, change the `VERSION` number in `sw.js` and `APP_VERSION` in `js/app.js`**, and add a line to the history above.
+- The old internal identifiers from v0.1 (“etude-app” database) are kept on purpose so no data is lost.
+- Recommended free hosting: GitHub Pages, Netlify or Cloudflare Pages (HTTPS required for installation).
