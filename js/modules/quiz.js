@@ -88,15 +88,17 @@ function play(stage, doc, data, restart) {
     const q = qs[i];
     const next = h('button', { class: 'btn primary', style: { display: 'none' }, onclick: () => { i++; step(); } }, i + 1 < qs.length ? 'Question suivante' : 'Voir le résultat');
     const expl = h('p', { class: 'muted small', style: { display: 'none' } }, q.explain ? 'Explication : ' + q.explain : '');
+    const scoreChip = h('span', { class: 'chip accent', 'aria-live': 'polite' }, 'Score : ' + score);
     const opts = q.options.map((o, k) => h('button', { class: 'option', onclick: () => {
       opts.forEach(b => b.disabled = true);
       opts[q.answer].classList.add('good');
-      if (k === q.answer) score++; else { opts[k].classList.add('bad'); wrong.push(q); }
+      if (k === q.answer) { score++; scoreChip.textContent = 'Score : ' + score; scoreChip.animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300 }); }
+      else { opts[k].classList.add('bad'); wrong.push(q); }
       expl.style.display = q.explain ? '' : 'none'; next.style.display = '';
       next.focus();
     } }, o));
     stage.append(h('div', { class: 'card' },
-      h('div', { class: 'row between' }, h('span', { class: 'chip' }, `Question ${i + 1} / ${qs.length}`), h('span', { class: 'chip accent' }, 'Score : ' + score)),
+      h('div', { class: 'row between' }, h('span', { class: 'chip' }, `Question ${i + 1} / ${qs.length}`), scoreChip),
       h('div', { class: 'progress', style: { margin: '12px 0' } }, h('i', { style: { width: (i / qs.length * 100) + '%' } })),
       h('h3', { style: { fontFamily: 'var(--font-read)', fontWeight: 500, fontSize: '1.1rem' } }, q.q),
       opts, expl, next));
