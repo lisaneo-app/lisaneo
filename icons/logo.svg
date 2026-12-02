@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3F51B5"/><stop offset="1" stop-color="#2EC4B6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 168 C214 140 160 132 104 140 V364 C160 356 214 364 256 392 C298 364 352 356 408 364 V140 C352 132 298 140 256 168 Z" fill="#FFFFFF"/>
+  <path d="M256 176 V384" stroke="#3F51B5" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+  <path d="M140 196 C172 192 204 198 228 210 M140 240 C172 236 204 242 228 254 M140 284 C172 280 204 286 228 298" stroke="#9FA8DA" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M332 186 L346 228 L388 242 L346 256 L332 298 L318 256 L276 242 L318 228 Z" fill="#FF8A65"/>
+  <circle cx="378" cy="300" r="12" fill="#2EC4B6"/>
+</svg>
