@@ -15,8 +15,8 @@ export async function settingsView(el) {
   el.append(h('section', { class: 'card' }, h('h2', {}, 'Apparence'), h('label', { class: 'field' }, h('span', {}, 'Thème'), theme)));
 
   // IA
-  const prov = h('select', {}, Object.entries(PROVIDERS).map(([id, p]) => h('option', { value: id }, p.name)));
-  prov.value = await getSetting('local:ai:provider', 'anthropic');
+  const prov = h('select', {}, Object.entries(PROVIDERS).sort((a, b) => (b[0] === 'gemini') - (a[0] === 'gemini')).map(([id, p]) => h('option', { value: id }, p.name)));
+  prov.value = await getSetting('local:ai:provider', 'gemini');
   const aiBox = h('div');
   const drawAI = async () => {
     const p = PROVIDERS[prov.value];
