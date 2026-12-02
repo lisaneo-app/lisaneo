@@ -1,8 +1,9 @@
-# Lisaneo guide — version 0.8
+# Lisaneo guide — version 0.8.1
 
 Lisaneo is a free app for studying any kind of text, and the Bible in particular: summary sheets, quizzes, flashcards, mind maps, Bible group activities and the Feynman technique, with or without artificial intelligence.
 
 ## Version history
+- **v0.8.1 (2 December 2026)**: the language choice is visible as soon as the app opens: **FR | EN** buttons at the top of every screen.
 - **v0.8 (2 December 2026)**: Lisaneo speaks **French and English**. Choose the language in Settings → Appearance (English is offered automatically if your device is set to English). The interface, guide, sheets, quizzes, flashcards, mind maps and AI answers are prepared in the chosen language. New public-domain Bible: the **King James Version**, available in both languages, with audio reading and the version comparer. Bible references are recognised in English and French (“John 3:16” or “Jean 3:16”).
 - **v0.7 (2 December 2026)**: new **Export** tab in each text. A **PDF booklet** you put together (text, highlights and notes, sheet, outline, group activity, mind map, quiz with answer key, flashcards), a **full-screen slideshow** to project the text or your content, and **sharing by link, QR code or file**: the person who opens it finds the text and everything you prepared in their own library, with no account and no server.
 - **v0.6 (2 December 2026)**: **PDF and photo import**. The text of a PDF is read directly; the text of a photo or scanned PDF is recognised automatically (several photos in a row, phone camera, 7 languages), then you check it before adding it. Everything happens on your device: the document is sent nowhere. Fix: the audio “Stop” button no longer shows before reading starts.
@@ -21,7 +22,8 @@ Lisaneo is a free app for studying any kind of text, and the Bible in particular
 - Once installed, the app opens full screen and works offline (except AI, sync and downloading new Bible passages).
 
 ## 2. Choose the language
-- Settings → Appearance → **Langue / Language**: Français or English. The app reloads in the chosen language.
+- **FR | EN** buttons at the top of every screen (next to the globe): tap the language you want and the app reloads in it straight away.
+- The same choice is also in Settings → Appearance → **Langue / Language**.
 - On first launch, Lisaneo follows the device language (French if the device is in French, English otherwise).
 - New content (sheets, quizzes, flashcards, mind maps, group activities, Feynman feedback, AI answers) is prepared in the chosen language. Existing content is not translated: regenerate it if needed.
 - The language choice is specific to each device.

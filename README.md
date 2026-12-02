@@ -1,8 +1,9 @@
-# Guide de Lisaneo — version 0.8
+# Guide de Lisaneo — version 0.8.1
 
 Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.8.1 (2 décembre 2026)** : le choix de la langue est visible dès l'ouverture : boutons **FR | EN** en haut de chaque écran.
 - **v0.8 (2 décembre 2026)** : Lisaneo parle **français et anglais**. Choix de la langue dans Réglages → Apparence (l'anglais est proposé automatiquement si votre appareil est en anglais). Interface, guide, fiches, quiz, flashcards, cartes mentales et réponses de l'IA sont préparés dans la langue choisie. Nouvelle Bible libre de droits : **King James Version** (anglais), disponible dans les deux langues, avec la lecture audio et le comparateur. Références bibliques reconnues en français comme en anglais (« Jean 3:16 » ou « John 3:16 »).
 - **v0.7 (2 décembre 2026)** : nouvel onglet **Exporter** dans chaque texte. **Dossier PDF** à composer (texte, surlignages et notes, fiche, plan, animation, carte mentale, quiz avec corrigé, flashcards), **diaporama plein écran** pour projeter le texte ou vos contenus, et **partage par lien, QR code ou fichier** : la personne qui l'ouvre retrouve le texte et tout ce que vous avez préparé dans sa propre bibliothèque, sans compte ni serveur.
 - **v0.6 (2 décembre 2026)** : **import de PDF et de photos**. Le texte d'un PDF est lu directement ; celui d'une photo ou d'un PDF scanné est reconnu automatiquement (plusieurs photos à la suite possibles, appareil photo du téléphone, 7 langues), puis vous le relisez avant de l'ajouter. Tout se fait sur votre appareil : le document n'est envoyé nulle part. Correction : le bouton « Arrêter » de la lecture audio ne s'affiche plus avant le début de la lecture.
@@ -21,7 +22,8 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 - Une fois installée, l'application s'ouvre en plein écran et fonctionne hors ligne (sauf IA, synchronisation et téléchargement de nouveaux passages bibliques).
 
 ## 2. Choisir la langue
-- Réglages → Apparence → **Langue / Language** : Français ou English. L'application se recharge dans la langue choisie.
+- Boutons **FR | EN** en haut de chaque écran (à côté du globe) : touchez la langue voulue, l'application se recharge aussitôt dans cette langue.
+- Le même choix existe aussi dans Réglages → Apparence → **Langue / Language**.
 - Au premier lancement, Lisaneo suit la langue de l'appareil (français si l'appareil est en français, anglais sinon).
 - Les nouveaux contenus (fiches, quiz, flashcards, cartes mentales, animations, retours Feynman, réponses de l'IA) sont préparés dans la langue choisie. Ce qui existe déjà n'est pas traduit : regénérez-le si besoin.
 - Le choix de la langue est propre à chaque appareil.
@@ -98,11 +100,12 @@ Les modules Fiche à Feynman proposent « Générer (sans IA) » et, si une clé
 
 ---
 
-# Lisaneo guide — version 0.8
+# Lisaneo guide — version 0.8.1
 
 Lisaneo is a free app for studying any kind of text, and the Bible in particular: summary sheets, quizzes, flashcards, mind maps, Bible group activities and the Feynman technique, with or without artificial intelligence.
 
 ## Version history
+- **v0.8.1 (2 December 2026)**: the language choice is visible as soon as the app opens: **FR | EN** buttons at the top of every screen.
 - **v0.8 (2 December 2026)**: Lisaneo speaks **French and English**. Choose the language in Settings → Appearance (English is offered automatically if your device is set to English). The interface, guide, sheets, quizzes, flashcards, mind maps and AI answers are prepared in the chosen language. New public-domain Bible: the **King James Version**, available in both languages, with audio reading and the version comparer. Bible references are recognised in English and French (“John 3:16” or “Jean 3:16”).
 - **v0.7 (2 December 2026)**: new **Export** tab in each text. A **PDF booklet** you put together (text, highlights and notes, sheet, outline, group activity, mind map, quiz with answer key, flashcards), a **full-screen slideshow** to project the text or your content, and **sharing by link, QR code or file**: the person who opens it finds the text and everything you prepared in their own library, with no account and no server.
 - **v0.6 (2 December 2026)**: **PDF and photo import**. The text of a PDF is read directly; the text of a photo or scanned PDF is recognised automatically (several photos in a row, phone camera, 7 languages), then you check it before adding it. Everything happens on your device: the document is sent nowhere. Fix: the audio “Stop” button no longer shows before reading starts.
@@ -121,7 +124,8 @@ Lisaneo is a free app for studying any kind of text, and the Bible in particular
 - Once installed, the app opens full screen and works offline (except AI, sync and downloading new Bible passages).
 
 ## 2. Choose the language
-- Settings → Appearance → **Langue / Language**: Français or English. The app reloads in the chosen language.
+- **FR | EN** buttons at the top of every screen (next to the globe): tap the language you want and the app reloads in it straight away.
+- The same choice is also in Settings → Appearance → **Langue / Language**.
 - On first launch, Lisaneo follows the device language (French if the device is in French, English otherwise).
 - New content (sheets, quizzes, flashcards, mind maps, group activities, Feynman feedback, AI answers) is prepared in the chosen language. Existing content is not translated: regenerate it if needed.
 - The language choice is specific to each device.
