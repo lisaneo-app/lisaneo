@@ -1,8 +1,9 @@
-# Guide de Lisaneo — version 0.3.2
+# Guide de Lisaneo — version 0.4
 
 Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, prédication, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.4 (2 décembre 2026)** : **surlignage et notes** dans le texte (4 couleurs, notes personnelles, liste récapitulative) ; **recherche d'un mot** dans tous vos textes (accents et majuscules ignorés) ; **mode examen chronométré** avec correction détaillée ; **quiz de rattrapage** sur vos erreurs ; **objectif quotidien** affiché sur l'accueil ; **rappel quotidien** à ajouter à votre agenda ; pastille du nombre de cartes à réviser sur l'icône de l'application installée (selon les appareils).
 - **v0.3.2 (2 décembre 2026)** : dans le quiz, le score se met à jour dès que vous répondez (et non plus à la question suivante).
 - **v0.3.1 (2 décembre 2026)** : si Gemini Flash est surchargé ou trop lent, Lisaneo bascule automatiquement sur Gemini Flash-Lite ; une demande ne peut plus rester bloquée plus d'une minute et demie ; message clair en cas de surcharge.
 - **v0.3 (2 décembre 2026)** : Lisaneo est en ligne sur https://lisaneo-app.github.io/lisaneo/. **Google Gemini (gratuit) devient le fournisseur d'IA par défaut** : modèles « Gemini Flash », « Flash-Lite » et « Pro » qui suivent automatiquement la dernière version, choix automatique d'un autre modèle si celui demandé est retiré, nouvelle tentative automatique quand le quota par minute est atteint, messages d'erreur plus clairs (quota, clé invalide, réponse coupée). Icône Android corrigée.
@@ -22,9 +23,9 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 - **Fichier** : .txt ou .md.
 
 ## 3. Étudier un texte : les modules
-- **Lire** : texte avec numéros de versets, modification, impression.
+- **Lire** : texte avec numéros de versets, modification, impression. **Surligner** : sélectionnez un passage (appui long sur téléphone), puis touchez une couleur ou « Note ». Touchez un passage surligné pour changer sa couleur, écrire ou modifier sa note, ou le supprimer. Vos surlignages et notes sont listés sous le texte, se synchronisent avec vos autres appareils et apparaissent à l'impression.
 - **Fiche** : synthèse structurée (idée principale, idées clés, mots-clés, versets clés). Modifiable et imprimable en PDF.
-- **Quiz** : QCM. Sans IA : textes à trous tirés des phrases importantes. Avec IA : vraies questions de compréhension. Le score se met à jour dès chaque réponse. Vos erreurs peuvent devenir des flashcards en un clic.
+- **Quiz** : QCM. Sans IA : textes à trous tirés des phrases importantes. Avec IA : vraies questions de compréhension. Deux modes : **Entraînement** (correction immédiate, score mis à jour à chaque réponse) et **Examen chronométré** (30 secondes par question, pas de correction avant la fin, puis correction détaillée ; une question sans réponse compte comme une erreur). À la fin, le **quiz de rattrapage** reprend seulement vos erreurs ; il reste proposé en haut du quiz tant que vous ne l'avez pas refait. Vos erreurs peuvent devenir des flashcards en un clic.
 - **Flashcards** : recto/verso avec répétition espacée (comme Anki). Après chaque carte, notez-vous : À revoir, Difficile, Bien, Facile. Le délai avant la prochaine révision s'adapte.
 - **Carte mentale** : idées du texte en arbre coloré. Modifiable (une idée par ligne, deux espaces pour une sous-idée), téléchargeable en image SVG.
 - **Prédication** : plan en trois points avec explication, illustration, application, selon la durée et le contexte choisis.
@@ -34,6 +35,9 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 Chaque module propose « Générer (sans IA) » et, si une clé est configurée, « Générer avec l'IA ».
 
 ## 4. Réviser et suivre ses progrès
+- **Rechercher un mot** : depuis l'accueil, bouton « Rechercher un mot ». Lisaneo cherche dans tous vos textes, sans tenir compte des accents ni des majuscules (« pere » trouve « père »), et indique le verset. Touchez un résultat pour ouvrir le texte avec le mot surligné.
+- **Objectif du jour** : nombre de cartes révisées et de questions de quiz répondues dans la journée, affiché sur l'accueil (réglable dans Réglages → Objectif et rappel ; 0 pour le masquer).
+- **Rappel quotidien** : Réglages → Objectif et rappel → choisissez l'heure puis « Ajouter le rappel à mon agenda ». Ouvrez le fichier téléchargé : votre agenda (Google Agenda, Calendrier Apple, Outlook…) vous préviendra chaque jour, même application fermée. Pour l'arrêter, supprimez l'événement « Lisaneo : moment de révision ».
 - **Réviser** : toutes les cartes du jour, tous textes confondus. Le chiffre sur l'onglet indique les cartes en attente.
 - **Progrès** : jours d'affilée, moyenne aux quiz, cartes acquises, activité des 14 derniers jours.
 

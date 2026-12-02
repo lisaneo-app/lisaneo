@@ -1,10 +1,10 @@
 // Fonctionnement hors ligne. Changer VERSION à chaque mise à jour pour que les appareils récupèrent les nouveaux fichiers.
-const VERSION = 'lisaneo-v0.3.2';
+const VERSION = 'lisaneo-v0.4.0';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'js/app.js', 'js/core/ui.js', 'js/core/store.js', 'js/core/text.js', 'js/core/srs.js', 'js/core/ai.js', 'js/core/bible.js', 'js/core/sync.js',
-  'js/views/library.js', 'js/views/import.js', 'js/views/doc.js', 'js/views/review.js', 'js/views/progress.js', 'js/views/settings.js', 'js/views/guide.js',
+  'js/app.js', 'js/core/ui.js', 'js/core/store.js', 'js/core/text.js', 'js/core/srs.js', 'js/core/ai.js', 'js/core/bible.js', 'js/core/sync.js', 'js/core/marks.js', 'js/core/goal.js',
+  'js/views/library.js', 'js/views/import.js', 'js/views/doc.js', 'js/views/review.js', 'js/views/progress.js', 'js/views/settings.js', 'js/views/guide.js', 'js/views/search.js',
   'js/modules/index.js', 'js/modules/common.js', 'js/modules/reviewer.js', 'js/modules/summary.js', 'js/modules/quiz.js', 'js/modules/flashcards.js',
   'js/modules/mindmap.js', 'js/modules/sermon.js', 'js/modules/animation.js', 'js/modules/feynman.js'
 ];
