@@ -1,6 +1,6 @@
 // Point d'entrée : navigation, coquille de l'application, service worker.
 import { h, clear, icon, toast } from './core/ui.js';
-import { t } from './core/i18n.js';
+import { t, LANG, LANGS, setLang } from './core/i18n.js';
 import { all, onChange, getSetting, persistStorage } from './core/store.js';
 import { isDue } from './core/srs.js';
 import { syncNow } from './core/sync.js';
@@ -14,7 +14,7 @@ import { guideView } from './views/guide.js';
 import { searchView } from './views/search.js';
 import { receiveView } from './views/receive.js';
 
-export const APP_VERSION = '0.8.0';
+export const APP_VERSION = '0.8.1';
 
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
@@ -28,6 +28,17 @@ const NAV = [
 const main = h('main', { class: 'main', id: 'main' });
 const side = h('nav', { class: 'sidebar', 'aria-label': 'Navigation' });
 const bottom = h('nav', { class: 'bottomnav', 'aria-label': 'Navigation' });
+
+// Sélecteur de langue visible en haut de chaque écran (v0.8.1) : FR | EN.
+function langSwitch() {
+  const box = h('div', { class: 'langsw', role: 'group', 'aria-label': 'Langue / Language', title: 'Langue / Language' }, icon('globe', 16));
+  for (const [code, name] of LANGS) {
+    const on = code === LANG;
+    box.append(h('button', { type: 'button', class: on ? 'on' : '', lang: code, 'aria-pressed': on ? 'true' : 'false', 'aria-label': name,
+      onclick: () => { if (!on) { setLang(code); location.reload(); } } }, code.toUpperCase()));
+  }
+  return box;
+}
 
 function buildNav(dueCount) {
   const route = parse().name;
@@ -60,7 +71,7 @@ async function render() {
   buildNav(due);
   setBadge(due);
   const view = h('div', { class: 'view' });
-  const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'));
+  const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'), h('span', { class: 'spacer' }), langSwitch());
   try {
     const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView };
     const fn = views[name] || libraryView;
