@@ -1,8 +1,9 @@
-# Guide de Lisaneo — version 0.2
+# Guide de Lisaneo — version 0.3
 
 Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, prédication, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.3 (2 décembre 2026)** : Lisaneo est en ligne sur https://lisaneo-app.github.io/lisaneo/. **Google Gemini (gratuit) devient le fournisseur d'IA par défaut** : modèles « Gemini Flash », « Flash-Lite » et « Pro » qui suivent automatiquement la dernière version, choix automatique d'un autre modèle si celui demandé est retiré, nouvelle tentative automatique quand le quota par minute est atteint, messages d'erreur plus clairs (quota, clé invalide, réponse coupée). Icône Android corrigée.
 - **v0.2 (2 décembre 2026)** : l'application prend son nom définitif, **Lisaneo** (nom vérifié : domaines libres, aucune marque déposée à l'INPI). Nom affiché dans l'application, l'icône installée et le guide. Les sauvegardes et la synchronisation de la v0.1 restent reconnues.
 - **v0.1 (1er décembre 2026)** : première version (nom de travail « Étude »). Bibliothèque, Bible en ligne (Segond 1910, Darby, Martin), fiches, quiz, flashcards à répétition espacée, carte mentale, plan de prédication, animation biblique, méthode Feynman, progrès, IA facultative (Claude, OpenAI, Gemini), sauvegarde et synchronisation gratuites, installation sur téléphone.
 
@@ -35,12 +36,11 @@ Chaque module propose « Générer (sans IA) » et, si une clé est configurée,
 - **Progrès** : jours d'affilée, moyenne aux quiz, cartes acquises, activité des 14 derniers jours.
 
 ## 5. Connecter l'IA (facultatif)
-- Réglages → Intelligence artificielle → choisissez le fournisseur et collez votre clé.
-- **Claude** : la clé se crée sur console.anthropic.com (API Keys). Attention : l'API est facturée à l'usage, séparément de l'abonnement Claude Pro. Ajoutez quelques euros de crédit et fixez un plafond de dépenses.
-- Modèles proposés : Claude Opus 5.5 (par défaut, le plus capable), Sonnet 5.5 (plus rapide, moins cher), Haiku 5.5 (très économique).
-- **Gemini** : clé gratuite sur aistudio.google.com (quota limité). **OpenAI** : platform.openai.com.
-- Bouton « Tester la connexion » pour vérifier.
-- La clé reste sur l'appareil, n'est jamais synchronisée, et n'est envoyée qu'au fournisseur choisi.
+- Réglages → Intelligence artificielle → choisissez le fournisseur et collez votre clé, puis « Enregistrer » et « Tester la connexion ».
+- **Gemini (gratuit, recommandé pour commencer)** : sur aistudio.google.com, connecté avec votre compte Google, ouvrez « Get API key » puis « Create API key ». Aucune carte bancaire n'est demandée. Copiez la clé (elle commence par « AIza ») et collez-la dans Lisaneo. Modèle conseillé : **Gemini Flash**. Si le quota gratuit est atteint, patientez une minute ou passez à **Gemini Flash-Lite** (quota plus large).
+- **Claude** : la clé se crée sur console.anthropic.com (API Keys). Attention : l'API est facturée à l'usage, séparément de l'abonnement Claude Pro. Ajoutez quelques euros de crédit et fixez un plafond de dépenses. Modèles : Claude Opus 5.5 (le plus capable), Sonnet 5.5 (plus rapide, moins cher), Haiku 5.5 (très économique).
+- **OpenAI** : platform.openai.com (payant à l'usage).
+- La clé reste sur l'appareil, n'est jamais synchronisée, et n'est envoyée qu'au fournisseur choisi : collez-la sur chaque appareil (ordinateur, téléphone, tablette). Ne la partagez jamais.
 
 ## 6. Sauvegarder et synchroniser
 - **Exporter / Importer** : un fichier contient tout. L'import fusionne sans écraser les éléments plus récents.
