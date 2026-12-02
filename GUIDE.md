@@ -1,8 +1,9 @@
-# Guide de Lisaneo — version 0.5
+# Guide de Lisaneo — version 0.6
 
 Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.6 (2 décembre 2026)** : **import de PDF et de photos**. Le texte d'un PDF est lu directement ; celui d'une photo ou d'un PDF scanné est reconnu automatiquement (plusieurs photos à la suite possibles, appareil photo du téléphone, 7 langues), puis vous le relisez avant de l'ajouter. Tout se fait sur votre appareil : le document n'est envoyé nulle part. Correction : le bouton « Arrêter » de la lecture audio ne s'affiche plus avant le début de la lecture.
 - **v0.5 (2 décembre 2026)** : outils Bible. **Comparateur de versions** (Segond 1910, Darby, Martin et votre propre texte, verset par verset, mots différents soulignés) ; **références croisées** pour chaque verset (passages liés classés par pertinence, à lire et ajouter à la bibliothèque en un clic) ; **lecture audio** de tout texte avec la voix de votre appareil (vitesse et voix réglables, verset ou phrase en cours surligné).
 - **v0.4 (2 décembre 2026)** : **surlignage et notes** dans le texte (4 couleurs, notes personnelles, liste récapitulative) ; **recherche d'un mot** dans tous vos textes (accents et majuscules ignorés) ; **mode examen chronométré** avec correction détaillée ; **quiz de rattrapage** sur vos erreurs ; **objectif quotidien** affiché sur l'accueil ; **rappel quotidien** à ajouter à votre agenda ; pastille du nombre de cartes à réviser sur l'icône de l'application installée (selon les appareils).
 - **v0.3.2 (2 décembre 2026)** : dans le quiz, le score se met à jour dès que vous répondez (et non plus à la question suivante).
@@ -19,9 +20,15 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 
 ## 2. Ajouter un texte
 - **Bible** : choisissez la version, le livre, le chapitre et éventuellement les versets, ou tapez une référence (« Jean 3:16-21 », « Ps 23 », « 1 Co 13 »). Les chapitres lus restent disponibles hors ligne.
-- **Coller un texte** : cours, article, livre, notes… N'importe quel texte en français.
+- **Coller** : collez un texte (cours, article, livre, notes…).
 - **Segond 21 et versions sous droits** : elles ne sont jamais incluses. Si vous en possédez une, collez vous-même le passage (type « Passage biblique », version « Segond 21 »).
-- **Fichier** : .txt ou .md.
+- **PDF, photo** :
+  - **PDF** : « Choisir un fichier ». Le texte du PDF est lu directement, page par page. Si le PDF est scanné (pages en image), le texte est reconnu automatiquement (jusqu'à 40 pages scannées par import).
+  - **Photos** : « Prendre une photo » (appareil photo du téléphone) ou « Choisir un fichier » pour des images déjà enregistrées. Ajoutez autant de pages que nécessaire (une miniature apparaît pour chacune, la croix la retire), puis « Lire le texte ». Choisissez la langue du texte (français par défaut, anglais, allemand, espagnol, italien, portugais).
+  - **Fichier texte** : .txt ou .md.
+  - Le texte obtenu s'affiche dans un formulaire : **relisez-le et corrigez-le** (la reconnaissance peut confondre des lettres, surtout sur une photo floue ou une écriture manuscrite), donnez-lui un titre, puis « Ajouter à ma bibliothèque ». Le bouton « Annuler » arrête une lecture en cours.
+  - Conseils photo : page bien à plat, éclairage sans reflet, photo prise bien en face, une page par photo.
+  - Les outils de lecture (environ 5 Mo) se téléchargent au premier usage, puis restent sur l'appareil.
 
 ## 3. Étudier un texte : les modules
 - **Lire** : texte avec numéros de versets, modification, impression. **Surligner** : sélectionnez un passage (appui long sur téléphone), puis touchez une couleur ou « Note ». Touchez un passage surligné pour changer sa couleur, écrire ou modifier sa note, ou le supprimer. Vos surlignages et notes sont listés sous le texte, se synchronisent avec vos autres appareils et apparaissent à l'impression.
@@ -60,11 +67,13 @@ Les modules Fiche à Feynman proposent « Générer (sans IA) » et, si une clé
 ## 7. Confidentialité
 - Pas de compte, pas de publicité, pas de serveur : vos données restent dans votre navigateur (et dans votre Gist privé si vous activez la synchronisation).
 - Le texte n'est envoyé au fournisseur d'IA que lorsque vous appuyez sur un bouton IA.
+- Les PDF et photos importés sont lus sur votre appareil : ils ne sont envoyés à aucun service.
 
 ## 8. Pour faire évoluer l'outil (développeurs)
 - Application web statique, sans compilation : HTML, CSS, JavaScript (modules ES).
 - `css/app.css` : toutes les couleurs de la charte en tête de fichier.
 - `js/core/` : stockage (IndexedDB), IA, Bible, répétition espacée, synchronisation, analyse de texte.
+- `js/core/ocr.js` : lecture des PDF (pdf.js) et reconnaissance du texte des photos (Tesseract.js), chargés depuis cdn.jsdelivr.net en versions figées au premier usage, puis gardés en cache par `sw.js`.
 - `data/xref/` : références croisées (un fichier par livre, 1 = Genèse … 66 = Apocalypse), tirées d'OpenBible.info (CC-BY).
 - `js/modules/` : un fichier par module d'étude. Pour en ajouter un, créer le fichier et l'inscrire dans `js/modules/index.js`.
 - `sw.js` : fonctionnement hors ligne. **À chaque nouvelle version, changer le numéro `VERSION` dans `sw.js` et `APP_VERSION` dans `js/app.js`**, et ajouter une ligne dans l'historique ci-dessus.

@@ -1,9 +1,10 @@
 // Fonctionnement hors ligne. Changer VERSION à chaque mise à jour pour que les appareils récupèrent les nouveaux fichiers.
-const VERSION = 'lisaneo-v0.5.0';
+const VERSION = 'lisaneo-v0.6.0';
+const LIBS = 'lisaneo-libs'; // pdf.js et Tesseract (versions figées), gardés entre les mises à jour
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'js/app.js', 'js/core/ui.js', 'js/core/store.js', 'js/core/text.js', 'js/core/srs.js', 'js/core/ai.js', 'js/core/bible.js', 'js/core/sync.js', 'js/core/marks.js', 'js/core/goal.js', 'js/core/xref.js', 'js/core/speech.js',
+  'js/app.js', 'js/core/ui.js', 'js/core/store.js', 'js/core/text.js', 'js/core/srs.js', 'js/core/ai.js', 'js/core/bible.js', 'js/core/sync.js', 'js/core/marks.js', 'js/core/goal.js', 'js/core/xref.js', 'js/core/speech.js', 'js/core/ocr.js',
   'js/views/library.js', 'js/views/import.js', 'js/views/doc.js', 'js/views/review.js', 'js/views/progress.js', 'js/views/settings.js', 'js/views/guide.js', 'js/views/search.js',
   'js/modules/index.js', 'js/modules/common.js', 'js/modules/reviewer.js', 'js/modules/summary.js', 'js/modules/quiz.js', 'js/modules/flashcards.js',
   'js/modules/mindmap.js', 'js/modules/sermon.js', 'js/modules/animation.js', 'js/modules/feynman.js', 'js/modules/compare.js', 'js/modules/references.js'
@@ -14,7 +15,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== 'lisaneo-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== 'lisaneo-fonts' && k !== LIBS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
@@ -26,6 +27,17 @@ self.addEventListener('fetch', e => {
       const hit = await c.match(e.request);
       if (hit) return hit;
       try { const r = await fetch(e.request); c.put(e.request, r.clone()); return r; } catch { return new Response('', { status: 504 }); }
+    }));
+    return;
+  }
+  // Outils de lecture PDF / photos : téléchargés au premier usage puis gardés (URL avec numéro de version)
+  if (url.hostname === 'cdn.jsdelivr.net' && /^\/npm\/(pdfjs-dist|tesseract\.js|tesseract\.js-core|@tesseract\.js-data\/[a-z_]+)@\d/.test(url.pathname)) {
+    e.respondWith(caches.open(LIBS).then(async c => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      const r = await fetch(e.request);
+      if (r.ok) c.put(e.request, r.clone());
+      return r;
     }));
     return;
   }
