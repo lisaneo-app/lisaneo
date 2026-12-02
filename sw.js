@@ -1,0 +1,38 @@
+// Fonctionnement hors ligne. Changer VERSION à chaque mise à jour pour que les appareils récupèrent les nouveaux fichiers.
+const VERSION = 'lisaneo-v0.2.0';
+const CORE = [
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'js/app.js', 'js/core/ui.js', 'js/core/store.js', 'js/core/text.js', 'js/core/srs.js', 'js/core/ai.js', 'js/core/bible.js', 'js/core/sync.js',
+  'js/views/library.js', 'js/views/import.js', 'js/views/doc.js', 'js/views/review.js', 'js/views/progress.js', 'js/views/settings.js', 'js/views/guide.js',
+  'js/modules/index.js', 'js/modules/common.js', 'js/modules/reviewer.js', 'js/modules/summary.js', 'js/modules/quiz.js', 'js/modules/flashcards.js',
+  'js/modules/mindmap.js', 'js/modules/sermon.js', 'js/modules/animation.js', 'js/modules/feynman.js'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== 'lisaneo-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET') return;
+  // Polices Google : mises en cache au premier passage
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    e.respondWith(caches.open('lisaneo-fonts').then(async c => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      try { const r = await fetch(e.request); c.put(e.request, r.clone()); return r; } catch { return new Response('', { status: 504 }); }
+    }));
+    return;
+  }
+  if (url.origin !== location.origin) return; // IA, Bible, GitHub : toujours en direct
+  // Fichiers de l'application : cache d'abord, réseau en secours
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(r => {
+    if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
+    return r;
+  }).catch(() => caches.match('index.html'))));
+});

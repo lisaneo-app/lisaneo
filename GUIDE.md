@@ -1,0 +1,62 @@
+# Guide de Lisaneo — version 0.2
+
+Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, prédication, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
+
+## Historique des versions
+- **v0.2 (2 décembre 2026)** : l'application prend son nom définitif, **Lisaneo** (nom vérifié : domaines libres, aucune marque déposée à l'INPI). Nom affiché dans l'application, l'icône installée et le guide. Les sauvegardes et la synchronisation de la v0.1 restent reconnues.
+- **v0.1 (1er décembre 2026)** : première version (nom de travail « Étude »). Bibliothèque, Bible en ligne (Segond 1910, Darby, Martin), fiches, quiz, flashcards à répétition espacée, carte mentale, plan de prédication, animation biblique, méthode Feynman, progrès, IA facultative (Claude, OpenAI, Gemini), sauvegarde et synchronisation gratuites, installation sur téléphone.
+
+## 1. Installer l'application
+- **Android (Chrome)** : ouvrez l'adresse de l'application, menu ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
+- **iPhone / iPad (Safari)** : ouvrez l'adresse dans Safari, bouton Partager → « Sur l'écran d'accueil ».
+- **Ordinateur (Chrome, Edge)** : icône d'installation à droite de la barre d'adresse.
+- Une fois installée, l'application s'ouvre en plein écran et fonctionne hors ligne (sauf IA, synchronisation et téléchargement de nouveaux passages bibliques).
+
+## 2. Ajouter un texte
+- **Bible** : choisissez la version, le livre, le chapitre et éventuellement les versets, ou tapez une référence (« Jean 3:16-21 », « Ps 23 », « 1 Co 13 »). Les chapitres lus restent disponibles hors ligne.
+- **Coller un texte** : cours, article, livre, notes… N'importe quel texte en français.
+- **Segond 21 et versions sous droits** : elles ne sont jamais incluses. Si vous en possédez une, collez vous-même le passage (type « Passage biblique », version « Segond 21 »).
+- **Fichier** : .txt ou .md.
+
+## 3. Étudier un texte : les modules
+- **Lire** : texte avec numéros de versets, modification, impression.
+- **Fiche** : synthèse structurée (idée principale, idées clés, mots-clés, versets clés). Modifiable et imprimable en PDF.
+- **Quiz** : QCM. Sans IA : textes à trous tirés des phrases importantes. Avec IA : vraies questions de compréhension. Vos erreurs peuvent devenir des flashcards en un clic.
+- **Flashcards** : recto/verso avec répétition espacée (comme Anki). Après chaque carte, notez-vous : À revoir, Difficile, Bien, Facile. Le délai avant la prochaine révision s'adapte.
+- **Carte mentale** : idées du texte en arbre coloré. Modifiable (une idée par ligne, deux espaces pour une sous-idée), téléchargeable en image SVG.
+- **Prédication** : plan en trois points avec explication, illustration, application, selon la durée et le contexte choisis.
+- **Animation** : séance clé en main pour enfants, ados, adultes ou familles : brise-glace, lecture vivante, questions, activité, prière, matériel.
+- **Feynman** : expliquez le texte avec vos mots ; l'application repère les notions oubliées (ou l'IA vous fait un retour détaillé avec une note sur 10).
+
+Chaque module propose « Générer (sans IA) » et, si une clé est configurée, « Générer avec l'IA ».
+
+## 4. Réviser et suivre ses progrès
+- **Réviser** : toutes les cartes du jour, tous textes confondus. Le chiffre sur l'onglet indique les cartes en attente.
+- **Progrès** : jours d'affilée, moyenne aux quiz, cartes acquises, activité des 14 derniers jours.
+
+## 5. Connecter l'IA (facultatif)
+- Réglages → Intelligence artificielle → choisissez le fournisseur et collez votre clé.
+- **Claude** : la clé se crée sur console.anthropic.com (API Keys). Attention : l'API est facturée à l'usage, séparément de l'abonnement Claude Pro. Ajoutez quelques euros de crédit et fixez un plafond de dépenses.
+- Modèles proposés : Claude Opus 5.5 (par défaut, le plus capable), Sonnet 5.5 (plus rapide, moins cher), Haiku 5.5 (très économique).
+- **Gemini** : clé gratuite sur aistudio.google.com (quota limité). **OpenAI** : platform.openai.com.
+- Bouton « Tester la connexion » pour vérifier.
+- La clé reste sur l'appareil, n'est jamais synchronisée, et n'est envoyée qu'au fournisseur choisi.
+
+## 6. Sauvegarder et synchroniser
+- **Exporter / Importer** : un fichier contient tout. L'import fusionne sans écraser les éléments plus récents.
+- **Synchronisation automatique (gratuite)** : via un Gist privé GitHub. Créez un jeton GitHub avec la seule permission « gist », collez-le dans Réglages sur chaque appareil, puis « Synchroniser maintenant ». Cochez la synchronisation à l'ouverture si vous le souhaitez.
+- En cas de modification sur deux appareils, la version la plus récente de chaque élément l'emporte.
+- « Tout effacer » vide uniquement cet appareil ; si la synchronisation est active, une prochaine synchronisation rapatriera les données du Gist.
+
+## 7. Confidentialité
+- Pas de compte, pas de publicité, pas de serveur : vos données restent dans votre navigateur (et dans votre Gist privé si vous activez la synchronisation).
+- Le texte n'est envoyé au fournisseur d'IA que lorsque vous appuyez sur un bouton IA.
+
+## 8. Pour faire évoluer l'outil (développeurs)
+- Application web statique, sans compilation : HTML, CSS, JavaScript (modules ES).
+- `css/app.css` : toutes les couleurs de la charte en tête de fichier.
+- `js/core/` : stockage (IndexedDB), IA, Bible, répétition espacée, synchronisation, analyse de texte.
+- `js/modules/` : un fichier par module d'étude. Pour en ajouter un, créer le fichier et l'inscrire dans `js/modules/index.js`.
+- `sw.js` : fonctionnement hors ligne. **À chaque nouvelle version, changer le numéro `VERSION` dans `sw.js` et `APP_VERSION` dans `js/app.js`**, et ajouter une ligne dans l'historique ci-dessus.
+- Les anciens identifiants internes de la v0.1 (base de données « etude-app ») sont volontairement conservés pour ne pas perdre de données.
+- Hébergement gratuit conseillé : GitHub Pages, Netlify ou Cloudflare Pages (HTTPS obligatoire pour l'installation).
