@@ -1,4 +1,5 @@
 import { h, icon, toast, download } from '../core/ui.js';
+import { t } from '../core/i18n.js';
 import { keywords, sentences, extractJSON } from '../core/text.js';
 import { loadOutput, saveOutput, aiButton, runAI, docContext, editText } from './common.js';
 
@@ -17,7 +18,7 @@ export function fromOutline(text) {
     stack[stack.length - 1].node.children.push(node);
     stack.push({ node, depth });
   }
-  return root.children.length === 1 ? root.children[0] : { label: 'Carte mentale', children: root.children };
+  return root.children.length === 1 ? root.children[0] : { label: t('Carte mentale'), children: root.children };
 }
 
 function auto(doc) {
@@ -41,10 +42,8 @@ function auto(doc) {
   };
 }
 
-const aiPrompt = doc => `${docContext(doc)}
-
-Construis une carte mentale de ce texte : une idée centrale, 4 à 7 branches principales, et 2 à 4 sous-idées par branche (libellés très courts, 2 à 6 mots).
-Réponds uniquement avec ce JSON : {"label":"idée centrale","children":[{"label":"branche","children":[{"label":"sous-idée","children":[]}]}]}`;
+const aiPrompt = doc => docContext(doc) + '\n\n' + t(`Construis une carte mentale de ce texte : une idée centrale, 4 à 7 branches principales, et 2 à 4 sous-idées par branche (libellés très courts, 2 à 6 mots).
+Réponds uniquement avec ce JSON : {"label":"idée centrale","children":[{"label":"branche","children":[{"label":"sous-idée","children":[]}]}]}`);
 
 export function sanitize(n, d = 0) {
   if (!n || typeof n !== 'object') return null;
@@ -79,7 +78,7 @@ export function drawMap(tree) {
   const totalH = tree._sub + 40;
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${totalW} ${totalH}`); svg.setAttribute('width', totalW); svg.setAttribute('height', totalH);
-  svg.setAttribute('xmlns', NS); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Carte mentale : ' + tree.label);
+  svg.setAttribute('xmlns', NS); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', t('Carte mentale : ') + tree.label);
   const gLinks = document.createElementNS(NS, 'g'), gNodes = document.createElementNS(NS, 'g');
   svg.append(gLinks, gNodes);
   const place = (n, d, top, color) => {
@@ -92,9 +91,9 @@ export function drawMap(tree) {
     g.append(r);
     const parts = n._parts;
     parts.forEach((p, i) => {
-      const t = document.createElementNS(NS, 'text');
-      t.setAttribute('x', x + padX); t.setAttribute('y', y + (n._h - parts.length * 16) / 2 + 12 + i * 16);
-      t.textContent = p; g.append(t);
+      const el = document.createElementNS(NS, 'text');
+      el.setAttribute('x', x + padX); el.setAttribute('y', y + (n._h - parts.length * 16) / 2 + 12 + i * 16);
+      el.textContent = p; g.append(el);
     });
     gNodes.append(g);
     let childTop = top + (n._sub - (n.children || []).reduce((a, k) => a + k._sub + gapY, -gapY)) / 2;
@@ -115,48 +114,48 @@ export function drawMap(tree) {
 }
 
 export default {
-  id: 'carte', label: 'Carte mentale', icon: 'map',
-  desc: 'Visualisez les idées du texte et leurs liens. Faites défiler la carte sur téléphone.',
+  id: 'carte', label: t('Carte mentale'), icon: 'map',
+  desc: t('Visualisez les idées du texte et leurs liens. Faites défiler la carte sur téléphone.'),
   async render(el, { doc, ai }) {
     let data = await loadOutput(doc.id, 'carte');
     const view = h('div');
     const draw = () => {
       view.replaceChildren();
-      if (!data || !data.tree) { view.append(h('div', { class: 'card empty' }, icon('map', 40), h('p', {}, 'Aucune carte mentale pour le moment.'))); return; }
+      if (!data || !data.tree) { view.append(h('div', { class: 'card empty' }, icon('map', 40), h('p', {}, t('Aucune carte mentale pour le moment.')))); return; }
       const svg = drawMap(JSON.parse(JSON.stringify(data.tree)));
       const wrapBox = h('div', { class: 'mindmap-wrap fit' }, svg);
-      const zoomBtn = h('button', { class: 'btn ghost', onclick: () => { const fit = wrapBox.classList.toggle('fit'); zoomBtn.textContent = fit ? 'Agrandir' : 'Vue d\u2019ensemble'; } }, 'Agrandir');
+      const zoomBtn = h('button', { class: 'btn ghost', onclick: () => { const fit = wrapBox.classList.toggle('fit'); zoomBtn.textContent = fit ? t('Agrandir') : t('Vue d’ensemble'); } }, t('Agrandir'));
       view.append(wrapBox,
         h('div', { class: 'row no-print', style: { marginTop: '12px' } },
           h('button', { class: 'btn', onclick: async () => {
-            const t = await editText('Modifier la carte', toOutline(data.tree), 'Une idée par ligne. Ajoutez deux espaces devant une ligne pour en faire une sous-idée de la ligne au-dessus.');
-            if (t !== null && t.trim()) { data = { tree: fromOutline(t), source: 'manuel', at: Date.now() }; await saveOutput(doc.id, 'carte', data); draw(); }
-          } }, icon('edit', 18), 'Modifier'),
+            const txt = await editText(t('Modifier la carte'), toOutline(data.tree), t('Une idée par ligne. Ajoutez deux espaces devant une ligne pour en faire une sous-idée de la ligne au-dessus.'));
+            if (txt !== null && txt.trim()) { data = { tree: fromOutline(txt), source: 'manuel', at: Date.now() }; await saveOutput(doc.id, 'carte', data); draw(); }
+          } }, icon('edit', 18), t('Modifier')),
           h('button', { class: 'btn', onclick: () => {
             const clone = svg.cloneNode(true);
             const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
             style.textContent = 'text{font-family:Inter,Arial,sans-serif;font-size:13px;fill:#1F2333}.mm-root text{fill:#fff;font-weight:700;font-size:15px}';
             clone.prepend(style);
             clone.innerHTML = clone.innerHTML.replace(/var\(--surface\)/g, '#FFFFFF');
-            download(doc.title.replace(/[^\wÀ-ÿ -]/g, '') + ' - carte mentale.svg', new XMLSerializer().serializeToString(clone), 'image/svg+xml');
-          } }, icon('download', 18), 'Télécharger (SVG)'),
+            download(doc.title.replace(/[^\wÀ-ÿ -]/g, '') + t(' - carte mentale.svg'), new XMLSerializer().serializeToString(clone), 'image/svg+xml');
+          } }, icon('download', 18), t('Télécharger (SVG)')),
           zoomBtn));
       // Ajustée à l'écran si elle reste lisible, sinon taille réelle avec défilement
       const natural = +svg.getAttribute('width');
       const avail = Math.min(window.innerWidth - 40, 920);
       if (natural > avail * 1.4) wrapBox.classList.remove('fit');
-      zoomBtn.textContent = wrapBox.classList.contains('fit') ? 'Agrandir' : 'Vue d\u2019ensemble';
+      zoomBtn.textContent = wrapBox.classList.contains('fit') ? t('Agrandir') : t('Vue d’ensemble');
     };
     el.append(h('div', { class: 'row no-print', style: { marginBottom: '14px' } },
-      h('button', { class: 'btn primary', onclick: async () => { data = { tree: auto(doc), source: 'auto', at: Date.now() }; await saveOutput(doc.id, 'carte', data); draw(); } }, 'Générer (sans IA)'),
-      aiButton(ai, 'Carte avec l’IA', async () => {
-        const t = await runAI(view, aiPrompt(doc));
-        if (!t) return;
+      h('button', { class: 'btn primary', onclick: async () => { data = { tree: auto(doc), source: 'auto', at: Date.now() }; await saveOutput(doc.id, 'carte', data); draw(); } }, t('Générer (sans IA)')),
+      aiButton(ai, t('Carte avec l’IA'), async () => {
+        const txt = await runAI(view, aiPrompt(doc));
+        if (!txt) return;
         try {
-          const tree = sanitize(extractJSON(t));
-          if (!tree || !tree.children.length) throw new Error('carte vide');
+          const tree = sanitize(extractJSON(txt));
+          if (!tree || !tree.children.length) throw new Error(t('carte vide'));
           data = { tree, source: 'ai', at: Date.now() }; await saveOutput(doc.id, 'carte', data); draw();
-        } catch (e) { toast('Réponse de l’IA illisible (' + e.message + '). Réessayez.', 'error'); }
+        } catch (e) { toast(t('Réponse de l’IA illisible (') + e.message + t('). Réessayez.'), 'error'); }
       })), view);
     draw();
   }
