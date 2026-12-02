@@ -1,11 +1,13 @@
-import { h, icon, toast, confirmBox, modal, fmtDate } from '../core/ui.js';
+import { h, icon, toast, confirmBox, modal, fmtDate, uid } from '../core/ui.js';
+import { COLORS, plainText, selectionOffsets, locate, wrapRange, findAll } from '../core/marks.js';
+import { loadOutput, saveOutput } from '../modules/common.js';
 import { get, put, removeDocDeep, setSetting, getSetting } from '../core/store.js';
 import { MODULES } from '../modules/index.js';
 import { aiReady } from '../core/ai.js';
 import { splitVerses } from '../core/bible.js';
 import { wordCount, readingMinutes } from '../core/text.js';
 
-export async function docView(el, [id, modId]) {
+export async function docView(el, [id, modId, term]) {
   const doc = await get('docs', id);
   if (!doc) {
     el.append(h('div', { class: 'card empty' }, h('h2', {}, 'Texte introuvable'), h('a', { class: 'btn', href: '#/' }, 'Retour')));
@@ -27,17 +29,111 @@ export async function docView(el, [id, modId]) {
 
   const body = h('div');
   el.append(body);
-  if (mod.id === 'lire') return readView(body, doc);
+  if (mod.id === 'lire') return readView(body, doc, term);
   if (mod.desc) body.append(h('p', { class: 'muted' }, mod.desc));
   await mod.render(body, { doc, ai, refresh: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
 }
 
-function readView(el, doc) {
+async function readView(el, doc, term) {
   const lines = doc.kind === 'bible' ? splitVerses(doc.content) : null;
-  const text = h('div', { class: 'reading' }, lines && lines.some(l => l.v)
+  const build = () => h('div', { class: 'reading' }, lines && lines.some(l => l.v)
     ? lines.map(l => [l.v ? h('span', { class: 'verse-n' }, l.v) : null, l.t + '\n'])
     : doc.content);
-  el.append(h('div', { class: 'card' }, text),
+  let notes = (await loadOutput(doc.id, 'notes')) || { items: [] };
+  if (!Array.isArray(notes.items)) notes.items = [];
+  const card = h('div', { class: 'card' });
+  const list = h('div');
+  let text = build();
+
+  const save = async () => { await saveOutput(doc.id, 'notes', notes); };
+  const paint = () => {
+    text = build();
+    card.replaceChildren(text);
+    const plain = plainText(text);
+    // Les plus longues d'abord : une note courte posée dans un passage surligné reste cliquable.
+    const placed = notes.items.map(a => ({ a, at: locate(plain, a) })).filter(x => x.at).sort((x, y) => (y.at[1] - y.at[0]) - (x.at[1] - x.at[0]));
+    for (const { a, at } of placed) wrapRange(text, at[0], at[1], () => h('mark', {
+      class: 'hl hl-' + (COLORS.some(c => c[0] === a.color) ? a.color : 'jaune') + (a.note ? ' has-note' : ''), 'data-id': a.id,
+      title: a.note || 'Toucher pour ajouter une note', tabindex: '0', onclick: e => { e.stopPropagation(); editNote(a); },
+      onkeydown: e => { if (e.key === 'Enter') editNote(a); } }));
+    if (term) {
+      const hits = findAll(plain, term);
+      for (const [s, e] of hits) wrapRange(text, s, e, () => h('span', { class: 'find' }));
+      const first = text.querySelector('.find');
+      if (first) setTimeout(() => first.scrollIntoView({ block: 'center', behavior: 'smooth' }), 120);
+    }
+    drawList(placed.length < notes.items.length);
+  };
+
+  const drawList = lost => {
+    const items = notes.items.slice().sort((a, b) => a.start - b.start);
+    list.replaceChildren(items.length ? h('div', { class: 'card' },
+      h('h3', {}, 'Mes surlignages et notes (' + items.length + ')'),
+      lost ? h('p', { class: 'muted small' }, 'Certains passages surlignés ne se trouvent plus dans le texte modifié ; ils restent listés ici.') : null,
+      items.map(a => h('button', { class: 'note-item', onclick: () => {
+        const m = text.querySelector(`mark[data-id="${a.id}"]`);
+        if (m) { m.scrollIntoView({ block: 'center', behavior: 'smooth' }); m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1400); }
+        else editNote(a);
+      } }, h('span', { class: 'swatch hl-' + a.color }), h('span', { class: 'q' }, '« ' + (a.quote.length > 140 ? a.quote.slice(0, 140) + '…' : a.quote) + ' »',
+        a.note ? h('span', { class: 'n' }, a.note) : null)))) : '');
+  };
+
+  const editNote = async a => {
+    const ta = h('textarea', { rows: 4, placeholder: 'Votre note (facultatif)' }); ta.value = a.note || '';
+    let color = a.color;
+    const dots = h('div', { class: 'row', role: 'radiogroup', 'aria-label': 'Couleur' }, COLORS.map(([c, l]) => h('button', {
+      class: 'dot hl-' + c + (c === color ? ' on' : ''), type: 'button', title: l, 'aria-label': l, role: 'radio', 'aria-checked': String(c === color),
+      onclick: e => { color = c; dots.querySelectorAll('.dot').forEach(d => { d.classList.toggle('on', d === e.currentTarget); d.setAttribute('aria-checked', String(d === e.currentTarget)); }); } })));
+    const r = await modal('Surlignage', h('div', {}, h('blockquote', { class: 'quote' }, a.quote), dots, h('label', { class: 'field', style: { marginTop: '10px' } }, h('span', {}, 'Note'), ta)),
+      [{ label: 'Supprimer', value: 'del', class: 'ghost' }, { label: 'Annuler', value: null, class: 'ghost' }, { label: 'Enregistrer', value: 'ok', class: 'primary' }]);
+    if (r === 'del') notes.items = notes.items.filter(x => x.id !== a.id);
+    else if (r === 'ok') Object.assign(a, { note: ta.value.trim(), color });
+    else return;
+    await save(); paint();
+  };
+
+  // Barre flottante qui apparaît quand on sélectionne un passage.
+  const bar = h('div', { class: 'hl-bar no-print', role: 'toolbar', 'aria-label': 'Surligner la sélection' },
+    COLORS.map(([c, l]) => h('button', { class: 'dot hl-' + c, title: 'Surligner en ' + l.toLowerCase(), 'aria-label': 'Surligner en ' + l.toLowerCase(),
+      onmousedown: e => e.preventDefault(), onclick: () => add(c, false) })),
+    h('button', { class: 'btn small', onmousedown: e => e.preventDefault(), onclick: () => add('jaune', true) }, icon('edit', 16), 'Note'));
+  let current = null;
+  const hideBar = () => { bar.classList.remove('show'); current = null; };
+  const add = async (color, withNote) => {
+    if (!current) return;
+    const a = { id: uid(), start: current.start, end: current.end, quote: current.quote, color, note: '', at: Date.now() };
+    notes.items.push(a);
+    try { window.getSelection().removeAllRanges(); } catch {}
+    hideBar();
+    await save(); paint();
+    if (withNote) editNote(a); else toast('Passage surligné', 'success', 1500);
+  };
+  let t;
+  const onSel = () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if (!card.isConnected) { document.removeEventListener('selectionchange', onSel); bar.remove(); return; }
+      const off = selectionOffsets(text);
+      if (!off || off.quote.length > 3000) return hideBar();
+      current = off;
+      const rect = window.getSelection().getRangeAt(0).getBoundingClientRect();
+      bar.classList.add('show');
+      const bw = bar.offsetWidth, bh = bar.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      let top = rect.bottom + 12; // sous la sélection : le menu natif du téléphone s'affiche au-dessus
+      if (top + bh > vh - 70) top = Math.max(8, rect.top - bh - 12);
+      bar.style.top = top + 'px';
+      bar.style.left = Math.min(Math.max(8, rect.left + rect.width / 2 - bw / 2), vw - bw - 8) + 'px';
+    }, 220);
+  };
+  document.addEventListener('selectionchange', onSel);
+  document.body.append(bar);
+  const onScroll = () => { if (bar.classList.contains('show')) onSel(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('hashchange', () => { document.removeEventListener('selectionchange', onSel); window.removeEventListener('scroll', onScroll); bar.remove(); }, { once: true });
+
+  paint();
+  el.append(h('p', { class: 'muted small no-print', style: { marginTop: 0 } }, 'Astuce : sélectionnez un passage pour le surligner ou y ajouter une note.'),
+    card, list,
     h('div', { class: 'row no-print' },
       h('button', { class: 'btn', onclick: () => editDoc(doc) }, icon('edit', 18), 'Modifier'),
       h('button', { class: 'btn', onclick: () => window.print() }, icon('print', 18), 'Imprimer'),

@@ -3,6 +3,7 @@ import { getSetting, setSetting, all, purge, STORES, isPersistent } from '../cor
 import { PROVIDERS, ask } from '../core/ai.js';
 import { snapshot, merge, syncNow } from '../core/sync.js';
 import { APP_VERSION, applyTheme } from '../app.js';
+import { getGoal, reminderICS } from '../core/goal.js';
 
 export async function settingsView(el) {
   el.append(h('h1', {}, 'Réglages'));
@@ -13,6 +14,21 @@ export async function settingsView(el) {
   theme.value = await getSetting('local:theme', 'auto');
   theme.addEventListener('change', async () => { await setSetting('local:theme', theme.value); applyTheme(); });
   el.append(h('section', { class: 'card' }, h('h2', {}, 'Apparence'), h('label', { class: 'field' }, h('span', {}, 'Thème'), theme)));
+
+  // Objectif et rappel
+  const goal = h('input', { type: 'number', min: '0', max: '500', step: '5', inputmode: 'numeric', value: String(await getGoal()) });
+  goal.addEventListener('change', async () => { const n = Math.max(0, Math.min(500, Math.round(+goal.value || 0))); goal.value = n; await setSetting('goal:daily', n); toast(n ? 'Objectif : ' + n + ' par jour' : 'Objectif désactivé', 'success'); });
+  const hour = h('input', { type: 'time', value: await getSetting('local:reminder:time', '19:00') });
+  hour.addEventListener('change', () => setSetting('local:reminder:time', hour.value || '19:00'));
+  el.append(h('section', { class: 'card' }, h('h2', {}, 'Objectif et rappel'),
+    h('label', { class: 'field' }, h('span', {}, 'Objectif quotidien (cartes révisées + questions de quiz ; 0 pour désactiver)'), goal),
+    h('label', { class: 'field' }, h('span', {}, 'Heure du rappel'), hour),
+    h('p', { class: 'muted small' }, 'Le rappel s’ajoute à l’agenda de votre téléphone ou ordinateur (Google Agenda, Calendrier Apple, Outlook…) : il vous prévient chaque jour à l’heure choisie, même quand Lisaneo est fermé, et le lien ouvre directement la révision. Pour l’arrêter, supprimez l’événement « Lisaneo : moment de révision » de votre agenda.'),
+    h('button', { class: 'btn', onclick: async () => {
+      const url = location.origin + location.pathname.replace(/index\.html$/, '') + '#/reviser';
+      download('lisaneo-rappel.ics', reminderICS(hour.value, +goal.value, url), 'text/calendar');
+      toast('Ouvrez le fichier téléchargé pour l’ajouter à votre agenda', 'success', 6000);
+    } }, icon('download', 18), 'Ajouter le rappel à mon agenda')));
 
   // IA
   const prov = h('select', {}, Object.entries(PROVIDERS).sort((a, b) => (b[0] === 'gemini') - (a[0] === 'gemini')).map(([id, p]) => h('option', { value: id }, p.name)));
