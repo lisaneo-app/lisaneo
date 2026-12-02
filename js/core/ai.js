@@ -64,15 +64,26 @@ export const PROVIDERS = {
     ],
     async call({ key, model, system, prompt, maxTokens }) {
       const base = 'https://generativelanguage.googleapis.com/v1beta/';
-      const send = (m) => fetch(base + 'models/' + encodeURIComponent(m) + ':generateContent', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: Math.min(maxTokens || 16000, 65536) }
-        })
-      }).then(async r => ({ r, j: await r.json().catch(() => ({})) }));
+      const LITE = 'gemini-flash-lite-latest';
+      // Délai maximal par demande : au-delà, on abandonne au lieu de rester bloqué.
+      const send = async (m) => {
+        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 90000);
+        try {
+          const r = await fetch(base + 'models/' + encodeURIComponent(m) + ':generateContent', {
+            method: 'POST', signal: ctl.signal,
+            headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: system }] },
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: { maxOutputTokens: Math.min(maxTokens || 16000, 65536) }
+            })
+          });
+          return { r, j: await r.json().catch(() => ({})) };
+        } catch (e) {
+          if (e.name === 'AbortError') return { r: { ok: false, status: 504 }, j: {} };
+          throw e;
+        } finally { clearTimeout(timer); }
+      };
       let { r, j } = await send(model);
       // Modèle retiré ou renommé : on choisit automatiquement un modèle Flash disponible pour cette clé.
       if (r.status === 404) {
@@ -80,12 +91,16 @@ export const PROVIDERS = {
         if (alt && alt !== model) { ({ r, j } = await send(alt)); if (r.ok) await setSetting('local:ai:model:gemini', alt); }
       }
       // Limite par minute de l'offre gratuite : une seule nouvelle tentative après le délai indiqué (20 s maximum).
-      if (r.status === 429 || r.status === 503) {
+      if (r.status === 429) {
         const wait = geminiRetryDelay(j);
         if (wait !== null && wait <= 20) { await new Promise(res => setTimeout(res, wait * 1000)); ({ r, j } = await send(model)); }
       }
+      // Modèle surchargé ou trop lent : bascule automatique sur Flash-Lite (autre capacité chez Google, très rapide).
+      if ((r.status === 503 || r.status === 504 || r.status === 500) && model !== LITE) ({ r, j } = await send(LITE));
       if (!r.ok) {
         if (r.status === 429) throw new Error('Quota gratuit Gemini atteint pour le moment : patientez une minute (ou jusqu’à demain si la limite du jour est atteinte), ou choisissez Gemini Flash-Lite dans les réglages.');
+        if (r.status === 503 || r.status === 500) throw new Error('Gemini est momentanément surchargé chez Google : réessayez dans quelques minutes.');
+        if (r.status === 504) throw new Error('Gemini ne répond pas (plus d’une minute et demie d’attente) : réessayez plus tard ou avec un texte plus court.');
         if (r.status === 400 && /api key/i.test(j?.error?.message || '')) throw new Error(apiError(401, 'clé Gemini invalide : recopiez-la depuis aistudio.google.com'));
         throw new Error(apiError(r.status, j?.error?.message));
       }
