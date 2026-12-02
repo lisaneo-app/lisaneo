@@ -22,6 +22,7 @@ export async function snapshot() {
 
 // Fusionne des données externes dans la base locale. Renvoie le nombre d'éléments mis à jour.
 export async function merge(data) {
+  if (data && data.lisaneo && data.doc) throw new Error('C’est un texte partagé : ouvrez-le avec Ajouter → PDF, photo.');
   if (!data || typeof data !== 'object' || !data.stores) throw new Error('Fichier de sauvegarde non reconnu.');
   if ((data.format || 1) > FORMAT) throw new Error('Sauvegarde créée par une version plus récente : mettez l’application à jour.');
   let n = 0;
