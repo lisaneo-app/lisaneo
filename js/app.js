@@ -12,7 +12,7 @@ import { settingsView } from './views/settings.js';
 import { guideView } from './views/guide.js';
 import { searchView } from './views/search.js';
 
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.6.0';
 
 const NAV = [
   { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' },
