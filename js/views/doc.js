@@ -1,4 +1,5 @@
 import { h, icon, toast, confirmBox, modal, fmtDate, uid } from '../core/ui.js';
+import { t } from '../core/i18n.js';
 import { COLORS, plainText, selectionOffsets, locate, wrapRange, findAll } from '../core/marks.js';
 import { speechBar } from '../core/speech.js';
 import { loadOutput, saveOutput } from '../modules/common.js';
@@ -11,21 +12,21 @@ import { wordCount, readingMinutes } from '../core/text.js';
 export async function docView(el, [id, modId, term]) {
   const doc = await get('docs', id);
   if (!doc) {
-    el.append(h('div', { class: 'card empty' }, h('h2', {}, 'Texte introuvable'), h('a', { class: 'btn', href: '#/' }, 'Retour')));
+    el.append(h('div', { class: 'card empty' }, h('h2', {}, t('Texte introuvable')), h('a', { class: 'btn', href: '#/' }, t('Retour'))));
     return;
   }
   put('docs', { ...doc, lastOpened: Date.now() }, { silent: true, keepTime: true });
   const ai = await aiReady();
   const mods = MODULES.filter(m => !m.only || m.only(doc));
   const current = modId && (modId === 'lire' || mods.some(m => m.id === modId)) ? modId : await getSetting('local:lastModule', 'lire');
-  const all = [{ id: 'lire', label: 'Lire', icon: 'book' }, ...mods];
+  const all = [{ id: 'lire', label: t('Lire'), icon: 'book' }, ...mods];
   const mod = all.find(m => m.id === current) || all[0];
 
   el.append(
     h('div', { class: 'row', style: { marginBottom: '6px' } },
-      h('a', { class: 'btn ghost small no-print', href: '#/' }, icon('back', 18), 'Bibliothèque')),
+      h('a', { class: 'btn ghost small no-print', href: '#/' }, icon('back', 18), t('Bibliothèque'))),
     h('h1', {}, doc.title),
-    h('p', { class: 'muted small' }, [doc.kind === 'bible' ? (doc.version || 'Bible') : 'Texte', wordCount(doc.content) + ' mots', readingMinutes(doc.content) + ' min de lecture', 'ajouté le ' + fmtDate(doc.createdAt)].join(' · ')),
+    h('p', { class: 'muted small' }, [doc.kind === 'bible' ? (doc.version || t('Bible')) : t('Texte'), wordCount(doc.content) + t(' mots'), readingMinutes(doc.content) + t(' min de lecture'), t('ajouté le ') + fmtDate(doc.createdAt)].join(' · ')),
     h('div', { class: 'tabs', role: 'tablist' }, all.map(m => h('a', { class: 'tab' + (m.id === mod.id ? ' active' : ''), role: 'tab', href: `#/doc/${doc.id}/${m.id}`,
       onclick: () => setSetting('local:lastModule', m.id) }, icon(m.icon, 18), m.label))));
 
@@ -56,7 +57,7 @@ async function readView(el, doc, term) {
     const placed = notes.items.map(a => ({ a, at: locate(plain, a) })).filter(x => x.at).sort((x, y) => (y.at[1] - y.at[0]) - (x.at[1] - x.at[0]));
     for (const { a, at } of placed) wrapRange(text, at[0], at[1], () => h('mark', {
       class: 'hl hl-' + (COLORS.some(c => c[0] === a.color) ? a.color : 'jaune') + (a.note ? ' has-note' : ''), 'data-id': a.id,
-      title: a.note || 'Toucher pour ajouter une note', tabindex: '0', onclick: e => { e.stopPropagation(); editNote(a); },
+      title: a.note || t('Toucher pour ajouter une note'), tabindex: '0', onclick: e => { e.stopPropagation(); editNote(a); },
       onkeydown: e => { if (e.key === 'Enter') editNote(a); } }));
     if (term) {
       const hits = findAll(plain, term);
@@ -70,24 +71,24 @@ async function readView(el, doc, term) {
   const drawList = lost => {
     const items = notes.items.slice().sort((a, b) => a.start - b.start);
     list.replaceChildren(items.length ? h('div', { class: 'card' },
-      h('h3', {}, 'Mes surlignages et notes (' + items.length + ')'),
-      lost ? h('p', { class: 'muted small' }, 'Certains passages surlignés ne se trouvent plus dans le texte modifié ; ils restent listés ici.') : null,
+      h('h3', {}, t('Mes surlignages et notes (') + items.length + ')'),
+      lost ? h('p', { class: 'muted small' }, t('Certains passages surlignés ne se trouvent plus dans le texte modifié ; ils restent listés ici.')) : null,
       items.map(a => h('button', { class: 'note-item', onclick: () => {
         const m = text.querySelector(`mark[data-id="${a.id}"]`);
         if (m) { m.scrollIntoView({ block: 'center', behavior: 'smooth' }); m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1400); }
         else editNote(a);
-      } }, h('span', { class: 'swatch hl-' + a.color }), h('span', { class: 'q' }, '« ' + (a.quote.length > 140 ? a.quote.slice(0, 140) + '…' : a.quote) + ' »',
+      } }, h('span', { class: 'swatch hl-' + a.color }), h('span', { class: 'q' }, t('« {s} »', { s: a.quote.length > 140 ? a.quote.slice(0, 140) + '…' : a.quote }),
         a.note ? h('span', { class: 'n' }, a.note) : null)))) : '');
   };
 
   const editNote = async a => {
-    const ta = h('textarea', { rows: 4, placeholder: 'Votre note (facultatif)' }); ta.value = a.note || '';
+    const ta = h('textarea', { rows: 4, placeholder: t('Votre note (facultatif)') }); ta.value = a.note || '';
     let color = a.color;
-    const dots = h('div', { class: 'row', role: 'radiogroup', 'aria-label': 'Couleur' }, COLORS.map(([c, l]) => h('button', {
+    const dots = h('div', { class: 'row', role: 'radiogroup', 'aria-label': t('Couleur') }, COLORS.map(([c, l]) => h('button', {
       class: 'dot hl-' + c + (c === color ? ' on' : ''), type: 'button', title: l, 'aria-label': l, role: 'radio', 'aria-checked': String(c === color),
       onclick: e => { color = c; dots.querySelectorAll('.dot').forEach(d => { d.classList.toggle('on', d === e.currentTarget); d.setAttribute('aria-checked', String(d === e.currentTarget)); }); } })));
-    const r = await modal('Surlignage', h('div', {}, h('blockquote', { class: 'quote' }, a.quote), dots, h('label', { class: 'field', style: { marginTop: '10px' } }, h('span', {}, 'Note'), ta)),
-      [{ label: 'Supprimer', value: 'del', class: 'ghost' }, { label: 'Annuler', value: null, class: 'ghost' }, { label: 'Enregistrer', value: 'ok', class: 'primary' }]);
+    const r = await modal(t('Surlignage'), h('div', {}, h('blockquote', { class: 'quote' }, a.quote), dots, h('label', { class: 'field', style: { marginTop: '10px' } }, h('span', {}, t('Note')), ta)),
+      [{ label: t('Supprimer'), value: 'del', class: 'ghost' }, { label: t('Annuler'), value: null, class: 'ghost' }, { label: t('Enregistrer'), value: 'ok', class: 'primary' }]);
     if (r === 'del') notes.items = notes.items.filter(x => x.id !== a.id);
     else if (r === 'ok') Object.assign(a, { note: ta.value.trim(), color });
     else return;
@@ -95,10 +96,10 @@ async function readView(el, doc, term) {
   };
 
   // Barre flottante qui apparaît quand on sélectionne un passage.
-  const bar = h('div', { class: 'hl-bar no-print', role: 'toolbar', 'aria-label': 'Surligner la sélection' },
-    COLORS.map(([c, l]) => h('button', { class: 'dot hl-' + c, title: 'Surligner en ' + l.toLowerCase(), 'aria-label': 'Surligner en ' + l.toLowerCase(),
+  const bar = h('div', { class: 'hl-bar no-print', role: 'toolbar', 'aria-label': t('Surligner la sélection') },
+    COLORS.map(([c, l]) => h('button', { class: 'dot hl-' + c, title: t('Surligner en ') + l.toLowerCase(), 'aria-label': t('Surligner en ') + l.toLowerCase(),
       onmousedown: e => e.preventDefault(), onclick: () => add(c, false) })),
-    h('button', { class: 'btn small', onmousedown: e => e.preventDefault(), onclick: () => add('jaune', true) }, icon('edit', 16), 'Note'));
+    h('button', { class: 'btn small', onmousedown: e => e.preventDefault(), onclick: () => add('jaune', true) }, icon('edit', 16), t('Note')));
   let current = null;
   const hideBar = () => { bar.classList.remove('show'); current = null; };
   const add = async (color, withNote) => {
@@ -108,12 +109,12 @@ async function readView(el, doc, term) {
     try { window.getSelection().removeAllRanges(); } catch {}
     hideBar();
     await save(); paint();
-    if (withNote) editNote(a); else toast('Passage surligné', 'success', 1500);
+    if (withNote) editNote(a); else toast(t('Passage surligné'), 'success', 1500);
   };
-  let t;
+  let timer;
   const onSel = () => {
-    clearTimeout(t);
-    t = setTimeout(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
       if (!card.isConnected) { document.removeEventListener('selectionchange', onSel); bar.remove(); return; }
       const off = selectionOffsets(text);
       if (!off || off.quote.length > 3000) return hideBar();
@@ -136,26 +137,26 @@ async function readView(el, doc, term) {
   paint();
   const audio = await speechBar(() => text, doc.kind === 'bible');
   el.append(audio,
-    h('p', { class: 'muted small no-print', style: { marginTop: 0 } }, 'Astuce : sélectionnez un passage pour le surligner ou y ajouter une note.'),
+    h('p', { class: 'muted small no-print', style: { marginTop: 0 } }, t('Astuce : sélectionnez un passage pour le surligner ou y ajouter une note.')),
     card, list,
     h('div', { class: 'row no-print' },
-      h('button', { class: 'btn', onclick: () => editDoc(doc) }, icon('edit', 18), 'Modifier'),
-      h('button', { class: 'btn', onclick: () => window.print() }, icon('print', 18), 'Imprimer'),
+      h('button', { class: 'btn', onclick: () => editDoc(doc) }, icon('edit', 18), t('Modifier')),
+      h('button', { class: 'btn', onclick: () => window.print() }, icon('print', 18), t('Imprimer')),
       h('button', { class: 'btn ghost', onclick: async () => {
-        if (await confirmBox('Supprimer « ' + doc.title + ' » ainsi que ses fiches, quiz et flashcards ?', 'Supprimer', true)) {
-          await removeDocDeep(doc.id); toast('Texte supprimé'); location.hash = '#/';
-        } } }, icon('trash', 18), 'Supprimer')));
+        if (await confirmBox(t('Supprimer « ') + doc.title + t(' » ainsi que ses fiches, quiz et flashcards ?'), t('Supprimer'), true)) {
+          await removeDocDeep(doc.id); toast(t('Texte supprimé')); location.hash = '#/';
+        } } }, icon('trash', 18), t('Supprimer'))));
 }
 
 async function editDoc(doc) {
   const title = h('input', { type: 'text', value: doc.title });
   const content = h('textarea', { rows: 12 }); content.value = doc.content;
-  const ok = await modal('Modifier le texte', h('div', {},
-    h('label', { class: 'field' }, h('span', {}, 'Titre'), title),
-    h('label', { class: 'field' }, h('span', {}, 'Texte'), content)),
-    [{ label: 'Annuler', value: false, class: 'ghost' }, { label: 'Enregistrer', value: true, class: 'primary' }]);
+  const ok = await modal(t('Modifier le texte'), h('div', {},
+    h('label', { class: 'field' }, h('span', {}, t('Titre')), title),
+    h('label', { class: 'field' }, h('span', {}, t('Texte')), content)),
+    [{ label: t('Annuler'), value: false, class: 'ghost' }, { label: t('Enregistrer'), value: true, class: 'primary' }]);
   if (!ok) return;
   await put('docs', { ...doc, title: title.value.trim() || doc.title, content: content.value });
-  toast('Modifications enregistrées', 'success');
+  toast(t('Modifications enregistrées'), 'success');
   window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
