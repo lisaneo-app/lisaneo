@@ -11,7 +11,7 @@ import { progressView } from './views/progress.js';
 import { settingsView } from './views/settings.js';
 import { guideView } from './views/guide.js';
 
-export const APP_VERSION = '0.3.1';
+export const APP_VERSION = '0.3.2';
 
 const NAV = [
   { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' },
