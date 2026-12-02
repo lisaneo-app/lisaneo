@@ -1,5 +1,6 @@
 // Point d'entrée : navigation, coquille de l'application, service worker.
 import { h, clear, icon, toast } from './core/ui.js';
+import { t } from './core/i18n.js';
 import { all, onChange, getSetting, persistStorage } from './core/store.js';
 import { isDue } from './core/srs.js';
 import { syncNow } from './core/sync.js';
@@ -13,8 +14,9 @@ import { guideView } from './views/guide.js';
 import { searchView } from './views/search.js';
 import { receiveView } from './views/receive.js';
 
-export const APP_VERSION = '0.7.0';
+export const APP_VERSION = '0.8.0';
 
+// Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
   { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' },
   { href: '#/ajouter', label: 'Ajouter', icon: 'plus', match: r => r === 'ajouter' },
@@ -34,10 +36,10 @@ function buildNav(dueCount) {
   for (const n of NAV) {
     const active = n.match(route);
     const b = n.badge && dueCount ? h('span', { class: 'badge' }, dueCount > 99 ? '99+' : dueCount) : null;
-    side.append(h('a', { href: n.href, class: active ? 'active' : '' }, icon(n.icon), n.label, b && b.cloneNode(true)));
-    bottom.append(h('a', { href: n.href, class: active ? 'active' : '', 'aria-current': active ? 'page' : null }, icon(n.icon, 22), n.label, b));
+    side.append(h('a', { href: n.href, class: active ? 'active' : '' }, icon(n.icon), t(n.label), b && b.cloneNode(true)));
+    bottom.append(h('a', { href: n.href, class: active ? 'active' : '', 'aria-current': active ? 'page' : null }, icon(n.icon, 22), t(n.label), b));
   }
-  side.append(h('div', { style: { flex: 1 } }), h('a', { href: '#/guide' }, icon('help'), 'Guide v' + APP_VERSION));
+  side.append(h('div', { style: { flex: 1 } }), h('a', { href: '#/guide' }, icon('help'), t('Guide') + ' v' + APP_VERSION));
 }
 
 // Pastille sur l'icône de l'application installée (Android, ordinateur ; ignoré ailleurs).
@@ -65,7 +67,7 @@ async function render() {
     await fn(view, args);
   } catch (e) {
     console.error(e);
-    view.append(h('div', { class: 'card' }, h('h2', {}, 'Oups'), h('p', {}, 'Une erreur est survenue : ' + e.message), h('a', { class: 'btn', href: '#/' }, 'Retour à l’accueil')));
+    view.append(h('div', { class: 'card' }, h('h2', {}, t('Oups')), h('p', {}, t('Une erreur est survenue : ') + e.message), h('a', { class: 'btn', href: '#/' }, t('Retour à l’accueil'))));
   }
   if (token !== renderToken) return; // une navigation plus récente a eu lieu
   clear(main).append(top, view);
@@ -73,9 +75,9 @@ async function render() {
 }
 
 async function applyTheme() {
-  const t = await getSetting('local:theme', 'auto');
-  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme', t);
+  const theme = await getSetting('local:theme', 'auto');
+  if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', theme);
 }
 export { applyTheme };
 
@@ -95,8 +97,8 @@ async function boot() {
   persistStorage();
   // Synchronisation automatique au démarrage si elle est configurée
   if (await getSetting('local:sync:auto', false) && await getSetting('local:sync:token', '')) {
-    syncNow().then(r => { if (r.pulled) { toast('Synchronisé : ' + r.pulled + ' élément(s) reçu(s)', 'success'); render(); } })
-      .catch(e => toast('Synchronisation : ' + e.message, 'error', 5000));
+    syncNow().then(r => { if (r.pulled) { toast(t('Synchronisé : {n} élément(s) reçu(s)', { n: r.pulled }), 'success'); render(); } })
+      .catch(e => toast(t('Synchronisation : ') + e.message, 'error', 5000));
   }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     try {
@@ -105,7 +107,7 @@ async function boot() {
         const nw = reg.installing;
         nw && nw.addEventListener('statechange', () => {
           if (nw.state === 'installed' && navigator.serviceWorker.controller)
-            toast('Nouvelle version disponible : fermez puis rouvrez l’application.', 'success', 8000);
+            toast(t('Nouvelle version disponible : fermez puis rouvrez l’application.'), 'success', 8000);
         });
       });
     } catch (e) { /* hébergement sans service worker (aperçu) : l'appli fonctionne quand même */ }
