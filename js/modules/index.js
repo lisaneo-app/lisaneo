@@ -1,0 +1,12 @@
+// Registre des modules d'étude. Pour ajouter une nouvelle déclinaison :
+// 1) créer un fichier dans js/modules/ qui exporte { id, label, icon, desc, render(el, ctx) }
+// 2) l'ajouter dans la liste ci-dessous. Rien d'autre à modifier.
+import summary from './summary.js';
+import quiz from './quiz.js';
+import flashcards from './flashcards.js';
+import mindmap from './mindmap.js';
+import sermon from './sermon.js';
+import animation from './animation.js';
+import feynman from './feynman.js';
+
+export const MODULES = [summary, quiz, flashcards, mindmap, sermon, animation, feynman];
