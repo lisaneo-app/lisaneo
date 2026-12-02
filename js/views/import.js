@@ -2,6 +2,7 @@ import { h, icon, toast, uid, spinner } from '../core/ui.js';
 import { put, getSetting, setSetting } from '../core/store.js';
 import { TRANSLATIONS, BOOKS, fetchPassage, refLabel, parseRef } from '../core/bible.js';
 import { normalize } from '../core/text.js';
+import { OCR_LANGS, ocrImages, readPdf, pdfPageImages } from '../core/ocr.js';
 
 const DEMO = {
   title: 'Exemple — La parabole du fils prodigue (présentation)',
@@ -17,7 +18,7 @@ Cette histoire forme une trilogie avec la brebis perdue et la drachme perdue. Le
 };
 
 export async function importView(el, args) {
-  const tabs = [['bible', 'Bible', 'book'], ['texte', 'Coller un texte', 'doc'], ['fichier', 'Fichier', 'upload']];
+  const tabs = [['bible', 'Bible', 'book'], ['texte', 'Coller', 'doc'], ['fichier', 'PDF, photo', 'upload']];
   let mode = args[0] === 'demo' ? 'texte' : (await getSetting('local:import:mode', 'bible'));
   if (!tabs.some(t => t[0] === mode)) mode = 'bible';
   const body = h('div');
@@ -74,7 +75,7 @@ function bibleForm() {
         h('button', { class: 'btn primary', onclick: () => save({ title: title.value.trim() || refLabel(p.ref), kind: 'bible', version, ref: refLabel(p.ref), content: p.text }) }, icon('plus'), 'Ajouter à ma bibliothèque')));
     } catch (e) {
       out.replaceChildren(h('div', { class: 'card ai-note' }, h('p', {}, e.message),
-        h('p', { class: 'muted small' }, 'Astuce : vous pouvez aussi coller le texte dans l’onglet « Coller un texte ».')));
+        h('p', { class: 'muted small' }, 'Astuce : vous pouvez aussi coller le texte dans l’onglet « Coller ».')));
     }
   };
   quick.addEventListener('keydown', e => { if (e.key === 'Enter') go(true); });
@@ -88,11 +89,11 @@ function bibleForm() {
       h('div', { class: 'row', style: { marginTop: '12px' } }, h('button', { class: 'btn primary', onclick: () => go(false) }, 'Afficher le passage')),
       h('hr'),
       h('div', { class: 'row' }, h('div', { style: { flex: '1 1 220px' } }, quick), h('button', { class: 'btn', onclick: () => go(true) }, icon('search', 18), 'Chercher'))),
-    h('p', { class: 'muted small' }, 'Segond 21, NEG, Colombe… sont protégées par le droit d’auteur : elles ne sont pas incluses. Si vous en possédez une, collez vous-même le passage dans « Coller un texte » et indiquez la version.'),
+    h('p', { class: 'muted small' }, 'Segond 21, NEG, Colombe… sont protégées par le droit d’auteur : elles ne sont pas incluses. Si vous en possédez une, collez vous-même le passage dans l’onglet « Coller » et indiquez la version.'),
     out);
 }
 
-function textForm(preset) {
+function textForm(preset, note) {
   const title = h('input', { type: 'text', placeholder: 'Ex. : Cours d’histoire — La Réforme', value: preset ? preset.title : '' });
   const kind = h('select', {}, h('option', { value: 'texte' }, 'Texte (cours, article, livre…)'), h('option', { value: 'bible' }, 'Passage biblique (import personnel)'));
   const version = h('input', { type: 'text', placeholder: 'Ex. : Segond 21 (copie personnelle)' });
@@ -101,7 +102,7 @@ function textForm(preset) {
   const content = h('textarea', { rows: 12, placeholder: 'Collez votre texte ici. Pour un passage biblique, gardez si possible les numéros de versets en début de ligne.' });
   if (preset) content.value = preset.content;
   const tags = h('input', { type: 'text', placeholder: 'Ex. : évangiles, paraboles' });
-  return h('div', { class: 'card' },
+  return h('div', { class: 'card' }, note || null,
     h('label', { class: 'field' }, h('span', {}, 'Titre'), title),
     h('label', { class: 'field' }, h('span', {}, 'Type'), kind), versionField,
     h('label', { class: 'field' }, h('span', {}, 'Texte'), content),
@@ -113,18 +114,126 @@ function textForm(preset) {
     } }, icon('plus'), 'Ajouter à ma bibliothèque'));
 }
 
+const MAX_OCR_PAGES = 40;
+const isImg = f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name);
+const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+const baseName = f => f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+
 function fileForm() {
-  const input = h('input', { type: 'file', accept: '.txt,.md,.markdown,.csv,text/plain' });
+  const queue = []; // photos en attente de lecture
+  const pick = h('input', { type: 'file', accept: '.pdf,application/pdf,image/*,.txt,.md,.markdown,.csv,text/plain', multiple: true, hidden: true });
+  const cam = h('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true });
+  const lang = h('select', { 'aria-label': 'Langue du texte' }, OCR_LANGS.map(([v, l]) => h('option', { value: v }, l)));
+  getSetting('local:ocr:lang', 'fra').then(v => { lang.value = v; });
+  lang.addEventListener('change', () => setSetting('local:ocr:lang', lang.value));
+  const list = h('div', { class: 'ocr-queue' });
+  const readBtn = h('button', { class: 'btn primary', hidden: true, onclick: () => run(queue.slice(), 'Photo') }, icon('spark', 18), 'Lire le texte');
   const out = h('div');
-  input.addEventListener('change', async () => {
-    const f = input.files[0];
-    if (!f) return;
-    if (f.size > 5 * 1024 * 1024) return toast('Fichier trop volumineux (5 Mo maximum).', 'error');
-    out.replaceChildren(spinner('Lecture…'));
-    const text = await f.text();
-    out.replaceChildren(textForm({ title: f.name.replace(/\.[^.]+$/, ''), content: text }));
-  });
-  return h('div', {}, h('div', { class: 'card' },
-    h('p', {}, 'Choisissez un fichier texte (.txt, .md). Les PDF et photos arriveront dans une prochaine version ; en attendant, copiez-collez leur texte.'),
-    input), out);
+  let ctrl = null;
+
+  const drawQueue = () => {
+    list.replaceChildren(...queue.map((f, i) => {
+      const url = URL.createObjectURL(f);
+      const img = h('img', { src: url, alt: f.name, onload: () => URL.revokeObjectURL(url) });
+      return h('div', { class: 'ocr-item' }, img, h('span', { class: 'small' }, 'Image ' + (i + 1)),
+        h('button', { class: 'btn small ghost ocr-x', 'aria-label': 'Retirer l’image ' + (i + 1), onclick: () => { queue.splice(i, 1); drawQueue(); } }, icon('x', 16)));
+    }));
+    readBtn.hidden = !queue.length;
+    readBtn.replaceChildren(icon('spark', 18), queue.length > 1 ? `Lire le texte des ${queue.length} images` : 'Lire le texte');
+  };
+
+  const progressCard = () => {
+    const bar = h('i', { style: { width: '0%' } });
+    const label = h('span', { class: 'small' }, 'Préparation…');
+    ctrl = new AbortController();
+    const c = ctrl;
+    out.replaceChildren(h('div', { class: 'card ocr-progress', role: 'status', 'aria-live': 'polite' },
+      label, h('div', { class: 'progress' }, bar),
+      h('button', { class: 'btn small ghost', onclick: () => c.abort() }, icon('x', 16), 'Annuler')));
+    return { signal: c.signal, onProgress: (p, l) => { bar.style.width = Math.round(p * 100) + '%'; if (l) label.textContent = l; } };
+  };
+
+  const fail = e => {
+    if (e && e.name === 'AbortError') { out.replaceChildren(h('p', { class: 'muted small' }, 'Lecture annulée.')); return; }
+    out.replaceChildren(h('div', { class: 'card ai-note' }, h('p', {}, (e && e.message) || 'Lecture impossible.'),
+      h('p', { class: 'muted small' }, 'Vous pouvez aussi copier le texte et le coller dans l’onglet « Coller ».')));
+  };
+
+  const result = (title, text, warn) => {
+    const note = h('div', { class: 'ocr-note small' }, icon('help', 18),
+      h('span', {}, warn || 'Relisez le texte reconnu et corrigez-le si besoin avant de l’ajouter.'));
+    out.replaceChildren(textForm({ title, content: text }, note));
+    out.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+
+  // Photos → texte
+  async function run(images, title) {
+    if (!images.length) return;
+    const pr = progressCard();
+    try {
+      const res = await ocrImages(images, { lang: lang.value, ...pr });
+      const text = res.map(r => r.text).filter(Boolean).join('\n\n');
+      if (normalize(text).length < 3) return fail(new Error('Aucun texte n’a été reconnu. Essayez une photo plus nette, bien éclairée et prise bien en face.'));
+      const conf = Math.min(...res.map(r => r.confidence));
+      queue.length = 0; drawQueue();
+      const first = text.split('\n')[0].trim();
+      result(first.length >= 3 && first.length <= 70 ? first.replace(/[.:;,]$/, '') : title + ' du ' + new Date().toLocaleDateString('fr-FR'), text, conf < 70 ? 'Lecture difficile (photo floue, sombre ou écriture manuscrite) : relisez attentivement et corrigez le texte avant de l’ajouter.' : null);
+    } catch (e) { fail(e); }
+  }
+
+  async function handlePdf(f) {
+    if (f.size > 50 * 1024 * 1024) return toast('PDF trop volumineux (50 Mo maximum).', 'error');
+    const pr = progressCard();
+    try {
+      const { doc, pages, scanned, title } = await readPdf(f, pr);
+      let warn = null;
+      if (scanned.length) {
+        const todo = scanned.slice(0, MAX_OCR_PAGES);
+        const res = await ocrImages(pdfPageImages(doc, todo), { lang: lang.value, unit: 'page', numbers: todo, ...pr });
+        todo.forEach((n, k) => { pages[n - 1] = res[k].text; });
+        warn = (scanned.length === pages.length ? 'PDF scanné : le texte a été reconnu à partir des images des pages.' : scanned.length + ' page(s) scannée(s) ont été lues à partir de leur image.')
+          + (scanned.length > MAX_OCR_PAGES ? ` Seules les ${MAX_OCR_PAGES} premières pages scannées ont été lues.` : '') + ' Relisez le texte avant de l’ajouter.';
+      }
+      doc.destroy && doc.destroy();
+      const text = pages.filter(Boolean).join('\n\n');
+      if (normalize(text).length < 3) return fail(new Error('Aucun texte trouvé dans ce PDF.'));
+      result((title && title.length < 120 ? title : '') || baseName(f), text, warn);
+    } catch (e) { fail(e); }
+  }
+
+  async function take(files) {
+    files = [...files];
+    if (!files.length) return;
+    const imgs = files.filter(isImg);
+    const pdfs = files.filter(isPdf);
+    const texts = files.filter(f => !isImg(f) && !isPdf(f));
+    if (pdfs.length + texts.length > 1 || (pdfs.length + texts.length && imgs.length)) toast('Un seul PDF ou fichier texte à la fois (ou plusieurs photos).', 'error');
+    if (pdfs.length) return handlePdf(pdfs[0]);
+    if (texts.length) {
+      const f = texts[0];
+      if (f.size > 5 * 1024 * 1024) return toast('Fichier trop volumineux (5 Mo maximum).', 'error');
+      return result(baseName(f), await f.text(), 'Vérifiez le texte importé avant de l’ajouter.');
+    }
+    for (const f of imgs) {
+      if (f.size > 25 * 1024 * 1024) { toast('Photo trop volumineuse : ' + f.name, 'error'); continue; }
+      queue.push(f);
+    }
+    drawQueue();
+    out.replaceChildren();
+  }
+  pick.addEventListener('change', () => { take(pick.files); pick.value = ''; });
+  cam.addEventListener('change', () => { take(cam.files); cam.value = ''; });
+
+  const zone = h('div', { class: 'card dropzone' },
+    h('p', {}, 'Ajoutez un ', h('b', {}, 'PDF'), ', une ou plusieurs ', h('b', {}, 'photos'), ' de pages (livre, cours, notes, feuille de chants…) ou un fichier texte. Le texte est lu directement sur votre appareil : rien n’est envoyé sur Internet.'),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn primary', onclick: () => pick.click() }, icon('file', 18), 'Choisir un fichier'),
+      h('button', { class: 'btn', onclick: () => cam.click() }, icon('camera', 18), 'Prendre une photo')),
+    h('label', { class: 'field', style: { marginTop: '12px' } }, h('span', {}, 'Langue du texte (pour les photos et PDF scannés)'), lang),
+    pick, cam);
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('over'); take(e.dataTransfer.files); });
+  window.addEventListener('hashchange', () => ctrl && ctrl.abort(), { once: true });
+  return h('div', {}, zone, list, h('div', { class: 'row', style: { margin: '4px 0 12px' } }, readBtn), out);
 }
