@@ -1,6 +1,6 @@
 // Connexion IA facultative. Chaque fournisseur est un petit adaptateur : ajouter un fournisseur = ajouter une entrée.
 // La clé API reste sur l'appareil (réglage « local: », jamais synchronisé) et part uniquement vers le fournisseur choisi.
-import { getSetting } from './store.js';
+import { getSetting, setSetting } from './store.js';
 
 export const PROVIDERS = {
   anthropic: {
@@ -53,22 +53,69 @@ export const PROVIDERS = {
     }
   },
   gemini: {
-    name: 'Google Gemini (offre gratuite)',
-    keyHelp: 'Créez une clé gratuite sur aistudio.google.com → Get API key. Quota gratuit limité.',
+    name: 'Google Gemini (gratuit)',
+    keyHelp: 'Clé gratuite, sans carte bancaire : aistudio.google.com → Get API key → Create API key. Quota gratuit limité (quelques demandes par minute et par jour).',
     keyUrl: 'https://aistudio.google.com/app/apikey',
-    models: [{ id: 'gemini-2.5-flash', label: 'gemini-2.5-flash (gratuit)' }, { id: 'gemini-2.5-pro', label: 'gemini-2.5-pro' }],
-    async call({ key, model, system, prompt }) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    // Alias « latest » : Google les fait pointer vers le modèle Flash courant, ce qui évite qu'un nom de modèle périme.
+    models: [
+      { id: 'gemini-flash-latest', label: 'Gemini Flash (gratuit, recommandé)' },
+      { id: 'gemini-flash-lite-latest', label: 'Gemini Flash-Lite (gratuit, quota plus large, plus simple)' },
+      { id: 'gemini-pro-latest', label: 'Gemini Pro (quota gratuit très réduit)' }
+    ],
+    async call({ key, model, system, prompt, maxTokens }) {
+      const base = 'https://generativelanguage.googleapis.com/v1beta/';
+      const send = (m) => fetch(base + 'models/' + encodeURIComponent(m) + ':generateContent', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }] })
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(apiError(r.status, j?.error?.message));
-      return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { maxOutputTokens: Math.min(maxTokens || 16000, 65536) }
+        })
+      }).then(async r => ({ r, j: await r.json().catch(() => ({})) }));
+      let { r, j } = await send(model);
+      // Modèle retiré ou renommé : on choisit automatiquement un modèle Flash disponible pour cette clé.
+      if (r.status === 404) {
+        const alt = await geminiPickModel(key, base);
+        if (alt && alt !== model) { ({ r, j } = await send(alt)); if (r.ok) await setSetting('local:ai:model:gemini', alt); }
+      }
+      // Limite par minute de l'offre gratuite : une seule nouvelle tentative après le délai indiqué (20 s maximum).
+      if (r.status === 429 || r.status === 503) {
+        const wait = geminiRetryDelay(j);
+        if (wait !== null && wait <= 20) { await new Promise(res => setTimeout(res, wait * 1000)); ({ r, j } = await send(model)); }
+      }
+      if (!r.ok) {
+        if (r.status === 429) throw new Error('Quota gratuit Gemini atteint pour le moment : patientez une minute (ou jusqu’à demain si la limite du jour est atteinte), ou choisissez Gemini Flash-Lite dans les réglages.');
+        if (r.status === 400 && /api key/i.test(j?.error?.message || '')) throw new Error(apiError(401, 'clé Gemini invalide : recopiez-la depuis aistudio.google.com'));
+        throw new Error(apiError(r.status, j?.error?.message));
+      }
+      if (j.promptFeedback?.blockReason) throw new Error('Gemini a bloqué cette demande (filtre de sécurité : ' + j.promptFeedback.blockReason + ').');
+      const cand = j.candidates?.[0];
+      const text = (cand?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+      if (!text) throw new Error(cand?.finishReason === 'MAX_TOKENS' ? 'Réponse coupée : le texte est trop long pour cette analyse. Découpez-le.' : 'Réponse vide de Gemini' + (cand?.finishReason ? ' (' + cand.finishReason + ')' : '') + '.');
+      return text;
     }
   }
 };
+
+async function geminiPickModel(key, base) {
+  try {
+    const r = await fetch(base + 'models?pageSize=200', { headers: { 'x-goog-api-key': key } });
+    if (!r.ok) return null;
+    const ids = ((await r.json()).models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(id => /^gemini-.*flash/.test(id) && !/(image|tts|audio|live|exp|preview|lite)/.test(id));
+    return ids.includes('gemini-flash-latest') ? 'gemini-flash-latest' : (ids.sort().reverse()[0] || null);
+  } catch { return null; }
+}
+
+function geminiRetryDelay(j) {
+  const info = (j?.error?.details || []).find(d => String(d['@type'] || '').includes('RetryInfo'));
+  if (!info) return 5;
+  const n = parseFloat(String(info.retryDelay || '5'));
+  return isNaN(n) ? 5 : Math.ceil(n);
+}
 
 function apiError(status, msg) {
   const base = {
@@ -83,8 +130,8 @@ function apiError(status, msg) {
 }
 
 export async function aiConfig() {
-  const provider = await getSetting('local:ai:provider', 'anthropic');
-  const p = PROVIDERS[provider] || PROVIDERS.anthropic;
+  const provider = await getSetting('local:ai:provider', 'gemini');
+  const p = PROVIDERS[provider] || PROVIDERS.gemini;
   const key = await getSetting('local:ai:key:' + provider, '');
   const model = await getSetting('local:ai:model:' + provider, p.models[0].id);
   return { provider, p, key, model };
