@@ -1,8 +1,9 @@
-# Guide de Lisaneo — version 0.3.1
+# Guide de Lisaneo — version 0.3.2
 
 Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, prédication, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.3.2 (2 décembre 2026)** : dans le quiz, le score se met à jour dès que vous répondez (et non plus à la question suivante).
 - **v0.3.1 (2 décembre 2026)** : si Gemini Flash est surchargé ou trop lent, Lisaneo bascule automatiquement sur Gemini Flash-Lite ; une demande ne peut plus rester bloquée plus d'une minute et demie ; message clair en cas de surcharge.
 - **v0.3 (2 décembre 2026)** : Lisaneo est en ligne sur https://lisaneo-app.github.io/lisaneo/. **Google Gemini (gratuit) devient le fournisseur d'IA par défaut** : modèles « Gemini Flash », « Flash-Lite » et « Pro » qui suivent automatiquement la dernière version, choix automatique d'un autre modèle si celui demandé est retiré, nouvelle tentative automatique quand le quota par minute est atteint, messages d'erreur plus clairs (quota, clé invalide, réponse coupée). Icône Android corrigée.
 - **v0.2 (2 décembre 2026)** : l'application prend son nom définitif, **Lisaneo** (nom vérifié : domaines libres, aucune marque déposée à l'INPI). Nom affiché dans l'application, l'icône installée et le guide. Les sauvegardes et la synchronisation de la v0.1 restent reconnues.
@@ -23,7 +24,7 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 ## 3. Étudier un texte : les modules
 - **Lire** : texte avec numéros de versets, modification, impression.
 - **Fiche** : synthèse structurée (idée principale, idées clés, mots-clés, versets clés). Modifiable et imprimable en PDF.
-- **Quiz** : QCM. Sans IA : textes à trous tirés des phrases importantes. Avec IA : vraies questions de compréhension. Vos erreurs peuvent devenir des flashcards en un clic.
+- **Quiz** : QCM. Sans IA : textes à trous tirés des phrases importantes. Avec IA : vraies questions de compréhension. Le score se met à jour dès chaque réponse. Vos erreurs peuvent devenir des flashcards en un clic.
 - **Flashcards** : recto/verso avec répétition espacée (comme Anki). Après chaque carte, notez-vous : À revoir, Difficile, Bien, Facile. Le délai avant la prochaine révision s'adapte.
 - **Carte mentale** : idées du texte en arbre coloré. Modifiable (une idée par ligne, deux espaces pour une sous-idée), téléchargeable en image SVG.
 - **Prédication** : plan en trois points avec explication, illustration, application, selon la durée et le contexte choisis.
