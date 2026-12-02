@@ -1,8 +1,9 @@
-# Guide de Lisaneo — version 0.6
+# Guide de Lisaneo — version 0.7
 
 Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.7 (2 décembre 2026)** : nouvel onglet **Exporter** dans chaque texte. **Dossier PDF** à composer (texte, surlignages et notes, fiche, plan, animation, carte mentale, quiz avec corrigé, flashcards), **diaporama plein écran** pour projeter le texte ou vos contenus, et **partage par lien, QR code ou fichier** : la personne qui l'ouvre retrouve le texte et tout ce que vous avez préparé dans sa propre bibliothèque, sans compte ni serveur.
 - **v0.6 (2 décembre 2026)** : **import de PDF et de photos**. Le texte d'un PDF est lu directement ; celui d'une photo ou d'un PDF scanné est reconnu automatiquement (plusieurs photos à la suite possibles, appareil photo du téléphone, 7 langues), puis vous le relisez avant de l'ajouter. Tout se fait sur votre appareil : le document n'est envoyé nulle part. Correction : le bouton « Arrêter » de la lecture audio ne s'affiche plus avant le début de la lecture.
 - **v0.5 (2 décembre 2026)** : outils Bible. **Comparateur de versions** (Segond 1910, Darby, Martin et votre propre texte, verset par verset, mots différents soulignés) ; **références croisées** pour chaque verset (passages liés classés par pertinence, à lire et ajouter à la bibliothèque en un clic) ; **lecture audio** de tout texte avec la voix de votre appareil (vitesse et voix réglables, verset ou phrase en cours surligné).
 - **v0.4 (2 décembre 2026)** : **surlignage et notes** dans le texte (4 couleurs, notes personnelles, liste récapitulative) ; **recherche d'un mot** dans tous vos textes (accents et majuscules ignorés) ; **mode examen chronométré** avec correction détaillée ; **quiz de rattrapage** sur vos erreurs ; **objectif quotidien** affiché sur l'accueil ; **rappel quotidien** à ajouter à votre agenda ; pastille du nombre de cartes à réviser sur l'icône de l'application installée (selon les appareils).
@@ -29,6 +30,7 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
   - Le texte obtenu s'affiche dans un formulaire : **relisez-le et corrigez-le** (la reconnaissance peut confondre des lettres, surtout sur une photo floue ou une écriture manuscrite), donnez-lui un titre, puis « Ajouter à ma bibliothèque ». Le bouton « Annuler » arrête une lecture en cours.
   - Conseils photo : page bien à plat, éclairage sans reflet, photo prise bien en face, une page par photo.
   - Les outils de lecture (environ 5 Mo) se téléchargent au premier usage, puis restent sur l'appareil.
+- **Texte partagé avec vous** : ouvrez simplement le lien reçu ; ou, pour un fichier « .lisaneo », Ajouter → PDF, photo → « Choisir un fichier ». Un aperçu indique ce que contient le paquet ; rien n'est ajouté tant que vous n'avez pas touché « Ajouter à ma bibliothèque ». Le texte arrive comme un nouveau texte (vos propres textes ne sont jamais modifiés) et ses flashcards repartent à zéro.
 
 ## 3. Étudier un texte : les modules
 - **Lire** : texte avec numéros de versets, modification, impression. **Surligner** : sélectionnez un passage (appui long sur téléphone), puis touchez une couleur ou « Note ». Touchez un passage surligné pour changer sa couleur, écrire ou modifier sa note, ou le supprimer. Vos surlignages et notes sont listés sous le texte, se synchronisent avec vos autres appareils et apparaissent à l'impression.
@@ -41,6 +43,10 @@ Lisaneo est une application gratuite pour étudier tout type de texte, et en par
 - **Écouter** (dans Lire) : bouton « Écouter » au-dessus du texte. La lecture utilise la voix intégrée à votre appareil : gratuite, sans compte, souvent hors ligne. Un passage biblique est lu verset par verset, un autre texte phrase par phrase ; le morceau en cours est surligné. Boutons Pause / Reprendre et Arrêter, choix de la vitesse et, s'il y en a plusieurs, de la voix française. Sur certains appareils, il faut d'abord installer une voix française dans les réglages du téléphone.
 - **Comparer** (passages bibliques) : le même passage dans les versions libres de droits (Segond 1910, Darby, Martin) et dans votre propre texte s'il s'agit d'une autre version (par exemple une Segond 21 collée par vous). Cochez ou décochez les versions à afficher. Les mots qui diffèrent de la première version affichée sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
 - **Références** (passages bibliques) : pour chaque verset, les passages liés de toute la Bible, les plus pertinents d'abord (jusqu'à 8 par verset). Touchez une référence pour lire le verset, puis « Ajouter à ma bibliothèque » pour l'étudier. Les références d'un livre se téléchargent une fois puis restent disponibles hors ligne. Source : OpenBible.info (licence CC-BY).
+- **Exporter** :
+  - **Dossier PDF** : cochez ce que vous voulez (texte, surlignages et notes, fiche, plan, animation, carte mentale, quiz avec ou sans corrigé, flashcards), puis « Créer le PDF » et, dans la fenêtre d'impression, « Enregistrer au format PDF » (ou imprimez directement). La mise en page est toujours claire, même en mode sombre.
+  - **Diaporama** : choisissez le texte ou un contenu préparé, puis « Lancer le diaporama ». Diapositive suivante : flèche droite, espace, toucher l'écran ou balayer vers la gauche ; précédente : flèche gauche ou balayer vers la droite. Pour le quiz et les flashcards, la réponse apparaît au pas suivant. Bouton plein écran (touche F), Échap pour quitter. Le texte s'ajuste automatiquement à la taille de l'écran.
+  - **Partager** : cochez ce que vous joignez au texte, puis « Copier le lien » (à coller dans un message ou un e-mail), « Envoyer… » sur téléphone, « QR code » (à scanner avec l'appareil photo d'un téléphone, affichable en grand ou enregistrable en image ; créé dans l'application, sans service extérieur) ou « Télécharger le fichier » (.lisaneo) pour les textes très longs. Un QR code ne peut contenir qu'un texte assez court : s'il est trop long, joignez moins de contenus (le quiz et les flashcards prennent le plus de place). Vos surlignages et notes ne sont inclus que si vous cochez la case ; votre progression de révision n'est jamais partagée. Pour une version biblique sous droits (Segond 21…), ne partagez qu'avec des personnes qui la possèdent aussi.
 
 Les modules Fiche à Feynman proposent « Générer (sans IA) » et, si une clé est configurée, « Générer avec l'IA ».
 
@@ -68,12 +74,14 @@ Les modules Fiche à Feynman proposent « Générer (sans IA) » et, si une clé
 - Pas de compte, pas de publicité, pas de serveur : vos données restent dans votre navigateur (et dans votre Gist privé si vous activez la synchronisation).
 - Le texte n'est envoyé au fournisseur d'IA que lorsque vous appuyez sur un bouton IA.
 - Les PDF et photos importés sont lus sur votre appareil : ils ne sont envoyés à aucun service.
+- Un lien de partage contient le texte lui-même, compressé, après le signe « # » de l'adresse : cette partie n'est jamais transmise au site, elle ne passe que par la messagerie que vous choisissez. Toute personne qui a le lien peut lire le texte : partagez-le comme vous partageriez le document.
 
 ## 8. Pour faire évoluer l'outil (développeurs)
 - Application web statique, sans compilation : HTML, CSS, JavaScript (modules ES).
 - `css/app.css` : toutes les couleurs de la charte en tête de fichier.
 - `js/core/` : stockage (IndexedDB), IA, Bible, répétition espacée, synchronisation, analyse de texte.
 - `js/core/ocr.js` : lecture des PDF (pdf.js) et reconnaissance du texte des photos (Tesseract.js), chargés depuis cdn.jsdelivr.net en versions figées au premier usage, puis gardés en cache par `sw.js`.
+- `js/core/pack.js` : paquets de partage (lien compressé ou fichier .lisaneo, contrôle des paquets reçus). `js/core/slides.js` : diaporama. `js/modules/export.js` : onglet Exporter (dossier PDF via l'impression du navigateur). `js/views/receive.js` : réception d'un paquet. `js/lib/qrcode.mjs` : génération des QR codes (bibliothèque libre de Kazuhiko Arase, licence MIT). **Les liens et QR codes contiennent l'adresse du site : ne pas changer d'adresse (domaine, nom du dépôt) sans prévoir une redirection.**
 - `data/xref/` : références croisées (un fichier par livre, 1 = Genèse … 66 = Apocalypse), tirées d'OpenBible.info (CC-BY).
 - `js/modules/` : un fichier par module d'étude. Pour en ajouter un, créer le fichier et l'inscrire dans `js/modules/index.js`.
 - `sw.js` : fonctionnement hors ligne. **À chaque nouvelle version, changer le numéro `VERSION` dans `sw.js` et `APP_VERSION` dans `js/app.js`**, et ajouter une ligne dans l'historique ci-dessus.
