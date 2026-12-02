@@ -1,0 +1,167 @@
+// Mots des langues bibliques (v0.9) : texte hébreu, araméen et grec mot à mot, lexiques et occurrences.
+// Données libres : STEPBible.org (Tyndale House, CC BY 4.0) et dictionnaire de Strong (domaine public,
+// version JSON OpenScriptures sous CC BY-SA). Fichiers dans data/words/ (fabriqués par data/words-build.js) :
+//   b/<livre>.json    les mots de chaque verset : [forme, translittération, sens en contexte (anglais), clé Strong]
+//   e/<H|G><n>.json   les fiches des mots, par tranche de 250 numéros Strong
+//   index-H.json / index-G.json   la liste des mots (pour la recherche), du plus fréquent au plus rare
+// Chaque fichier est téléchargé seulement quand on en a besoin, puis gardé hors ligne par le service worker.
+import { t } from './i18n.js';
+import { bookName, defaultTranslation } from './bible.js';
+import { all, put, get } from './store.js';
+import { newCard } from './srs.js';
+
+const cache = new Map();
+function load(path) {
+  if (!cache.has(path)) cache.set(path, fetch('data/words/' + path).then(r => {
+    if (!r.ok) throw new Error(t('Données des langues bibliques indisponibles (') + r.status + ').');
+    return r.json();
+  }).catch(e => { cache.delete(path); throw /\(\d+\)/.test(e.message) ? e : new Error(t('Données des langues bibliques indisponibles hors connexion. Elles se chargent une fois, puis restent disponibles.')); }));
+  return cache.get(path);
+}
+
+export const bookWords = book => load(`b/${book}.json`);
+export const wordIndex = lang => load(`index-${lang}.json`);
+
+// « H7225 », « h 7225 », « G26 », « g0026a » → clé normalisée (H7225, G0026A), sinon null.
+export function normKey(s) {
+  const m = /^\s*([HGhg])\s*0*(\d{1,5})\s*([A-Za-z]?)\s*$/.exec(String(s || ''));
+  return m ? m[1].toUpperCase() + m[2].padStart(4, '0') + m[3].toUpperCase() : null;
+}
+// Numéro Strong lisible : H7225, G26 (sans les zéros de tête).
+export const strongLabel = k => k ? k[0] + String(+k.slice(1, 5)) + k.slice(5) : '';
+
+export const decodeOcc = s => { let p = 0; return String(s || '').split('.').filter(Boolean).map(x => { p += parseInt(x, 16); return p; }); };
+export const vidParts = id => ({ b: Math.floor(id / 1e6), c: Math.floor(id / 1e3) % 1000, v: id % 1000 });
+// Numérotation des versets : les données suivent la numérotation anglaise (King James). Certaines Bibles françaises
+// suivent la numérotation hébraïque : titres des Psaumes numérotés (Segond 1910, Darby) et, pour Darby, tout l'Ancien Testament.
+export const hebrewNumbering = (tr, book) => book <= 39 && (tr === 'darby' || (book === 19 && tr !== 'kjv' && tr !== 'martin'));
+let VMAP = null;
+export const loadVmap = () => load('vmap.json').then(m => (VMAP = m));
+// Référence d'un verset (identifiant anglais) dans la numérotation de la traduction tr.
+export function localParts(id, tr) {
+  const p = vidParts(id);
+  if (tr && VMAP && hebrewNumbering(tr, p.b)) {
+    const hk = (VMAP[p.b] || {})[p.c + '.' + p.v];
+    if (hk) { const [c, v] = hk.split('.').map(Number); return { b: p.b, c, v }; }
+  }
+  return p;
+}
+export const vidLabel = (id, tr) => { const { b, c, v } = localParts(id, tr); return bookName(b - 1) + ' ' + c + ':' + v; };
+// Mots d'un verset donné dans la numérotation de la traduction tr.
+export function verseWords(words, c, v, tr, book) {
+  if (hebrewNumbering(tr, book) && words._h && words._h[c + '.' + v]) { const [k, a, z] = words._h[c + '.' + v]; return (words[k] || []).slice(a, z); }
+  return words[c + '.' + v] || [];
+}
+
+export async function entry(key) {
+  const k = normKey(key);
+  if (!k) return null;
+  const shard = await load(`e/${k[0]}${Math.floor(+k.slice(1, 5) / 250)}.json`);
+  const e = shard[k];
+  if (!e) return null;
+  if (!e.occ) e.occ = decodeOcc(e.o);
+  return { key: k, ...e };
+}
+
+// Langue d'après le code de grammaire du lexique (H: hébreu, A: araméen, G: grec, N: nom propre).
+export function wordLang(e) {
+  const m = String(e.m || '');
+  if (e.key && e.key[0] === 'G') return 'grc';
+  return m.startsWith('A:') ? 'arc' : 'he';
+}
+export const langLabel = e => ({ he: t('Hébreu'), arc: t('Araméen'), grc: t('Grec') })[wordLang(e)];
+
+export function kindLabel(e) {
+  const m = String(e.m || '');
+  if (m.startsWith('N:')) return t('nom propre');
+  const p = m.split(':')[1] || '';
+  if (/^V/.test(p)) return t('verbe');
+  if (/^N/.test(p)) return t('nom');
+  if (/^A(-|$|\s|\/)/.test(p)) return t('adjectif');
+  if (/^(Adv|ADV)/.test(p)) return t('adverbe');
+  if (/^(Prep|PREP)/.test(p)) return t('préposition');
+  if (/^(Conj|CONJ)/.test(p)) return t('conjonction');
+  return t('mot grammatical');
+}
+// Mots « pleins » (noms, verbes, adjectifs) : ceux qui valent une flashcard.
+export const isContentWord = m => /^[HAG]:(N|V|A)(-|$|\s|\/)/.test(String(m || ''));
+
+// Grands ensembles de livres (numéros 1 à 66).
+export const SECTIONS = [
+  { t: 'ot', label: 'Pentateuque', from: 1, to: 5 },
+  { t: 'ot', label: 'Livres historiques', from: 6, to: 17 },
+  { t: 'ot', label: 'Livres poétiques et de sagesse', from: 18, to: 22 },
+  { t: 'ot', label: 'Prophètes', from: 23, to: 39 },
+  { t: 'nt', label: 'Évangiles', from: 40, to: 43 },
+  { t: 'nt', label: 'Actes', from: 44, to: 44 },
+  { t: 'nt', label: 'Épîtres de Paul', from: 45, to: 57 },
+  { t: 'nt', label: 'Épîtres générales', from: 58, to: 65 },
+  { t: 'nt', label: 'Apocalypse', from: 66, to: 66 }
+];
+
+// Passages prophétiques et eschatologiques (liste indicative) : [livre, chapitre, verset] de début et de fin.
+const ESCHATO = [
+  [19, 2, 1, 19, 2, 12], [19, 110, 1, 19, 110, 7],
+  [23, 2, 1, 23, 2, 5], [23, 11, 1, 23, 11, 16], [23, 24, 1, 23, 27, 13], [23, 65, 17, 23, 66, 24],
+  [26, 37, 1, 26, 48, 35], [27, 2, 31, 27, 2, 45], [27, 7, 1, 27, 12, 13], [29, 2, 28, 29, 3, 21],
+  [30, 9, 11, 30, 9, 15], [33, 4, 1, 33, 4, 8], [36, 1, 14, 36, 1, 18], [36, 3, 8, 36, 3, 20],
+  [38, 12, 1, 38, 14, 21], [39, 3, 1, 39, 4, 6],
+  [40, 24, 1, 40, 25, 46], [41, 13, 1, 41, 13, 37], [42, 17, 20, 42, 17, 37], [42, 21, 5, 42, 21, 36],
+  [43, 5, 25, 43, 5, 29], [43, 14, 1, 43, 14, 3], [44, 1, 6, 44, 1, 11], [44, 3, 19, 44, 3, 21],
+  [45, 8, 18, 45, 8, 25], [45, 11, 25, 45, 11, 27], [46, 15, 1, 46, 15, 58], [47, 5, 1, 47, 5, 10],
+  [50, 3, 20, 50, 3, 21], [52, 4, 13, 52, 5, 11], [53, 1, 5, 53, 2, 12], [55, 3, 1, 55, 3, 5], [55, 4, 1, 55, 4, 8],
+  [58, 9, 27, 58, 9, 28], [58, 12, 25, 58, 12, 29], [59, 5, 7, 59, 5, 9], [60, 1, 3, 60, 1, 7], [60, 4, 7, 60, 4, 7],
+  [61, 3, 1, 61, 3, 18], [62, 2, 18, 62, 2, 28], [62, 3, 2, 62, 3, 3], [65, 1, 14, 65, 1, 15], [66, 1, 1, 66, 22, 21]
+].map(([b, c, v, b2, c2, v2]) => [b * 1e6 + c * 1e3 + v, b2 * 1e6 + c2 * 1e3 + v2]);
+export const isEschato = id => ESCHATO.some(([a, z]) => id >= a && id <= z);
+export const ESCHATO_NOTE = 'Psaumes 2 et 110, Ésaïe 2, 11, 24-27 et 65-66, Ézéchiel 37-48, Daniel 2 et 7-12, Joël 2-3, Zacharie 12-14, Malachie 3-4, Matthieu 24-25, Marc 13, Luc 17 et 21, 1 Corinthiens 15, 1 Thessaloniciens 4-5, 2 Thessaloniciens 1-2, 2 Pierre 3, Apocalypse…';
+
+// Recherche dans les index : numéro Strong, translittération, sens anglais ou forme hébraïque/grecque.
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-֑ͯ-ׇʼʾʿ'’.\-]/g, '');
+export async function searchWords(q, limit = 60) {
+  const k = normKey(q);
+  const [H, G] = await Promise.all([wordIndex('H'), wordIndex('G')]);
+  if (k) {
+    const base = k.slice(0, 5);
+    return [...(k[0] === 'H' ? H : G)].filter(r => r[0] === k || r[0].slice(0, 5) === base);
+  }
+  const f = fold(q);
+  if (f.length < 2) return [];
+  const score = r => {
+    const x = fold(r[2]), g = fold(r[3]), l = fold(r[1]);
+    if (x === f || l === f) return 3;
+    if (x.startsWith(f) || l.startsWith(f) || g.split(/[^a-z]+/).includes(f)) return 2;
+    if (x.includes(f) || g.includes(f) || l.includes(f)) return 1;
+    return 0;
+  };
+  const out = [];
+  for (const r of [...H, ...G]) { const s = score(r); if (s) out.push([s, r]); }
+  return out.sort((a, b) => b[0] - a[0] || b[1][4] - a[1][4]).slice(0, limit).map(x => x[1]);
+}
+
+// --- Flashcards de vocabulaire : un texte « Vocabulaire biblique » rassemble les cartes des mots étudiés.
+export const VOCAB_ID = 'vocabulaire-biblique';
+export async function addVocab(entries) {
+  let doc = await get('docs', VOCAB_ID);
+  const cards = (await all('cards')).filter(c => c.docId === VOCAB_ID);
+  const have = new Set(cards.map(c => c.vocab || c.front));
+  let added = 0;
+  const lines = doc ? doc.content.split('\n').filter(Boolean) : [];
+  for (const e of entries) {
+    if (!e || have.has(e.key)) continue;
+    have.add(e.key);
+    const first = e.occ && e.occ.length ? vidLabel(e.occ[0], defaultTranslation()) : '';
+    await loadVmap().catch(() => {});
+    const front = e.l + '\n' + e.x + ' · ' + strongLabel(e.key);
+    const back = e.g + (e.sd ? '\n' + e.sd : '') + (first ? '\n' + t('Première occurrence : ') + first : '');
+    await put('cards', newCard(VOCAB_ID, front, back, { vocab: e.key }));
+    lines.push(strongLabel(e.key) + ' ' + e.l + ' (' + e.x + ') : ' + e.g + (first ? ' — ' + first : ''));
+    added++;
+  }
+  if (added || !doc) {
+    doc = { ...(doc || { id: VOCAB_ID, createdAt: Date.now(), tags: [t('vocabulaire')], kind: 'text' }),
+      title: t('Vocabulaire biblique (hébreu et grec)'), content: lines.join('\n') || t('Les mots ajoutés depuis l’onglet Mots apparaîtront ici.') };
+    await put('docs', doc);
+  }
+  return added;
+}
