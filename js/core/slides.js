@@ -1,6 +1,7 @@
 // Diaporama plein écran (v0.7) : flèches, espace, balayage du doigt, clic. Aucune bibliothèque externe.
 // Une diapositive : { kicker?, title?, body?: Node|string, reveal?: Node|string, big?: true }
 // « reveal » s'affiche au pas suivant (réponse d'un quiz, verso d'une flashcard).
+import { t } from './i18n.js';
 import { h, icon } from './ui.js';
 
 export function playSlides(slides, { title = '' } = {}) {
@@ -11,17 +12,17 @@ export function playSlides(slides, { title = '' } = {}) {
   const count = h('span', { class: 'show-count' });
   const bar = h('i');
   const btn = (ic, label, fn) => h('button', { class: 'show-btn', title: label, 'aria-label': label, onclick: e => { e.stopPropagation(); fn(); } }, icon(ic, 22));
-  const fsBtn = btn('expand', 'Plein écran (F)', () => toggleFs());
-  const root = h('div', { class: 'show', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Diaporama : ' + title, tabindex: '-1' },
+  const fsBtn = btn('expand', t('Plein écran (F)'), () => toggleFs());
+  const root = h('div', { class: 'show', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('Diaporama : ') + title, tabindex: '-1' },
     h('div', { class: 'show-bar' }, bar),
     stage,
     h('div', { class: 'show-ctrl' },
-      btn('back', 'Précédent (←)', () => go(-1)),
+      btn('back', t('Précédent (←)'), () => go(-1)),
       count,
-      btn('next', 'Suivant (→ ou espace)', () => go(1)),
+      btn('next', t('Suivant (→ ou espace)'), () => go(1)),
       h('span', { style: { flex: 1 } }),
       document.fullscreenEnabled || document.webkitFullscreenEnabled ? fsBtn : null,
-      btn('x', 'Fermer (Échap)', () => close())));
+      btn('x', t('Fermer (Échap)'), () => close())));
 
   const paint = () => {
     const s = slides[i];
@@ -30,7 +31,7 @@ export function playSlides(slides, { title = '' } = {}) {
       s.kicker ? h('div', { class: 'slide-kicker' }, s.kicker) : null,
       s.title ? h('h2', { class: 'slide-title' }, s.title) : null,
       s.body ? h('div', { class: 'slide-body' }, s.body) : null,
-      s.reveal ? (shown ? h('div', { class: 'slide-reveal' }, s.reveal) : h('div', { class: 'slide-hint' }, 'Touchez l’écran ou appuyez sur → pour voir la réponse')) : null));
+      s.reveal ? (shown ? h('div', { class: 'slide-reveal' }, s.reveal) : h('div', { class: 'slide-hint' }, t('Touchez l’écran ou appuyez sur → pour voir la réponse'))) : null));
     count.textContent = (i + 1) + ' / ' + slides.length;
     bar.style.width = ((i + (needReveal ? 0.5 : 1)) / slides.length * 100) + '%';
     fit(stage.firstChild);
@@ -103,7 +104,7 @@ const WORDS_PER_SLIDE = 70;
 
 // Texte : un paragraphe (ou quelques versets) par diapositive, sans couper les phrases.
 export function textSlides(doc, splitVerses) {
-  const out = [{ big: true, kicker: doc.kind === 'bible' ? (doc.version || 'Bible') : 'Texte', title: doc.title }];
+  const out = [{ big: true, kicker: doc.kind === 'bible' ? (doc.version || t('Bible')) : t('Texte'), title: doc.title }];
   const words = s => s.split(/\s+/).filter(Boolean).length;
   if (doc.kind === 'bible') {
     const lines = splitVerses(doc.content);
@@ -152,7 +153,7 @@ export function sheetSlides(docTitle, label, text, renderSheet) {
 }
 
 export function mapSlides(docTitle, tree) {
-  const out = [{ big: true, kicker: 'Carte mentale', title: tree.label || docTitle }];
+  const out = [{ big: true, kicker: t('Carte mentale'), title: tree.label || docTitle }];
   for (const b of tree.children || []) {
     out.push({ kicker: tree.label, title: b.label, body: (b.children || []).length ? h('ul', {}, b.children.map(c =>
       h('li', {}, c.label, (c.children || []).length ? h('ul', {}, c.children.map(g => h('li', {}, g.label))) : null))) : null });
@@ -162,15 +163,15 @@ export function mapSlides(docTitle, tree) {
 
 export function quizSlides(docTitle, questions) {
   const L = 'ABCDEFGH';
-  return [{ big: true, kicker: 'Quiz', title: docTitle, body: h('p', {}, questions.length + ' questions') },
+  return [{ big: true, kicker: t('Quiz'), title: docTitle, body: h('p', {}, questions.length + t(' questions')) },
     ...questions.map((q, k) => ({
-      kicker: `Question ${k + 1} sur ${questions.length}`, title: q.q,
+      kicker: t('Question {k} sur {n}', { k: k + 1, n: questions.length }), title: q.q,
       body: h('ol', { class: 'slide-options' }, q.options.map((o, j) => h('li', {}, h('b', {}, L[j]), o))),
       reveal: h('div', {}, h('p', { class: 'slide-answer' }, '✓ ', L[q.answer], ' — ', q.options[q.answer]), q.explain ? h('p', { class: 'slide-explain' }, q.explain) : null)
     }))];
 }
 
 export function cardSlides(docTitle, cards) {
-  return [{ big: true, kicker: 'Flashcards', title: docTitle, body: h('p', {}, cards.length + ' cartes') },
-    ...cards.map((c, k) => ({ kicker: `Carte ${k + 1} sur ${cards.length}`, title: c[0], reveal: h('p', { class: 'slide-answer' }, c[1]) }))];
+  return [{ big: true, kicker: t('Flashcards'), title: docTitle, body: h('p', {}, cards.length + t(' cartes')) },
+    ...cards.map((c, k) => ({ kicker: t('Carte {k} sur {n}', { k: k + 1, n: cards.length }), title: c[0], reveal: h('p', { class: 'slide-answer' }, c[1]) }))];
 }

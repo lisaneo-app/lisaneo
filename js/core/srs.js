@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 // Répétition espacée (variante de SM-2, l'algorithme historique d'Anki).
 // Notes : 0 = À revoir, 1 = Difficile, 2 = Bien, 3 = Facile.
 const DAY = 86400000;
@@ -33,10 +34,10 @@ export function isDue(card, at = Date.now()) { return !card.deleted && card.due 
 export function nextLabel(card, grade) {
   const r = review(card, grade);
   const ms = r.due - Date.now();
-  if (ms < 3600000) return Math.max(1, Math.round(ms / 60000)) + ' min';
-  if (ms < DAY) return Math.round(ms / 3600000) + ' h';
+  if (ms < 3600000) return Math.max(1, Math.round(ms / 60000)) + t(' min');
+  if (ms < DAY) return Math.round(ms / 3600000) + t(' h');
   const d = Math.round(ms / DAY);
-  return d < 31 ? d + ' j' : d < 365 ? Math.round(d / 30) + ' mois' : (d / 365).toFixed(1) + ' an(s)';
+  return d < 31 ? d + t(' j') : d < 365 ? Math.round(d / 30) + t(' mois') : (d / 365).toFixed(1) + t(' an(s)');
 }
 
 export function mastery(card) {

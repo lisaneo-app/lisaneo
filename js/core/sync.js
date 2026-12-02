@@ -2,6 +2,7 @@
 // 1) Export / import d'un fichier (manuel, fonctionne partout).
 // 2) Synchronisation automatique via un « Gist » GitHub privé (gratuit) : chaque appareil utilise le même jeton.
 //    Fusion élément par élément : la version la plus récente (updatedAt) gagne ; les suppressions sont propagées.
+import { t } from './i18n.js';
 import { STORES, all, put, getRaw, getSetting, setSetting } from './store.js';
 
 const SYNC_STORES = STORES; // kv inclus, mais jamais les clés « local: » (clés API, cache Bible, jeton)
@@ -22,9 +23,9 @@ export async function snapshot() {
 
 // Fusionne des données externes dans la base locale. Renvoie le nombre d'éléments mis à jour.
 export async function merge(data) {
-  if (data && data.lisaneo && data.doc) throw new Error('C’est un texte partagé : ouvrez-le avec Ajouter → PDF, photo.');
-  if (!data || typeof data !== 'object' || !data.stores) throw new Error('Fichier de sauvegarde non reconnu.');
-  if ((data.format || 1) > FORMAT) throw new Error('Sauvegarde créée par une version plus récente : mettez l’application à jour.');
+  if (data && data.lisaneo && data.doc) throw new Error(t('C’est un texte partagé : ouvrez-le avec Ajouter → PDF, photo.'));
+  if (!data || typeof data !== 'object' || !data.stores) throw new Error(t('Fichier de sauvegarde non reconnu.'));
+  if ((data.format || 1) > FORMAT) throw new Error(t('Sauvegarde créée par une version plus récente : mettez l’application à jour.'));
   let n = 0;
   for (const s of SYNC_STORES) {
     for (const rec of data.stores[s] || []) {
@@ -47,10 +48,10 @@ async function gh(path, token, opts = {}) {
       ...opts,
       headers: { accept: 'application/vnd.github+json', authorization: 'Bearer ' + token, 'content-type': 'application/json', ...(opts.headers || {}) }
     });
-  } catch { throw new Error('GitHub injoignable (connexion Internet ?)'); }
-  if (r.status === 401) throw new Error('Jeton GitHub invalide ou expiré.');
-  if (r.status === 403 || r.status === 404) throw new Error('Accès refusé : le jeton doit avoir la permission « Gists ».');
-  if (!r.ok) throw new Error('Erreur GitHub ' + r.status);
+  } catch { throw new Error(t('GitHub injoignable (connexion Internet ?)')); }
+  if (r.status === 401) throw new Error(t('Jeton GitHub invalide ou expiré.'));
+  if (r.status === 403 || r.status === 404) throw new Error(t('Accès refusé : le jeton doit avoir la permission « Gists ».'));
+  if (!r.ok) throw new Error(t('Erreur GitHub ') + r.status);
   return r.json();
 }
 
@@ -76,7 +77,7 @@ async function readGist(token, id) {
 
 export async function syncNow() {
   const token = await getSetting('local:sync:token', '');
-  if (!token) throw new Error('Ajoutez d’abord un jeton GitHub dans Réglages → Synchronisation.');
+  if (!token) throw new Error(t('Ajoutez d’abord un jeton GitHub dans Réglages → Synchronisation.'));
   let id = await getSetting('local:sync:gistId', '');
   if (!id) id = await findGist(token);
   let pulled = 0;

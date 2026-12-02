@@ -2,6 +2,7 @@
 // - Lien : tout le paquet est compressé dans l'adresse, après « # ». Cette partie n'est jamais envoyée au serveur :
 //   le contenu passe seulement par la messagerie choisie par l'utilisateur. Aucun compte, aucun stockage en ligne.
 // - Fichier « .lisaneo » : le même paquet en JSON lisible, pour les gros textes.
+import { t } from './i18n.js';
 import { all, put } from './store.js';
 import { newCard } from './srs.js';
 import { uid } from './ui.js';
@@ -40,13 +41,13 @@ export async function buildPack(doc, { include = new Set([...SHEETS, 'carte', 'q
 export function packSummary(p) {
   const o = p.outputs || {};
   const items = [];
-  if (o.fiche) items.push('fiche de synthèse');
-  if (o.predication) items.push('plan de message');
-  if (o.animation) items.push('animation de groupe');
-  if (o.carte) items.push('carte mentale');
-  if (o.quiz) items.push(`quiz de ${o.quiz.questions.length} question${o.quiz.questions.length > 1 ? 's' : ''}`);
-  if (p.cards.length) items.push(`${p.cards.length} flashcard${p.cards.length > 1 ? 's' : ''}`);
-  if (o.notes) items.push(`surlignages et notes (${o.notes.items.length})`);
+  if (o.fiche) items.push(t('fiche de synthèse'));
+  if (o.predication) items.push(t('plan de message'));
+  if (o.animation) items.push(t('animation de groupe'));
+  if (o.carte) items.push(t('carte mentale'));
+  if (o.quiz) items.push(t(o.quiz.questions.length > 1 ? 'quiz de {n} questions' : 'quiz de {n} question', { n: o.quiz.questions.length }));
+  if (p.cards.length) items.push(t(p.cards.length > 1 ? '{n} flashcards' : '{n} flashcard', { n: p.cards.length }));
+  if (o.notes) items.push(t('surlignages et notes ({n})', { n: o.notes.items.length }));
   return items;
 }
 
@@ -78,7 +79,7 @@ export async function decodePack(code) {
   let bytes;
   try { bytes = unb64url(code.slice(1)); } catch { throw broken(); }
   if (code[0] === 'z') {
-    if (typeof DecompressionStream !== 'function') throw new Error('Votre navigateur est trop ancien pour ouvrir ce lien. Mettez-le à jour, ou demandez le fichier « .lisaneo ».');
+    if (typeof DecompressionStream !== 'function') throw new Error(t('Votre navigateur est trop ancien pour ouvrir ce lien. Mettez-le à jour, ou demandez le fichier « .lisaneo ».'));
     try { bytes = await pipe(bytes, new DecompressionStream('deflate-raw')); } catch { throw broken(); }
   } else if (code[0] !== 'j') throw broken();
   let data;
@@ -86,7 +87,7 @@ export async function decodePack(code) {
   return checkPack(data);
 }
 function broken() {
-  return new Error('Ce lien est incomplet ou abîmé (certaines messageries coupent les liens trop longs). Demandez plutôt le fichier « .lisaneo ».');
+  return new Error(t('Ce lien est incomplet ou abîmé (certaines messageries coupent les liens trop longs). Demandez plutôt le fichier « .lisaneo ».'));
 }
 
 export function packLink(code) {
@@ -96,22 +97,22 @@ export function packLink(code) {
 // ---------- Contrôle d'un paquet reçu (lien ou fichier) ----------
 const str = (v, max) => String(v ?? '').slice(0, max);
 export function checkPack(p) {
-  if (!p || typeof p !== 'object') throw new Error('Fichier non reconnu.');
-  if (p.stores) throw new Error('C’est une sauvegarde complète : utilisez Réglages → Sauvegarde → Importer.');
-  if (!p.lisaneo || !p.doc) throw new Error('Ce n’est pas un paquet Lisaneo.');
-  if (p.lisaneo > PACK_FORMAT) throw new Error('Paquet créé par une version plus récente de Lisaneo : mettez l’application à jour.');
+  if (!p || typeof p !== 'object') throw new Error(t('Fichier non reconnu.'));
+  if (p.stores) throw new Error(t('C’est une sauvegarde complète : utilisez Réglages → Sauvegarde → Importer.'));
+  if (!p.lisaneo || !p.doc) throw new Error(t('Ce n’est pas un paquet Lisaneo.'));
+  if (p.lisaneo > PACK_FORMAT) throw new Error(t('Paquet créé par une version plus récente de Lisaneo : mettez l’application à jour.'));
   const d = p.doc;
   const content = str(d.content, MAX_CONTENT);
-  if (!content.trim()) throw new Error('Ce paquet ne contient pas de texte.');
-  const doc = { title: str(d.title, 200).trim() || 'Texte partagé', kind: d.kind === 'bible' ? 'bible' : 'texte', content,
+  if (!content.trim()) throw new Error(t('Ce paquet ne contient pas de texte.'));
+  const doc = { title: str(d.title, 200).trim() || t('Texte partagé'), kind: d.kind === 'bible' ? 'bible' : 'texte', content,
     version: d.version ? str(d.version, 80) : undefined, ref: d.ref ? str(d.ref, 120) : undefined,
-    tags: Array.isArray(d.tags) ? d.tags.slice(0, 20).map(t => str(t, 40)) : [] };
+    tags: Array.isArray(d.tags) ? d.tags.slice(0, 20).map(tg => str(tg, 40)) : [] };
   const o = p.outputs && typeof p.outputs === 'object' ? p.outputs : {};
   const outputs = {};
   const src = s => ['auto', 'ai', 'manuel'].includes(s) ? s : 'manuel';
   const opts = v => v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).slice(0, 10).filter(([, x]) => ['string', 'number', 'boolean'].includes(typeof x)).map(([k, x]) => [str(k, 30), typeof x === 'string' ? str(x, 100) : x])) : undefined;
   for (const m of SHEETS) if (o[m] && typeof o[m].text === 'string' && o[m].text.trim()) outputs[m] = { text: str(o[m].text, 200000), source: src(o[m].source), at: +o[m].at || Date.now(), opts: opts(o[m].opts) };
-  if (o.carte && o.carte.tree) { const t = sanitizeTree(o.carte.tree); if (t) outputs.carte = { tree: t, source: src(o.carte.source), at: +o.carte.at || Date.now() }; }
+  if (o.carte && o.carte.tree) { const tree = sanitizeTree(o.carte.tree); if (tree) outputs.carte = { tree: tree, source: src(o.carte.source), at: +o.carte.at || Date.now() }; }
   if (o.quiz && Array.isArray(o.quiz.questions)) {
     const qs = o.quiz.questions.slice(0, 200).filter(q => q && typeof q.q === 'string' && Array.isArray(q.options) && q.options.length >= 2
       && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length)

@@ -1,16 +1,17 @@
 // Objectif quotidien et rappel de révision (agenda), sans serveur.
+import { t } from './i18n.js';
 import { all, getSetting } from './store.js';
 
-const startOfDay = (t = Date.now()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const startOfDay = (ts = Date.now()) => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
 export async function getGoal() { return Math.max(0, +(await getSetting('goal:daily', 20)) || 0); }
 
 // Avancement du jour : cartes révisées aujourd'hui + questions de quiz répondues aujourd'hui.
 export async function todayProgress() {
-  const t = startOfDay();
+  const t0 = startOfDay();
   const [cards, acts] = await Promise.all([all('cards'), all('activity')]);
-  const c = cards.filter(x => x.lastReview >= t).length;
-  const q = acts.filter(a => a.type === 'quiz' && a.at >= t).reduce((s, a) => s + (+a.total || 0), 0);
+  const c = cards.filter(x => x.lastReview >= t0).length;
+  const q = acts.filter(a => a.type === 'quiz' && a.at >= t0).reduce((s, a) => s + (+a.total || 0), 0);
   return { cards: c, questions: q, total: c + q };
 }
 
@@ -21,10 +22,10 @@ export function reminderICS(hhmm, goal, appUrl) {
   const day = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const esc = s => s.replace(/[\;,]/g, m => '\\' + m);
-  const text = goal ? `Objectif du jour : ${goal} cartes ou questions.` : 'Quelques minutes de révision.';
+  const text = goal ? t('Objectif du jour : {n} cartes ou questions.', { n: goal }) : t('Quelques minutes de révision.');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lisaneo//Rappel//FR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
     'UID:lisaneo-rappel-quotidien@lisaneo', 'DTSTAMP:' + stamp, `DTSTART:${day}T${hh}${mm}00`, 'DURATION:PT15M', 'RRULE:FREQ=DAILY',
-    'SUMMARY:' + esc('Lisaneo : moment de révision'), 'DESCRIPTION:' + esc(text + ' ' + appUrl), 'URL:' + appUrl,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Lisaneo : moment de révision'), 'TRIGGER:PT0M', 'END:VALARM',
+    'SUMMARY:' + esc(t('Lisaneo : moment de révision')), 'DESCRIPTION:' + esc(text + ' ' + appUrl), 'URL:' + appUrl,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(t('Lisaneo : moment de révision')), 'TRIGGER:PT0M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
 }

@@ -1,3 +1,4 @@
+import { t, locale } from './i18n.js';
 // Petits outils d'interface, sans dépendance. Tout contenu utilisateur passe par textContent (pas d'injection HTML).
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
@@ -22,9 +23,9 @@ export function clear(el) { while (el.firstChild) el.removeChild(el.firstChild);
 export function toast(msg, kind = 'info', ms = 3200) {
   let box = document.getElementById('toasts');
   if (!box) { box = h('div', { id: 'toasts', 'aria-live': 'polite' }); document.body.append(box); }
-  const t = h('div', { class: 'toast toast-' + kind }, msg);
-  box.append(t);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, ms);
+  const el = h('div', { class: 'toast toast-' + kind }, msg);
+  box.append(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, ms);
 }
 
 export function modal(title, body, actions = []) {
@@ -43,9 +44,9 @@ export function modal(title, body, actions = []) {
   });
 }
 
-export async function confirmBox(msg, okLabel = 'Confirmer', danger = false) {
-  return (await modal('Confirmation', h('p', {}, msg), [
-    { label: 'Annuler', value: false, class: 'ghost' },
+export async function confirmBox(msg, okLabel = t('Confirmer'), danger = false) {
+  return (await modal(t('Confirmation'), h('p', {}, msg), [
+    { label: t('Annuler'), value: false, class: 'ghost' },
     { label: okLabel, value: true, class: danger ? 'danger' : 'primary' }])) === true;
 }
 
@@ -54,7 +55,7 @@ export function uid() {
 }
 
 export function fmtDate(ts) {
-  try { return new Date(ts).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  try { return new Date(ts).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }); }
   catch { return ''; }
 }
 
@@ -71,7 +72,7 @@ export function shuffle(arr) {
   return a;
 }
 
-export function spinner(label = 'Chargement…') {
+export function spinner(label = t('Chargement…')) {
   return h('div', { class: 'spinner-wrap' }, h('div', { class: 'spinner' }), h('span', {}, label));
 }
 

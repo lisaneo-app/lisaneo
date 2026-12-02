@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 // Lecture de PDF et de photos, entièrement dans le navigateur (gratuit, sans compte, aucun envoi du document).
 // - PDF avec texte : pdf.js lit le texte directement.
 // - Photos et PDF scannés : Tesseract.js reconnaît le texte (OCR).
@@ -6,7 +7,7 @@ const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/';
 const TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/';
 const TESS_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0';
 
-export const OCR_LANGS = [['fra', 'Français'], ['eng', 'Anglais'], ['fra+eng', 'Français et anglais'], ['deu', 'Allemand'], ['spa', 'Espagnol'], ['ita', 'Italien'], ['por', 'Portugais']];
+export const OCR_LANGS = [['fra', t('Français')], ['eng', t('Anglais')], ['fra+eng', t('Français et anglais')], ['deu', t('Allemand')], ['spa', t('Espagnol')], ['ita', t('Italien')], ['por', t('Portugais')]];
 
 let pdfjsP = null;
 function pdfjs() {
@@ -27,7 +28,7 @@ function tesseract() {
       const s = document.createElement('script');
       s.src = TESS + 'tesseract.min.js';
       s.crossOrigin = 'anonymous';
-      s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('Tesseract indisponible'));
+      s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error(t('Tesseract indisponible')));
       s.onerror = () => { s.remove(); tessP = null; reject(offline()); };
       document.head.append(s);
     });
@@ -36,7 +37,7 @@ function tesseract() {
 }
 
 function offline(e) {
-  const err = new Error('Impossible de télécharger l’outil de lecture. Vérifiez votre connexion Internet (nécessaire la première fois).');
+  const err = new Error(t('Impossible de télécharger l’outil de lecture. Vérifiez votre connexion Internet (nécessaire la première fois).'));
   err.cause = e;
   return err;
 }
@@ -57,14 +58,14 @@ export function tidy(raw) {
   return paras.join('\n\n').trim();
 }
 
-function check(signal) { if (signal && signal.aborted) throw new DOMException('Annulé', 'AbortError'); }
+function check(signal) { if (signal && signal.aborted) throw new DOMException(t('Annulé'), 'AbortError'); }
 
 // Image (fichier ou canvas) → image réduite à 2400 px maximum, orientation corrigée.
 async function prepare(src) {
   if (typeof src === 'function') src = await src(); // page de PDF rendue à la demande (une à la fois, pour la mémoire)
   if (src instanceof HTMLCanvasElement) return src;
   const bmp = await createImageBitmap(src, { imageOrientation: 'from-image' }).catch(() => null);
-  if (!bmp) throw new Error('Image illisible : « ' + (src.name || 'photo') + ' ». Formats acceptés : JPEG, PNG, WebP (et HEIC sur iPhone).');
+  if (!bmp) throw new Error(t('Image illisible : « ') + (src.name || 'photo') + t(' ». Formats acceptés : JPEG, PNG, WebP (et HEIC sur iPhone).'));
   const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
@@ -75,7 +76,7 @@ async function prepare(src) {
 
 // Reconnaissance du texte de plusieurs images. onProgress(part 0..1, libellé)
 export async function ocrImages(images, { lang = 'fra', onProgress = () => {}, signal, unit = 'image', numbers = null } = {}) {
-  onProgress(0, 'Préparation de la lecture (premier usage : téléchargement d’environ 5 Mo)…');
+  onProgress(0, t('Préparation de la lecture (premier usage : téléchargement d’environ 5 Mo)…'));
   const T = await tesseract();
   check(signal);
   let page = 0;
@@ -83,14 +84,14 @@ export async function ocrImages(images, { lang = 'fra', onProgress = () => {}, s
   const created = T.createWorker(lang, 1, {
     workerPath: TESS + 'worker.min.js', corePath: TESS_CORE, workerBlobURL: true,
     logger: m => {
-      if (m.status === 'recognizing text') onProgress((page + m.progress) / n, n > 1 ? `Lecture ${unit === 'page' ? 'de la page ' + (numbers ? numbers[page] : page + 1) : 'de l’image ' + (page + 1)} (${page + 1} sur ${n})…` : 'Lecture du texte…');
-      else if (/loading|initializ/.test(m.status)) onProgress(0, 'Chargement de la langue…');
+      if (m.status === 'recognizing text') onProgress((page + m.progress) / n, n > 1 ? (unit === 'page' ? t('Lecture de la page {p} ({i} sur {n})…', { p: numbers ? numbers[page] : page + 1, i: page + 1, n }) : t('Lecture de l’image {p} ({i} sur {n})…', { p: page + 1, i: page + 1, n })) : t('Lecture du texte…'));
+      else if (/loading|initializ/.test(m.status)) onProgress(0, t('Chargement de la langue…'));
     }
   });
   // « Annuler » répond tout de suite, même pendant le chargement de la langue.
   let onAbort;
   const aborted = new Promise((_, reject) => {
-    onAbort = () => reject(new DOMException('Annulé', 'AbortError'));
+    onAbort = () => reject(new DOMException(t('Annulé'), 'AbortError'));
     if (signal) signal.addEventListener('abort', onAbort, { once: true });
   });
   aborted.catch(() => {});
@@ -108,7 +109,7 @@ export async function ocrImages(images, { lang = 'fra', onProgress = () => {}, s
       out.push({ text: tidy(data.text), confidence: data.confidence });
       if (img.width) { img.width = 0; img.height = 0; } // libère la mémoire de l'image
     }
-    onProgress(1, 'Terminé');
+    onProgress(1, t('Terminé'));
     return out;
   } finally {
     if (signal) { signal.removeEventListener('abort', abort); signal.removeEventListener('abort', onAbort); }
@@ -147,14 +148,14 @@ export function pdfText(items) {
 
 // Lecture d'un PDF : texte direct ; pages sans texte signalées (scannées).
 export async function readPdf(file, { onProgress = () => {}, signal } = {}) {
-  onProgress(0, 'Ouverture du PDF…');
+  onProgress(0, t('Ouverture du PDF…'));
   const lib = await pdfjs();
   const data = new Uint8Array(await file.arrayBuffer());
   let doc;
   try { doc = await lib.getDocument({ data, isEvalSupported: false }).promise; }
   catch (e) {
-    if (e && e.name === 'PasswordException') throw new Error('Ce PDF est protégé par un mot de passe : ouvrez-le, puis enregistrez une copie sans protection.');
-    throw new Error('PDF illisible ou endommagé.');
+    if (e && e.name === 'PasswordException') throw new Error(t('Ce PDF est protégé par un mot de passe : ouvrez-le, puis enregistrez une copie sans protection.'));
+    throw new Error(t('PDF illisible ou endommagé.'));
   }
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
@@ -162,9 +163,9 @@ export async function readPdf(file, { onProgress = () => {}, signal } = {}) {
     const p = await doc.getPage(i);
     const tc = await p.getTextContent();
     pages.push(tidy(pdfText(tc.items)));
-    onProgress(i / doc.numPages, `Lecture de la page ${i} sur ${doc.numPages}…`);
+    onProgress(i / doc.numPages, t('Lecture de la page {i} sur {n}…', { i, n: doc.numPages }));
   }
-  const scanned = pages.map((t, i) => t.replace(/\s/g, '').length < 15 ? i + 1 : 0).filter(Boolean);
+  const scanned = pages.map((pg, i) => pg.replace(/\s/g, '').length < 15 ? i + 1 : 0).filter(Boolean);
   return { doc, pages, scanned, title: (await doc.getMetadata().catch(() => null))?.info?.Title || '' };
 }
 

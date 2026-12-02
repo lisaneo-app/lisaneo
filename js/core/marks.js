@@ -1,8 +1,9 @@
+import { t } from './i18n.js';
 // Surlignage, notes et repérage d'un mot dans le texte affiché.
 // Une annotation est ancrée par sa position dans le texte visible (numéros de versets exclus)
 // et par la citation elle-même : si le texte est modifié, on retrouve la citation la plus proche.
 
-export const COLORS = [['jaune', 'Jaune'], ['vert', 'Vert'], ['bleu', 'Bleu'], ['rose', 'Rose']];
+export const COLORS = [['jaune', t('Jaune')], ['vert', t('Vert')], ['bleu', t('Bleu')], ['rose', t('Rose')]];
 
 function textNodes(root) {
   const out = [];
@@ -91,8 +92,8 @@ export function fold(s) {
 export function findAll(text, term) {
   const q = fold(term.trim());
   if (q.length < 2) return [];
-  const t = fold(text), out = [];
-  let i = t.indexOf(q);
-  while (i >= 0 && out.length < 500) { out.push([i, i + q.length]); i = t.indexOf(q, i + q.length); }
+  const hay = fold(text), out = [];
+  let i = hay.indexOf(q);
+  while (i >= 0 && out.length < 500) { out.push([i, i + q.length]); i = hay.indexOf(q, i + q.length); }
   return out;
 }

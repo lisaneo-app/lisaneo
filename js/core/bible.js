@@ -2,12 +2,17 @@
 // Source en ligne : API publique gratuite getBible (api.getbible.net). Les chapitres lus sont gardés en cache local.
 // Segond 21 et autres versions sous licence : jamais embarquées, uniquement par import/collage personnel.
 import { get, put } from './store.js';
+import { t, LANG } from './i18n.js';
 
+// lang : langue du texte biblique (la comparaison mot à mot n'a de sens qu'entre versions de même langue).
 export const TRANSLATIONS = [
-  { id: 'ls1910', name: 'Louis Segond 1910', note: 'Libre de droits' },
-  { id: 'darby', name: 'Darby (J.N.D.)', note: 'Libre de droits' },
-  { id: 'martin', name: 'David Martin 1744', note: 'Libre de droits' }
+  { id: 'ls1910', name: 'Louis Segond 1910', note: t('Libre de droits'), lang: 'fr' },
+  { id: 'darby', name: 'Darby (J.N.D.)', note: t('Libre de droits'), lang: 'fr' },
+  { id: 'martin', name: 'David Martin 1744', note: t('Libre de droits'), lang: 'fr' },
+  { id: 'kjv', name: 'King James Version', note: t('Libre de droits'), lang: 'en' }
 ];
+// Version proposée par défaut selon la langue de l'interface.
+export const defaultTranslation = () => (LANG === 'en' ? 'kjv' : 'ls1910');
 
 // [nom, abréviations, nombre de chapitres]
 export const BOOKS = [
@@ -30,15 +35,40 @@ export const BOOKS = [
   ['2 Jean', '2jn 2jean', 1], ['3 Jean', '3jn 3jean', 1], ['Jude', 'jd jud', 1], ['Apocalypse', 'ap apo', 22]
 ];
 
+// Noms anglais (même ordre) : [nom, abréviations]
+export const BOOKS_EN = [
+  ['Genesis', 'gen ge gn'], ['Exodus', 'exod exo ex'], ['Leviticus', 'lev le lv'], ['Numbers', 'num nu nm'],
+  ['Deuteronomy', 'deut de dt'], ['Joshua', 'josh jos'], ['Judges', 'judg jdg'], ['Ruth', 'ruth rth'],
+  ['1 Samuel', '1sam 1sa'], ['2 Samuel', '2sam 2sa'], ['1 Kings', '1kgs 1ki 1kings'], ['2 Kings', '2kgs 2ki 2kings'],
+  ['1 Chronicles', '1chr 1ch'], ['2 Chronicles', '2chr 2ch'], ['Ezra', 'ezr'], ['Nehemiah', 'neh'],
+  ['Esther', 'esth'], ['Job', 'jb'], ['Psalms', 'ps psa psalm pss'], ['Proverbs', 'prov pr prv'],
+  ['Ecclesiastes', 'eccl ecc qoh'], ['Song of Songs', 'song sos songofsolomon canticles'], ['Isaiah', 'isa is'],
+  ['Jeremiah', 'jer je'], ['Lamentations', 'lam la'], ['Ezekiel', 'ezek eze ezk'], ['Daniel', 'dan da dn'],
+  ['Hosea', 'hos ho'], ['Joel', 'joel jl'], ['Amos', 'amos am'], ['Obadiah', 'obad ob'], ['Jonah', 'jonah jnh'],
+  ['Micah', 'mic'], ['Nahum', 'nah na'], ['Habakkuk', 'hab hb'], ['Zephaniah', 'zeph zep'],
+  ['Haggai', 'hag hg'], ['Zechariah', 'zech zec'], ['Malachi', 'mal'],
+  ['Matthew', 'matt mt'], ['Mark', 'mark mk mrk'], ['Luke', 'luke lk'], ['John', 'john jn jhn'],
+  ['Acts', 'acts'], ['Romans', 'rom ro rm'], ['1 Corinthians', '1cor 1co'], ['2 Corinthians', '2cor 2co'],
+  ['Galatians', 'gal ga'], ['Ephesians', 'eph'], ['Philippians', 'phil php'], ['Colossians', 'col'],
+  ['1 Thessalonians', '1thess 1th'], ['2 Thessalonians', '2thess 2th'], ['1 Timothy', '1tim 1ti'],
+  ['2 Timothy', '2tim 2ti'], ['Titus', 'titus tit'], ['Philemon', 'phlm phm'], ['Hebrews', 'heb'],
+  ['James', 'jas jm'], ['1 Peter', '1pet 1pe 1pt'], ['2 Peter', '2pet 2pe 2pt'], ['1 John', '1john 1jn'],
+  ['2 John', '2john 2jn'], ['3 John', '3john 3jn'], ['Jude', 'jude jud'], ['Revelation', 'rev re revelations']
+];
+
+// Nom du livre (index 0 à 65) dans la langue de l'interface.
+export const bookName = i => (LANG === 'en' ? BOOKS_EN[i][0] : BOOKS[i][0]);
+
 const fold = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
 
 export function findBook(name) {
   const f = fold(name);
   if (!f) return -1;
-  let i = BOOKS.findIndex(([n, ab]) => fold(n) === f || ab.split(' ').some(a => fold(a) === f));
-  if (i >= 0) return i;
-  i = BOOKS.findIndex(([n]) => fold(n).startsWith(f));
-  return i;
+  // Les deux langues sont reconnues ; la langue de l'interface est essayée en premier.
+  const lists = LANG === 'en' ? [BOOKS_EN, BOOKS] : [BOOKS, BOOKS_EN];
+  for (const L of lists) { const i = L.findIndex(([n, ab]) => fold(n) === f || ab.split(' ').some(a => fold(a) === f)); if (i >= 0) return i; }
+  for (const L of lists) { const i = L.findIndex(([n]) => fold(n).startsWith(f)); if (i >= 0) return i; }
+  return -1;
 }
 
 // « Jean 3:16-18 », « Ps 23 », « 1 Co 13 », « Romains 8:28 ».
@@ -52,14 +82,14 @@ export function parseRef(ref) {
   const v1 = m[3] ? +m[3] : null;
   const v2 = m[4] ? +m[4] : v1;
   if (v1 && v2 < v1) return null;
-  return { book: b + 1, bookName: BOOKS[b][0], chapter: ch, from: v1, to: v2 };
+  return { book: b + 1, bookName: bookName(b), chapter: ch, from: v1, to: v2 };
 }
 
 export function refLabel(r) {
   return r.bookName + ' ' + r.chapter + (r.from ? ':' + r.from + (r.to && r.to !== r.from ? '-' + r.to : '') : '');
 }
 
-const clean = t => String(t || '').replace(/<[^>]*>/g, '').replace(/\s+[HG]\d{1,5}\b/g, '').replace(/\s+/g, ' ').trim();
+const clean = x => String(x || '').replace(/<[^>]*>/g, '').replace(/\s+[HG]\d{1,5}\b/g, '').replace(/\s+/g, ' ').trim();
 
 export async function fetchChapter(tr, book, chapter) {
   const key = `local:bible:${tr}:${book}:${chapter}`;
@@ -68,21 +98,21 @@ export async function fetchChapter(tr, book, chapter) {
   const url = `https://api.getbible.net/v2/${tr}/${book}/${chapter}.json`;
   let res;
   try { res = await fetch(url); }
-  catch { throw new Error('Pas de connexion au service biblique en ligne. Vérifiez Internet, ou collez le texte vous-même.'); }
-  if (!res.ok) throw new Error('Passage introuvable pour cette version (' + res.status + ').');
+  catch { throw new Error(t('Pas de connexion au service biblique en ligne. Vérifiez Internet, ou collez le texte vous-même.')); }
+  if (!res.ok) throw new Error(t('Passage introuvable pour cette version ({s}).', { s: res.status }));
   const j = await res.json();
   const verses = (j.verses || []).map(v => ({ v: v.verse, t: clean(v.text) }));
-  if (!verses.length) throw new Error('Chapitre vide dans cette version.');
+  if (!verses.length) throw new Error(t('Chapitre vide dans cette version.'));
   await put('kv', { id: key, value: verses }, { silent: true });
   return verses;
 }
 
 export async function fetchPassage(tr, ref) {
   const r = typeof ref === 'string' ? parseRef(ref) : ref;
-  if (!r) throw new Error('Référence non reconnue. Exemple : « Jean 3:16-21 » ou « Psaume 23 ».');
+  if (!r) throw new Error(t('Référence non reconnue. Exemple : « Jean 3:16-21 » ou « Psaume 23 ».'));
   const verses = await fetchChapter(tr, r.book, r.chapter);
   const sel = r.from ? verses.filter(v => v.v >= r.from && v.v <= r.to) : verses;
-  if (!sel.length) throw new Error('Ces versets n’existent pas dans ce chapitre.');
+  if (!sel.length) throw new Error(t('Ces versets n’existent pas dans ce chapitre.'));
   return { ref: r, verses: sel, text: sel.map(v => v.v + ' ' + v.t).join('\n') };
 }
 
