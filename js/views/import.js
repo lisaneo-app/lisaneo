@@ -3,6 +3,8 @@ import { put, getSetting, setSetting } from '../core/store.js';
 import { TRANSLATIONS, BOOKS, fetchPassage, refLabel, parseRef } from '../core/bible.js';
 import { normalize } from '../core/text.js';
 import { OCR_LANGS, ocrImages, readPdf, pdfPageImages } from '../core/ocr.js';
+import { checkPack } from '../core/pack.js';
+import { showPack } from './receive.js';
 
 const DEMO = {
   title: 'Exemple — La parabole du fils prodigue (présentation)',
@@ -121,7 +123,7 @@ const baseName = f => f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim
 
 function fileForm() {
   const queue = []; // photos en attente de lecture
-  const pick = h('input', { type: 'file', accept: '.pdf,application/pdf,image/*,.txt,.md,.markdown,.csv,text/plain', multiple: true, hidden: true });
+  const pick = h('input', { type: 'file', accept: '.pdf,application/pdf,image/*,.txt,.md,.markdown,.csv,text/plain,.lisaneo,.json', multiple: true, hidden: true });
   const cam = h('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true });
   const lang = h('select', { 'aria-label': 'Langue du texte' }, OCR_LANGS.map(([v, l]) => h('option', { value: v }, l)));
   getSetting('local:ocr:lang', 'fra').then(v => { lang.value = v; });
@@ -201,6 +203,18 @@ function fileForm() {
     } catch (e) { fail(e); }
   }
 
+  // Paquet partagé (« .lisaneo ») : aperçu puis ajout, comme pour un lien.
+  async function handlePack(f) {
+    if (f.size > 20 * 1024 * 1024) return toast('Fichier trop volumineux (20 Mo maximum).', 'error');
+    try {
+      let data;
+      try { data = JSON.parse(await f.text()); } catch { throw new Error('Fichier illisible : ce n’est pas un paquet Lisaneo.'); }
+      const box = h('div');
+      out.replaceChildren(box);
+      await showPack(box, checkPack(data));
+    } catch (e) { fail(e); }
+  }
+
   async function take(files) {
     files = [...files];
     if (!files.length) return;
@@ -211,6 +225,7 @@ function fileForm() {
     if (pdfs.length) return handlePdf(pdfs[0]);
     if (texts.length) {
       const f = texts[0];
+      if (/\.(lisaneo|json)$/i.test(f.name)) return handlePack(f);
       if (f.size > 5 * 1024 * 1024) return toast('Fichier trop volumineux (5 Mo maximum).', 'error');
       return result(baseName(f), await f.text(), 'Vérifiez le texte importé avant de l’ajouter.');
     }
@@ -225,7 +240,7 @@ function fileForm() {
   cam.addEventListener('change', () => { take(cam.files); cam.value = ''; });
 
   const zone = h('div', { class: 'card dropzone' },
-    h('p', {}, 'Ajoutez un ', h('b', {}, 'PDF'), ', une ou plusieurs ', h('b', {}, 'photos'), ' de pages (livre, cours, notes, feuille de chants…) ou un fichier texte. Le texte est lu directement sur votre appareil : rien n’est envoyé sur Internet.'),
+    h('p', {}, 'Ajoutez un ', h('b', {}, 'PDF'), ', une ou plusieurs ', h('b', {}, 'photos'), ' de pages (livre, cours, notes, feuille de chants…) ou un fichier texte, ou bien un paquet « .lisaneo » reçu d’une autre personne. Le texte est lu directement sur votre appareil : rien n’est envoyé sur Internet.'),
     h('div', { class: 'row' },
       h('button', { class: 'btn primary', onclick: () => pick.click() }, icon('file', 18), 'Choisir un fichier'),
       h('button', { class: 'btn', onclick: () => cam.click() }, icon('camera', 18), 'Prendre une photo')),
