@@ -1,5 +1,5 @@
 // Fonctionnement hors ligne. Changer VERSION à chaque mise à jour pour que les appareils récupèrent les nouveaux fichiers.
-const VERSION = 'lisaneo-v0.3.0';
+const VERSION = 'lisaneo-v0.3.1';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',

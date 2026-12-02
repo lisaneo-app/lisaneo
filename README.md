@@ -1,8 +1,9 @@
-# Guide de Lisaneo — version 0.3
+# Guide de Lisaneo — version 0.3.1
 
 Lisaneo est une application gratuite pour étudier tout type de texte, et en particulier la Bible : fiches, quiz, flashcards, carte mentale, prédication, animation biblique et méthode Feynman, avec ou sans intelligence artificielle.
 
 ## Historique des versions
+- **v0.3.1 (2 décembre 2026)** : si Gemini Flash est surchargé ou trop lent, Lisaneo bascule automatiquement sur Gemini Flash-Lite ; une demande ne peut plus rester bloquée plus d'une minute et demie ; message clair en cas de surcharge.
 - **v0.3 (2 décembre 2026)** : Lisaneo est en ligne sur https://lisaneo-app.github.io/lisaneo/. **Google Gemini (gratuit) devient le fournisseur d'IA par défaut** : modèles « Gemini Flash », « Flash-Lite » et « Pro » qui suivent automatiquement la dernière version, choix automatique d'un autre modèle si celui demandé est retiré, nouvelle tentative automatique quand le quota par minute est atteint, messages d'erreur plus clairs (quota, clé invalide, réponse coupée). Icône Android corrigée.
 - **v0.2 (2 décembre 2026)** : l'application prend son nom définitif, **Lisaneo** (nom vérifié : domaines libres, aucune marque déposée à l'INPI). Nom affiché dans l'application, l'icône installée et le guide. Les sauvegardes et la synchronisation de la v0.1 restent reconnues.
 - **v0.1 (1er décembre 2026)** : première version (nom de travail « Étude »). Bibliothèque, Bible en ligne (Segond 1910, Darby, Martin), fiches, quiz, flashcards à répétition espacée, carte mentale, plan de prédication, animation biblique, méthode Feynman, progrès, IA facultative (Claude, OpenAI, Gemini), sauvegarde et synchronisation gratuites, installation sur téléphone.
