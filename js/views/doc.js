@@ -1,5 +1,6 @@
 import { h, icon, toast, confirmBox, modal, fmtDate, uid } from '../core/ui.js';
 import { COLORS, plainText, selectionOffsets, locate, wrapRange, findAll } from '../core/marks.js';
+import { speechBar } from '../core/speech.js';
 import { loadOutput, saveOutput } from '../modules/common.js';
 import { get, put, removeDocDeep, setSetting, getSetting } from '../core/store.js';
 import { MODULES } from '../modules/index.js';
@@ -15,8 +16,9 @@ export async function docView(el, [id, modId, term]) {
   }
   put('docs', { ...doc, lastOpened: Date.now() }, { silent: true, keepTime: true });
   const ai = await aiReady();
-  const current = modId && (modId === 'lire' || MODULES.some(m => m.id === modId)) ? modId : await getSetting('local:lastModule', 'lire');
-  const all = [{ id: 'lire', label: 'Lire', icon: 'book' }, ...MODULES];
+  const mods = MODULES.filter(m => !m.only || m.only(doc));
+  const current = modId && (modId === 'lire' || mods.some(m => m.id === modId)) ? modId : await getSetting('local:lastModule', 'lire');
+  const all = [{ id: 'lire', label: 'Lire', icon: 'book' }, ...mods];
   const mod = all.find(m => m.id === current) || all[0];
 
   el.append(
@@ -129,10 +131,12 @@ async function readView(el, doc, term) {
   document.body.append(bar);
   const onScroll = () => { if (bar.classList.contains('show')) onSel(); };
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('hashchange', () => { document.removeEventListener('selectionchange', onSel); window.removeEventListener('scroll', onScroll); bar.remove(); }, { once: true });
+  window.addEventListener('hashchange', () => { document.removeEventListener('selectionchange', onSel); window.removeEventListener('scroll', onScroll); bar.remove(); audio.stop && audio.stop(); }, { once: true });
 
   paint();
-  el.append(h('p', { class: 'muted small no-print', style: { marginTop: 0 } }, 'Astuce : sélectionnez un passage pour le surligner ou y ajouter une note.'),
+  const audio = await speechBar(() => text, doc.kind === 'bible');
+  el.append(audio,
+    h('p', { class: 'muted small no-print', style: { marginTop: 0 } }, 'Astuce : sélectionnez un passage pour le surligner ou y ajouter une note.'),
     card, list,
     h('div', { class: 'row no-print' },
       h('button', { class: 'btn', onclick: () => editDoc(doc) }, icon('edit', 18), 'Modifier'),
