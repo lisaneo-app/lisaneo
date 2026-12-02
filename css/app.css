@@ -438,3 +438,14 @@ html.show-on, html.show-on body { overflow: hidden; }
 .qr-box .qr { width: 180px; height: 180px; image-rendering: pixelated; border-radius: 8px; flex: none; }
 .qr-box > div { flex: 1 1 200px; min-width: 0; }
 .qr-big { width: min(70vh, 80vw); height: auto; image-rendering: pixelated; border-radius: 12px; background: #fff; }
+
+/* v0.8.1 : sélecteur de langue FR | EN en haut de chaque écran */
+.langsw { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); box-shadow: var(--shadow-btn); }
+.langsw > svg { margin: 0 4px 0 6px; flex-shrink: 0; }
+.langsw button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: .8rem; font-weight: 700; letter-spacing: .03em; padding: 5px 10px; min-height: 30px; border-radius: 999px; cursor: pointer; }
+.langsw button.on { background: var(--primary); color: #fff; cursor: default; }
+.langsw button:not(.on):hover { background: var(--surface-2); }
+.langsw button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .langsw button.on { color: #12141F; } }
+:root[data-theme="dark"] .langsw button.on { color: #12141F; }
+@media (min-width: 900px) { .topbar { justify-content: flex-end; } }
