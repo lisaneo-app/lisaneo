@@ -4,6 +4,7 @@ import { t, LANG } from '../core/i18n.js';
 import { h, icon, toast } from '../core/ui.js';
 import { splitVerses } from '../core/bible.js';
 import { docRef, docTranslation } from '../core/xref.js';
+import { wordColors } from '../core/wordnotes.js';
 import { bookWords, bookFr, entry, isContentWord, strongLabel, addVocab, verseWords, verseFr, loadShowEn, showEn, setShowEn, translit, FR_SOURCE, frGloss, wordIndex, langLabel, kindLabel } from '../core/words.js';
 
 // Bulle d'un mot (v0.9.3) : aperçu sans quitter le passage, puis « Ouvrir la fiche » ou « Flashcard ».
@@ -90,6 +91,7 @@ export default {
     const textOf = v => (lines.find(l => l.v === v) || {}).t || '';
     const he = r.book <= 39;
     const keys = new Set(), allWords = [];
+    const colors = await wordColors().catch(() => ({}));
     const cards = [];
     for (const v of nums.slice(0, 60)) {
       const ws = verseWords(words, r.chapter, v, tr, r.book), fs = verseFr(fr, words, r.chapter, v, tr, r.book);
@@ -97,7 +99,7 @@ export default {
       cards.push(h('div', { class: 'card words-verse' },
         h('div', { class: 'words-head' }, h('b', { class: 'verse-ref' }, r.bookName + ' ' + r.chapter + ':' + v), ' ', h('span', { class: 'muted small' }, textOf(v))),
         ws.length ? h('div', { class: 'words-grid', dir: he ? 'rtl' : 'ltr' }, ws.map((w, i) => h(w[3] ? 'a' : 'span', {
-          class: 'word', href: w[3] ? '#/mot/' + w[3] : null, title: w[3] ? t('Voir l’aperçu de ce mot') : null,
+          class: 'word' + (w[3] && colors[w[3]] ? ' hl-' + colors[w[3]] : ''), href: w[3] ? '#/mot/' + w[3] : null, title: w[3] ? t('Voir l’aperçu de ce mot') : null,
           onclick: w[3] ? ev => { ev.preventDefault(); openBubble(w, fs[i] || '', he); } : null },
           h('span', { class: 'w-orig', lang: he ? 'he' : 'grc', dir: he ? 'rtl' : 'ltr' }, w[0]),
           h('span', { class: 'w-x', dir: 'ltr' }, translit(w[1], w[3])),
