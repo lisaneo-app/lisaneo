@@ -8,7 +8,8 @@ import { aiButton, runAI, renderSheet } from '../modules/common.js';
 import { entry, normKey, strongLabel, vidParts, vidLabel, wordIndex, searchWords, SECTIONS, isEschato, ESCHATO_NOTE,
   wordLang, langLabel, kindLabel, isContentWord, addVocab, bookWords, localParts, loadVmap } from '../core/words.js';
 
-export async function wordView(el, [key]) {
+export async function wordView(el, [key, q]) {
+  if (key === 'q') return searchPage(el, q || '');
   if (key) return wordPage(el, key);
   return searchPage(el);
 }
@@ -21,8 +22,9 @@ function resultList(rows) {
     h('span', { class: 'chip' }, strongLabel(r[0])), h('span', { class: 'muted small' }, r[4] + '×'))));
 }
 
-async function searchPage(el) {
-  const input = h('input', { type: 'search', placeholder: t('Numéro Strong (H7225, G26), translittération (agapē, shalom) ou sens anglais (love, grace)'), 'aria-label': t('Chercher un mot hébreu ou grec') });
+async function searchPage(el, initial = '') {
+  const input = h('input', { type: 'search', placeholder: t('Mot français (amour, grâce), numéro Strong (H7225, G26), translittération (agapē) ou sens anglais (love)'), 'aria-label': t('Chercher un mot hébreu ou grec') });
+  input.value = initial;
   const out = h('div', { 'aria-live': 'polite' });
   const run = async () => {
     const q = input.value.trim();
@@ -54,7 +56,12 @@ async function searchPage(el) {
   el.append(
     h('h1', {}, t('Mots hébreux et grecs')),
     h('p', { class: 'muted' }, t('Retrouvez un mot de la Bible dans sa langue d’origine : sa fiche donne sa racine, sa première occurrence, toutes ses occurrences de la Genèse à l’Apocalypse et sa place dans les textes prophétiques.')),
-    h('div', { class: 'card' }, input),
+    h('div', { class: 'card' }, input,
+      h('ol', { class: 'small muted steps-3' },
+        h('li', {}, t('Tapez un mot en français (amour, grâce, alliance…), un numéro Strong ou un mot hébreu ou grec.')),
+        h('li', {}, t('Touchez le mot voulu dans la liste.')),
+        h('li', {}, t('Sa fiche s’ouvre : étymologie, première occurrence, évolution dans l’Ancienne puis la Nouvelle Alliance, perspective eschatologique.'))),
+      h('p', { class: 'small muted', style: { margin: 0 } }, t('Astuce : dans un passage biblique de votre bibliothèque, l’onglet « Mots » montre chaque verset mot à mot ; touchez un mot pour ouvrir sa fiche.'))),
     h('div', { class: 'row', style: { margin: '12px 0' } },
       h('button', { class: 'btn', onclick: () => showTop('H') }, t('Hébreu : mots les plus fréquents')),
       h('button', { class: 'btn', onclick: () => showTop('G') }, t('Grec : mots les plus fréquents'))),
@@ -64,6 +71,7 @@ async function searchPage(el) {
     out,
     h('p', { class: 'muted small' }, t('Données : STEPBible.org (Tyndale House, CC BY 4.0) et dictionnaire de Strong (domaine public). Les définitions des lexiques sont en anglais.')));
   setTimeout(() => input.focus(), 50);
+  if (initial) run();
 }
 
 // ---------- Fiche d'un mot
@@ -123,7 +131,7 @@ function aiPrompt(e, groups, first, firstText, escha) {
     t('Mot étudié : {l} ({x}), {lang}, Strong {s}, sens de base (anglais) : « {g} ».', { l: e.l, x: e.x, lang: langLabel(e), s: strongLabel(e.key), g: e.g }),
     e.dr ? t('Étymologie (Strong) : {d}', { d: e.dr }) : '',
     e.sd ? t('Définition de Strong : {d}', { d: e.sd }) : '',
-    t('Lexique : {d}', { d: e.v.map(v => v[3]).join(' | ').replace(/<\/?[bi]>/g, '').slice(0, 1500) }),
+    e.v.some(v => v[3]) ? t('Lexique : {d}', { d: e.v.map(v => v[3]).filter(Boolean).join(' | ').replace(/<\/?[bi]>/g, '').slice(0, 1500) }) : '',
     t('Occurrences : {n} au total. Répartition : {r}.', { n: e.n, r: groups.map(g => g.label + ' ' + g.ids.length).join(', ') }),
     first ? t('Première occurrence : {r} — « {v} »', { r: vidLabel(first, tr()), v: firstText }) : '',
     t('Exemples de versets où il apparaît : {l}', { l: sample.map(id => vidLabel(id, tr())).join(', ') }),
@@ -201,7 +209,7 @@ async function wordPage(el, rawKey) {
     e.kj ? h('p', {}, h('b', {}, t('Traductions dans la King James : ')), h('span', { lang: 'en' }, e.kj)) : null,
     variants.length ? h('p', {}, h('b', {}, t('Sens distingués par le lexique : ')), variants.map((v, j) => [j ? ' · ' : '', h('span', { lang: 'en' }, v[2])])) : null,
     fam.length ? [h('h3', {}, t('Mots de la même famille')), h('div', { class: 'row' }, fam)] : null,
-    h('details', {}, h('summary', {}, t('Définition complète du lexique (en anglais)')), e.v.map(v => richText(v[3])))));
+    e.v.some(v => v[3]) ? h('details', {}, h('summary', {}, t('Définition complète du lexique (en anglais)')), e.v.filter(v => v[3]).map(v => richText(v[3]))) : null));
 
   // Première occurrence
   const firstBox = h('div', { class: 'card' }, h('h2', {}, t('Première occurrence')));

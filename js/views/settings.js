@@ -5,6 +5,7 @@ import { PROVIDERS, ask } from '../core/ai.js';
 import { snapshot, merge, syncNow } from '../core/sync.js';
 import { APP_VERSION, applyTheme } from '../app.js';
 import { getGoal, reminderICS } from '../core/goal.js';
+import { deleteWithUndo } from './library.js';
 
 export async function settingsView(el) {
   el.append(h('h1', {}, t('Réglages')));
@@ -121,11 +122,19 @@ export async function settingsView(el) {
 
   // Données
   el.append(h('section', { class: 'card' }, h('h2', {}, t('Données')),
+    h('p', { class: 'small muted' }, t('« Vider la bibliothèque » supprime tous vos textes et leurs fiches, quiz et flashcards, y compris sur vos appareils synchronisés, mais garde vos réglages. « Tout effacer sur cet appareil » remet cet appareil à zéro sans toucher aux autres.')),
+    h('div', { class: 'row' },
+    h('button', { class: 'btn ghost', onclick: async () => {
+      const docs = await all('docs');
+      if (!docs.length) return toast(t('Votre bibliothèque est déjà vide.'));
+      if (!await confirmBox(t('Vider toute la bibliothèque ({n} textes) ? Les fiches, quiz et flashcards liés seront aussi supprimés, y compris sur vos appareils synchronisés. Vos réglages sont conservés.', { n: docs.length }), t('Vider la bibliothèque'), true)) return;
+      await deleteWithUndo(docs.map(d => d.id));
+    } }, icon('trash', 18), t('Vider la bibliothèque')),
     h('button', { class: 'btn ghost', onclick: async () => {
       if (!await confirmBox(t('Effacer TOUTES les données de cet appareil (textes, cartes, progrès, réglages) ? Exportez d’abord une sauvegarde si besoin.'), t('Tout effacer'), true)) return;
       for (const s of STORES) for (const x of await all(s, { includeDeleted: true })) await purge(s, x.id);
       toast(t('Données effacées')); location.hash = '#/';
-    } }, icon('trash', 18), t('Tout effacer sur cet appareil'))));
+    } }, icon('trash', 18), t('Tout effacer sur cet appareil')))));
 
   el.append(h('section', { class: 'card soft' }, h('h2', {}, t('À propos')),
     h('p', {}, t('Lisaneo, version ') + APP_VERSION + t(' · application gratuite, hors ligne, sans publicité.')),

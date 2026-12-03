@@ -3,7 +3,8 @@ import { t } from '../core/i18n.js';
 import { COLORS, plainText, selectionOffsets, locate, wrapRange, findAll } from '../core/marks.js';
 import { speechBar } from '../core/speech.js';
 import { loadOutput, saveOutput } from '../modules/common.js';
-import { get, put, removeDocDeep, setSetting, getSetting } from '../core/store.js';
+import { get, put, setSetting, getSetting } from '../core/store.js';
+import { deleteWithUndo, deleteMsg } from './library.js';
 import { MODULES } from '../modules/index.js';
 import { aiReady } from '../core/ai.js';
 import { splitVerses } from '../core/bible.js';
@@ -143,8 +144,8 @@ async function readView(el, doc, term) {
       h('button', { class: 'btn', onclick: () => editDoc(doc) }, icon('edit', 18), t('Modifier')),
       h('button', { class: 'btn', onclick: () => window.print() }, icon('print', 18), t('Imprimer')),
       h('button', { class: 'btn ghost', onclick: async () => {
-        if (await confirmBox(t('Supprimer « ') + doc.title + t(' » ainsi que ses fiches, quiz et flashcards ?'), t('Supprimer'), true)) {
-          await removeDocDeep(doc.id); toast(t('Texte supprimé')); location.hash = '#/';
+        if (await confirmBox(deleteMsg(1), t('Supprimer'), true)) {
+          location.hash = '#/'; await deleteWithUndo([doc.id], restored => { if (restored) location.hash = '#/doc/' + doc.id; });
         } } }, icon('trash', 18), t('Supprimer'))));
 }
 
