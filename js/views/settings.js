@@ -2,7 +2,8 @@ import { h, icon, toast, confirmBox, download } from '../core/ui.js';
 import { t, locale, LANG, LANGS, setLang } from '../core/i18n.js';
 import { getSetting, setSetting, all, purge, STORES, isPersistent } from '../core/store.js';
 import { PROVIDERS, ask } from '../core/ai.js';
-import { snapshot, merge, syncNow } from '../core/sync.js';
+import { snapshot, merge, syncSafe, refreshSyncStatus } from '../core/sync.js';
+import { pairLink, qrCanvas } from './pair.js';
 import { APP_VERSION, applyTheme } from '../app.js';
 import { getGoal, reminderICS } from '../core/goal.js';
 import { deleteWithUndo } from './library.js';
@@ -80,6 +81,19 @@ export async function settingsView(el) {
     h('label', { class: 'field' }, h('span', {}, t('Fournisseur')), prov), aiBox));
 
   // Synchronisation
+  const showQr = h('button', { class: 'btn', onclick: async () => {
+    const link = await pairLink();
+    if (!link) return toast(t('Ajoutez d’abord votre jeton GitHub et synchronisez une première fois.'), 'error', 5000);
+    let c;
+    try { c = await qrCanvas(link, t('QR code pour ajouter un appareil')); } catch { return toast(t('QR code indisponible hors ligne la première fois.'), 'error'); }
+    pairBox.replaceChildren(h('div', { class: 'qr-box' }, c, h('div', {},
+      h('p', { class: 'small', style: { marginTop: 0 } }, t('Scannez ce QR code avec l’autre appareil.')),
+      h('p', { class: 'small ai-note card', style: { padding: '8px 10px' } }, t('Il contient votre accès de synchronisation : ne le montrez qu’à vos propres appareils et ne le partagez pas en photo.')),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn small', onclick: async () => { try { await navigator.clipboard.writeText(link); toast(t('Lien copié : ouvrez-le sur l’autre appareil (par exemple en vous l’envoyant à vous-même).'), 'success', 5000); } catch { toast(t('Copie impossible'), 'error'); } } }, icon('link', 16), t('Copier le lien')),
+        h('button', { class: 'btn small ghost', onclick: () => pairBox.replaceChildren(showQr) }, t('Masquer'))))));
+  } }, icon('qr', 18), t('Afficher le QR code'));
+  const pairBox = h('div', {}, showQr);
   const token = h('input', { type: 'password', autocomplete: 'off', placeholder: t('ghp_… ou github_pat_…'), value: await getSetting('local:sync:token', '') });
   const autoSync = h('input', { type: 'checkbox' }); autoSync.checked = await getSetting('local:sync:auto', false);
   const last = await getSetting('local:sync:last', 0);
@@ -93,18 +107,21 @@ export async function settingsView(el) {
         h('li', {}, t('Cochez uniquement « gist », choisissez « No expiration » ou une longue durée, puis « Generate token ».')),
         h('li', {}, t('Copiez le jeton et collez-le ci-dessous, sur chaque appareil.')))),
     h('label', { class: 'field', style: { marginTop: '10px' } }, h('span', {}, t('Jeton GitHub (permission « gist »)')), token),
-    h('label', { class: 'row small', style: { marginBottom: '12px', cursor: 'pointer' } }, autoSync, t('Synchroniser automatiquement à l’ouverture')),
+    h('label', { class: 'row small', style: { marginBottom: '12px', cursor: 'pointer' } }, autoSync, t('Synchroniser automatiquement (à l’ouverture et après chaque modification)')),
     h('div', { class: 'row' },
       h('button', { class: 'btn primary', onclick: async e => {
         const b = e.currentTarget;
         await setSetting('local:sync:token', token.value.trim()); await setSetting('local:sync:auto', autoSync.checked);
         b.disabled = true;
-        try { const r = await syncNow(); toast(t('Synchronisé ! ') + r.pulled + t(' élément(s) reçu(s).'), 'success'); status.textContent = t('Dernière synchronisation : ') + new Date().toLocaleString(locale()); }
+        try { const r = await syncSafe(); toast(t('Synchronisé ! ') + r.pulled + t(' élément(s) reçu(s).'), 'success'); status.textContent = t('Dernière synchronisation : ') + new Date().toLocaleString(locale()); }
         catch (err) { toast(err.message, 'error', 7000); }
         finally { b.disabled = false; }
       } }, icon('sync', 18), t('Synchroniser maintenant')),
-      h('button', { class: 'btn ghost', onclick: async () => { await setSetting('local:sync:token', token.value.trim()); await setSetting('local:sync:auto', autoSync.checked); toast(t('Enregistré')); } }, t('Enregistrer'))),
-    status));
+      h('button', { class: 'btn ghost', onclick: async () => { await setSetting('local:sync:token', token.value.trim()); await setSetting('local:sync:auto', autoSync.checked); refreshSyncStatus('idle'); toast(t('Enregistré')); } }, t('Enregistrer'))),
+    status,
+    h('h3', {}, t('Ajouter un appareil')),
+    h('p', { class: 'small muted' }, t('Après une première synchronisation réussie ici : affichez le QR code, puis scannez-le avec l’appareil photo du téléphone ou de la tablette. Lisaneo s’y ouvre et propose d’activer la synchronisation, sans rien recopier.')),
+    pairBox));
 
   // Sauvegarde
   const file = h('input', { type: 'file', accept: '.json,application/json', style: { display: 'none' } });

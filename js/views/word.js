@@ -7,7 +7,7 @@ import { fetchChapter, defaultTranslation, TRANSLATIONS, bookName } from '../cor
 import { aiButton, runAI, renderSheet } from '../modules/common.js';
 import { entry, normKey, strongLabel, vidParts, vidLabel, wordIndex, searchWords, SECTIONS, isEschato, ESCHATO_NOTE,
   wordLang, langLabel, kindLabel, isContentWord, addVocab, bookWords, localParts, loadVmap,
-  bookFr, frEntry, frGlosses, frGloss, loadShowEn, showEn, frMode, translit, FR_SOURCE } from '../core/words.js';
+  bookFr, frEntry, frGlosses, frGloss, loadShowEn, showEn, frMode, translit, FR_SOURCE, concEntry } from '../core/words.js';
 import { enToggle } from '../modules/words.js';
 
 export async function wordView(el, [key, q]) {
@@ -214,6 +214,120 @@ function filDuMot(e, groups, fe, rtl) {
 
 const tr0 = () => defaultTranslation();
 
+// ---------- Racine et famille (v0.9.3)
+const refsOf = s => [...new Set((String(s || '').match(/\b[HG]\d{1,5}\b/g) || []))];
+async function safeEntry(k) { try { return await entry(k); } catch { return null; } }
+async function wordRow(e, current) {
+  const fg = LANG === 'fr' ? await frGloss(e.key) : '';
+  return h('a', { class: 'fam-row' + (current ? ' current' : ''), href: '#/mot/' + e.key },
+    h('span', { class: 'fam-l', lang: e.key[0] === 'H' ? 'he' : 'grc', dir: e.key[0] === 'H' ? 'rtl' : 'ltr' }, e.l),
+    h('span', { class: 'fam-x' }, translit(e.x, e.key)),
+    h('span', { class: 'fam-g' }, fg ? fg.split(', ')[0] : h('span', { lang: 'en' }, e.g), showEn() && fg ? h('span', { class: 'muted small', lang: 'en' }, ' · ' + e.g) : null),
+    h('span', { class: 'chip' }, e.n + '×'));
+}
+async function rootCard(e) {
+  // Remonter vers la racine en suivant la première référence de l'étymologie de Strong (3 niveaux au plus).
+  const chain = [e];
+  let cur = e;
+  for (let i = 0; i < 3; i++) {
+    const r = refsOf(cur.dr).filter(k => k[0] === e.key[0])[0];
+    if (!r) break;
+    const p = await safeEntry(r);
+    if (!p || chain.some(c => c.key === p.key)) break;
+    chain.push(p); cur = p;
+  }
+  const root = chain[chain.length - 1];
+  const primitive = /primitive (root|word)|primary (word|verb|preposition|particle)/i.test(root.dr || '');
+  // Famille : mots dérivés de la racine, puis dérivés de ces dérivés (sans doublons).
+  const keys = [];
+  for (const k of root.f || []) if (!keys.includes(k)) keys.push(k);
+  for (const k of [...keys]) { const c = await safeEntry(k); for (const k2 of (c && c.f) || []) if (k2 !== root.key && !keys.includes(k2)) keys.push(k2); if (keys.length > 40) break; }
+  const fam = [];
+  for (const k of keys.slice(0, 40)) { const c = await safeEntry(k); if (c) fam.push(c); }
+  fam.sort((a, b) => b.n - a.n);
+  const card = h('div', { class: 'card' }, h('h2', {}, t('Racine et famille')));
+  if (chain.length > 1) {
+    card.append(h('p', { class: 'muted small' }, t('Chemin de formation, du mot étudié jusqu’à sa racine (selon le dictionnaire de Strong) :')),
+      h('div', { class: 'root-chain' }, chain.map((c, i) => [i ? h('span', { class: 'root-arrow', 'aria-hidden': 'true' }, '←') : null,
+        h('a', { class: 'chip word-chip' + (i === chain.length - 1 ? ' root' : ''), href: '#/mot/' + c.key }, h('span', { lang: c.key[0] === 'H' ? 'he' : 'grc' }, c.l), ' ', translit(c.x, c.key))])));
+  } else if (fam.length) {
+    card.append(h('p', {}, t('Ce mot est lui-même une racine : les mots ci-dessous en dérivent.')));
+  } else {
+    card.append(h('p', { class: 'muted' }, t('Le dictionnaire de Strong ne rattache ce mot à aucune racine ni à aucun mot dérivé.')));
+  }
+  if (primitive) card.append(h('p', { class: 'muted small' }, t('Racine primitive : le mot ne dérive d’aucun autre mot connu.')));
+  if (fam.length) {
+    card.append(h('h3', {}, t('Mots de la même famille ({n})', { n: fam.length + 1 })),
+      h('div', { class: 'fam-list' }, await wordRow(root, root.key === e.key), ...(await Promise.all(fam.map(c => wordRow(c, c.key === e.key))))));
+  }
+  return card;
+}
+
+// ---------- Concordance filtrable (v0.9.3) : tous les versets, filtres par ensemble de livres, livre et traduction Segond.
+async function concordance(e, rtl) {
+  const ce = await concEntry(e.key);
+  const occ = e.occ;
+  const code = i => { const ch = ce && ce.c[i]; return !ch || ch === '.' ? -1 : ch === 'z' ? 99 : parseInt(ch, 36); };
+  const card = h('div', { class: 'card conc' }, h('h2', {}, t('Concordance')),
+    h('p', { class: 'muted small' }, t('Tous les versets où le mot apparaît. Filtrez par ensemble de livres, par livre ou par traduction de la Segond, puis touchez une référence pour lire le verset.')));
+  const books = [...new Set(occ.map(id => vidParts(id).b))];
+  const secSel = h('select', { 'aria-label': t('Ensemble de livres') }, h('option', { value: '' }, t('Tous les livres')),
+    SECTIONS.map((s, i) => occ.some(id => { const b = vidParts(id).b; return b >= s.from && b <= s.to; }) ? h('option', { value: String(i) }, t(s.label)) : null));
+  const bookSel = h('select', { 'aria-label': t('Livre') });
+  const fillBooks = () => {
+    const si = secSel.value === '' ? null : SECTIONS[+secSel.value];
+    bookSel.replaceChildren(h('option', { value: '' }, t('Tous')), ...books.filter(b => !si || (b >= si.from && b <= si.to)).map(b => h('option', { value: String(b) }, bookName(b - 1))));
+  };
+  fillBooks();
+  let trSel = null;
+  const counts = new Map();
+  occ.forEach((_, i) => { const c = code(i); counts.set(c, (counts.get(c) || 0) + 1); });
+  const trChips = ce && LANG === 'fr' ? h('div', { class: 'row conc-tr' }) : null;
+  const drawChips = () => {
+    if (!trChips) return;
+    const items = [[null, t('Toutes'), occ.length], ...ce.w.map((w, i) => [i, w, counts.get(i) || 0]).filter(x => x[2]).slice(0, 12)];
+    if (counts.get(99)) items.push([99, t('autres'), counts.get(99)]);
+    if (counts.get(-1)) items.push([-1, t('sans mot'), counts.get(-1)]);
+    trChips.replaceChildren(...items.map(([v, w, n]) => h('button', { class: 'chip conc-chip' + (trSel === v ? ' on' : ''), 'aria-pressed': String(trSel === v), onclick: () => { trSel = v; drawChips(); draw(); } }, w, ' ', h('span', { class: 'muted small' }, n))));
+  };
+  const info = h('p', { class: 'muted small', 'aria-live': 'polite' });
+  const list = h('div', { class: 'xref-list' });
+  let shown = 60;
+  const more = h('button', { class: 'btn small', onclick: () => { shown += 120; draw(); } }, t('Afficher plus'));
+  const draw = () => {
+    const si = secSel.value === '' ? null : SECTIONS[+secSel.value], bk = bookSel.value ? +bookSel.value : null;
+    const ids = [];
+    occ.forEach((id, i) => {
+      const b = vidParts(id).b;
+      if (si && (b < si.from || b > si.to)) return;
+      if (bk && b !== bk) return;
+      if (trSel !== null && code(i) !== trSel) return;
+      ids.push([id, i]);
+    });
+    info.textContent = t('{n} verset(s)', { n: ids.length });
+    list.replaceChildren(...ids.slice(0, shown).map(([id, i]) => {
+      const out = h('div', { class: 'xref-text', hidden: true });
+      const c = code(i), w = c >= 0 && c < 99 && ce ? ce.w[c] : '';
+      const btn = h('button', { class: 'btn small xref-btn', 'aria-expanded': 'false', onclick: async () => {
+        const open = out.hidden; out.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+        if (!open || out.dataset.loaded) return;
+        out.replaceChildren(h('span', { class: 'muted small' }, t('Chargement…')));
+        try { out.dataset.loaded = '1'; out.replaceChildren(await markedVerse(id, e.key)); }
+        catch (err) { delete out.dataset.loaded; out.replaceChildren(h('span', { class: 'muted small' }, err.message)); }
+      } }, vidLabel(id, tr0()), w && LANG === 'fr' ? h('span', { class: 'conc-w' }, w) : null);
+      return h('div', { class: 'xref-item' }, btn, out);
+    }));
+    more.hidden = ids.length <= shown;
+  };
+  secSel.addEventListener('change', () => { fillBooks(); shown = 60; draw(); });
+  bookSel.addEventListener('change', () => { shown = 60; draw(); });
+  drawChips(); draw();
+  card.append(h('div', { class: 'row conc-filters' }, h('label', {}, t('Livres'), ' ', secSel), h('label', {}, t('Livre'), ' ', bookSel)),
+    ...(trChips ? [h('p', { class: 'small', style: { margin: '6px 0 4px' } }, h('b', {}, t('Traduction dans la Segond : '))), trChips] : []),
+    info, list, more);
+  return card;
+}
+
 async function wordPage(el, rawKey) {
   const back = h('div', { class: 'row no-print', style: { marginBottom: '6px' } },
     h('button', { class: 'btn ghost small', onclick: () => (history.length > 1 ? history.back() : (location.hash = '#/mot')) }, icon('back', 18), t('Retour')),
@@ -268,7 +382,6 @@ async function wordPage(el, rawKey) {
     h('button', { class: 'btn', onclick: () => window.print() }, icon('print', 18), t('Imprimer / PDF'))), sheet);
 
   // Étymologie
-  const fam = e.f ? await chips(e.f.slice(0, 16)) : [];
   const variants = e.v.length > 1 ? e.v : [];
   const frList = fe && LANG === 'fr' ? h('div', { class: 'fr-trans' }, h('b', {}, t('Traductions dans la Segond 1910 : ')),
     fe.t.map(([w, n], j) => [j ? ' · ' : '', h('span', { class: 'fr-w' }, w), ' ', h('span', { class: 'muted small' }, n + '×')])) : null;
@@ -278,8 +391,10 @@ async function wordPage(el, rawKey) {
     showEn() && e.kj ? h('p', {}, h('b', {}, t('Traductions dans la King James : ')), h('span', { lang: 'en' }, e.kj)) : null,
     showEn() && variants.length ? h('p', {}, h('b', {}, t('Sens distingués par le lexique : ')), variants.map((v, j) => [j ? ' · ' : '', h('span', { lang: 'en' }, v[2])])) : null,
     !showEn() && (e.sd || e.kj) ? h('p', { class: 'muted small' }, t('Définitions anglaises (Strong, King James) : cochez « Afficher l’anglais ».')) : null,
-    fam.length ? [h('h3', {}, t('Mots de la même famille')), h('div', { class: 'row' }, fam)] : null,
     showEn() && e.v.some(v => v[3]) ? h('details', {}, h('summary', {}, t('Définition complète du lexique (en anglais)')), e.v.filter(v => v[3]).map(v => richText(v[3]))) : null));
+
+  // Racine et famille (v0.9.3)
+  el.append(await rootCard(e));
 
   // Première occurrence
   const firstBox = h('div', { class: 'card' }, h('h2', {}, t('Première occurrence')));
@@ -296,6 +411,9 @@ async function wordPage(el, rawKey) {
 
   // Fil du mot (v0.9.2) : frise des 66 livres, puis une étape par ensemble de livres (nombre, traduction Segond, première mention).
   el.append(filDuMot(e, groups, fe, rtl));
+
+  // Concordance filtrable (v0.9.3)
+  el.append(await concordance(e, rtl));
 
   // Évolution dans l'Écriture
   const bar = g => h('div', { class: 'evo-row' },
