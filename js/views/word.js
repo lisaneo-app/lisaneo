@@ -7,12 +7,18 @@ import { fetchChapter, defaultTranslation, TRANSLATIONS, bookName } from '../cor
 import { aiButton, runAI, renderSheet } from '../modules/common.js';
 import { entry, normKey, strongLabel, vidParts, vidLabel, wordIndex, searchWords, SECTIONS, isEschato, ESCHATO_NOTE,
   wordLang, langLabel, kindLabel, isContentWord, addVocab, bookWords, localParts, loadVmap,
-  bookFr, frEntry, frGlosses, frGloss, loadShowEn, showEn, frMode, translit, FR_SOURCE, concEntry } from '../core/words.js';
+  bookFr, frEntry, frGlosses, frGloss, loadShowEn, showEn, frMode, translit, FR_SOURCE, concEntry, VOCAB_ID } from '../core/words.js';
 import { enToggle } from '../modules/words.js';
+import { COLORS } from '../core/marks.js';
+import { isDue } from '../core/srs.js';
+import { playSlides } from '../core/slides.js';
+import { reviewSession } from '../modules/reviewer.js';
+import { getWordNote, saveWordNote, allWordNotes, vocabCards } from '../core/wordnotes.js';
 
 export async function wordView(el, [key, q]) {
   await loadShowEn();
   if (key === 'q') return searchPage(el, q || '');
+  if (key === 'revision') return reviewWordsPage(el);
   if (key) return wordPage(el, key);
   return searchPage(el);
 }
@@ -32,6 +38,7 @@ async function searchPage(el, initial = '') {
   const input = h('input', { type: 'search', placeholder: t('Mot français (amour, grâce), numéro Strong (H7225, G26), translittération (agapē) ou sens anglais (love)'), 'aria-label': t('Chercher un mot hébreu ou grec') });
   input.value = initial;
   const out = h('div', { 'aria-live': 'polite' });
+  const myBox = h('div');
   const run = async () => {
     const q = input.value.trim();
     if (q.length < 2) { out.replaceChildren(h('p', { class: 'muted' }, t('Tapez au moins 2 caractères.'))); return; }
@@ -68,6 +75,7 @@ async function searchPage(el, initial = '') {
         h('li', {}, t('Touchez le mot voulu dans la liste.')),
         h('li', {}, t('Sa fiche s’ouvre : étymologie, première occurrence, évolution dans l’Ancienne puis la Nouvelle Alliance, perspective eschatologique.'))),
       h('p', { class: 'small muted', style: { margin: 0 } }, t('Astuce : dans un passage biblique de votre bibliothèque, l’onglet « Mots » montre chaque verset mot à mot ; touchez un mot pour ouvrir sa fiche.'))),
+    myBox,
     h('div', { class: 'row', style: { margin: '12px 0' } },
       h('button', { class: 'btn', onclick: () => showTop('H') }, t('Hébreu : mots les plus fréquents')),
       h('button', { class: 'btn', onclick: () => showTop('G') }, t('Grec : mots les plus fréquents')),
@@ -79,6 +87,7 @@ async function searchPage(el, initial = '') {
     h('p', { class: 'muted small' }, t('Données : STEPBible.org (Tyndale House, CC BY 4.0) et dictionnaire de Strong (domaine public). Les définitions des lexiques sont en anglais.'), LANG === 'fr' ? [' ', t(FR_SOURCE)] : null));
   setTimeout(() => input.focus(), 50);
   if (initial) run();
+  myWordsCard().then(c => { if (c) myBox.replaceChildren(c); }).catch(() => {});
 }
 
 // ---------- Fiche d'un mot
@@ -109,14 +118,14 @@ async function verseText(id) {
 }
 
 // Liste de références : chaque bouton affiche le verset (traduction libre) sous la référence.
-function refList(ids, max = 400) {
+function refList(ids, max = 400, tools = null) {
   return h('div', { class: 'xref-list' }, ids.slice(0, max).map(id => {
     const out = h('div', { class: 'xref-text', hidden: true });
     const btn = h('button', { class: 'btn small xref-btn', 'aria-expanded': 'false', onclick: async () => {
       const open = out.hidden; out.hidden = !open; btn.setAttribute('aria-expanded', String(open));
       if (!open || out.dataset.loaded) return;
       out.replaceChildren(h('span', { class: 'muted small' }, t('Chargement…')));
-      try { out.dataset.loaded = '1'; out.replaceChildren(h('p', { class: 'reading small-reading' }, await verseText(id))); }
+      try { out.dataset.loaded = '1'; out.replaceChildren(h('p', { class: 'reading small-reading' }, await verseText(id)), ...(tools ? [tools(id)] : [])); }
       catch (e) { delete out.dataset.loaded; out.replaceChildren(h('span', { class: 'muted small' }, e.message)); }
     } }, vidLabel(id, tr()));
     return h('div', { class: 'xref-item' }, btn, out);
@@ -264,7 +273,7 @@ async function rootCard(e) {
 }
 
 // ---------- Concordance filtrable (v0.9.3) : tous les versets, filtres par ensemble de livres, livre et traduction Segond.
-async function concordance(e, rtl) {
+async function concordance(e, rtl, wn) {
   const ce = await concEntry(e.key);
   const occ = e.occ;
   const code = i => { const ch = ce && ce.c[i]; return !ch || ch === '.' ? -1 : ch === 'z' ? 99 : parseInt(ch, 36); };
@@ -312,7 +321,7 @@ async function concordance(e, rtl) {
         const open = out.hidden; out.hidden = !open; btn.setAttribute('aria-expanded', String(open));
         if (!open || out.dataset.loaded) return;
         out.replaceChildren(h('span', { class: 'muted small' }, t('Chargement…')));
-        try { out.dataset.loaded = '1'; out.replaceChildren(await markedVerse(id, e.key)); }
+        try { out.dataset.loaded = '1'; out.replaceChildren(await markedVerse(id, e.key), verseTools(id, e.key, wn)); }
         catch (err) { delete out.dataset.loaded; out.replaceChildren(h('span', { class: 'muted small' }, err.message)); }
       } }, vidLabel(id, tr0()), w && LANG === 'fr' ? h('span', { class: 'conc-w' }, w) : null);
       return h('div', { class: 'xref-item' }, btn, out);
@@ -326,6 +335,218 @@ async function concordance(e, rtl) {
     ...(trChips ? [h('p', { class: 'small', style: { margin: '6px 0 4px' } }, h('b', {}, t('Traduction dans la Segond : '))), trChips] : []),
     info, list, more);
   return card;
+}
+
+// ---------- v0.9.4 : champ sémantique, comparaison des traductions, notes et surlignage, diaporama, révision des mots
+const foldW = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^(to|a|an|the|le|la|les|l'|un|une|de|du|des) /, '').trim();
+const STOP = new Set(['', 'et', 'or', 'and', 'of', 'in', 'to', 'be', 'is', 'he', 'it', 'que', 'qui', 'ce', 'il', 'est', 'a', 'en', 'dans', 'pour', 'par', 'avec', 'sur', 'ne', 'pas', 'se']);
+const glossWords = s => String(s || '').replace(/\[[^\]]*\]|\([^)]*\)/g, '').split(/\s*[,;/]\s*|\s+or\s+/).map(foldW).filter(x => x.length > 2 && !STOP.has(x));
+
+// Champ sémantique : mots hébreux, araméens et grecs traduits par les mêmes mots (Segond en français, sens anglais sinon).
+async function semanticWords(e, fe, max = 10) {
+  const [H, G] = await Promise.all([wordIndex('H'), wordIndex('G')]);
+  let glossOf, mine, strictFrom = 99, shown = null;
+  if (LANG === 'fr' && fe) {
+    const [gh, gg] = await Promise.all([frGlosses('H'), frGlosses('G')]);
+    glossOf = r => (r[0][0] === 'H' ? gh : gg)[r[0]] || '';
+    const tot = fe.t.reduce((a, x) => a + x[1], 0) || 1;
+    const sel = fe.t.filter((x, i) => i < 2 || x[1] / tot >= 0.06).slice(0, 5);
+    mine = sel.map(x => foldW(x[0])); shown = sel.map(x => x[0]);
+  } else {
+    glossOf = r => r[3];
+    // Sens anglais du mot, puis traductions de la King James (moins sûres : seulement si c'est le sens premier de l'autre mot).
+    mine = glossWords(e.g).slice(0, 3);
+    for (const k of glossWords(String(e.kj || '').replace(/[+]/g, ' ').replace(/-[a-z]+/g, ''))) if (!mine.includes(k)) strictFrom = Math.min(strictFrom, mine.push(k) - 1);
+  }
+  mine = mine.filter(x => x.length > 2 && !STOP.has(x)).slice(0, 10);
+  if (!mine.length) return { terms: [], H: [], G: [] };
+  const base = e.key.slice(0, 5), out = { H: [], G: [] };
+  for (const r of [...H, ...G]) {
+    if (r[0].slice(0, 5) === base || r[4] < 2) continue;
+    const ws = glossWords(glossOf(r));
+    let sc = 0, shared = '';
+    mine.forEach((m, i) => { const j = ws.indexOf(m); if (j >= 0 && (i < strictFrom || j === 0)) { sc += (i < strictFrom ? 10 - i : 1) * (j === 0 ? 2 : 1); if (!shared) shared = m; } });
+    if (sc) out[r[0][0]].push({ r, sc: sc + Math.log10(r[4]), shared });
+  }
+  const pick = a => a.sort((x, y) => y.sc - x.sc).slice(0, max);
+  return { terms: shown || mine.slice(0, Math.min(strictFrom, 5)), H: pick(out.H), G: pick(out.G) };
+}
+async function semanticCard(e, fe) {
+  const s = await semanticWords(e, fe).catch(() => ({ terms: [], H: [], G: [] }));
+  const card = h('div', { class: 'card sem' }, h('h2', {}, t('Champ sémantique')));
+  if (!s.H.length && !s.G.length) { card.append(h('p', { class: 'muted' }, t('Aucun mot proche trouvé.'))); return { card, s }; }
+  const fr = LANG === 'fr' ? { H: await frGlosses('H'), G: await frGlosses('G') } : null;
+  card.append(h('p', { class: 'muted small' }, LANG === 'fr' && fe
+    ? t('Mots hébreux et grecs que la Segond traduit aussi par {l}. Comparez-les pour cerner le sens propre de ce mot.', { l: s.terms.map(x => '« ' + x + ' »').join(', ') })
+    : t('Mots de sens proche ({l}). Comparez-les pour voir ce qui est propre à ce mot.', { l: s.terms.join(', ') })));
+  const row = list => h('div', { class: 'sem-list' }, list.map(({ r, shared }) => h('a', { class: 'sem-item', href: '#/mot/' + r[0] },
+    h('span', { class: 'sem-l', lang: r[0][0] === 'H' ? 'he' : 'grc', dir: r[0][0] === 'H' ? 'rtl' : 'ltr' }, r[1]),
+    h('span', { class: 'sem-x' }, translit(r[2], r[0])),
+    h('span', { class: 'sem-g' }, fr && fr[r[0][0]][r[0]] ? fr[r[0][0]][r[0]] : r[3]),
+    h('span', { class: 'muted small' }, r[4] + '×'))));
+  if (s.H.length) card.append(h('h3', {}, t('Hébreu et araméen (Ancienne Alliance)')), row(s.H));
+  if (s.G.length) card.append(h('h3', {}, t('Grec (Nouvelle Alliance et Septante)')), row(s.G));
+  return { card, s };
+}
+
+// Texte d'un verset dans une traduction donnée.
+async function verseIn(trId, id) {
+  const { b, c, v } = localParts(id, trId);
+  const vs = await fetchChapter(trId, b, c);
+  return (vs.find(x => x.v === v) || {}).t || '';
+}
+// Surligne le mot w dans le texte (première occurrence exacte, sans tenir compte des majuscules).
+function markIn(txt, w) {
+  const p = h('p', { class: 'reading small-reading' });
+  const at = w ? txt.search(new RegExp('(^|[^\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'iu')) : -1;
+  if (at < 0) { p.textContent = txt; return p; }
+  const start = txt.slice(at).search(/\p{L}/u) + at;
+  p.append(txt.slice(0, start), h('mark', { class: 'find' }, txt.slice(start, start + w.length)), txt.slice(start + w.length));
+  return p;
+}
+async function segondWord(id, key) {
+  const { b, c, v } = vidParts(id);
+  const [ws, fr] = await Promise.all([bookWords(b).catch(() => ({})), bookFr(b)]);
+  const i = (ws[c + '.' + v] || []).findIndex(w => w[3] === key);
+  return i >= 0 ? ((fr[c + '.' + v] || [])[i] || '') : '';
+}
+// Comparaison des traductions libres de droits pour un verset (v0.9.4).
+async function compareBox(id, key) {
+  const box = h('div', { class: 'cmp-box' });
+  const sw = await segondWord(id, key).catch(() => '');
+  const rows = await Promise.all(TRANSLATIONS.map(async x => {
+    let body;
+    try { const txt = await verseIn(x.id, id); body = txt ? (x.id === 'ls1910' ? markIn(txt, sw) : h('p', { class: 'reading small-reading', lang: x.lang }, txt)) : h('p', { class: 'muted small' }, t('Verset absent de cette traduction.')); }
+    catch (err) { body = h('p', { class: 'muted small' }, err.message); }
+    return h('div', { class: 'cmp-row' }, h('div', { class: 'cmp-name' }, x.name, ' ', h('span', { class: 'muted small' }, vidLabel(id, x.id))), body);
+  }));
+  box.append(...rows);
+  return box;
+}
+
+// Boutons sous un verset : verset clé (étoile) et comparaison des traductions.
+function verseTools(id, key, wn) {
+  const cmp = h('div', { hidden: true });
+  const isKey = () => wn.data.verses.includes(id);
+  const star = h('button', { class: 'btn small ghost', 'aria-pressed': String(isKey()), onclick: async () => {
+    const verses = isKey() ? wn.data.verses.filter(x => x !== id) : [...wn.data.verses, id];
+    await wn.save({ verses });
+    toast(isKey() ? t('Ajouté à vos versets clés') : t('Retiré de vos versets clés'), 'success');
+  } });
+  const paintStar = () => { star.replaceChildren(icon(isKey() ? 'star-on' : 'star', 16), isKey() ? t('Verset clé') : t('Marquer comme verset clé')); star.setAttribute('aria-pressed', String(isKey())); };
+  paintStar(); wn.on(paintStar);
+  const cbtn = h('button', { class: 'btn small ghost', 'aria-expanded': 'false', onclick: async () => {
+    const open = cmp.hidden; cmp.hidden = !open; cbtn.setAttribute('aria-expanded', String(open));
+    if (open && !cmp.dataset.loaded) { cmp.dataset.loaded = '1'; cmp.replaceChildren(h('span', { class: 'muted small' }, t('Chargement…'))); cmp.replaceChildren(await compareBox(id, key)); }
+  } }, icon('columns', 16), t('Comparer les traductions'));
+  return h('div', {}, h('div', { class: 'row verse-tools no-print' }, star, cbtn), cmp);
+}
+
+// Notes et surlignage du mot (v0.9.4).
+async function wordNotes(key) {
+  const fns = new Set();
+  const wn = { data: await getWordNote(key), on: fn => fns.add(fn) };
+  wn.save = async patch => { wn.data = await saveWordNote(key, patch); fns.forEach(fn => { try { fn(); } catch {} }); };
+  return wn;
+}
+function notesCard(e, wn, hero) {
+  const card = h('div', { class: 'card word-notes' }, h('h2', {}, icon('edit', 20), ' ', t('Mes notes sur ce mot')));
+  const applyColor = () => { for (const [c] of COLORS) hero.classList.toggle('hl-' + c, wn.data.color === c); };
+  const sw = h('div', { class: 'row hl-pick no-print', role: 'group', 'aria-label': t('Surligner ce mot') });
+  const paintSw = () => sw.replaceChildren(...[h('span', { class: 'small' }, t('Surligner ce mot :')),
+    ...COLORS.map(([c, label]) => h('button', { class: 'swatch hl-' + c + (wn.data.color === c ? ' on' : ''), title: label, 'aria-label': label, 'aria-pressed': String(wn.data.color === c), onclick: () => wn.save({ color: wn.data.color === c ? '' : c }) })),
+    wn.data.color ? h('button', { class: 'btn small ghost', onclick: () => wn.save({ color: '' }) }, t('Retirer')) : null].filter(Boolean));
+  const ta = h('textarea', { rows: 4, placeholder: t('Vos remarques, vos découvertes, une prière, une application…'), 'aria-label': t('Mes notes sur ce mot') });
+  ta.value = wn.data.note || '';
+  const status = h('span', { class: 'muted small', 'aria-live': 'polite' });
+  const printNote = h('div', { class: 'print-only note-print' });
+  const paintPrint = () => printNote.replaceChildren(...String(wn.data.note || '').split('\n').filter(Boolean).map(l => h('p', {}, l)));
+  let timer;
+  ta.addEventListener('input', () => { status.textContent = ''; clearTimeout(timer); timer = setTimeout(async () => { await wn.save({ note: ta.value.trim() }); status.textContent = t('Enregistré'); }, 700); });
+  ta.addEventListener('blur', async () => { if (timer) { clearTimeout(timer); timer = null; if (ta.value.trim() !== (wn.data.note || '')) { await wn.save({ note: ta.value.trim() }); status.textContent = t('Enregistré'); } } });
+  const keyBox = h('div');
+  const paintKeys = () => {
+    const vs = wn.data.verses;
+    keyBox.replaceChildren(h('h3', {}, icon('star-on', 18), ' ', t('Mes versets clés'), ' ', h('span', { class: 'chip' }, vs.length)),
+      vs.length ? h('div', { class: 'xref-list' }, ...vs.map(id => {
+        const out = h('div', { class: 'xref-text' }, h('span', { class: 'muted small' }, t('Chargement…')));
+        verseText(id).then(s => out.replaceChildren(markIn(s, ''))).catch(err => out.replaceChildren(h('span', { class: 'muted small' }, err.message)));
+        return h('div', { class: 'xref-item key-verse' }, h('div', { class: 'row between' }, h('b', { class: 'verse-ref' }, vidLabel(id, tr())),
+          h('button', { class: 'btn small ghost no-print', 'aria-label': t('Retirer de mes versets clés'), title: t('Retirer de mes versets clés'), onclick: () => wn.save({ verses: wn.data.verses.filter(x => x !== id) }) }, icon('x', 16))), out);
+      })) : h('p', { class: 'muted small' }, t('Dans la concordance ou sous un verset, touchez « Marquer comme verset clé » pour le retrouver ici, dans le PDF et dans le diaporama.')));
+  };
+  wn.on(() => { applyColor(); paintSw(); paintKeys(); paintPrint(); });
+  applyColor(); paintSw(); paintKeys(); paintPrint();
+  card.append(sw, h('div', { class: 'no-print' }, ta, status), printNote, keyBox);
+  return card;
+}
+
+// Diaporama de la fiche (v0.9.4) : à projeter en groupe d'étude.
+async function wordSlides(e, fe, groups, wn, sem, saved) {
+  const frGl = LANG === 'fr' ? { ...(await frGlosses('H')), ...(await frGlosses('G')) } : {};
+  const lang = wordLang(e), L = { lang: lang === 'grc' ? 'grc' : 'he', dir: lang === 'grc' ? 'ltr' : 'rtl' };
+  const gl = LANG === 'fr' && fe ? fe.t.slice(0, 3).map(x => x[0]).join(', ') : e.g;
+  const S = [{ big: true, kicker: t('Étude d’un mot biblique'), title: e.l,
+    body: h('div', {}, h('p', {}, h('b', {}, translit(e.x, e.key)), ' — « ' + gl + ' »'), h('p', { class: 'muted' }, langLabel(e) + ' · Strong ' + strongLabel(e.key) + ' · ' + t('{n} occurrence(s) dans {v} verset(s)', { n: e.n, v: e.occ.length }))) }];
+  if (LANG === 'fr' && fe) S.push({ kicker: e.l + ' · ' + translit(e.x, e.key), title: t('Traductions dans la Segond 1910'), body: h('ul', { class: 'slide-list' }, fe.t.map(([w, n]) => h('li', {}, h('b', {}, w), ' — ' + n + '×'))) });
+  if (e.dr) S.push({ kicker: e.l, title: t('Étymologie'), body: h('p', { lang: 'en' }, e.dr) });
+  const first = e.occ[0];
+  if (first) { let txt = ''; try { txt = await verseText(first); } catch {} S.push({ kicker: t('Première occurrence'), title: vidLabel(first, tr()), body: markIn(txt, LANG === 'fr' ? await segondWord(first, e.key).catch(() => '') : '') }); }
+  S.push({ kicker: e.l, title: t('Le fil du mot dans l’Écriture'), body: h('ul', { class: 'slide-list' }, groups.map((g, i) => {
+    if (!g.ids.length) return null;
+    const top = LANG === 'fr' && fe && fe.s && fe.s[String(i)];
+    return h('li', {}, h('b', {}, g.label), ' — ' + t('{n} verset(s)', { n: g.ids.length }), top && top.length ? ' · « ' + top.slice(0, 2).map(x => x[0]).join(', ') + ' »' : '');
+  })) });
+  for (const id of wn.data.verses.slice(0, 12)) { let txt = ''; try { txt = await verseText(id); } catch {} S.push({ kicker: t('Verset clé'), title: vidLabel(id, tr()), body: markIn(txt, LANG === 'fr' ? await segondWord(id, e.key).catch(() => '') : '') }); }
+  if (sem && (sem.H.length || sem.G.length)) S.push({ kicker: e.l, title: t('Champ sémantique'), body: h('ul', { class: 'slide-list' }, [...sem.H.slice(0, 5), ...sem.G.slice(0, 5)].map(({ r }) => h('li', {}, h('span', { lang: r[0][0] === 'H' ? 'he' : 'grc' }, r[1]), ' ', h('b', {}, translit(r[2], r[0])), ' — ' + (LANG === 'fr' ? (frGl[r[0]] || r[3]) : r[3])))) });
+  if (wn.data.note) S.push({ kicker: e.l, title: t('Mes notes'), body: h('div', {}, String(wn.data.note).split('\n').filter(Boolean).map(l => h('p', {}, l))) });
+  if (saved && saved.data && saved.data.text) {
+    for (const part of saved.data.text.split(/\n(?=## )/).slice(1, 8)) {
+      const [head, ...rest] = part.split('\n');
+      S.push({ kicker: t('Synthèse avec l’IA — à vérifier'), title: head.replace(/^#+\s*/, ''), body: h('div', {}, rest.join('\n').trim().split(/\n+/).slice(0, 8).map(l => h('p', {}, l.replace(/^[-*]\s*/, '• ').replace(/\*\*/g, '')))) });
+    }
+  }
+  return S;
+}
+
+// Révision espacée des mots (v0.9.4) : « #/mot/revision ».
+async function reviewWordsPage(el) {
+  el.append(h('div', { class: 'row no-print', style: { marginBottom: '6px' } }, h('a', { class: 'btn ghost small', href: '#/mot' }, icon('back', 18), t('Mots'))),
+    h('h1', {}, t('Réviser mes mots')));
+  const cards = await vocabCards();
+  const due = cards.filter(c => isDue(c)).sort((a, b) => a.due - b.due);
+  const box = h('div');
+  el.append(box);
+  if (!cards.length) { box.append(h('div', { class: 'card empty' }, icon('cards', 44), h('h2', {}, t('Aucun mot à réviser')), h('p', {}, t('Sur la fiche d’un mot, touchez « Ajouter aux flashcards » ; dans un passage biblique, l’onglet Mots peut ajouter tout le vocabulaire du passage.')), h('a', { class: 'btn primary', href: '#/mot' }, t('Chercher un mot')))); return; }
+  if (!due.length) {
+    const next = cards.reduce((m, c) => Math.min(m, c.due), Infinity);
+    box.append(h('div', { class: 'card empty' }, icon('check', 44), h('h2', {}, t('Tous vos mots sont à jour !')),
+      h('p', {}, t('Prochaine révision : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '.'))); return;
+  }
+  box.append(h('p', { class: 'muted' }, t('{n} mot(s) à réviser. Lisez le mot hébreu ou grec, cherchez son sens, puis retournez la carte et notez-vous.', { n: due.length })));
+  const session = h('div');
+  box.append(session);
+  reviewSession(session, due.slice(0, 40), { docTitles: { [VOCAB_ID]: t('Vocabulaire biblique (hébreu et grec)') }, onDone: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
+}
+
+// Encadré « Mes mots » de la page de recherche : révision et mots surlignés ou annotés.
+async function myWordsCard() {
+  const [cards, notes] = await Promise.all([vocabCards(), allWordNotes()]);
+  if (!cards.length && !notes.length) return null;
+  const due = cards.filter(c => isDue(c)).length;
+  const [H, G] = await Promise.all([wordIndex('H'), wordIndex('G')]);
+  const byKey = new Map([...H, ...G].map(r => [r[0], r]));
+  const fr = LANG === 'fr' ? { H: await frGlosses('H'), G: await frGlosses('G') } : null;
+  return h('div', { class: 'card my-words' }, h('h2', {}, icon('star-on', 20), ' ', t('Mes mots')),
+    cards.length ? h('div', { class: 'row between' },
+      h('span', {}, t('{n} mot(s) dans vos flashcards, {d} à réviser aujourd’hui.', { n: cards.length, d: due })),
+      h('a', { class: 'btn ' + (due ? 'primary' : ''), href: '#/mot/revision' }, icon('cards', 18), due ? t('Réviser mes mots ({n})', { n: due }) : t('Réviser mes mots'))) : null,
+    notes.length ? [h('h3', {}, t('Mots surlignés ou annotés')), h('div', { class: 'row' }, notes.slice(0, 40).map(n => {
+      const r = byKey.get(n.key);
+      return h('a', { class: 'chip word-chip' + (n.color ? ' hl-' + n.color : ''), href: '#/mot/' + n.key },
+        r ? [h('span', { lang: n.key[0] === 'H' ? 'he' : 'grc' }, r[1]), ' ', translit(r[2], n.key), ' · ', fr && fr[n.key[0]][n.key] ? fr[n.key[0]][n.key].split(', ')[0] : r[3]] : strongLabel(n.key),
+        n.note ? h('span', { class: 'muted small', title: t('Note') }, ' ✎') : null, n.verses.length ? h('span', { class: 'muted small' }, ' ★' + n.verses.length) : null);
+    }))] : null);
 }
 
 async function wordPage(el, rawKey) {
@@ -350,14 +571,19 @@ async function wordPage(el, rawKey) {
   const first = e.occ[0];
   const escha = e.occ.filter(isEschato);
 
-  el.append(h('div', { class: 'card word-hero' },
+  const wn = await wordNotes(e.key);
+  let semRes = { s: null };
+  const tools = id => verseTools(id, e.key, wn);
+  const vcard = (await vocabCards()).find(c => c.vocab === e.key);
+  const hero = h('div', { class: 'card word-hero' },
     h('div', { class: 'w-big', lang: lang === 'grc' ? 'grc' : 'he', dir: rtl ? 'rtl' : 'ltr' }, e.l),
     h('div', { class: 'w-hero-info' },
       h('h1', {}, translit(e.x, e.key), ' ', fm ? h('span', { class: 'muted' }, '« ' + frTop + ' »') : h('span', { class: 'muted', lang: 'en' }, '« ' + e.g + ' »')),
       fm && showEn() ? h('p', { class: 'muted small', lang: 'en', style: { margin: '0 0 6px' } }, t('Anglais : ') + e.g + ' · ' + e.x) : null,
       h('div', { class: 'row' }, h('span', { class: 'chip' }, 'Strong ' + strongLabel(e.key)), h('span', { class: 'chip' }, langLabel(e)), h('span', { class: 'chip' }, kindLabel(e)),
         h('span', { class: 'chip warm' }, t('{n} occurrence(s) dans {v} verset(s)', { n: e.n, v: e.occ.length }))),
-      h('div', { class: 'row', style: { marginTop: '8px' } }, enToggle(() => { el.replaceChildren(); wordPage(el, rawKey); })))));
+      h('div', { class: 'row', style: { marginTop: '8px' } }, enToggle(() => { el.replaceChildren(); wordPage(el, rawKey); }))));
+  el.append(hero);
 
   const sheet = h('div');
   const saved = await get('outputs', 'mot:' + e.key);
@@ -366,7 +592,9 @@ async function wordPage(el, rawKey) {
     renderSheet(data.text)) : '');
   drawSheet(saved && saved.data);
   el.append(h('div', { class: 'row no-print', style: { margin: '12px 0' } },
-    h('button', { class: 'btn primary', onclick: async ev => {
+    vcard ? h('a', { class: 'btn', href: '#/mot/revision', title: t('Prochaine révision : ') + new Date(vcard.due).toLocaleDateString(locale()) },
+      icon('cards', 18), isDue(vcard) ? t('À réviser aujourd’hui') : t('Dans vos flashcards · révision le {d}', { d: new Date(vcard.due).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }))
+    : h('button', { class: 'btn primary', onclick: async ev => {
       const b = ev.currentTarget; b.disabled = true;
       const n = await addVocab([e]); b.disabled = false;
       toast(n ? t('Ajouté aux flashcards « Vocabulaire biblique »') : t('Ce mot est déjà dans vos flashcards'), n ? 'success' : 'info');
@@ -379,7 +607,14 @@ async function wordPage(el, rawKey) {
       await put('outputs', { id: 'mot:' + e.key, docId: 'mot', module: e.key, data });
       drawSheet(data);
     }),
-    h('button', { class: 'btn', onclick: () => window.print() }, icon('print', 18), t('Imprimer / PDF'))), sheet);
+    h('button', { class: 'btn', onclick: () => window.print() }, icon('print', 18), t('Imprimer / PDF')),
+    h('button', { class: 'btn', onclick: async ev => {
+      const b = ev.currentTarget; b.disabled = true;
+      try { playSlides(await wordSlides(e, fe, groups, wn, semRes.s, await get('outputs', 'mot:' + e.key)), { title: translit(e.x, e.key) }); }
+      catch (err) { toast(err.message, 'error'); }
+      b.disabled = false;
+    } }, icon('slides', 18), t('Diaporama'))), sheet);
+  el.append(notesCard(e, wn, hero.querySelector('.w-big')));
 
   // Étymologie
   const variants = e.v.length > 1 ? e.v : [];
@@ -396,6 +631,10 @@ async function wordPage(el, rawKey) {
   // Racine et famille (v0.9.3)
   el.append(await rootCard(e));
 
+  // Champ sémantique (v0.9.4)
+  semRes = await semanticCard(e, fe);
+  el.append(semRes.card);
+
   // Première occurrence
   const firstBox = h('div', { class: 'card' }, h('h2', {}, t('Première occurrence')));
   el.append(firstBox);
@@ -404,7 +643,7 @@ async function wordPage(el, rawKey) {
     firstBox.append(h('p', {}, h('b', { class: 'verse-ref' }, vidLabel(first, tr())), ' ', h('span', { class: 'muted small' }, '(' + trName() + ')')));
     const txt = h('p', { class: 'reading small-reading' }, t('Chargement…'));
     const orig = h('p', { class: 'w-verse', dir: rtl ? 'rtl' : 'ltr', lang: lang === 'grc' ? 'grc' : 'he' });
-    firstBox.append(txt, orig);
+    firstBox.append(txt, orig, tools(first));
     verseText(first).then(s => { txt.textContent = s; }, err => { txt.textContent = err.message; });
     bookWords(b).then(ws => { for (const w of ws[c + '.' + v] || []) orig.append(h(w[3] === e.key ? 'mark' : 'span', { class: w[3] === e.key ? 'find' : '' }, w[0]), ' '); }).catch(() => {});
   }
@@ -413,12 +652,12 @@ async function wordPage(el, rawKey) {
   el.append(filDuMot(e, groups, fe, rtl));
 
   // Concordance filtrable (v0.9.3)
-  el.append(await concordance(e, rtl));
+  el.append(await concordance(e, rtl, wn));
 
   // Évolution dans l'Écriture
   const bar = g => h('div', { class: 'evo-row' },
     h('details', {}, h('summary', {}, h('span', { class: 'evo-label' }, g.label), h('span', { class: 'evo-bar' }, h('i', { style: { width: (g.ids.length / max * 100) + '%' } })), h('b', { class: 'evo-n' }, g.ids.length)),
-      g.ids.length ? refList(g.ids) : h('p', { class: 'muted small' }, t('Aucune occurrence.'))));
+      g.ids.length ? refList(g.ids, 400, tools) : h('p', { class: 'muted small' }, t('Aucune occurrence.'))));
   const nOt = ot.reduce((a, g) => a + g.ids.length, 0), nNt = nt.reduce((a, g) => a + g.ids.length, 0);
   const bridge = e.gk ? await chips(e.gk) : e.lx ? await chips(e.lx) : [];
   el.append(h('div', { class: 'card' }, h('h2', {}, t('Évolution dans l’Écriture')),
@@ -433,7 +672,7 @@ async function wordPage(el, rawKey) {
   // Perspective eschatologique
   el.append(h('div', { class: 'card' }, h('h2', {}, t('Perspective eschatologique')),
     h('p', { class: 'muted small' }, t('Occurrences dans les passages prophétiques et eschatologiques (liste indicative : {l}).', { l: t(ESCHATO_NOTE) })),
-    escha.length ? refList(escha) : h('p', { class: 'muted' }, t('Aucune occurrence dans ces passages.'))));
+    escha.length ? refList(escha, 400, tools) : h('p', { class: 'muted' }, t('Aucune occurrence dans ces passages.'))));
 
   el.append(h('p', { class: 'muted small' }, t('Données : STEPBible.org (Tyndale House, CC BY 4.0) ; dictionnaire de Strong (domaine public, version OpenScriptures CC BY-SA). Versets affichés : {v}.', { v: trName() })));
 }
