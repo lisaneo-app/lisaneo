@@ -501,3 +501,27 @@ a.word:hover, a.word:focus-visible { border-color: var(--primary); background: v
 .words-home .chip { text-decoration: none; background: var(--surface); }
 .words-home .chip span[lang] { font-size: 1.05rem; }
 .steps-3 { margin: 10px 0 6px; padding-left: 20px; } .steps-3 li { margin: 2px 0; }
+
+/* v0.9.2 : mots en français, case « Afficher l'anglais », Fil du mot */
+.w-fr { font-size: .86rem; font-weight: 650; color: var(--primary-strong); overflow-wrap: anywhere; }
+.en-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); cursor: pointer; padding: 6px 4px; }
+.en-toggle input { width: 18px; height: 18px; accent-color: var(--primary); }
+.fr-trans { margin: 4px 0 12px; line-height: 1.7; }
+.fr-w { font-weight: 600; color: var(--primary-strong); }
+.fil-strip { display: flex; align-items: flex-end; gap: 2px; height: 86px; padding: 6px 8px 0; border-radius: 12px; background: var(--surface-2); margin-top: 6px; }
+.fil-strip i { flex: 1; min-width: 2px; border-radius: 3px 3px 0 0; background: var(--primary); }
+.fil-strip i.nt { background: var(--accent); }
+.fil-strip i.zero { opacity: .35; }
+.fil-ends { display: flex; justify-content: space-between; margin: 4px 2px 10px; }
+.fil-steps { list-style: none; margin: 8px 0 0; padding: 0; position: relative; }
+.fil-steps::before { content: ''; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: linear-gradient(var(--primary), var(--accent)); }
+.fil-step { display: flex; gap: 12px; padding: 6px 0; position: relative; }
+@media (min-width: 900px) { .fil-steps { columns: 2; column-gap: 28px; } .fil-steps::before { display: none; } .fil-step { break-inside: avoid; } }
+.fil-dot { flex: none; width: 21px; height: 21px; border-radius: 50%; background: var(--surface); border: 4px solid var(--primary); z-index: 1; margin-top: 2px; box-sizing: border-box; }
+.fil-step.nt .fil-dot { border-color: var(--accent); }
+.fil-step.empty .fil-dot { border-color: var(--border); }
+.fil-step.empty .fil-head { color: var(--muted); }
+.fil-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.fil-fr { font-weight: 600; color: var(--primary-strong); font-size: .92rem; }
+.fil-verse { width: 100%; }
+@media print { .fil-verse[hidden] { display: none; } .fil { break-inside: avoid; } }
