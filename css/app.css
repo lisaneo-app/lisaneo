@@ -481,3 +481,23 @@ a.word:hover, a.word:focus-visible { border-color: var(--primary); background: v
 .evo-n { text-align: right; }
 @media (max-width: 480px) { .evo-row summary { grid-template-columns: 1fr 70px 36px; } .w-big { font-size: 2.6rem; } }
 @media print { .evo-row details { break-inside: avoid; } }
+
+/* v0.9.1 : suppression dans la bibliothèque, encart « Étudier un mot » */
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+.toast-btn { margin-left: auto; background: transparent; border: 1.5px solid currentColor; color: inherit; border-radius: 8px; padding: 4px 12px; font: inherit; font-weight: 700; cursor: pointer; flex: none; }
+.doc-del { align-self: center; color: var(--muted); flex: none; }
+.doc-del:hover, .doc-del:focus-visible { color: var(--danger); }
+.doc-check { width: 24px; height: 24px; flex: none; align-self: center; border-radius: 7px; border: 2px solid var(--border); display: grid; place-items: center; background: var(--surface); }
+.doc-check.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.card.doc-item.chosen { outline: 2px solid var(--primary); outline-offset: -2px; }
+.grid.selecting .card.doc-item:hover { transform: none; }
+.select-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; margin-bottom: 12px; position: sticky; top: 8px; z-index: 5; }
+.select-bar[hidden] { display: none; }
+.select-bar input[type=checkbox] { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--primary); }
+.btn.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.words-home { margin-top: 16px; background: linear-gradient(135deg, var(--accent-soft), var(--primary-soft)); border-color: transparent; }
+.words-home .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--surface); color: var(--primary); }
+.words-home input { flex: 1; min-width: 0; }
+.words-home .chip { text-decoration: none; background: var(--surface); }
+.words-home .chip span[lang] { font-size: 1.05rem; }
+.steps-3 { margin: 10px 0 6px; padding-left: 20px; } .steps-3 li { margin: 2px 0; }
