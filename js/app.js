@@ -3,7 +3,8 @@ import { h, clear, icon, toast } from './core/ui.js';
 import { t, LANG, LANGS, setLang } from './core/i18n.js';
 import { all, onChange, getSetting, persistStorage } from './core/store.js';
 import { isDue } from './core/srs.js';
-import { syncNow } from './core/sync.js';
+import { startAutoSync, onSyncStatus, syncEnabled, refreshSyncStatus } from './core/sync.js';
+import { pairView } from './views/pair.js';
 import { libraryView } from './views/library.js';
 import { importView } from './views/import.js';
 import { docView } from './views/doc.js';
@@ -15,7 +16,7 @@ import { searchView } from './views/search.js';
 import { receiveView } from './views/receive.js';
 import { wordView } from './views/word.js';
 
-export const APP_VERSION = '0.9.2';
+export const APP_VERSION = '0.9.3';
 
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
@@ -32,6 +33,30 @@ const side = h('nav', { class: 'sidebar', 'aria-label': 'Navigation' });
 const bottom = h('nav', { class: 'bottomnav', 'aria-label': 'Navigation' });
 
 // Sélecteur de langue visible en haut de chaque écran (v0.8.1) : FR | EN.
+// Indicateur de synchronisation (v0.9.3), visible seulement si la synchronisation automatique est activée.
+const syncPill = h('a', { class: 'sync-pill', href: '#/reglages', hidden: true });
+function ago(ts) {
+  const s = Math.round((Date.now() - ts) / 1000);
+  if (s < 60) return t('à l’instant');
+  if (s < 3600) return t('il y a {n} min', { n: Math.floor(s / 60) });
+  if (s < 86400) return t('il y a {n} h', { n: Math.floor(s / 3600) });
+  return new Date(ts).toLocaleDateString();
+}
+let syncState = { state: 'idle', last: 0, error: '' };
+const drawPill = async () => {
+  const on = await syncEnabled();
+  syncPill.hidden = !on;
+  if (!on) return;
+  const { state, last, error } = syncState;
+  const label = state === 'running' ? t('Synchronisation…') : state === 'pending' ? t('Modifications à envoyer…') : state === 'offline' ? t('Hors ligne') :
+    state === 'error' ? t('Synchronisation impossible') : last ? t('Synchronisé {t}', { t: ago(last) }) : t('Pas encore synchronisé');
+  syncPill.className = 'sync-pill ' + state;
+  syncPill.title = state === 'error' ? error : t('Synchronisation entre appareils');
+  syncPill.replaceChildren(icon('sync', 14), h('span', {}, label));
+};
+onSyncStatus(st => { syncState = st; drawPill(); });
+setInterval(drawPill, 60000);
+
 function langSwitch() {
   const box = h('div', { class: 'langsw', role: 'group', 'aria-label': 'Langue / Language', title: 'Langue / Language' }, icon('globe', 16));
   for (const [code, name] of LANGS) {
@@ -73,9 +98,9 @@ async function render() {
   buildNav(due);
   setBadge(due);
   const view = h('div', { class: 'view' });
-  const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'), h('span', { class: 'spacer' }), langSwitch());
+  const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'), h('span', { class: 'spacer' }), syncPill, langSwitch());
   try {
-    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView };
+    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView };
     const fn = views[name] || libraryView;
     await fn(view, args);
   } catch (e) {
@@ -108,11 +133,9 @@ async function boot() {
   window.addEventListener('hashchange', render);
   await render();
   persistStorage();
-  // Synchronisation automatique au démarrage si elle est configurée
-  if (await getSetting('local:sync:auto', false) && await getSetting('local:sync:token', '')) {
-    syncNow().then(r => { if (r.pulled) { toast(t('Synchronisé : {n} élément(s) reçu(s)', { n: r.pulled }), 'success'); render(); } })
-      .catch(e => toast(t('Synchronisation : ') + e.message, 'error', 5000));
-  }
+  // Synchronisation automatique (v0.9.3) : à l'ouverture, au retour dans l'application et après chaque modification.
+  startAutoSync(r => { toast(t('Synchronisé : {n} élément(s) reçu(s)', { n: r.pulled }), 'success'); render(); });
+  refreshSyncStatus('idle');
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     try {
       const reg = await navigator.serviceWorker.register('sw.js');
