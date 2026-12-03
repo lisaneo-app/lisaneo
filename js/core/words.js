@@ -4,10 +4,15 @@
 //   b/<livre>.json    les mots de chaque verset : [forme, translittération, sens en contexte (anglais), clé Strong]
 //   e/<H|G><n>.json   les fiches des mots, par tranche de 250 numéros Strong
 //   index-H.json / index-G.json   la liste des mots (pour la recherche), du plus fréquent au plus rare
+// Français (v0.9.2, fabriqués par data/words-fr-build.py) : Louis Segond 1910 (domaine public) avec les numéros Strong
+// affectés par « Concordances et Traductions de la Bible » (concordance.bible) :
+//   f/<livre>.json    pour chaque verset, le mot de la Segond qui traduit chaque mot hébreu ou grec (même ordre que b/)
+//   t/<H|G><n>.json   pour chaque mot, ses traductions dans la Segond (total et par ensemble de livres)
+//   fr-H.json / fr-G.json   les 3 traductions les plus fréquentes (listes et recherche en français)
 // Chaque fichier est téléchargé seulement quand on en a besoin, puis gardé hors ligne par le service worker.
-import { t } from './i18n.js';
+import { t, LANG } from './i18n.js';
 import { bookName, defaultTranslation } from './bible.js';
-import { all, put, get } from './store.js';
+import { all, put, get, getSetting, setSetting } from './store.js';
 import { newCard } from './srs.js';
 
 const cache = new Map();
@@ -21,6 +26,53 @@ function load(path) {
 
 export const bookWords = book => load(`b/${book}.json`);
 export const wordIndex = lang => load(`index-${lang}.json`);
+// Français : chargé à part, la page reste utilisable si ces fichiers manquent (hors connexion).
+export const bookFr = book => load(`f/${book}.json`).catch(() => ({}));
+export const frGlosses = lang => load(`fr-${lang}.json`).catch(() => ({}));
+export async function frEntry(key) {
+  try { return (await load(`t/${key[0]}${Math.floor(+key.slice(1, 5) / 250)}.json`))[key] || null; } catch { return null; }
+}
+export const frGloss = async key => key ? ((await frGlosses(key[0]))[key] || '') : '';
+
+// Affichage de l'anglais (case « Afficher l'anglais ») : par défaut, tout est en français ; en anglais si l'appli est en anglais.
+let SHOW_EN = null;
+export async function loadShowEn() { if (SHOW_EN === null) SHOW_EN = !!(await getSetting('local:words:en', false)); return showEn(); }
+export const showEn = () => LANG !== 'fr' || !!SHOW_EN;
+export const frMode = () => LANG === 'fr' && !SHOW_EN;
+export async function setShowEn(v) { SHOW_EN = !!v; await setSetting('local:words:en', !!v); }
+
+// Translittération à la française : « sh » → « ch », « u » → « ou », « e » ouvert → « é », « ch » (ח) → « h », « ē/ō » → « ê/ô »…
+export function frTranslit(s, key) {
+  s = String(s || '');
+  if (!s) return s;
+  if ((key || 'H')[0] === 'G') return s.replace(/ch/g, 'kh').replace(/Ch/g, 'Kh').replace(/ē/g, 'ê').replace(/ō/g, 'ô').replace(/Ē/g, 'Ê').replace(/Ō/g, 'Ô').replace(/᾽/g, '’');
+  return s.split(/([\s-]+)/).map(w => /^[\s-]+$/.test(w) ? w : frHeb(w)).join('');
+}
+function frHeb(w) {
+  const cap = /^'?[A-Z]/.test(w);
+  w = w.toLowerCase().replace(/\./g, '').replace(/^'+|'+$/g, '');
+  // unités : digrammes d'abord (ch = ח → h, sh → ch, kh, tz → ts)
+  const units = [];
+  for (let i = 0; i < w.length;) {
+    const two = w.slice(i, i + 2);
+    if (two === 'ch') { units.push('h'); i += 2; } else if (two === 'sh') { units.push('ch'); i += 2; }
+    else if (two === 'kh') { units.push('kh'); i += 2; } else if (two === 'tz') { units.push('ts'); i += 2; }
+    else { units.push(w[i]); i++; }
+  }
+  const vow = u => u.length === 1 && 'aeiou'.includes(u);
+  let out = '';
+  units.forEach((u, i) => {
+    const next = units[i + 1], after = units[i + 2], prev = units[i - 1];
+    if (u === 'e') { out += (next === undefined || next === "'" || (!vow(next) && after !== undefined && (vow(after) || after === "'"))) ? 'é' : 'e'; return; }
+    if (u === 'u') { out += prev === 'o' ? 'u' : 'ou'; return; }
+    if (u === 'i' && prev === 'a') { out += 'ï'; return; }
+    if (u === 'g' && next && 'ei'.includes(next[0])) { out += 'gu'; return; }
+    if (u === 's' && prev && vow(prev) && next && vow(next)) { out += 'ss'; return; }
+    out += u;
+  });
+  return cap ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+}
+export const translit = (s, key) => frMode() ? frTranslit(s, key) : s;
 
 // « H7225 », « h 7225 », « G26 », « g0026a » → clé normalisée (H7225, G0026A), sinon null.
 export function normKey(s) {
@@ -52,6 +104,12 @@ export function verseWords(words, c, v, tr, book) {
   if (hebrewNumbering(tr, book) && words._h && words._h[c + '.' + v]) { const [k, a, z] = words._h[c + '.' + v]; return (words[k] || []).slice(a, z); }
   return words[c + '.' + v] || [];
 }
+// Mots français (Segond) du même verset, dans le même ordre que verseWords.
+export function verseFr(fr, words, c, v, tr, book) {
+  if (hebrewNumbering(tr, book) && words._h && words._h[c + '.' + v]) { const [k, a, z] = words._h[c + '.' + v]; return (fr[k] || []).slice(a, z); }
+  return fr[c + '.' + v] || [];
+}
+export const FR_SOURCE = 'Mots français : Louis Segond 1910 (domaine public). Numéros Strong affectés par Concordances et Traductions de la Bible (concordance.bible).';
 
 export async function entry(key) {
   const k = normKey(key);
@@ -151,13 +209,28 @@ export async function searchWords(q, limit = 60) {
   }
   const f = fold(q);
   if (f.length < 2) return [];
+  const fr = await searchFr(f, H, G, limit);
   const en = FR_EN[f.replace(/s$/, '')] || FR_EN[f];
   if (en) {
     const seen = new Set(), out = [];
-    for (const r of [...searchFold(fold(en), H, G, limit), ...(fold(en) === f ? [] : searchFold(f, H, G, limit))]) if (!seen.has(r[0])) { seen.add(r[0]); out.push(r); }
+    for (const r of [...fr, ...searchFold(fold(en), H, G, limit), ...(fold(en) === f ? [] : searchFold(f, H, G, limit))]) if (!seen.has(r[0])) { seen.add(r[0]); out.push(r); }
     return out.slice(0, limit);
   }
-  return searchFold(f, H, G, limit);
+  const seen = new Set(fr.map(r => r[0]));
+  return [...fr, ...searchFold(f, H, G, limit).filter(r => !seen.has(r[0]))].slice(0, limit);
+}
+// Mots dont une traduction de la Segond correspond au mot français cherché (« miséricorde » → חֶסֶד).
+async function searchFr(f, H, G, limit) {
+  const [gh, gg] = await Promise.all([frGlosses('H'), frGlosses('G')]);
+  const out = [];
+  for (const r of [...H, ...G]) {
+    const gl = (r[0][0] === 'H' ? gh : gg)[r[0]];
+    if (!gl) continue;
+    const ws = gl.split(', ').map(fold);
+    const sc = ws[0] === f || ws[0] === f + 's' ? 3 : ws.some(w => w === f || w === f + 's' || w + 's' === f) ? 2 : 0;
+    if (sc) out.push([sc, r]);
+  }
+  return out.sort((a, b) => b[0] - a[0] || b[1][4] - a[1][4]).slice(0, limit).map(x => x[1]);
 }
 function searchFold(f, H, G, limit) {
   const score = r => {
@@ -185,10 +258,11 @@ export async function addVocab(entries) {
     have.add(e.key);
     const first = e.occ && e.occ.length ? vidLabel(e.occ[0], defaultTranslation()) : '';
     await loadVmap().catch(() => {});
-    const front = e.l + '\n' + e.x + ' · ' + strongLabel(e.key);
-    const back = e.g + (e.sd ? '\n' + e.sd : '') + (first ? '\n' + t('Première occurrence : ') + first : '');
+    const fg = frMode() ? await frGloss(e.key) : '';
+    const front = e.l + '\n' + translit(e.x, e.key) + ' · ' + strongLabel(e.key);
+    const back = (fg ? fg + (showEn() ? ' (' + e.g + ')' : '') : e.g + (e.sd ? '\n' + e.sd : '')) + (first ? '\n' + t('Première occurrence : ') + first : '');
     await put('cards', newCard(VOCAB_ID, front, back, { vocab: e.key }));
-    lines.push(strongLabel(e.key) + ' ' + e.l + ' (' + e.x + ') : ' + e.g + (first ? ' — ' + first : ''));
+    lines.push(strongLabel(e.key) + ' ' + e.l + ' (' + translit(e.x, e.key) + ') : ' + (fg || e.g) + (first ? ' — ' + first : ''));
     added++;
   }
   if (added || !doc) {
