@@ -16,7 +16,7 @@ import { searchView } from './views/search.js';
 import { receiveView } from './views/receive.js';
 import { wordView } from './views/word.js';
 
-export const APP_VERSION = '0.9.3';
+export const APP_VERSION = '0.9.4';
 
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
