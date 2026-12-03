@@ -1,5 +1,7 @@
 // Lisaneo : construit data/words/ à partir de STEPBible-Data (CC BY 4.0, STEPBible.org / Tyndale House)
 // et du dictionnaire de Strong en JSON d'OpenScriptures (CC BY-SA). Utilisable dans Node et dans un navigateur.
+// v0.9.1 : les définitions hébraïques de TBESH (abrégé du BDB d'Online Bible, permission requise) ne sont pas reprises ;
+// pour l'hébreu, on garde la glose de Tyndale House et le dictionnaire de Strong. Les définitions grecques (Abbott-Smith) restent.
 async function wbuild(get) {
   const ACC = /[֑-ֽ֯׀׃]/g;
   const key = s => { const m = /^([HG])0*(\d+)([A-Za-z]?)$/.exec(String(s).trim()); return m ? m[1] + m[2].padStart(4, '0') + m[3].toUpperCase() : null; };
@@ -99,7 +101,7 @@ async function wbuild(get) {
   for (const [ek, rows] of lex) {
     const n = count.get(ek) || 0; if (!n) continue;
     const r0 = rows[0], s = strong.get(ek.slice(0, 5)) || {};
-    const e = { l: r0.lemma.normalize('NFC'), x: r0.x, g: r0.g, m: r0.m, v: rows.map(r => [r.dk, r.desc, r.g, cleanDef(r.def)]), n, o: enc(occ.get(ek)) };
+    const e = { l: r0.lemma.normalize('NFC'), x: r0.x, g: r0.g, m: r0.m, v: rows.map(r => [r.dk, r.desc, r.g, ek[0] === 'G' ? cleanDef(r.def) : '']), n, o: enc(occ.get(ek)) };
     if (deriv.has(ek)) e.dr = deriv.get(ek);
     if (s.strongs_def) e.sd = String(s.strongs_def).trim();
     if (s.kjv_def) e.kj = String(s.kjv_def).trim();
