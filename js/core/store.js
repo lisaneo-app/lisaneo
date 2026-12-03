@@ -95,11 +95,20 @@ export async function getSetting(key, def) {
 export async function setSetting(key, value) { return put('kv', { id: key, value }); }
 
 // Supprime un document et tout ce qui en dépend.
-export async function removeDocDeep(docId) {
-  await remove('docs', docId);
+export async function removeDocDeep(docId) { return removeDocsDeep([docId]); }
+
+// Supprime plusieurs documents (et leurs fiches, quiz, flashcards) en une fois (v0.9.1).
+// Renvoie une copie de tout ce qui a été supprimé, pour pouvoir annuler avec restoreDeleted().
+export async function removeDocsDeep(ids) {
+  const set = new Set(ids), backup = [];
+  for (const id of set) { const d = await get('docs', id); if (d && !d.deleted) { backup.push(['docs', d]); await remove('docs', id); } }
   for (const s of ['cards', 'outputs']) {
-    for (const x of await all(s)) if (x.docId === docId) await remove(s, x.id);
+    for (const x of await all(s)) if (set.has(x.docId)) { backup.push([s, x]); await remove(s, x.id); }
   }
+  return backup;
+}
+export async function restoreDeleted(backup) {
+  for (const [s, o] of backup || []) await put(s, o);
 }
 
 export async function logActivity(type, data = {}) {

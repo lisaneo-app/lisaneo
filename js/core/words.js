@@ -57,10 +57,11 @@ export async function entry(key) {
   const k = normKey(key);
   if (!k) return null;
   const shard = await load(`e/${k[0]}${Math.floor(+k.slice(1, 5) / 250)}.json`);
-  const e = shard[k];
+  // Numéro sans lettre (H2617) : on prend la première variante du lexique (H2617A) si besoin.
+  const e = shard[k] || (k.length === 5 ? shard[k + 'A'] : null);
   if (!e) return null;
   if (!e.occ) e.occ = decodeOcc(e.o);
-  return { key: k, ...e };
+  return { key: shard[k] ? k : k + 'A', ...e };
 }
 
 // Langue d'après le code de grammaire du lexique (H: hébreu, A: araméen, G: grec, N: nom propre).
@@ -116,7 +117,30 @@ const ESCHATO = [
 export const isEschato = id => ESCHATO.some(([a, z]) => id >= a && id <= z);
 export const ESCHATO_NOTE = 'Psaumes 2 et 110, Ésaïe 2, 11, 24-27 et 65-66, Ézéchiel 37-48, Daniel 2 et 7-12, Joël 2-3, Zacharie 12-14, Malachie 3-4, Matthieu 24-25, Marc 13, Luc 17 et 21, 1 Corinthiens 15, 1 Thessaloniciens 4-5, 2 Thessaloniciens 1-2, 2 Pierre 3, Apocalypse…';
 
-// Recherche dans les index : numéro Strong, translittération, sens anglais ou forme hébraïque/grecque.
+// Mots français courants → sens anglais des lexiques (v0.9.1), pour chercher un mot biblique en français.
+const FR_EN = {
+  amour: 'love', aimer: 'love', grace: 'grace', faveur: 'favor', foi: 'faith', croire: 'trust', esperance: 'hope', espoir: 'hope',
+  paix: 'peace', joie: 'joy', gloire: 'glory', saint: 'holy', saintete: 'holiness', sanctifier: 'sanctify', peche: 'sin', pecher: 'sin',
+  pardon: 'forgiveness', pardonner: 'forgive', salut: 'salvation', sauver: 'save', sauveur: 'savior', redemption: 'redemption', racheter: 'redeem',
+  alliance: 'covenant', loi: 'law', commandement: 'commandment', justice: 'righteousness', juste: 'righteous', jugement: 'judgment', juger: 'judge',
+  verite: 'truth', vie: 'life', vivre: 'live', mort: 'death', mourir: 'die', resurrection: 'resurrection', ressusciter: 'raise',
+  esprit: 'spirit', souffle: 'breath', ame: 'soul', coeur: 'heart', chair: 'flesh', corps: 'body', sang: 'blood', dieu: 'God', seigneur: 'lord',
+  eternel: 'LORD', christ: 'Christ', messie: 'anointed', oint: 'anointed', fils: 'son', pere: 'father', roi: 'king', royaume: 'kingdom', regne: 'kingdom',
+  prophete: 'prophet', pretre: 'priest', sacrifice: 'sacrifice', offrande: 'offering', temple: 'temple', autel: 'altar', parole: 'word', verbe: 'word',
+  lumiere: 'light', tenebres: 'darkness', ciel: 'heaven', cieux: 'heaven', terre: 'earth', commencement: 'beginning', fin: 'end', creer: 'create',
+  sagesse: 'wisdom', sage: 'wise', crainte: 'fear', craindre: 'fear', misericorde: 'mercy', compassion: 'compassion', bonte: 'kindness', fidelite: 'faithfulness',
+  benir: 'bless', benediction: 'blessing', maudire: 'curse', malediction: 'curse', priere: 'prayer', prier: 'pray', louange: 'praise', louer: 'praise',
+  adorer: 'worship', repentance: 'repentance', repentir: 'repent', conversion: 'turn', baptiser: 'baptize', bapteme: 'baptism', eglise: 'assembly', assemblee: 'assembly',
+  disciple: 'disciple', apotre: 'apostle', evangile: 'gospel', bonne: 'good', bon: 'good', mal: 'evil', mechant: 'wicked', ange: 'angel', diable: 'devil', satan: 'Satan',
+  berger: 'shepherd', agneau: 'lamb', pain: 'bread', vin: 'wine', eau: 'water', feu: 'fire', jour: 'day', nuit: 'night', heure: 'hour', temps: 'time',
+  promesse: 'promise', heritage: 'inheritance', elu: 'chosen', appel: 'call', appeler: 'call', serviteur: 'servant', servir: 'serve',
+  humilite: 'humility', orgueil: 'pride', patience: 'patience', obeir: 'obey', obeissance: 'obedience', temoin: 'witness', temoignage: 'testimony',
+  nom: 'name', peuple: 'people', nations: 'nation', israel: 'Israel', jerusalem: 'Jerusalem', sion: 'Zion', fete: 'feast', sabbat: 'Sabbath', paque: 'Passover',
+  colere: 'wrath', jalousie: 'jealousy', zele: 'zeal', puissance: 'power', force: 'strength', main: 'hand', oeil: 'eye', voix: 'voice', chemin: 'way', voie: 'way',
+  tente: 'tent', tabernacle: 'tabernacle', arche: 'ark', croix: 'cross', crucifier: 'crucify', tombeau: 'tomb', retour: 'return', avenement: 'coming', venue: 'coming',
+  bete: 'beast', dragon: 'dragon', trone: 'throne', couronne: 'crown', nouveau: 'new', nouvelle: 'new', eternite: 'eternal', eternelle: 'eternal', siecle: 'age'
+};
+// Recherche dans les index : mot français courant, numéro Strong, translittération, sens anglais ou forme hébraïque/grecque.
 const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-֑ͯ-ׇʼʾʿ'’.\-]/g, '');
 export async function searchWords(q, limit = 60) {
   const k = normKey(q);
@@ -127,6 +151,15 @@ export async function searchWords(q, limit = 60) {
   }
   const f = fold(q);
   if (f.length < 2) return [];
+  const en = FR_EN[f.replace(/s$/, '')] || FR_EN[f];
+  if (en) {
+    const seen = new Set(), out = [];
+    for (const r of [...searchFold(fold(en), H, G, limit), ...(fold(en) === f ? [] : searchFold(f, H, G, limit))]) if (!seen.has(r[0])) { seen.add(r[0]); out.push(r); }
+    return out.slice(0, limit);
+  }
+  return searchFold(f, H, G, limit);
+}
+function searchFold(f, H, G, limit) {
   const score = r => {
     const x = fold(r[2]), g = fold(r[3]), l = fold(r[1]);
     if (x === f || l === f) return 3;

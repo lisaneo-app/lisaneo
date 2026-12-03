@@ -20,12 +20,17 @@ export function h(tag, attrs = {}, ...children) {
 
 export function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
 
-export function toast(msg, kind = 'info', ms = 3200) {
+// action (facultatif, v0.9.1) : { label, onClick } affiche un bouton dans le message (ex. « Annuler »).
+export function toast(msg, kind = 'info', ms = 3200, action = null) {
   let box = document.getElementById('toasts');
   if (!box) { box = h('div', { id: 'toasts', 'aria-live': 'polite' }); document.body.append(box); }
-  const el = h('div', { class: 'toast toast-' + kind }, msg);
+  const hide = () => { el.classList.add('out'); setTimeout(() => el.remove(), 400); };
+  // Un seul bouton « Annuler » à la fois : il concerne toujours la dernière action.
+  if (action) box.querySelectorAll('.toast-btn').forEach(b => b.parentElement.remove());
+  const el = h('div', { class: 'toast toast-' + kind }, msg,
+    action ? h('button', { type: 'button', class: 'toast-btn', onclick: () => { hide(); action.onClick(); } }, action.label) : null);
   box.append(el);
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, ms);
+  setTimeout(hide, ms);
 }
 
 export function modal(title, body, actions = []) {
