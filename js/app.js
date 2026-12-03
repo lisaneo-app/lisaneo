@@ -15,12 +15,13 @@ import { searchView } from './views/search.js';
 import { receiveView } from './views/receive.js';
 import { wordView } from './views/word.js';
 
-export const APP_VERSION = '0.9.0';
+export const APP_VERSION = '0.9.1';
 
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
-  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' || r === 'mot' },
+  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' },
   { href: '#/ajouter', label: 'Ajouter', icon: 'plus', match: r => r === 'ajouter' },
+  { href: '#/mot', label: 'Mots', icon: 'type', match: r => r === 'mot' },
   { href: '#/reviser', label: 'Réviser', icon: 'cards', match: r => r === 'reviser', badge: true },
   { href: '#/progres', label: 'Progrès', icon: 'chart', match: r => r === 'progres' },
   { href: '#/reglages', label: 'Réglages', icon: 'gear', match: r => r === 'reglages' || r === 'guide' }
