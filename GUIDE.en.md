@@ -1,8 +1,9 @@
-# Lisaneo guide — version 0.9
+# Lisaneo guide — version 0.9.1
 
 Lisaneo is a free app for studying any kind of text, and the Bible in particular: summary sheets, quizzes, flashcards, mind maps, Bible group activities and the Feynman technique, with or without artificial intelligence.
 
 ## Version history
+- **v0.9.1 (3 December 2026)**: **delete texts from the library**: a bin icon on each text, a “Select” button to delete several, “Empty the library” (also in Settings → Data), and a **Cancel** button for 10 seconds after each deletion. **Bible word study easier to find**: new **Words** entry in the menu, a “Study a Bible word” box on the home page with examples, and the Words tab placed right after Read in Bible passages. Fixes: the built-in French guide now shows the v0.9 features; to respect copyright, Hebrew word pages no longer show the abridged BDB lexicon definition (reserved by its publisher) but the Tyndale House gloss and Strong's dictionary.
 - **v0.9 (2 December 2026)**: study the **Hebrew and Greek words** of the Bible. New **Words** tab in Bible passages: the original text word by word (Hebrew, Aramaic or Greek) with transliteration, meaning in context and Strong's number. **A study page for every word**: etymology and related words, first occurrence, development from the Old to the New Covenant (with Septuagint equivalents), occurrences in prophetic and eschatological texts, and an optional AI exegetical study (to be checked). **Search by Strong's number**, transliteration or meaning. Hebrew and Greek **vocabulary flashcards**.
 - **v0.8.1 (2 December 2026)**: the language choice is visible as soon as the app opens: **FR | EN** buttons at the top of every screen.
 - **v0.8 (2 December 2026)**: Lisaneo speaks **French and English**. Choose the language in Settings → Appearance (English is offered automatically if your device is set to English). The interface, guide, sheets, quizzes, flashcards, mind maps and AI answers are prepared in the chosen language. New public-domain Bible: the **King James Version**, available in both languages, with audio reading and the version comparer. Bible references are recognised in English and French (“John 3:16” or “Jean 3:16”).
@@ -42,7 +43,21 @@ Lisaneo is a free app for studying any kind of text, and the Bible in particular
   - The reading tools (about 5 MB) download on first use, then stay on the device.
 - **Text shared with you**: just open the link you received; or, for a “.lisaneo” file, Add → PDF, photo → “Choose a file”. A preview shows what the package contains; nothing is added until you tap “Add to my library”. The text arrives as a new text (your own texts are never changed) and its flashcards start from zero.
 
-## 4. Study a text: the modules
+## 4. Manage your library
+- **Delete a text**: on the home page, tap the bin icon to the right of the text, then confirm. You can also do it from the text itself (“Delete” button below the text).
+- **Delete several texts**: tap “Select” above the list, tick the texts (or “Select all”), then “Delete selection”. “Done” leaves selection mode.
+- **Empty the library**: in selection mode or in Settings → Data. All texts are deleted with their study sheets, quizzes and flashcards; your settings are kept.
+- **Undo**: after each deletion, a message offers “Cancel” for 10 seconds.
+- If sync is on, a deletion also applies to your other devices.
+
+## 5. Study a Hebrew or Greek word in 3 steps
+1. Open **Words** in the menu (or the “Study a Bible word” box on the home page).
+2. Type an English word (love, grace, covenant, salvation…), a Strong's number (H7225, G26), a transliteration (agapē, shalom) or the Hebrew or Greek word, then tap the word you want in the list.
+3. Its **page** opens: etymology and related words, first occurrence, development in the Old and then the New Covenant (with the Septuagint), eschatological perspective, and an AI summary if you wish.
+
+Another way: in a **Bible passage** of your library (added via Add → Bible), the **Words** tab, right after Read, shows each verse word by word in its original language: tap a word to open its page. This tab does not appear for other texts (courses, articles…).
+
+## 6. Study a text: the modules
 - **Read**: text with verse numbers, editing, printing. **Highlight**: select a passage (long press on a phone), then tap a colour or “Note”. Tap a highlighted passage to change its colour, write or edit its note, or delete it. Your highlights and notes are listed under the text, sync with your other devices and appear when printed.
 - **Sheet**: structured summary (main idea, key ideas, key words, key verses). Editable and printable as PDF.
 - **Quiz**: multiple choice. Without AI: fill-in-the-blank questions drawn from important sentences. With AI: real comprehension questions. Two modes: **Practice** (instant feedback, score updated after each answer) and **Timed exam** (30 seconds per question, no feedback until the end, then detailed answers; an unanswered question counts as a mistake). At the end, the **catch-up quiz** only repeats your mistakes; it stays offered at the top of the quiz until you have redone it. Your mistakes can become flashcards in one tap.
@@ -68,34 +83,34 @@ Lisaneo is a free app for studying any kind of text, and the Bible in particular
 
 The modules from Sheet to Feynman offer “Generate (no AI)” and, if a key is set up, “Generate with AI”.
 
-## 5. Review and track your progress
-- **Search for a Hebrew or Greek word**: from “Search for a word” or the Words tab, type a Strong's number (H7225, G26), a transliteration (shalom, agapē) or a meaning (love, grace). The “most frequent words” buttons show the common words of each language and create flashcards for the 50 most frequent in one tap.
-- **Search for a word**: from the home page, “Search for a word” button. Lisaneo searches all your texts, ignoring accents and capitals, and shows the verse. Tap a result to open the text with the word highlighted.
+## 7. Review and track your progress
+- **Search for a Hebrew or Greek word**: **Words** menu (see part 5), type a Strong's number (H7225, G26), a transliteration (shalom, agapē) or a meaning (love, grace). The “most frequent words” buttons show the common words of each language and create flashcards for the 50 most frequent in one tap.
+- **Search my texts**: from the home page, “Search my texts” button. Lisaneo searches for a word in all your texts, ignoring accents and capitals, and shows the verse. Tap a result to open the text with the word highlighted.
 - **Today's goal**: number of cards reviewed and quiz questions answered during the day, shown on the home page (set it in Settings → Goal and reminder; 0 to hide it).
 - **Daily reminder**: Settings → Goal and reminder → choose the time, then “Add the reminder to my calendar”. Open the downloaded file: your calendar (Google Calendar, Apple Calendar, Outlook…) will alert you every day, even with the app closed. To stop it, delete the “Lisaneo: review time” event.
 - **Review**: all of today's cards, across all texts. The number on the tab shows the cards waiting.
 - **Progress**: days in a row, quiz average, mastered cards, activity over the last 14 days.
 
-## 6. Connect AI (optional)
+## 8. Connect AI (optional)
 - Settings → Artificial intelligence → choose the provider and paste your key, then “Save” and “Test the connection”.
 - **Gemini (free, recommended to start)**: at aistudio.google.com, signed in with your Google account, open “Get API key”, then “Create API key”. No credit card is required. Copy the key (it starts with “AIza”) and paste it into Lisaneo. Recommended model: **Gemini Flash**. If the free quota is reached, wait a minute or switch to **Gemini Flash-Lite** (larger quota).
 - **Claude**: create the key at console.anthropic.com (API Keys). Note: the API is billed per use, separately from the Claude Pro subscription. Add a little credit and set a spending cap. Models: Claude Opus 5.5 (most capable), Sonnet 5.5 (faster, cheaper), Haiku 5.5 (very economical).
 - **OpenAI**: platform.openai.com (pay-as-you-go).
 - The key stays on the device, is never synced, and is only sent to the chosen provider: paste it on each device (computer, phone, tablet). Never share it.
 
-## 7. Back up and sync
+## 9. Back up and sync
 - **Export / Import**: one file contains everything. Import merges without overwriting newer items.
 - **Automatic sync (free)**: through a private GitHub Gist. Create a GitHub token with only the “gist” permission, paste it in Settings on each device, then “Sync now”. Tick sync on opening if you wish.
 - If something is changed on two devices, the most recent version of each item wins.
-- “Erase everything” only empties this device; if sync is on, the next sync will bring the data back from the Gist.
+- “Erase everything on this device” only empties this device (not to be confused with “Empty the library”, which deletes your texts everywhere); if sync is on, the next sync will bring the data back from the Gist.
 
-## 8. Privacy
+## 10. Privacy
 - No account, no ads, no server: your data stays in your browser (and in your private Gist if you turn on sync).
 - The text is only sent to the AI provider when you press an AI button.
 - Imported PDFs and photos are read on your device: they are not sent to any service.
 - A share link contains the text itself, compressed, after the “#” sign in the address: that part is never sent to the website, it only goes through the messaging app you choose. Anyone who has the link can read the text: share it as you would share the document.
 
-## 9. Developing the tool further (developers)
+## 11. Developing the tool further (developers)
 - Static web app, no build step: HTML, CSS, JavaScript (ES modules).
 - `css/app.css`: all the brand colours at the top of the file.
 - `js/core/`: storage (IndexedDB), AI, Bible, spaced repetition, sync, text analysis.
