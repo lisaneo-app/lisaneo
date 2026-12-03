@@ -14,4 +14,4 @@ import words from './words.js';
 import exporter from './export.js';
 
 // « only » (facultatif) : le module n'apparaît que pour certains textes (ex. passages bibliques).
-export const MODULES = [summary, quiz, flashcards, mindmap, sermon, animation, feynman, compare, references, words, exporter];
+export const MODULES = [words, summary, quiz, flashcards, mindmap, sermon, animation, feynman, compare, references, exporter];
