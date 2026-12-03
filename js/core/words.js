@@ -32,6 +32,11 @@ export const frGlosses = lang => load(`fr-${lang}.json`).catch(() => ({}));
 export async function frEntry(key) {
   try { return (await load(`t/${key[0]}${Math.floor(+key.slice(1, 5) / 250)}.json`))[key] || null; } catch { return null; }
 }
+// Concordance (v0.9.3) : c/<H|G><n>.json → { clé: { w: [traductions Segond], c: "0a1.." } } ;
+// un caractère par verset (même ordre que les occurrences) : rang de la traduction en base 36, « . » sans mot, « z » autre.
+export async function concEntry(key) {
+  try { return (await load(`c/${key[0]}${Math.floor(+key.slice(1, 5) / 250)}.json`))[key] || null; } catch { return null; }
+}
 export const frGloss = async key => key ? ((await frGlosses(key[0]))[key] || '') : '';
 
 // Affichage de l'anglais (case « Afficher l'anglais ») : par défaut, tout est en français ; en anglais si l'appli est en anglais.

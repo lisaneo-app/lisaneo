@@ -3,7 +3,7 @@
 // 2) Synchronisation automatique via un « Gist » GitHub privé (gratuit) : chaque appareil utilise le même jeton.
 //    Fusion élément par élément : la version la plus récente (updatedAt) gagne ; les suppressions sont propagées.
 import { t } from './i18n.js';
-import { STORES, all, put, getRaw, getSetting, setSetting } from './store.js';
+import { STORES, all, put, getRaw, getSetting, setSetting, onChange } from './store.js';
 
 const SYNC_STORES = STORES; // kv inclus, mais jamais les clés « local: » (clés API, cache Bible, jeton)
 const FILE = 'lisaneo-donnees.json';
@@ -96,3 +96,43 @@ export async function syncNow() {
   await setSetting('local:sync:last', Date.now());
   return { pulled, size: content.length };
 }
+
+// ---------- Synchronisation automatique (v0.9.3) ----------
+// Quand « automatique » est coché : à l'ouverture, au retour dans l'application et quelques secondes après chaque modification.
+let running = null, timer = null, lastErr = '';
+const listeners = new Set();
+export function onSyncStatus(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+async function notify(state) { const last = await getSetting('local:sync:last', 0); for (const fn of listeners) try { fn({ state, last, error: lastErr }); } catch {} }
+export async function syncEnabled() { return !!(await getSetting('local:sync:auto', false)) && !!(await getSetting('local:sync:token', '')); }
+// Une seule synchronisation à la fois ; renvoie la promesse en cours si besoin.
+export function syncSafe() {
+  if (running) return running;
+  clearTimeout(timer);
+  notify('running');
+  running = syncNow().then(r => { lastErr = ''; return r; }, e => { lastErr = e.message; throw e; })
+    .finally(() => { running = null; notify(lastErr ? 'error' : (navigator.onLine === false ? 'offline' : 'ok')); });
+  return running;
+}
+export async function autoSync() {
+  if (!(await syncEnabled())) return null;
+  if (navigator.onLine === false) { notify('offline'); return null; }
+  return syncSafe();
+}
+export function syncSoon(ms = 8000) { clearTimeout(timer); timer = setTimeout(() => autoSync().catch(() => {}), ms); }
+let started = false;
+export function startAutoSync(onPulled) {
+  if (started) return; started = true;
+  onChange((store, obj) => {
+    if (running) return; // modifications reçues pendant une synchronisation
+    if (store === 'kv' && obj && String(obj.id).startsWith('local:')) return;
+    syncEnabled().then(on => { if (on) { notify('pending'); syncSoon(); } });
+  });
+  const run = () => autoSync().then(r => { if (r && r.pulled && onPulled) onPulled(r); }).catch(() => {});
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'visible' && Date.now() - (await getSetting('local:sync:last', 0)) > 30000) run();
+    if (document.visibilityState === 'hidden' && timer) { clearTimeout(timer); run(); } // envoi avant de quitter
+  });
+  window.addEventListener('online', run);
+  return run();
+}
+export { notify as refreshSyncStatus };
