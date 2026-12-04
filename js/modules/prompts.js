@@ -4,6 +4,6 @@ import { promptsPanel } from '../views/prompts.js';
 
 export default {
   id: 'requetes', label: t('Requêtes IA'), icon: 'spark', only: doc => doc.kind === 'bible',
-  desc: t('Cinq requêtes d’étude prêtes à l’emploi pour ce passage : contexte, structure, mots-clés, liens, méditation.'),
+  desc: t('Six requêtes d’étude prêtes à l’emploi pour ce passage : observation, contexte, structure, mots-clés, liens, méditation.'),
   async render(el, { doc, ai }) { await promptsPanel(el, () => ({ ref: doc.ref || doc.title, doc }), ai); }
 };
