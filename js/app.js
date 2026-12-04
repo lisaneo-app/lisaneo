@@ -17,12 +17,14 @@ import { receiveView } from './views/receive.js';
 import { wordView } from './views/word.js';
 import { plansView } from './views/plans.js';
 import { wordShareView } from './views/wordshare.js';
+import { applyReadSize } from './core/readsize.js';
+import { promptsView } from './views/prompts.js';
 
-export const APP_VERSION = '0.9.5';
+export const APP_VERSION = '0.9.6';
 
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
-  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' || r === 'plans' },
+  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' || r === 'plans' || r === 'requetes' },
   { href: '#/ajouter', label: 'Ajouter', icon: 'plus', match: r => r === 'ajouter' },
   { href: '#/mot', label: 'Mots', icon: 'type', match: r => r === 'mot' || r === 'partage-mot' },
   { href: '#/reviser', label: 'Réviser', icon: 'cards', match: r => r === 'reviser', badge: true },
@@ -102,7 +104,7 @@ async function render() {
   const view = h('div', { class: 'view' });
   const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'), h('span', { class: 'spacer' }), syncPill, langSwitch());
   try {
-    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView };
+    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView };
     const fn = views[name] || libraryView;
     await fn(view, args);
   } catch (e) {
@@ -132,11 +134,12 @@ onChange(store => {
 async function boot() {
   document.body.append(h('div', { class: 'app' }, side, main), bottom);
   await applyTheme();
+  await applyReadSize();
   window.addEventListener('hashchange', render);
   await render();
   persistStorage();
   // Synchronisation automatique (v0.9.3) : à l'ouverture, au retour dans l'application et après chaque modification.
-  startAutoSync(r => { toast(t('Synchronisé : {n} élément(s) reçu(s)', { n: r.pulled }), 'success'); render(); });
+  startAutoSync(r => { toast(t('Synchronisé : {n} élément(s) reçu(s)', { n: r.pulled }), 'success'); applyReadSize(); render(); });
   refreshSyncStatus('idle');
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     try {
