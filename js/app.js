@@ -22,15 +22,17 @@ import { promptsView } from './views/prompts.js';
 import { todayView } from './views/today.js';
 import { bibleView } from './views/bible.js';
 import { meView } from './views/me.js';
+import { mysteriesView } from './views/mysteries.js';
 import { getScore, fmtPts } from './core/level.js';
+import { maybeStartTour, helpPop } from './core/tour.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
   { href: '#/', rub: 'sun', label: 'Aujourd’hui', icon: 'sun', routes: [''] },
-  { href: '#/bible', rub: 'bib', label: 'Bible', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes'] },
+  { href: '#/bible', rub: 'bib', label: 'Bible', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres'] },
   { href: '#/etudier', rub: 'stu', label: 'Étudier', icon: 'doc', routes: ['etudier', 'doc', 'recherche', 'ajouter', 'recevoir'] },
   { href: '#/reviser', rub: 'rev', label: 'Réviser', icon: 'cards', routes: ['reviser'], badge: true },
   { href: '#/moi', rub: 'me', label: 'Moi', icon: 'user', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer'] }
@@ -120,6 +122,9 @@ async function topBar(route) {
   return h('div', { class: 'topbar' },
     home ? h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }) : null,
     h('span', { class: 'title' }, t(n.label)),
+    // Bulle d'aide de la rubrique (v1.1).
+    h('button', { class: 'help-btn', type: 'button', title: t('Aide : {r}', { r: t(n.label) }), 'aria-label': t('Aide : {r}', { r: t(n.label) }), 'aria-expanded': 'false',
+      onclick: e => helpPop(e.currentTarget, n.rub) }, '?'),
     h('span', { class: 'spacer' }), syncPill, score, add, langSwitch());
 }
 
@@ -143,7 +148,7 @@ async function render() {
   const view = h('div', { class: 'view' });
   const top = await topBar(name);
   try {
-    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView };
+    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView, mysteres: mysteriesView };
     const fn = views[name] || todayView;
     await fn(view, args);
   } catch (e) {
@@ -178,6 +183,7 @@ async function boot() {
   window.addEventListener('hashchange', render);
   await render();
   persistStorage();
+  maybeStartTour(); // visite guidée au premier lancement (v1.1)
   // Synchronisation automatique (v0.9.3) : à l'ouverture, au retour dans l'application et après chaque modification.
   startAutoSync(r => { toast(t('Synchronisé : {n} élément(s) reçu(s)', { n: r.pulled }), 'success'); applyReadSize(); render(); });
   refreshSyncStatus('idle');
