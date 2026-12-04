@@ -55,4 +55,4 @@ Format imposé (texte simple) :
 ## Passages parallèles (références réelles uniquement)
 Indique entre parenthèses le temps approximatif de chaque partie.`, { p0: o.public || t('Méditation'), p1: o.duree || 25 });
 
-export default sheetModule({ id: 'predication', label: t('Parler en public'), iconName: 'mic', desc: t('Préparez une prise de parole : un plan de message en trois points, avec illustrations et applications, adapté au contexte et à la durée.'), auto, aiPrompt, options });
+export default sheetModule({ id: 'predication', label: t('Parler en public'), iconName: 'mic', desc: t('Prépare une prise de parole : un plan de message en trois points, avec illustrations et applications, adapté au contexte et à la durée.'), auto, aiPrompt, options });

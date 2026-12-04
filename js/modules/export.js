@@ -34,7 +34,7 @@ async function gather(doc) {
 
 export default {
   id: 'exporter', label: t('Exporter'), icon: 'share',
-  desc: t('Créez un PDF, projetez en diaporama ou partagez ce texte et tout ce que vous avez préparé.'),
+  desc: t('Crée un PDF, projette en diaporama ou partage ce texte et tout ce que tu as préparé.'),
   async render(el, { doc }) {
     const g = await gather(doc);
     const have = SECTIONS.filter(([k]) => g[k]);
@@ -52,16 +52,16 @@ function pdfCard(doc, g, have) {
   const answers = h('input', { type: 'checkbox', checked: true });
   return h('div', { class: 'card' },
     h('h3', {}, icon('print', 20), t(' Dossier PDF')),
-    h('p', { class: 'muted small' }, t('Choisissez ce que contient le document, puis, dans la fenêtre d’impression, sélectionnez « Enregistrer au format PDF » (ou imprimez-le directement).')),
+    h('p', { class: 'muted small' }, t('Choisis ce que contient le document, puis, dans la fenêtre d’impression, sélectionne « Enregistrer au format PDF » (ou imprime-le directement).')),
     h('div', { class: 'check-grid' }, checks),
     g.quiz ? h('label', { class: 'check-line', style: { marginTop: '6px' } }, answers, h('span', {}, t('Ajouter le corrigé du quiz à la fin'))) : null,
     h('div', { class: 'row', style: { marginTop: '12px' } },
       h('button', { class: 'btn primary', onclick: () => {
         const keys = checks.map(c => c.querySelector('input')).filter(i => i.checked && !i.disabled).map(i => i.value);
-        if (!keys.length) return toast(t('Cochez au moins un élément.'), 'error');
+        if (!keys.length) return toast(t('Coche au moins un élément.'), 'error');
         printPack(doc, g, keys, { answers: answers.checked });
       } }, icon('download', 18), t('Créer le PDF'))),
-    have.length <= 1 ? h('p', { class: 'muted small' }, t('Astuce : préparez d’abord une fiche, une carte mentale, un quiz ou des flashcards dans les autres onglets pour les ajouter au dossier.')) : null);
+    have.length <= 1 ? h('p', { class: 'muted small' }, t('Astuce : prépare d’abord une fiche, une carte mentale, un quiz ou des flashcards dans les autres onglets pour les ajouter au dossier.')) : null);
 }
 
 export function buildPrintPack(doc, g, keys, { answers = true } = {}) {
@@ -135,7 +135,7 @@ function slidesCard(doc, g) {
   };
   return h('div', { class: 'card' },
     h('h3', {}, icon('slides', 20), t(' Diaporama')),
-    h('p', { class: 'muted small' }, t('Projetez le texte ou vos contenus en plein écran, pour un groupe, une classe ou une réunion. Passez d’une diapositive à l’autre avec les flèches, la barre d’espace ou en balayant l’écran.')),
+    h('p', { class: 'muted small' }, t('Projette le texte ou tes contenus en plein écran, pour un groupe, une classe ou une réunion. Passe d’une diapositive à l’autre avec les flèches, la barre d’espace ou en balayant l’écran.')),
     h('div', { class: 'row' }, h('label', { class: 'field', style: { flex: '1 1 220px', margin: 0 } }, h('span', {}, t('Contenu')), sel),
       h('button', { class: 'btn primary', style: { alignSelf: 'flex-end' }, onclick: start }, icon('play', 18), t('Lancer le diaporama'))));
 }
@@ -159,17 +159,17 @@ async function shareCard(doc, g) {
     const items = packSummary(pack);
     info.replaceChildren(t('Le paquet contient : '), h('b', {}, [t('le texte'), ...items].join(', ')), '.');
     const tooLong = code.length > LINK_MAX;
-    linkBox.replaceChildren(tooLong ? h('p', { class: 'muted small' }, t('Ce texte est trop long pour tenir dans un lien : utilisez le fichier.')) : '');
+    linkBox.replaceChildren(tooLong ? h('p', { class: 'muted small' }, t('Ce texte est trop long pour tenir dans un lien : utilise le fichier.')) : '');
     linkBtn.disabled = shareBtn.disabled = qrBtn.disabled = tooLong;
   }
   const link = () => packLink(code);
   const linkBtn = h('button', { class: 'btn primary', onclick: async () => {
-    try { await navigator.clipboard.writeText(link()); toast(t('Lien copié : collez-le dans un message ou un e-mail.'), 'success', 4000); }
+    try { await navigator.clipboard.writeText(link()); toast(t('Lien copié : colle-le dans un message ou un e-mail.'), 'success', 4000); }
     catch { showLink(); }
   } }, icon('link', 18), t('Copier le lien'));
   const showLink = () => {
     const ta = h('textarea', { rows: 3, readonly: true, 'aria-label': t('Lien de partage') }); ta.value = link();
-    linkBox.replaceChildren(h('p', { class: 'muted small' }, t('Copiez ce lien :')), ta);
+    linkBox.replaceChildren(h('p', { class: 'muted small' }, t('Copie ce lien :')), ta);
     ta.focus(); ta.select();
   };
   const shareBtn = h('button', { class: 'btn', hidden: !navigator.share, onclick: async () => {
@@ -185,9 +185,9 @@ async function shareCard(doc, g) {
   await refresh();
   return h('div', { class: 'card' },
     h('h3', {}, icon('share', 20), t(' Partager')),
-    h('p', { class: 'muted small' }, t('Envoyez ce texte avec ce que vous avez préparé. La personne qui ouvre le lien (ou scanne le QR code) le retrouve dans sa propre bibliothèque Lisaneo, sans compte. Le contenu voyage dans le lien lui-même : il n’est stocké sur aucun serveur. Votre progression de révision n’est pas partagée.')),
+    h('p', { class: 'muted small' }, t('Envoie ce texte avec ce que tu as préparé. La personne qui ouvre le lien (ou scanne le QR code) le retrouve dans sa propre bibliothèque Lisaneo, sans compte. Le contenu voyage dans le lien lui-même : il n’est stocké sur aucun serveur. Ta progression de révision n’est pas partagée.')),
     protectedText ? h('div', { class: 'card ai-note', style: { margin: '8px 0' } }, h('p', { class: 'small', style: { margin: 0 } },
-      t('Ce passage vient d’une version biblique protégée par le droit d’auteur (') + (doc.version || t('version personnelle')) + t('). Ne le partagez qu’avec des personnes qui en possèdent aussi un exemplaire.'))) : null,
+      t('Ce passage vient d’une version biblique protégée par le droit d’auteur (') + (doc.version || t('version personnelle')) + t('). Ne le partage qu’avec des personnes qui en possèdent aussi un exemplaire.'))) : null,
     picks.length ? h('div', {}, h('p', { class: 'small', style: { margin: '4px 0' } }, t('Joindre au texte :')), h('div', { class: 'check-grid' }, picks)) : null,
     info,
     h('div', { class: 'row', style: { marginTop: '12px' } }, linkBtn, shareBtn, qrBtn, fileBtn),
@@ -198,7 +198,7 @@ async function shareCard(doc, g) {
 async function showQr(doc, url, box) {
   if (url.length > QR_MAX) {
     box.replaceChildren(h('div', { class: 'card ai-note', style: { margin: '10px 0 0' } }, h('p', { class: 'small', style: { margin: 0 } },
-      t('Le lien est trop long pour un QR code ({n} caractères, {max} au maximum). Décochez quelques contenus ci-dessus (le quiz et les flashcards prennent le plus de place), ou utilisez « Copier le lien » ou le fichier.', { n: url.length, max: QR_MAX }))));
+      t('Le lien est trop long pour un QR code ({n} caractères, {max} au maximum). Décoche quelques contenus ci-dessus (le quiz et les flashcards prennent le plus de place), ou utilise « Copier le lien » ou le fichier.', { n: url.length, max: QR_MAX }))));
     return;
   }
   let qrcode;
@@ -216,7 +216,7 @@ async function showQr(doc, url, box) {
   box.replaceChildren(h('div', { class: 'qr-box' }, c,
     h('div', {},
       h('p', { class: 'small', style: { marginTop: 0 } }, t('À scanner avec l’appareil photo d’un téléphone : le texte s’ouvre dans Lisaneo.')),
-      n > 100 ? h('p', { class: 'muted small' }, t('QR code très détaillé : affichez-le en grand et approchez le téléphone. Pour un QR code plus simple, joignez moins de contenus.')) : null,
+      n > 100 ? h('p', { class: 'muted small' }, t('QR code très détaillé : affiche-le en grand et approche le téléphone. Pour un QR code plus simple, joins moins de contenus.')) : null,
       h('div', { class: 'row' },
         h('button', { class: 'btn small', onclick: big }, icon('expand', 16), t('Afficher en grand')),
         h('button', { class: 'btn small', onclick: () => c.toBlob(b => b && download(packFileName(doc).replace(/\.lisaneo$/, '-qr.png'), b, 'image/png')) }, icon('download', 16), t('Image PNG'))))));
@@ -224,5 +224,5 @@ async function showQr(doc, url, box) {
 
 function playQr(canvas, title) {
   const img = h('img', { src: canvas.toDataURL('image/png'), alt: t('QR code du lien de partage'), class: 'qr-big' });
-  playSlides([{ big: true, kicker: t('Scannez pour ouvrir dans Lisaneo'), title, body: img }], { title });
+  playSlides([{ big: true, kicker: t('Scanne pour ouvrir dans Lisaneo'), title, body: img }], { title });
 }

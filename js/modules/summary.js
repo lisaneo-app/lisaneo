@@ -20,7 +20,7 @@ function auto(doc) {
   }
   const paras = paragraphs(doc.content);
   if (paras.length > 1) out.push(t('## Structure du texte'), ...paras.slice(0, 8).map((p, i) => t('- Partie ') + t('{a} : {b}', { a: i + 1, b: p.split(/[.!?;]/)[0].slice(0, 110) })), '');
-  out.push(t('## À retenir'), t('- Relisez les idées principales, puis testez-vous avec le quiz et les flashcards.'));
+  out.push(t('## À retenir'), t('- Relis les idées principales, puis teste-toi avec le quiz et les flashcards.'));
   return out.join('\n');
 }
 

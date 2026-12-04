@@ -11,11 +11,11 @@ const wordsOf = s => (fold(s).match(/[a-z0-9œæ]+/g) || []);
 
 export default {
   id: 'comparer', label: t('Comparer'), icon: 'columns', only: doc => doc.kind === 'bible',
-  desc: t('Le même passage dans les versions libres de droits (Segond 1910, Darby, Martin, King James), verset par verset, à côté de votre texte.'),
+  desc: t('Le même passage dans les versions libres de droits (Segond 1910, Darby, Martin, King James), verset par verset, à côté de ton texte.'),
   async render(el, { doc }) {
     const r = docRef(doc);
     if (!r) {
-      el.append(h('div', { class: 'card empty' }, icon('columns', 40), h('p', {}, t('Référence du passage introuvable. Donnez au texte un titre comme « Jean 3:16-18 » (bouton Modifier dans l’onglet Lire).'))));
+      el.append(h('div', { class: 'card empty' }, icon('columns', 40), h('p', {}, t('Référence du passage introuvable. Donne au texte un titre comme « Jean 3:16-18 » (bouton Modifier sous le texte, famille Lire).'))));
       return;
     }
     const own = splitVerses(doc.content).filter(l => l.v);
@@ -23,7 +23,7 @@ export default {
     const ownIsFree = TRANSLATIONS.some(tr => tr.name === doc.version);
     const sources = [];
     const ownLang = (TRANSLATIONS.find(x => x.id === ownTr) || {}).lang || textLang(doc.content);
-    if (own.length && !ownIsFree) sources.push({ id: 'own', name: doc.version || t('Votre texte'), lang: textLang(doc.content) });
+    if (own.length && !ownIsFree) sources.push({ id: 'own', name: doc.version || t('Ton texte'), lang: textLang(doc.content) });
     // Versions dans la langue du texte d'abord ; les mots différents ne sont marqués qu'entre versions de même langue.
     for (const tr of [...TRANSLATIONS].sort((a, b) => (b.lang === ownLang) - (a.lang === ownLang))) sources.push({ id: tr.id, name: SHORT[tr.id] || tr.name, lang: tr.lang });
     const on = new Set(sources.map(s => s.id));

@@ -36,7 +36,7 @@ export function reviewSession(el, cards, { onDone, docTitles = {} } = {}) {
       if (g === 0) queue.splice(Math.min(3, queue.length), 0, upd); // revient un peu plus tard dans la séance
       draw();
     };
-    el.append(h('div', { class: 'row between' }, h('span', { class: 'chip' }, `${Math.min(done + 1, total)} / ${total}`), h('span', { class: 'muted small' }, t('Touchez la carte pour la retourner'))),
+    el.append(h('div', { class: 'row between' }, h('span', { class: 'chip' }, `${Math.min(done + 1, total)} / ${total}`), h('span', { class: 'muted small' }, t('Touche la carte pour la retourner'))),
       h('div', { class: 'progress', style: { margin: '10px 0' } }, h('i', { style: { width: (done / Math.max(total, done + queue.length) * 100) + '%' } })),
       flip, grades);
   };

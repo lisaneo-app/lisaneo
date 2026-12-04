@@ -14,12 +14,12 @@ function autoCards(doc, existing) {
   if (doc.kind === 'bible') {
     const vs = splitVerses(doc.content).filter(v => v.v);
     const base = doc.ref ? doc.ref.split(':')[0] : doc.title;
-    for (const v of vs.slice(0, 40)) add(base + ':' + v.v + '\n' + t('Récitez ce verset.'), v.t);
+    for (const v of vs.slice(0, 40)) add(base + ':' + v.v + '\n' + t('Récite ce verset.'), v.t);
   }
   const kws = keywords(doc.content, 30);
   for (const s of keySentences(doc.content, 12)) {
     const c = cloze(s, kws);
-    if (c) add(t('Complétez :') + '\n' + c.question, c.answer + '\n\n' + t('« {s} »', { s }));
+    if (c) add(t('Complète :') + '\n' + c.question, c.answer + '\n\n' + t('« {s} »', { s }));
   }
   return out;
 }
@@ -30,7 +30,7 @@ Réponds uniquement avec ce JSON : {"cards":[{"front":"question","back":"répons
 
 export default {
   id: 'flashcards', label: t('Flashcards'), icon: 'cards',
-  desc: t('Cartes recto-verso avec répétition espacée : chaque carte revient juste avant que vous ne l’oubliiez.'),
+  desc: t('Cartes recto-verso avec répétition espacée : chaque carte revient juste avant que tu ne l’oublies.'),
   async render(el, { doc, ai }) {
     const box = h('div');
     const draw = async () => {
@@ -60,7 +60,7 @@ export default {
               let n = 0;
               for (const c of list) if (!have.has(String(c.front))) { await put('cards', newCard(doc.id, String(c.front), String(c.back))); n++; }
               toast(n + t(' carte(s) ajoutée(s)'), 'success'); draw();
-            } catch (e) { toast(t('Réponse de l’IA illisible (') + e.message + t('). Réessayez.'), 'error'); }
+            } catch (e) { toast(t('Réponse de l’IA illisible (') + e.message + t('). Réessaie.'), 'error'); }
           }),
           h('button', { class: 'btn ghost', onclick: () => editCard(doc, null, draw) }, icon('plus', 18), t('Carte manuelle'))),
         cards.length ? h('div', { class: 'card' }, h('h3', {}, t('Toutes les cartes')),

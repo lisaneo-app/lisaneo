@@ -7,11 +7,11 @@ import { docRef, docTranslation, loadBookRefs, refsFor, refText, label } from '.
 
 export default {
   id: 'references', label: t('Références'), icon: 'link', only: doc => doc.kind === 'bible',
-  desc: t('Références croisées : pour chaque verset, les passages bibliques liés, classés par pertinence. Touchez une référence pour lire le verset.'),
+  desc: t('Références croisées : pour chaque verset, les passages bibliques liés, classés par pertinence. Touche une référence pour lire le verset.'),
   async render(el, { doc }) {
     const r = docRef(doc);
     if (!r) {
-      el.append(h('div', { class: 'card empty' }, icon('link', 40), h('p', {}, t('Référence du passage introuvable. Donnez au texte un titre comme « Jean 3:16-18 » (bouton Modifier dans l’onglet Lire).'))));
+      el.append(h('div', { class: 'card empty' }, icon('link', 40), h('p', {}, t('Référence du passage introuvable. Donne au texte un titre comme « Jean 3:16-18 » (bouton Modifier sous le texte, famille Lire).'))));
       return;
     }
     const tr = docTranslation(doc);
@@ -19,7 +19,7 @@ export default {
     const box = h('div', {}, h('div', { class: 'spinner-wrap' }, h('div', { class: 'spinner' }), h('span', {}, t('Chargement des références…'))));
     el.append(box, h('p', { class: 'muted small' }, t('Références croisées : OpenBible.info (licence CC-BY). Textes affichés : ') + trName + '.'));
     try { await loadBookRefs(r.book); }
-    catch (e) { box.replaceChildren(h('div', { class: 'card empty' }, h('p', {}, e.message + t(' Vérifiez votre connexion : les références de ce livre se chargent une fois, puis restent disponibles hors ligne.')))); return; }
+    catch (e) { box.replaceChildren(h('div', { class: 'card empty' }, h('p', {}, e.message + t(' Vérifie ta connexion : les références de ce livre se chargent une fois, puis restent disponibles hors ligne.')))); return; }
     const lines = splitVerses(doc.content).filter(l => l.v && (!r.from || (l.v >= r.from && l.v <= r.to)));
     const verses = lines.length ? lines : Array.from({ length: r.from ? r.to - r.from + 1 : 0 }, (_, i) => ({ v: r.from + i, t: '' }));
     box.replaceChildren();

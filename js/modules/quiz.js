@@ -53,7 +53,7 @@ export function autoQuiz(doc, n = 10) {
     const distract = shuffle(kws.filter(k => k !== ans && !s.toLowerCase().includes(k))).slice(0, 3);
     if (distract.length < 2) continue;
     const options = shuffle([c.answer, ...distract]);
-    qs.push({ q: t('Complétez : ') + c.question, options, answer: options.indexOf(c.answer), explain: s });
+    qs.push({ q: t('Complète : ') + c.question, options, answer: options.indexOf(c.answer), explain: s });
     if (qs.length >= n) break;
   }
   return qs;
@@ -77,7 +77,7 @@ const mixOptions = q => { const o = shuffle(q.options.map((s, k) => ({ t: s, k }
 
 export default {
   id: 'quiz', label: t('Quiz'), icon: 'quiz',
-  desc: t('Testez-vous : QCM générés à partir du texte, en entraînement ou en examen chronométré. Les erreurs peuvent devenir un quiz de rattrapage ou des flashcards.'),
+  desc: t('Teste-toi : QCM générés à partir du texte, en entraînement ou en examen chronométré. Les erreurs peuvent devenir un quiz de rattrapage ou des flashcards.'),
   async render(el, { doc, ai }) {
     let data = await loadOutput(doc.id, 'quiz');
     const stage = h('div');
@@ -95,7 +95,7 @@ export default {
     const start = (qs, opts = {}) => {
       stage.replaceChildren();
       if (!data || !data.questions || !data.questions.length) {
-        stage.append(h('div', { class: 'card empty' }, icon('quiz', 40), h('p', {}, t('Aucun quiz pour le moment. Générez-en un ci-dessus.'))));
+        stage.append(h('div', { class: 'card empty' }, icon('quiz', 40), h('p', {}, t('Aucun quiz pour le moment. Génères-en un ci-dessus.'))));
         return;
       }
       const retry = !!qs;
@@ -115,7 +115,7 @@ export default {
       count,
       h('button', { class: 'btn primary', onclick: async () => {
         const qs = autoQuiz(doc, +count.value);
-        if (qs.length < 2) return toast(t('Texte trop court pour un quiz automatique. Essayez l’IA ou un texte plus long.'), 'error', 5000);
+        if (qs.length < 2) return toast(t('Texte trop court pour un quiz automatique. Essaie l’IA ou un texte plus long.'), 'error', 5000);
         data = { questions: qs, source: 'auto', at: Date.now() }; await saveOutput(doc.id, 'quiz', data); start(null, { keepOrder: true });
         if (qs.length < +count.value) toast(qs.length + t(' questions ont pu être créées sans IA.'));
       } }, t('Nouveau quiz (sans IA)')),
@@ -126,7 +126,7 @@ export default {
           const qs = valid(extractJSON(txt).questions);
           if (!qs.length) throw new Error(t('aucune question valide'));
           data = { questions: qs, source: 'ai', at: Date.now() }; await saveOutput(doc.id, 'quiz', data); start(null, { keepOrder: true });
-        } catch (e) { toast(t('Réponse de l’IA illisible (') + e.message + t('). Réessayez.'), 'error', 6000); }
+        } catch (e) { toast(t('Réponse de l’IA illisible (') + e.message + t('). Réessaie.'), 'error', 6000); }
       })), stage);
     start(null, { keepOrder: true });
   }
@@ -187,7 +187,7 @@ function play(stage, doc, qs, { exam, retry, ai, onRestart, onRetry, onWrong, on
     const used = Math.min(limit, Math.round((Date.now() - t0) / 1000));
     await logActivity('quiz', { docId: doc.id, score, total: qs.length, mode: exam ? 'exam' : retry ? 'retry' : 'train' });
     if (onWrong && !retry) await onWrong(wrong);
-    const msg = pct === 100 ? t('Parfait, bravo !') : pct >= 70 ? t('Très bien !') : pct >= 40 ? t('Bon début, continuez !') : t('Relisez la fiche puis réessayez.');
+    const msg = pct === 100 ? t('Parfait, bravo !') : pct >= 70 ? t('Très bien !') : pct >= 40 ? t('Bon début, continue !') : t('Relis la fiche puis réessaie.');
     area.append(h('div', { class: 'card', style: { textAlign: 'center' } },
       retry ? h('span', { class: 'chip' }, t('Quiz de rattrapage')) : exam ? h('span', { class: 'chip warm' }, t('Examen · ') + fmtTime(used) + t(' utilisées sur ') + fmtTime(limit)) : null,
       h('div', { class: 'stat' }, h('b', {}, score + ' / ' + qs.length), h('span', { class: 'muted' }, pct + t(' % de bonnes réponses'))),
@@ -207,7 +207,7 @@ function play(stage, doc, qs, { exam, retry, ai, onRestart, onRetry, onWrong, on
         const a = answers[k], ok = a === q.answer;
         return h('div', { class: 'correction ' + (ok ? 'ok' : 'ko') },
           h('p', { style: { margin: '0 0 4px', fontWeight: 600 } }, (k + 1) + '. ' + q.q),
-          !ok ? h('p', { class: 'small', style: { margin: 0 } }, h('span', { class: 'chip warm' }, a === undefined ? t('Sans réponse') : t('Votre réponse : ') + q.options[a])) : null,
+          !ok ? h('p', { class: 'small', style: { margin: 0 } }, h('span', { class: 'chip warm' }, a === undefined ? t('Sans réponse') : t('Ta réponse : ') + q.options[a])) : null,
           h('p', { class: 'small', style: { margin: '4px 0 0' } }, h('span', { class: 'chip accent' }, (ok ? '✓ ' : t('Bonne réponse : ')) + q.options[q.answer])),
           q.explain ? h('p', { class: 'muted small', style: { margin: '4px 0 0' } }, q.explain) : null,
           ai ? whyButton(doc, q, a, onExplain) : null);

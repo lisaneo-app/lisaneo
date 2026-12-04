@@ -14,12 +14,12 @@ export async function saveOutput(docId, module, data) {
 
 // Bouton IA : actif seulement si une clé est configurée.
 export function aiButton(ai, label, onClick) {
-  if (!ai) return h('a', { class: 'btn ghost', href: '#/reglages', title: t('Ajoutez une clé API dans les réglages') }, icon('spark', 18), label + t(' (IA à configurer)'));
+  if (!ai) return h('a', { class: 'btn ghost', href: '#/reglages', title: t('Ajoute une clé API dans les réglages') }, icon('spark', 18), label + t(' (IA à configurer)'));
   return h('button', { class: 'btn ai', onclick: onClick }, icon('spark', 18), label);
 }
 
 // Lance une demande IA avec indicateur d'attente ; renvoie le texte ou null en cas d'erreur.
-export async function runAI(target, prompt, label = t('L’IA prépare votre contenu…')) {
+export async function runAI(target, prompt, label = t('L’IA prépare ton contenu…')) {
   const wait = spinner(label + t(' (cela peut prendre jusqu’à une minute)'));
   target.prepend(wait);
   document.querySelectorAll('.btn.ai').forEach(b => b.disabled = true);
@@ -69,7 +69,7 @@ export function sheetModule({ id, label, iconName, desc, auto, aiPrompt, options
           return;
         }
         view.append(h('div', { class: 'card' + (data.source === 'ai' ? ' ai-note' : '') },
-          h('div', { class: 'row between' }, h('span', { class: 'chip ' + (data.source === 'ai' ? 'warm' : '') }, data.source === 'ai' ? t('Généré avec l’IA') : data.source === 'manuel' ? t('Modifié par vous') : t('Généré automatiquement')),
+          h('div', { class: 'row between' }, h('span', { class: 'chip ' + (data.source === 'ai' ? 'warm' : '') }, data.source === 'ai' ? t('Généré avec l’IA') : data.source === 'manuel' ? t('Modifié par toi') : t('Généré automatiquement')),
             h('span', { class: 'muted small' }, new Date(data.at).toLocaleString(locale()))),
           renderSheet(data.text)),
           h('div', { class: 'row no-print' },
@@ -99,5 +99,5 @@ export function sheetModule({ id, label, iconName, desc, auto, aiPrompt, options
 
 async function confirmReplace() {
   const { confirmBox } = await import('../core/ui.js');
-  return confirmBox(t('Remplacer le contenu actuel (y compris vos modifications) ?'), t('Remplacer'));
+  return confirmBox(t('Remplacer le contenu actuel (y compris tes modifications) ?'), t('Remplacer'));
 }

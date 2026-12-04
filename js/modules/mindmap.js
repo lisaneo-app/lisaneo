@@ -115,7 +115,7 @@ export function drawMap(tree) {
 
 export default {
   id: 'carte', label: t('Carte mentale'), icon: 'map',
-  desc: t('Visualisez les idées du texte et leurs liens. Faites défiler la carte sur téléphone.'),
+  desc: t('Visualise les idées du texte et leurs liens. Fais défiler la carte sur téléphone.'),
   async render(el, { doc, ai }) {
     let data = await loadOutput(doc.id, 'carte');
     const view = h('div');
@@ -128,7 +128,7 @@ export default {
       view.append(wrapBox,
         h('div', { class: 'row no-print', style: { marginTop: '12px' } },
           h('button', { class: 'btn', onclick: async () => {
-            const txt = await editText(t('Modifier la carte'), toOutline(data.tree), t('Une idée par ligne. Ajoutez deux espaces devant une ligne pour en faire une sous-idée de la ligne au-dessus.'));
+            const txt = await editText(t('Modifier la carte'), toOutline(data.tree), t('Une idée par ligne. Ajoute deux espaces devant une ligne pour en faire une sous-idée de la ligne au-dessus.'));
             if (txt !== null && txt.trim()) { data = { tree: fromOutline(txt), source: 'manuel', at: Date.now() }; await saveOutput(doc.id, 'carte', data); draw(); }
           } }, icon('edit', 18), t('Modifier')),
           h('button', { class: 'btn', onclick: () => {
@@ -155,7 +155,7 @@ export default {
           const tree = sanitize(extractJSON(txt));
           if (!tree || !tree.children.length) throw new Error(t('carte vide'));
           data = { tree, source: 'ai', at: Date.now() }; await saveOutput(doc.id, 'carte', data); draw();
-        } catch (e) { toast(t('Réponse de l’IA illisible (') + e.message + t('). Réessayez.'), 'error'); }
+        } catch (e) { toast(t('Réponse de l’IA illisible (') + e.message + t('). Réessaie.'), 'error'); }
       })), view);
     draw();
   }

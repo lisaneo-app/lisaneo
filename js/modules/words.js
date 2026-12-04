@@ -35,7 +35,7 @@ export async function openBubble(w, frHere, he) {
       h('a', { class: 'btn primary small', href: '#/mot/' + (e ? e.key : w[3]), onclick: closeBubble }, icon('search', 16), t('Ouvrir la fiche')),
       e ? h('button', { class: 'btn small', onclick: async ev => {
         const b = ev.currentTarget; b.disabled = true; const n = await addVocab([e]); b.disabled = false;
-        toast(n ? t('Ajouté aux flashcards « Vocabulaire biblique »') : t('Ce mot est déjà dans vos flashcards'), n ? 'success' : 'info');
+        toast(n ? t('Ajouté aux flashcards « Vocabulaire biblique »') : t('Ce mot est déjà dans tes flashcards'), n ? 'success' : 'info');
       } }, icon('cards', 16), t('Flashcard')) : null)].filter(Boolean));
 }
 
@@ -52,7 +52,7 @@ async function keywords(all, he) {
   const list = [...m.values()].map(x => ({ ...x, s: x.n * Math.log(450000 / Math.max(1, x.r[4])) })).sort((a, b) => b.s - a.s).slice(0, 8);
   if (!list.length) return null;
   return h('div', { class: 'card keywords' }, h('h3', {}, icon('spark', 18), ' ', t('Mots-clés du passage')),
-    h('p', { class: 'muted small' }, t('Les mots les plus marquants : répétés dans ce passage et plutôt rares dans la Bible. Touchez-en un pour son aperçu.')),
+    h('p', { class: 'muted small' }, t('Les mots les plus marquants : répétés dans ce passage et plutôt rares dans la Bible. Touches-en un pour son aperçu.')),
     h('div', { class: 'row' }, list.map(x => {
       const fr = [...x.fr.entries()].sort((a, b) => b[1] - a[1])[0];
       return h('button', { class: 'chip kw-chip', onclick: () => openBubble(x.w, fr ? fr[0] : '', he) },
@@ -71,12 +71,12 @@ export function enToggle(redraw) {
 
 export default {
   id: 'mots', label: t('Mots'), icon: 'type', only: doc => doc.kind === 'bible',
-  desc: t('Le passage mot à mot en hébreu, araméen ou grec. Touchez un mot pour ouvrir sa fiche : racine, première occurrence, évolution de l’Ancienne à la Nouvelle Alliance et perspective eschatologique.'),
+  desc: t('Le passage mot à mot en hébreu, araméen ou grec. Touche un mot pour ouvrir sa fiche : racine, première occurrence, évolution de l’Ancienne à la Nouvelle Alliance et perspective eschatologique.'),
   async render(el, ctx) {
     const { doc } = ctx;
     const r = docRef(doc);
     if (!r) {
-      el.append(h('div', { class: 'card empty' }, icon('type', 40), h('p', {}, t('Référence du passage introuvable. Donnez au texte un titre comme « Jean 3:16-18 » (bouton Modifier dans l’onglet Lire).'))));
+      el.append(h('div', { class: 'card empty' }, icon('type', 40), h('p', {}, t('Référence du passage introuvable. Donne au texte un titre comme « Jean 3:16-18 » (bouton Modifier sous le texte, famille Lire).'))));
       return;
     }
     const box = h('div', {}, h('div', { class: 'spinner-wrap' }, h('div', { class: 'spinner' }), h('span', {}, t('Chargement du texte original…'))));
@@ -118,7 +118,7 @@ export default {
             const list = [];
             for (const k of keys) { const en = await entry(k); if (en && isContentWord(en.m)) list.push(en); }
             const n = await addVocab(list);
-            toast(n ? t('{n} mot(s) ajouté(s) aux flashcards « Vocabulaire biblique »', { n }) : t('Ces mots sont déjà dans vos flashcards'), n ? 'success' : 'info', 4500);
+            toast(n ? t('{n} mot(s) ajouté(s) aux flashcards « Vocabulaire biblique »', { n }) : t('Ces mots sont déjà dans tes flashcards'), n ? 'success' : 'info', 4500);
           } catch (err) { toast(err.message, 'error'); }
           b.disabled = false;
         } }, icon('cards', 18), t('Flashcards du vocabulaire de ce passage')),
