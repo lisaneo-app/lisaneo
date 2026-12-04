@@ -1,9 +1,9 @@
 // Fonctionnement hors ligne. Changer VERSION à chaque mise à jour pour que les appareils récupèrent les nouveaux fichiers.
-const VERSION = 'lisaneo-v1.1.2';
+const VERSION = 'lisaneo-v1.1.3';
 const LIBS = 'lisaneo-libs'; // pdf.js et Tesseract (versions figées), gardés entre les mises à jour
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'icons/logo.svg', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/apple-touch-icon-v2.png', 'icons/icon-maskable-512-v2.png',
   'js/boot.js', 'js/app.js', 'js/core/i18n.js', 'js/i18n/en.js', 'js/core/ui.js', 'js/core/store.js', 'js/core/text.js', 'js/core/srs.js', 'js/core/ai.js', 'js/core/bible.js', 'js/core/sync.js', 'js/core/marks.js', 'js/core/goal.js', 'js/core/xref.js', 'js/core/words.js', 'js/core/wordnotes.js', 'js/core/plans.js', 'js/core/streak.js', 'js/core/wordshare.js', 'js/core/profile.js', 'js/core/readsize.js', 'js/core/prompts.js', 'js/core/level.js', 'js/core/mysteries.js', 'js/core/tour.js', 'js/core/toolhelp.js', 'js/core/speech.js', 'js/core/ocr.js', 'js/core/pack.js', 'js/core/slides.js', 'js/lib/qrcode.mjs',
   'js/views/today.js', 'js/views/bible.js', 'js/views/me.js', 'js/views/mysteries.js', 'js/views/library.js', 'js/views/import.js', 'js/views/doc.js', 'js/views/review.js', 'js/views/progress.js', 'js/views/settings.js', 'js/views/guide.js', 'js/views/search.js', 'js/views/receive.js', 'js/views/word.js', 'js/views/pair.js', 'js/views/plans.js', 'js/views/wordshare.js', 'js/views/prompts.js',
   'js/modules/index.js', 'js/modules/common.js', 'js/modules/reviewer.js', 'js/modules/summary.js', 'js/modules/quiz.js', 'js/modules/flashcards.js',
