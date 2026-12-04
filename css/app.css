@@ -71,7 +71,7 @@ p { margin: 0 0 .8em; }
   .bottomnav { display: none; }
   .sidebar { display: flex; flex-direction: column; gap: 4px; width: 240px; flex-shrink: 0; padding: 20px 14px; border-right: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; height: 100vh; }
   .sidebar .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin: 0 6px 18px; }
-  .sidebar .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .sidebar .brand img, .sidebar .brand .brand-logo { width: 36px; height: 36px; border-radius: 10px; }
   .sidebar a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--text); font-weight: 550; position: relative; }
   .sidebar a:hover { background: var(--surface-2); }
   .sidebar a.active { background: var(--primary-soft); color: var(--primary); }
@@ -887,10 +887,18 @@ a.strong, .strong { font-weight: 700; text-decoration: none; color: var(--primar
 .help-pop { z-index: 900; }
 @media (prefers-reduced-motion: reduce) { .tour-spot { transition: none; } }
 @media (max-width: 359px) { .topbar .logo, .topbar .langsw > svg { display: none; } .topbar { gap: 6px; } }
-/* v1.1 : nom de l'appli aux couleurs du logo (indigo vers bleu ciel) */
-.brand .wordmark { background: linear-gradient(90deg, #2C3A8C, #1F6FAE); -webkit-background-clip: text; background-clip: text; color: transparent; }
-:root[data-theme="dark"] .brand .wordmark { background: linear-gradient(90deg, #A5B4FC, #7DD3FC); -webkit-background-clip: text; background-clip: text; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .wordmark { background: linear-gradient(90deg, #A5B4FC, #7DD3FC); -webkit-background-clip: text; background-clip: text; } }
+/* v1.1.1 : nom de l'appli en violet, aux couleurs du logo (lavande vers bleu) */
+.brand .wordmark { background: linear-gradient(90deg, #5B4BB7, #6E7FE0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme="dark"] .brand .wordmark { background: linear-gradient(90deg, #C3B9F5, #9FB8F7); -webkit-background-clip: text; background-clip: text; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .wordmark { background: linear-gradient(90deg, #C3B9F5, #9FB8F7); -webkit-background-clip: text; background-clip: text; } }
+/* v1.1.1 : logo animé au premier affichage */
+.logo-anim { display: inline-block; flex-shrink: 0; line-height: 0; }
+.logo-anim svg { width: 100%; height: 100%; display: block; }
+.logo-anim .rib { transform-box: fill-box; transform-origin: 0 0; animation: lisRib .8s cubic-bezier(.2,.8,.25,1.15) both; animation-delay: calc(var(--i) * 80ms + .15s); }
+.logo-anim .spark { transform-box: fill-box; transform-origin: 50% 50%; animation: lisSpark .9s ease-out .55s both; }
+@keyframes lisRib { from { transform: rotate(-38deg) scale(.15); opacity: 0; } }
+@keyframes lisSpark { 0% { transform: scale(.4) rotate(-40deg); opacity: .2; } 60% { transform: scale(1.18) rotate(8deg); opacity: 1; } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .logo-anim .rib, .logo-anim .spark { animation: none; } }
 .tool-intro { display: flex; align-items: flex-start; gap: 10px; justify-content: space-between; }
 .tool-intro > p { margin-top: 0; flex: 1; min-width: 0; }
 .tool-intro > .help-btn { margin-top: 2px; }
