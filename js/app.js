@@ -19,18 +19,23 @@ import { plansView } from './views/plans.js';
 import { wordShareView } from './views/wordshare.js';
 import { applyReadSize } from './core/readsize.js';
 import { promptsView } from './views/prompts.js';
+import { todayView } from './views/today.js';
+import { bibleView } from './views/bible.js';
+import { meView } from './views/me.js';
+import { getScore, fmtPts } from './core/level.js';
 
-export const APP_VERSION = '0.9.6';
+export const APP_VERSION = '1.0.0';
 
+// Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
-  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' || r === 'plans' || r === 'requetes' },
-  { href: '#/ajouter', label: 'Ajouter', icon: 'plus', match: r => r === 'ajouter' },
-  { href: '#/mot', label: 'Mots', icon: 'type', match: r => r === 'mot' || r === 'partage-mot' },
-  { href: '#/reviser', label: 'Réviser', icon: 'cards', match: r => r === 'reviser', badge: true },
-  { href: '#/progres', label: 'Progrès', icon: 'chart', match: r => r === 'progres' },
-  { href: '#/reglages', label: 'Réglages', icon: 'gear', match: r => r === 'reglages' || r === 'guide' }
+  { href: '#/', rub: 'sun', label: 'Aujourd’hui', icon: 'sun', routes: [''] },
+  { href: '#/bible', rub: 'bib', label: 'Bible', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes'] },
+  { href: '#/etudier', rub: 'stu', label: 'Étudier', icon: 'doc', routes: ['etudier', 'doc', 'recherche', 'ajouter', 'recevoir'] },
+  { href: '#/reviser', rub: 'rev', label: 'Réviser', icon: 'cards', routes: ['reviser'], badge: true },
+  { href: '#/moi', rub: 'me', label: 'Moi', icon: 'user', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer'] }
 ];
+export const rubOf = route => (NAV.find(n => n.routes.includes(route)) || NAV[0]);
 
 const main = h('main', { class: 'main', id: 'main' });
 const side = h('nav', { class: 'sidebar', 'aria-label': 'Navigation' });
@@ -72,16 +77,50 @@ function langSwitch() {
 }
 
 function buildNav(dueCount) {
-  const route = parse().name;
-  clear(side).append(h('div', { class: 'brand' }, h('img', { src: 'icons/logo.svg', alt: '' }), h('span', { class: 'wordmark' }, 'Lisaneo')));
+  const cur = rubOf(parse().name);
+  clear(side).append(h('a', { class: 'brand', href: '#/' }, h('img', { src: 'icons/logo.svg', alt: '' }), h('span', { class: 'wordmark' }, 'Lisaneo')),
+    h('a', { class: 'side-add', href: '#/ajouter' }, icon('plus'), t('Ajouter un texte')));
   clear(bottom);
   for (const n of NAV) {
-    const active = n.match(route);
+    const active = n === cur;
     const b = n.badge && dueCount ? h('span', { class: 'badge' }, dueCount > 99 ? '99+' : dueCount) : null;
-    side.append(h('a', { href: n.href, class: active ? 'active' : '' }, icon(n.icon), t(n.label), b && b.cloneNode(true)));
-    bottom.append(h('a', { href: n.href, class: active ? 'active' : '', 'aria-current': active ? 'page' : null }, icon(n.icon, 22), t(n.label), b));
+    side.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
+      h('span', { class: 'nav-ic' }, icon(n.icon)), t(n.label), b && b.cloneNode(true)));
+    bottom.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
+      h('span', { class: 'nav-ic' }, icon(n.icon, 22), b), h('span', { class: 'nav-l' }, t(n.label))));
   }
-  side.append(h('div', { style: { flex: 1 } }), h('a', { href: '#/guide' }, icon('help'), t('Guide') + ' v' + APP_VERSION));
+  side.append(h('div', { style: { flex: 1 } }),
+    h('a', { href: '#/recherche', class: 'side-low' }, icon('search'), t('Rechercher')),
+    h('a', { href: '#/guide', class: 'side-low' }, icon('help'), t('Guide') + ' v' + APP_VERSION));
+}
+
+// Pastille série + points ; mise à jour dès qu'une donnée change (révision, quiz, lecture…).
+const scoreChip = lv => h('a', { class: 'score-chip', href: '#/moi', title: t('Ma série et mes points') },
+  h('span', { class: 'sc-flame' + (lv.streak.today ? ' on' : '') }, icon('flame', 16), lv.streak.streak),
+  h('span', { class: 'sc-star' }, icon('star', 16), fmtPts(lv.points)));
+let scoreTimer = null;
+onChange((store, obj) => {
+  if (!['activity', 'cards', 'docs', 'kv'].includes(store) || (store === 'kv' && obj && String(obj.id).startsWith('local:'))) return;
+  clearTimeout(scoreTimer);
+  scoreTimer = setTimeout(async () => {
+    const old = document.querySelector('.topbar .score-chip');
+    if (!old) return;
+    const lv = await getScore().catch(() => null);
+    if (lv && old.isConnected) old.replaceWith(scoreChip(lv));
+  }, 600);
+});
+
+// En-tête de chaque écran : titre de la rubrique, série et points (toujours visibles, v1.0), langue.
+async function topBar(route) {
+  const n = rubOf(route);
+  const home = n.href === '#/';
+  const lv = await getScore().catch(() => null);
+  const score = lv ? scoreChip(lv) : null;
+  const add = (home || route === 'etudier') ? h('a', { class: 'top-add', href: '#/ajouter', title: t('Ajouter un texte'), 'aria-label': t('Ajouter un texte') }, icon('plus', 20)) : null;
+  return h('div', { class: 'topbar' },
+    home ? h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }) : null,
+    h('span', { class: 'title' }, t(n.label)),
+    h('span', { class: 'spacer' }), syncPill, score, add, langSwitch());
 }
 
 // Pastille sur l'icône de l'application installée (Android, ordinateur ; ignoré ailleurs).
@@ -102,16 +141,17 @@ async function render() {
   buildNav(due);
   setBadge(due);
   const view = h('div', { class: 'view' });
-  const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'), h('span', { class: 'spacer' }), syncPill, langSwitch());
+  const top = await topBar(name);
   try {
-    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView };
-    const fn = views[name] || libraryView;
+    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView };
+    const fn = views[name] || todayView;
     await fn(view, args);
   } catch (e) {
     console.error(e);
     view.append(h('div', { class: 'card' }, h('h2', {}, t('Oups')), h('p', {}, t('Une erreur est survenue : ') + e.message), h('a', { class: 'btn', href: '#/' }, t('Retour à l’accueil'))));
   }
   if (token !== renderToken) return; // une navigation plus récente a eu lieu
+  document.body.dataset.rub = rubOf(name).rub;
   clear(main).append(top, view);
   window.scrollTo(0, 0);
 }
@@ -148,7 +188,7 @@ async function boot() {
         const nw = reg.installing;
         nw && nw.addEventListener('statechange', () => {
           if (nw.state === 'installed' && navigator.serviceWorker.controller)
-            toast(t('Nouvelle version disponible : fermez puis rouvrez l’application.'), 'success', 8000);
+            toast(t('Nouvelle version disponible : ferme puis rouvre l’application.'), 'success', 8000);
         });
       });
     } catch (e) { /* hébergement sans service worker (aperçu) : l'appli fonctionne quand même */ }
