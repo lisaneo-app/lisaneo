@@ -1,4 +1,4 @@
-// Rubrique « Bible » (v1.0) : lire un chapitre, plans de lecture, mots hébreux et grecs, requêtes d'étude.
+// Rubrique « Bible » (v1.0) : lire un chapitre, plans de lecture, mots hébreux et grecs, requêtes d'étude, mystères (v1.1).
 import { h, icon } from '../core/ui.js';
 import { t } from '../core/i18n.js';
 import { all } from '../core/store.js';
@@ -42,6 +42,7 @@ export async function bibleView(el) {
 
   left.append(wordSearch(),
     h('div', { class: 'tiles' },
+      h('a', { class: 'card tile', href: '#/mysteres' }, tileIc('key'), h('b', {}, t('Mystère du jour')), h('span', { class: 'muted small' }, t('De la Genèse à l’Apocalypse'))),
       h('a', { class: 'card tile', href: '#/plans' }, tileIc('calendar'), h('b', {}, t('Plans de lecture')), h('span', { class: 'muted small' }, t('Un peu chaque jour, avec une méditation guidée'))),
       h('a', { class: 'card tile', href: '#/requetes' }, tileIc('spark'), h('b', {}, t('Requêtes d’étude')), h('span', { class: 'muted small' }, t('Des questions prêtes pour l’IA'))),
       h('a', { class: 'card tile', href: '#/mot' }, tileIc('type'), h('b', {}, t('Mots hébreux et grecs')), h('span', { class: 'muted small' }, t('Recherche, fiches et mes mots'))),

@@ -7,6 +7,7 @@ import { getGoal, todayProgress } from '../core/goal.js';
 import { activePlans } from '../core/plans.js';
 import { getScore, fmtPts } from '../core/level.js';
 import { todayCard } from './plans.js';
+import { todayMystery } from './mysteries.js';
 
 // Pastille d'icône colorée (couleur de la rubrique indiquée, ou de la rubrique courante).
 export const tileIc = (name, rub, solid = true) => h('span', { class: 'tile-ic' + (solid ? ' solid' : ''), 'data-rub': rub || null }, icon(name, 22));
@@ -78,6 +79,9 @@ export async function todayView(el) {
   left.append(...reading.map(a => { const c = todayCard(a, () => { el.replaceChildren(); todayView(el); }, { home: true }); c.dataset.rub = 'bib'; return c; }));
   if (!reading.length) left.append(h('a', { class: 'card row link-card', href: '#/plans', 'data-rub': 'bib' }, tileIc('calendar', 'bib'),
     h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Lire la Bible chaque jour')), h('div', { class: 'muted small' }, t('Choisis un plan de lecture : Jean en 21 jours, les Psaumes en 30 jours…'))), icon('next')));
+
+  // Mystère du jour (v1.1).
+  left.append(...await todayMystery());
 
   right.append(h('h2', { class: 'sec-h' }, t('Ma progression')), rankCard(sc));
 

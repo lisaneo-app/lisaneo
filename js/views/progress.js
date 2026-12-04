@@ -5,6 +5,9 @@ import { mastery, isDue } from '../core/srs.js';
 import { DAY, dayKey, studyStats, MILESTONES } from '../core/streak.js';
 import { activePlans, planById, planDays, dayLabel } from '../core/plans.js';
 import { strongLabel } from '../core/words.js';
+import { MYSTERIES, textOf } from '../core/mysteries.js';
+
+const mysteryLabel = id => { const m = MYSTERIES.find(x => x.id === id); return m ? textOf(m).t : ''; };
 import { todayCard } from './plans.js';
 
 export async function progressView(el) {
@@ -51,10 +54,10 @@ export async function progressView(el) {
       : h('p', { class: 'muted' }, t('Aucune carte pour le moment.'))));
 
   const recent = acts.sort((a, b) => b.at - a.at).slice(0, 10);
-  const lbl = { quiz: t('Quiz'), review: t('Révision'), feynman: t('Méthode Feynman'), lecture: t('Lecture biblique'), mot: t('Étude d’un mot') };
+  const lbl = { quiz: t('Quiz'), review: t('Révision'), feynman: t('Méthode Feynman'), lecture: t('Lecture biblique'), mot: t('Étude d’un mot'), observer: t('Observation (5 W + H)'), mystere: t('Mystère du jour') };
   el.append(h('div', { class: 'card' }, h('h3', {}, t('Dernières activités')),
     recent.length ? recent.map(a => h('div', { class: 'row between', style: { borderTop: '1px solid var(--border)', padding: '8px 0', flexWrap: 'nowrap' } },
-      h('div', { style: { minWidth: 0 } }, h('b', {}, lbl[a.type] || a.type), h('div', { class: 'muted small', style: { overflowWrap: 'anywhere' } }, (titles[a.docId] || (a.type === 'review' ? t('Tous textes') : a.type === 'lecture' ? planLabel(a) : a.type === 'mot' ? strongLabel(a.key) : '')) + ' · ' + new Date(a.at).toLocaleString(locale()))),
+      h('div', { style: { minWidth: 0 } }, h('b', {}, lbl[a.type] || a.type), h('div', { class: 'muted small', style: { overflowWrap: 'anywhere' } }, (titles[a.docId] || (a.type === 'review' ? t('Tous textes') : a.type === 'lecture' ? planLabel(a) : a.type === 'mot' ? strongLabel(a.key) : a.type === 'mystere' ? mysteryLabel(a.key) : '')) + ' · ' + new Date(a.at).toLocaleString(locale()))),
       a.total ? h('span', { class: 'chip ' + (a.score / a.total >= .7 ? 'accent' : 'warm') }, a.score + ' / ' + a.total) : null))
       : h('div', { class: 'empty' }, icon('chart', 36), h('p', {}, t('Tes quiz, révisions et explications apparaîtront ici.')))));
 }

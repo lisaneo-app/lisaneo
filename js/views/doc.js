@@ -11,12 +11,14 @@ import { splitVerses } from '../core/bible.js';
 import { wordCount, readingMinutes } from '../core/text.js';
 import { readTools } from '../core/readsize.js';
 import { all as allOf } from '../core/store.js';
+import { helpPop } from '../core/tour.js';
+import { TOOL_HELP } from '../core/toolhelp.js';
 
 // Familles d'outils d'un texte (v1.0). Un nouveau module s'ajoute ici dans la famille qui lui convient
 // (sinon il apparaît dans « Comprendre »).
 const FAMILIES = [
   { id: 'lire', label: 'Lire', icon: 'book', rub: 'bib', ids: ['lire', 'mots', 'comparer', 'references'] },
-  { id: 'comprendre', label: 'Comprendre', icon: 'bulb', rub: 'stu', ids: ['fiche', 'carte', 'feynman', 'requetes'] },
+  { id: 'comprendre', label: 'Comprendre', icon: 'bulb', rub: 'stu', ids: ['observer', 'fiche', 'carte', 'feynman', 'requetes'] },
   { id: 'entrainer', label: 'S’entraîner', icon: 'quiz', rub: 'rev', ids: ['quiz', 'flashcards'] },
   { id: 'transmettre', label: 'Transmettre', icon: 'megaphone', rub: 'tra', ids: ['predication', 'animation', 'exporter'] }
 ];
@@ -31,6 +33,7 @@ async function progressLine(doc) {
   const qz = acts.filter(a => a.type === 'quiz' && a.docId === doc.id && a.total);
   const best = qz.length ? Math.max(...qz.map(a => Math.round(a.score / a.total * 100))) : null;
   const chips = [];
+  if (has('observer')) chips.push(h('span', { class: 'chip', 'data-rub': 'stu' }, icon('check', 14), t('Observation')));
   if (has('fiche')) chips.push(h('span', { class: 'chip', 'data-rub': 'stu' }, icon('check', 14), t('Fiche')));
   if (has('carte')) chips.push(h('span', { class: 'chip', 'data-rub': 'stu' }, icon('check', 14), t('Carte mentale')));
   if (best !== null) chips.push(h('span', { class: 'chip', 'data-rub': 'rev' }, t('Meilleur quiz : {p} %', { p: best })));
@@ -73,8 +76,12 @@ export async function docView(el, [id, modId, term]) {
 
   const body = h('div', { class: 'fam-body', 'data-rub': fam.rub });
   el.append(body);
+  // Bulle d'aide de l'outil (v1.1) : à quoi il sert, comment faire, un exemple.
+  const helpBtn = TOOL_HELP[mod.id] ? h('button', { class: 'help-btn', type: 'button', 'aria-expanded': 'false', title: t('Comment ça marche ?'), 'aria-label': t('Aide : {r}', { r: mod.label || t('Texte') }),
+    onclick: e => helpPop(e.currentTarget, fam.rub, mod.id) }, '?') : null;
+  const desc = mod.desc || (mod.id === 'lire' ? t('Lis, écoute et surligne le texte.') : null);
+  if (desc || helpBtn) body.append(h('div', { class: 'tool-intro' }, desc ? h('p', { class: 'muted' }, desc) : h('span'), helpBtn));
   if (mod.id === 'lire') return readView(body, doc, term);
-  if (mod.desc) body.append(h('p', { class: 'muted' }, mod.desc));
   await mod.render(body, { doc, ai, refresh: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
 }
 

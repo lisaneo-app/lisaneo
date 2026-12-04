@@ -14,10 +14,10 @@ async function copy(text) {
   }
 }
 
-// Panneau des 5 requêtes. getCtx() renvoie { ref, doc } au moment du clic.
+// Panneau des 6 requêtes. getCtx() renvoie { ref, doc } au moment du clic.
 export async function promptsPanel(el, getCtx, ai) {
   const intro = h('div', { class: 'card soft' },
-    h('p', { style: { marginTop: 0 } }, t('Cinq requêtes d’étude prêtes à l’emploi, avec ton passage déjà inséré.')),
+    h('p', { style: { marginTop: 0 } }, t('Six requêtes d’étude prêtes à l’emploi, avec ton passage déjà inséré.')),
     h('ul', { class: 'small', style: { margin: 0 } },
       h('li', {}, h('b', {}, t('Copier la requête')), ' : ', t('à coller dans une IA gratuite (ChatGPT, Gemini…), sans clé.')),
       h('li', {}, h('b', {}, t('Demander à l’IA de Lisaneo')), ' : ', t('si une clé est configurée ; la réponse est gardée avec le texte.'))),
