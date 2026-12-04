@@ -1,31 +1,84 @@
+// Rubrique « Réviser » (v1.0) : révision du jour (répétition espacée), mots, quiz et examen par texte, semaine.
 import { h, icon } from '../core/ui.js';
-import { t, locale } from '../core/i18n.js';
+import { t, tn, locale } from '../core/i18n.js';
 import { all } from '../core/store.js';
 import { isDue } from '../core/srs.js';
+import { DAY, dayKey } from '../core/streak.js';
+import { vocabCards } from '../core/wordnotes.js';
 import { reviewSession } from '../modules/reviewer.js';
+import { tileIc } from './today.js';
 
 export async function reviewView(el) {
-  const [cards, docs] = await Promise.all([all('cards'), all('docs')]);
+  const [cards, docs, acts, vocab] = await Promise.all([all('cards'), all('docs'), all('activity'), vocabCards().catch(() => [])]);
   const titles = Object.fromEntries(docs.map(d => [d.id, d.title]));
   const live = cards.filter(c => titles[c.docId]);
   const due = live.filter(c => isDue(c)).sort((a, b) => a.due - b.due);
-  el.append(h('h1', {}, t('Réviser')));
-  const box = h('div');
-  el.append(box);
-  if (!live.length) {
-    box.append(h('div', { class: 'card empty' }, icon('cards', 44), h('h2', {}, t('Aucune flashcard')),
-      h('p', {}, t('Ouvrez un texte puis l’onglet « Flashcards » pour créer vos premières cartes.')), h('a', { class: 'btn primary', href: '#/' }, t('Ma bibliothèque'))));
-    return;
-  }
-  if (!due.length) {
+  const vocabDue = vocab.filter(c => isDue(c)).length;
+  const session = h('div', { id: 'session' });
+  const start = () => {
+    hub.hidden = true;
+    session.replaceChildren(h('button', { class: 'btn ghost small', onclick: () => { session.replaceChildren(); hub.hidden = false; } }, icon('back', 18), t('Réviser')),
+      h('p', { class: 'muted' }, tn(due.length, '{n} carte à réviser, tous textes confondus.', '{n} cartes à réviser, tous textes confondus.')));
+    const box = h('div');
+    session.append(box);
+    reviewSession(box, due.slice(0, 50), { docTitles: titles, onDone: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
+    window.scrollTo(0, 0);
+  };
+  const hub = h('div');
+  el.append(hub, session);
+
+  // Carte principale
+  if (due.length) {
+    hub.append(h('section', { class: 'hero' },
+      h('span', { class: 'kicker' }, icon('cards', 16), t('Révision du jour')),
+      h('h1', {}, tn(due.length, '{n} carte à revoir', '{n} cartes à revoir')),
+      h('p', {}, t('Environ {m} min · {d} texte(s)', { m: Math.max(1, Math.round(due.length * 0.3)), d: new Set(due.map(c => c.docId)).size })),
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: start }, icon('play'), t('C’est parti !')))));
+  } else if (live.length) {
     const next = live.reduce((m, c) => Math.min(m, c.due), Infinity);
-    box.append(h('div', { class: 'card empty' }, icon('check', 44), h('h2', {}, t('Tout est à jour !')),
+    hub.append(h('section', { class: 'hero' },
+      h('span', { class: 'kicker' }, icon('check', 16), t('Révision du jour')),
+      h('h1', {}, t('Tout est à jour !')),
       h('p', {}, t('Prochaine révision : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', hour: '2-digit', minute: '2-digit' }) + '.'),
-      h('p', { class: 'muted small' }, t('La répétition espacée fait revenir chaque carte juste avant l’oubli : revenez demain.'))));
-    return;
+      h('p', { class: 'small', style: { margin: 0 } }, t('La répétition espacée fait revenir chaque carte juste avant l’oubli : reviens demain.'))));
+  } else {
+    hub.append(h('section', { class: 'hero' },
+      h('span', { class: 'kicker' }, icon('cards', 16), t('Révision du jour')),
+      h('h1', {}, t('Aucune flashcard pour l’instant')),
+      h('p', {}, t('Ouvre un texte puis « S’entraîner » › « Flashcards » pour créer tes premières cartes.')),
+      h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/etudier' }, icon('doc'), t('Ma bibliothèque')))));
   }
-  box.append(h('p', { class: 'muted' }, t('{n} carte(s) à réviser, tous textes confondus.', { n: due.length })));
-  const session = h('div');
-  box.append(session);
-  reviewSession(session, due.slice(0, 50), { docTitles: titles, onDone: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
+
+  const grid = h('div', { class: 'today-grid' });
+  const left = h('div', { class: 'stack-col' }), right = h('div', { class: 'stack-col' });
+  grid.append(left, right);
+  hub.append(grid);
+
+  // Modes
+  const lastQuizDoc = acts.filter(a => a.type === 'quiz' && titles[a.docId]).sort((a, b) => b.at - a.at)[0];
+  const quizHref = lastQuizDoc ? '#/doc/' + lastQuizDoc.docId + '/quiz' : '#/etudier';
+  left.append(h('h2', { class: 'sec-h' }, t('Modes')),
+    h('div', { class: 'tiles' },
+      h(due.length ? 'button' : 'a', due.length ? { class: 'card tile', type: 'button', onclick: start } : { class: 'card tile', href: '#/etudier' },
+        tileIc('cards'), h('b', {}, t('Flashcards')), h('span', { class: 'muted small' }, due.length ? tn(due.length, '{n} à revoir', '{n} à revoir') : t('Répétition espacée'))),
+      h('a', { class: 'card tile', href: '#/mot/revision', 'data-rub': 'bib' }, tileIc('type', 'bib'), h('b', {}, t('Mes mots')),
+        h('span', { class: 'muted small' }, vocab.length ? tn(vocabDue, '{n} mot à revoir', '{n} mots à revoir') : t('Hébreu et grec'))),
+      h('a', { class: 'card tile', href: quizHref }, tileIc('quiz'), h('b', {}, t('Quiz')), h('span', { class: 'muted small' }, lastQuizDoc ? titles[lastQuizDoc.docId] : t('Choisis un texte'))),
+      h('a', { class: 'card tile', href: quizHref }, tileIc('timer'), h('b', {}, t('Examen chronométré')), h('span', { class: 'muted small' }, t('Avec rattrapage des erreurs')))));
+
+  // Semaine : un rond par jour (rempli si tu as étudié ce jour-là).
+  const days = new Set(acts.map(a => dayKey(a.at)));
+  const today = dayKey(Date.now());
+  const week = Array.from({ length: 7 }, (_, i) => dayKey(today - (6 - i) * DAY + DAY / 2));
+  right.append(h('h2', { class: 'sec-h' }, t('Ma semaine')),
+    h('div', { class: 'card' }, h('div', { class: 'week' }, week.map(d => h('span', { class: (days.has(d) ? 'on' : '') + (d === today ? ' today' : ''),
+      title: new Date(d).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }) },
+      new Date(d).toLocaleDateString(locale(), { weekday: 'narrow' })))),
+      h('p', { class: 'muted small', style: { margin: '10px 0 0' } }, t('Chaque jour où tu étudies (révision, quiz, lecture, mot) compte dans ta série.'))));
+
+  // Cartes par texte
+  const byDoc = docs.map(d => ({ d, n: live.filter(c => c.docId === d.id).length, due: due.filter(c => c.docId === d.id).length })).filter(x => x.n).sort((a, b) => b.due - a.due).slice(0, 6);
+  if (byDoc.length) right.append(h('h2', { class: 'sec-h' }, t('Par texte')), h('div', { class: 'card list-card' }, byDoc.map(x => h('a', { class: 'list-row', href: '#/doc/' + x.d.id + '/flashcards' },
+    tileIc(x.d.kind === 'bible' ? 'book' : 'doc', null, false), h('div', { class: 'lr-text' }, h('b', {}, x.d.title), h('span', { class: 'muted small' }, tn(x.n, '{n} carte', '{n} cartes'))),
+    x.due ? h('span', { class: 'chip' }, tn(x.due, '{n} à revoir', '{n} à revoir')) : icon('next')))));
 }

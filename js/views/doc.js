@@ -10,29 +10,68 @@ import { aiReady } from '../core/ai.js';
 import { splitVerses } from '../core/bible.js';
 import { wordCount, readingMinutes } from '../core/text.js';
 import { readTools } from '../core/readsize.js';
+import { all as allOf } from '../core/store.js';
+
+// Familles d'outils d'un texte (v1.0). Un nouveau module s'ajoute ici dans la famille qui lui convient
+// (sinon il apparaît dans « Comprendre »).
+const FAMILIES = [
+  { id: 'lire', label: 'Lire', icon: 'book', rub: 'bib', ids: ['lire', 'mots', 'comparer', 'references'] },
+  { id: 'comprendre', label: 'Comprendre', icon: 'bulb', rub: 'stu', ids: ['fiche', 'carte', 'feynman', 'requetes'] },
+  { id: 'entrainer', label: 'S’entraîner', icon: 'quiz', rub: 'rev', ids: ['quiz', 'flashcards'] },
+  { id: 'transmettre', label: 'Transmettre', icon: 'megaphone', rub: 'tra', ids: ['predication', 'animation', 'exporter'] }
+];
+const known = new Set(FAMILIES.flatMap(f => f.ids));
+
+// Ligne de progression du texte : fiche faite, meilleur quiz, flashcards acquises.
+async function progressLine(doc) {
+  const [cards, outs, acts] = await Promise.all([allOf('cards'), allOf('outputs'), allOf('activity')]);
+  const dc = cards.filter(c => c.docId === doc.id);
+  const learned = dc.filter(c => c.reps && c.interval >= 21).length;
+  const has = m => outs.some(o => o.docId === doc.id && o.module === m && o.data);
+  const qz = acts.filter(a => a.type === 'quiz' && a.docId === doc.id && a.total);
+  const best = qz.length ? Math.max(...qz.map(a => Math.round(a.score / a.total * 100))) : null;
+  const chips = [];
+  if (has('fiche')) chips.push(h('span', { class: 'chip', 'data-rub': 'stu' }, icon('check', 14), t('Fiche')));
+  if (has('carte')) chips.push(h('span', { class: 'chip', 'data-rub': 'stu' }, icon('check', 14), t('Carte mentale')));
+  if (best !== null) chips.push(h('span', { class: 'chip', 'data-rub': 'rev' }, t('Meilleur quiz : {p} %', { p: best })));
+  if (dc.length) chips.push(h('span', { class: 'chip', 'data-rub': 'rev' }, t('{n} cartes · {p} % acquises', { n: dc.length, p: Math.round(learned / dc.length * 100) })));
+  if (!chips.length) return h('p', { class: 'muted small doc-progress no-print' }, t('Choisis un outil ci-dessous : lire, comprendre, t’entraîner ou transmettre.'));
+  return h('div', { class: 'row doc-progress no-print' }, ...chips);
+}
 
 export async function docView(el, [id, modId, term]) {
   const doc = await get('docs', id);
   if (!doc) {
-    el.append(h('div', { class: 'card empty' }, h('h2', {}, t('Texte introuvable')), h('a', { class: 'btn', href: '#/' }, t('Retour'))));
+    el.append(h('div', { class: 'card empty' }, h('h2', {}, t('Texte introuvable')), h('a', { class: 'btn', href: '#/etudier' }, t('Retour'))));
     return;
   }
   put('docs', { ...doc, lastOpened: Date.now() }, { silent: true, keepTime: true });
   const ai = await aiReady();
   const mods = MODULES.filter(m => !m.only || m.only(doc));
   const current = modId && (modId === 'lire' || mods.some(m => m.id === modId)) ? modId : await getSetting('local:lastModule', 'lire');
-  const all = [{ id: 'lire', label: t('Lire'), icon: 'book' }, ...mods];
+  const all = [{ id: 'lire', label: t('Texte'), icon: 'book' }, ...mods];
   const mod = all.find(m => m.id === current) || all[0];
+  // Quatre familles d'outils (v1.0), chacune avec sa couleur : Lire, Comprendre, S'entraîner, Transmettre.
+  const extra = all.filter(m => !known.has(m.id)).map(m => m.id);
+  const fams = FAMILIES.map(f => ({ ...f, mods: (f.id === 'comprendre' ? [...f.ids, ...extra] : f.ids).map(id => all.find(m => m.id === id)).filter(Boolean) })).filter(f => f.mods.length);
+  const fam = fams.find(f => f.mods.includes(mod)) || fams[0];
+  const lastIn = async f => { const v = await getSetting('local:lastModule:' + f.id, ''); return f.mods.some(m => m.id === v) ? v : f.mods[0].id; };
+  const famHref = {};
+  for (const f of fams) famHref[f.id] = f === fam ? `#/doc/${doc.id}/${mod.id}` : `#/doc/${doc.id}/${await lastIn(f)}`;
+  const choose = m => { setSetting('local:lastModule', m.id); setSetting('local:lastModule:' + fam.id, m.id); };
 
   el.append(
     h('div', { class: 'row', style: { marginBottom: '6px' } },
-      h('a', { class: 'btn ghost small no-print', href: '#/' }, icon('back', 18), t('Bibliothèque'))),
+      h('a', { class: 'btn ghost small no-print', href: '#/etudier' }, icon('back', 18), t('Ma bibliothèque'))),
     h('h1', {}, doc.title),
     h('p', { class: 'muted small' }, [doc.kind === 'bible' ? (doc.version || t('Bible')) : t('Texte'), wordCount(doc.content) + t(' mots'), readingMinutes(doc.content) + t(' min de lecture'), t('ajouté le ') + fmtDate(doc.createdAt)].join(' · ')),
-    h('div', { class: 'tabs', role: 'tablist' }, all.map(m => h('a', { class: 'tab' + (m.id === mod.id ? ' active' : ''), role: 'tab', href: `#/doc/${doc.id}/${m.id}`,
-      onclick: () => setSetting('local:lastModule', m.id) }, icon(m.icon, 18), m.label))));
+    await progressLine(doc),
+    h('nav', { class: 'families no-print', 'aria-label': t('Familles d’outils') }, fams.map(f => h('a', { class: 'family' + (f === fam ? ' active' : ''), 'data-rub': f.rub,
+      href: famHref[f.id], 'aria-current': f === fam ? 'true' : null }, icon(f.icon, 20), h('span', {}, t(f.label))))),
+    h('div', { class: 'tabs', role: 'tablist', 'data-rub': fam.rub, 'aria-label': t(fam.label) }, fam.mods.map(m => h('a', { class: 'tab' + (m.id === mod.id ? ' active' : ''), role: 'tab',
+      'aria-selected': m.id === mod.id ? 'true' : 'false', href: `#/doc/${doc.id}/${m.id}`, onclick: () => choose(m) }, icon(m.icon, 18), m.label))));
 
-  const body = h('div');
+  const body = h('div', { class: 'fam-body', 'data-rub': fam.rub });
   el.append(body);
   if (mod.id === 'lire') return readView(body, doc, term);
   if (mod.desc) body.append(h('p', { class: 'muted' }, mod.desc));
@@ -94,7 +133,7 @@ async function readView(el, doc, term) {
   };
 
   const editNote = async a => {
-    const ta = h('textarea', { rows: 4, placeholder: t('Votre note (facultatif)') }); ta.value = a.note || '';
+    const ta = h('textarea', { rows: 4, placeholder: t('Ta note (facultatif)') }); ta.value = a.note || '';
     let color = a.color;
     const dots = h('div', { class: 'row', role: 'radiogroup', 'aria-label': t('Couleur') }, COLORS.map(([c, l]) => h('button', {
       class: 'dot hl-' + c + (c === color ? ' on' : ''), type: 'button', title: l, 'aria-label': l, role: 'radio', 'aria-checked': String(c === color),
@@ -118,7 +157,7 @@ async function readView(el, doc, term) {
     await save(); paint();
     const m = text.querySelector(`mark[data-id="${a.id}"]`);
     if (m) { m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1000); }
-    toast(t('Verset {v} surligné. Touchez-le pour une note ou une autre couleur.', { v: lines[i].v }), 'success', 2500);
+    toast(t('Verset {v} surligné. Touche-le pour une note ou une autre couleur.', { v: lines[i].v }), 'success', 2500);
   };
   card.addEventListener('click', e => { const v = e.target.closest('.verse-n.tap'); if (v) tapVerse(+v.dataset.i); });
   card.addEventListener('keydown', e => { const v = e.target.closest('.verse-n.tap'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapVerse(+v.dataset.i); } });
@@ -166,15 +205,15 @@ async function readView(el, doc, term) {
   const audio = await speechBar(() => text, doc.kind === 'bible');
   el.append(audio, readTools(),
     h('p', { class: 'muted small no-print', style: { marginTop: 0 } }, verses
-      ? t('Astuce : touchez le numéro d’un verset pour le surligner, ou sélectionnez un passage pour le surligner ou y ajouter une note.')
-      : t('Astuce : sélectionnez un passage pour le surligner ou y ajouter une note.')),
+      ? t('Astuce : touche le numéro d’un verset pour le surligner, ou sélectionne un passage pour le surligner ou y ajouter une note.')
+      : t('Astuce : sélectionne un passage pour le surligner ou y ajouter une note.')),
     card, list,
     h('div', { class: 'row no-print' },
       h('button', { class: 'btn', onclick: () => editDoc(doc) }, icon('edit', 18), t('Modifier')),
       h('button', { class: 'btn', onclick: () => window.print() }, icon('print', 18), t('Imprimer')),
       h('button', { class: 'btn ghost', onclick: async () => {
         if (await confirmBox(deleteMsg(1), t('Supprimer'), true)) {
-          location.hash = '#/'; await deleteWithUndo([doc.id], restored => { if (restored) location.hash = '#/doc/' + doc.id; });
+          location.hash = '#/etudier'; await deleteWithUndo([doc.id], restored => { if (restored) location.hash = '#/doc/' + doc.id; });
         } } }, icon('trash', 18), t('Supprimer'))));
 }
 

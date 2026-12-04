@@ -17,7 +17,7 @@ export async function progressView(el) {
   const avg = quizzes.length ? Math.round(quizzes.reduce((s, a) => s + a.score / a.total, 0) / quizzes.length * 100) : null;
   const m = [0, 0, 0]; liveCards.forEach(c => m[mastery(c)]++);
 
-  el.append(h('h1', {}, t('Mes progrès')), streakCard(st),
+  el.append(h('a', { class: 'btn ghost small no-print', href: '#/moi' }, icon('back', 18), t('Moi')), h('h1', {}, t('Mes progrès')), streakCard(st),
     h('div', { class: 'grid stats', style: { marginBottom: '14px' } },
       h('div', { class: 'card stat' }, h('b', {}, [...st.days].filter(d => d >= dayKey(Date.now() - 29 * DAY)).length), h('span', { class: 'muted small' }, t('jour(s) d’étude sur 30 jours'))),
       h('div', { class: 'card stat' }, h('b', {}, docs.length), h('span', { class: 'muted small' }, t('texte(s) étudié(s)'))),
@@ -56,7 +56,7 @@ export async function progressView(el) {
     recent.length ? recent.map(a => h('div', { class: 'row between', style: { borderTop: '1px solid var(--border)', padding: '8px 0', flexWrap: 'nowrap' } },
       h('div', { style: { minWidth: 0 } }, h('b', {}, lbl[a.type] || a.type), h('div', { class: 'muted small', style: { overflowWrap: 'anywhere' } }, (titles[a.docId] || (a.type === 'review' ? t('Tous textes') : a.type === 'lecture' ? planLabel(a) : a.type === 'mot' ? strongLabel(a.key) : '')) + ' · ' + new Date(a.at).toLocaleString(locale()))),
       a.total ? h('span', { class: 'chip ' + (a.score / a.total >= .7 ? 'accent' : 'warm') }, a.score + ' / ' + a.total) : null))
-      : h('div', { class: 'empty' }, icon('chart', 36), h('p', {}, t('Vos quiz, révisions et explications apparaîtront ici.')))));
+      : h('div', { class: 'empty' }, icon('chart', 36), h('p', {}, t('Tes quiz, révisions et explications apparaîtront ici.')))));
 }
 
 const planLabel = a => { const p = planById(a.plan); const d = p && planDays(p)[a.day]; return d ? dayLabel(d) : ''; };
@@ -67,7 +67,7 @@ function streakCard(st) {
   return h('div', { class: 'card streak-card' },
     h('div', { class: 'streak-main' }, h('div', { class: 'streak-flame' + (st.today ? ' on' : '') }, icon('flame', 34)),
       h('div', {}, h('div', { class: 'streak-n' }, tn(st.streak, '{n} jour d’affilée', '{n} jours d’affilée')),
-        h('div', { class: 'muted small' }, st.today ? t('Vous avez étudié aujourd’hui. Bravo !') : st.streak ? t('Étudiez aujourd’hui pour garder votre série.') : t('Étudiez aujourd’hui pour lancer une série.')))),
+        h('div', { class: 'muted small' }, st.today ? t('Tu as étudié aujourd’hui. Bravo !') : st.streak ? t('Étudie aujourd’hui pour garder ta série.') : t('Étudie aujourd’hui pour lancer une série.')))),
     h('div', { class: 'streak-facts' },
       h('div', {}, h('b', {}, st.best), h('span', { class: 'muted small' }, t('record (jours)'))),
       h('div', {}, h('b', {}, st.total), h('span', { class: 'muted small' }, t('jours d’étude en tout'))),

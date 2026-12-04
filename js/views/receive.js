@@ -7,7 +7,7 @@ import { decodePack, addPack, packSummary } from '../core/pack.js';
 import { wordCount } from '../core/text.js';
 
 export async function receiveView(el, args) {
-  el.append(h('h1', {}, t('Texte partagé avec vous')));
+  el.append(h('h1', {}, t('Texte partagé avec toi')));
   const box = h('div');
   el.append(box);
   try {
@@ -28,7 +28,7 @@ export async function showPack(box, pack) {
     addBtn.disabled = true;
     try {
       const id = await addPack(pack);
-      toast(t('Ajouté à votre bibliothèque'), 'success');
+      toast(t('Ajouté à ta bibliothèque'), 'success');
       location.replace('#/doc/' + id); // l'adresse du lien disparaît : un retour arrière ne l'ajoute pas deux fois
     } catch (e) { addBtn.disabled = false; toast(t('Ajout impossible : ') + e.message, 'error', 6000); }
   } }, icon('plus', 18), twin ? t('Ajouter quand même une copie') : t('Ajouter à ma bibliothèque'));
@@ -40,8 +40,8 @@ export async function showPack(box, pack) {
         h('p', { class: 'muted small', style: { margin: 0 } }, (d.kind === 'bible' ? (d.version || t('Bible')) + ' · ' : '') + wordCount(d.content) + t(' mots')))),
     h('p', {}, t('Contient : '), h('b', {}, [t('le texte'), ...items].join(', ')), '.'),
     h('div', { class: 'reading clamp' }, preview),
-    twin ? h('p', { class: 'small ai-note card', style: { margin: '10px 0' } }, t('Vous avez déjà ce texte dans votre bibliothèque.')) : null,
-    h('p', { class: 'muted small' }, t('Les flashcards arrivent comme des cartes nouvelles : votre révision commence à zéro. Vérifiez que vous connaissez la personne qui vous a envoyé ce lien.')),
+    twin ? h('p', { class: 'small ai-note card', style: { margin: '10px 0' } }, t('Tu as déjà ce texte dans ta bibliothèque.')) : null,
+    h('p', { class: 'muted small' }, t('Les flashcards arrivent comme des cartes nouvelles : ta révision commence à zéro. Vérifie que tu connais la personne qui t’a envoyé ce lien.')),
     h('div', { class: 'row' }, addBtn,
       twin ? h('a', { class: 'btn', href: '#/doc/' + twin.id }, t('Ouvrir mon exemplaire')) : null,
       h('a', { class: 'btn ghost', href: '#/' }, t('Ne pas ajouter')))));

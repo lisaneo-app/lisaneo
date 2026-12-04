@@ -40,7 +40,7 @@ async function meditationBox(plan, day) {
     h('h4', {}, '🙏 ' + t('Méditer ce passage')),
     h('ol', {},
       h('li', {}, h('b', {}, t('Prier')), ' : ', t('« Ouvre mes yeux, pour que je contemple les merveilles de ta loi ! » (Psaume 119:18)')),
-      h('li', {}, h('b', {}, t('Lire')), ' : ', t('lisez lentement, puis relisez le verset qui vous parle le plus.')),
+      h('li', {}, h('b', {}, t('Lire')), ' : ', t('lis lentement, puis relis le verset qui te parle le plus.')),
       h('li', {}, h('b', {}, t('Réfléchir')), ' : ', h('span', { class: 'q' }, m.think)),
       h('li', {}, h('b', {}, t('Vivre')), ' : ', h('span', { class: 'q' }, m.live)),
       h('li', {}, h('b', {}, t('Prier')), ' : ', m.pray)),
@@ -77,7 +77,7 @@ export async function plansView(el) {
     const act = await activePlans();
     const on = new Set(act.map(a => a.plan.id));
     const blocks = [h('h1', {}, t('Plans de lecture')),
-      h('p', { class: 'muted' }, t('Lisez la Bible à votre rythme : chaque jour, quelques chapitres, suivis d’une courte méditation guidée (réfléchir, vivre, prier) et d’un carnet personnel. Cochez « J’ai lu » ; chaque lecture compte dans votre série de jours d’étude.'))];
+      h('p', { class: 'muted' }, t('Lis la Bible à ton rythme : chaque jour, quelques chapitres, suivis d’une courte méditation guidée (réfléchir, vivre, prier) et d’un carnet personnel. Coche « J’ai lu » ; chaque lecture compte dans ta série de jours d’étude.'))];
     for (const a of act) {
       const days = planDays(a.plan);
       const list = h('div', { class: 'plan-days' }, days.map((chs, i) => h('label', { class: 'plan-day' + (a.done.has(i) ? ' on' : '') },
@@ -86,7 +86,7 @@ export async function plansView(el) {
       blocks.push(todayCard(a, draw), h('details', { class: 'card plan-list' },
         h('summary', {}, t('Tous les jours du plan ({n} / {d} lus)', { n: a.done.size, d: a.plan.days })), list,
         h('button', { class: 'btn small ghost danger', style: { marginTop: '10px' }, onclick: async () => {
-          if (!await confirmBox(t('Arrêter ce plan ? Les jours cochés seront effacés (vos lectures restent comptées dans vos progrès).'), t('Arrêter le plan'), true)) return;
+          if (!await confirmBox(t('Arrêter ce plan ? Les jours cochés seront effacés (tes lectures restent comptées dans tes progrès).'), t('Arrêter le plan'), true)) return;
           await stopPlan(a.plan.id); draw();
         } }, icon('x', 16), t('Arrêter ce plan'))));
     }

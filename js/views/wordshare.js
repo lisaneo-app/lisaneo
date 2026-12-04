@@ -22,7 +22,7 @@ export async function shareWordPanel(e, title) {
   let link = '';
   const pick = () => Object.fromEntries(boxes.map(l => l.querySelector('input')).map(i => [i.value, i.checked]));
   const copyBtn = h('button', { class: 'btn primary', onclick: async () => {
-    try { await navigator.clipboard.writeText(link); toast(t('Lien copié : collez-le dans un message ou un e-mail.'), 'success', 4000); }
+    try { await navigator.clipboard.writeText(link); toast(t('Lien copié : colle-le dans un message ou un e-mail.'), 'success', 4000); }
     catch { showLink(); }
   } }, icon('link', 18), t('Copier le lien'));
   const showLink = () => { const ta = h('textarea', { rows: 3, readonly: true, 'aria-label': t('Lien de partage') }); ta.value = link; out.replaceChildren(ta); ta.focus(); ta.select(); };
@@ -31,28 +31,28 @@ export async function shareWordPanel(e, title) {
     catch (err) { if (err && err.name !== 'AbortError') showLink(); }
   } }, icon('share', 18), t('Envoyer…'));
   const qrBtn = h('button', { class: 'btn', onclick: async () => {
-    if (link.length > QR_MAX) return out.replaceChildren(h('p', { class: 'small ai-note card' }, t('Le lien est trop long pour un QR code ({n} caractères, {max} au maximum). Décochez la synthèse ou utilisez « Copier le lien ».', { n: link.length, max: QR_MAX })));
+    if (link.length > QR_MAX) return out.replaceChildren(h('p', { class: 'small ai-note card' }, t('Le lien est trop long pour un QR code ({n} caractères, {max} au maximum). Décoche la synthèse ou utilise « Copier le lien ».', { n: link.length, max: QR_MAX })));
     try { out.replaceChildren(h('div', { class: 'qr-box' }, await qrCanvas(link, t('QR code du lien de partage')), h('p', { class: 'small' }, t('À scanner avec l’appareil photo d’un téléphone : l’étude s’ouvre dans Lisaneo.')))); }
     catch { toast(t('QR code indisponible hors ligne la première fois.'), 'error'); }
   } }, icon('qr', 18), t('QR code'));
   async function refresh() {
     const p = await buildWordShare(e.key, pick());
     link = wordShareLink(await encodeWordShare(p));
-    const parts = [t('le mot'), p.note ? t('vos notes') : '', p.verses ? t('{n} verset(s) clé(s)', { n: p.verses.length }) : '', p.ai ? t('la synthèse') : ''].filter(Boolean);
+    const parts = [t('le mot'), p.note ? t('tes notes') : '', p.verses ? t('{n} verset(s) clé(s)', { n: p.verses.length }) : '', p.ai ? t('la synthèse') : ''].filter(Boolean);
     const long = link.length > LINK_MAX;
     info.replaceChildren(t('Le lien contient : '), h('b', {}, parts.join(', ')), '.', long ? h('span', { class: 'muted' }, ' ' + t('Lien très long : certaines messageries risquent de le couper.')) : '');
     out.replaceChildren();
   }
   await refresh();
   await modal(t('Partager l’étude de ce mot'), h('div', {},
-    h('p', { class: 'muted small' }, t('Idéal pour un groupe d’étude : chaque personne ouvre le lien (ou scanne le QR code) et retrouve le mot avec ce que vous avez choisi d’y joindre. Le contenu voyage dans le lien lui-même : rien n’est envoyé sur un serveur.')),
+    h('p', { class: 'muted small' }, t('Idéal pour un groupe d’étude : chaque personne ouvre le lien (ou scanne le QR code) et retrouve le mot avec ce que tu as choisi d’y joindre. Le contenu voyage dans le lien lui-même : rien n’est envoyé sur un serveur.')),
     h('div', { class: 'check-grid' }, boxes), info,
     h('div', { class: 'row' }, copyBtn, sendBtn, qrBtn), out), [{ label: t('Fermer'), value: true, class: 'ghost' }]);
 }
 
 // Page de réception.
 export async function wordShareView(el, args) {
-  el.append(h('h1', {}, t('Étude d’un mot partagée avec vous')));
+  el.append(h('h1', {}, t('Étude d’un mot partagée avec toi')));
   let s, e;
   try { s = await decodeWordShare(args.join('/')); e = await entry(s.key); if (!e) throw new Error(t('Mot introuvable')); }
   catch (err) { el.append(h('div', { class: 'card ai-note' }, h('p', {}, err.message), h('a', { class: 'btn', href: '#/' }, t('Retour à l’accueil')))); return; }
@@ -71,8 +71,8 @@ export async function wordShareView(el, args) {
     addBtn.disabled = true;
     try {
       const r = await mergeWordShare(s);
-      toast(t('Ajouté à vos notes sur ce mot'), 'success');
-      if (s.ai && !r.ai) toast(t('Vous aviez déjà une synthèse pour ce mot : elle est conservée.'), 'info', 5000);
+      toast(t('Ajouté à tes notes sur ce mot'), 'success');
+      if (s.ai && !r.ai) toast(t('Tu avais déjà une synthèse pour ce mot : elle est conservée.'), 'info', 5000);
       location.replace('#/mot/' + e.key); // l'adresse du lien disparaît : un retour arrière ne l'ajoute pas deux fois
     } catch (err) { addBtn.disabled = false; toast(err.message, 'error'); }
   } }, icon('plus', 18), t('Ajouter à mes notes'));
@@ -84,7 +84,7 @@ export async function wordShareView(el, args) {
     s.verses && s.verses.length ? h('div', { class: 'card' }, h('h3', {}, icon('star', 18), ' ', t('Versets clés')), h('ul', { class: 'share-verses' }, s.verses.map(verseLine))) : null,
     s.ai ? h('div', { class: 'card ai-note' }, h('div', { class: 'row between' }, h('span', { class: 'chip warm' }, t('Généré avec l’IA — à vérifier')), h('span', { class: 'muted small' }, new Date(s.ai.at).toLocaleDateString(locale()))), renderSheet(s.ai.text)) : null,
     h('div', { class: 'card' },
-      mine.note || mine.verses.length ? h('p', { class: 'small' }, t('Vous avez déjà des notes sur ce mot : rien n’est effacé, la note reçue s’ajoute à la suite et les versets se cumulent.')) : null,
-      h('p', { class: 'muted small' }, t('Vérifiez que vous connaissez la personne qui vous a envoyé ce lien.')),
+      mine.note || mine.verses.length ? h('p', { class: 'small' }, t('Tu as déjà des notes sur ce mot : rien n’est effacé, la note reçue s’ajoute à la suite et les versets se cumulent.')) : null,
+      h('p', { class: 'muted small' }, t('Vérifie que tu connais la personne qui t’a envoyé ce lien.')),
       h('div', { class: 'row' }, addBtn, h('a', { class: 'btn', href: '#/mot/' + e.key }, icon('type', 18), t('Ouvrir la fiche du mot')), h('a', { class: 'btn ghost', href: '#/' }, t('Ne pas ajouter')))));
 }

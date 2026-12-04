@@ -17,11 +17,11 @@ async function copy(text) {
 // Panneau des 5 requêtes. getCtx() renvoie { ref, doc } au moment du clic.
 export async function promptsPanel(el, getCtx, ai) {
   const intro = h('div', { class: 'card soft' },
-    h('p', { style: { marginTop: 0 } }, t('Cinq requêtes d’étude prêtes à l’emploi, avec votre passage déjà inséré.')),
+    h('p', { style: { marginTop: 0 } }, t('Cinq requêtes d’étude prêtes à l’emploi, avec ton passage déjà inséré.')),
     h('ul', { class: 'small', style: { margin: 0 } },
       h('li', {}, h('b', {}, t('Copier la requête')), ' : ', t('à coller dans une IA gratuite (ChatGPT, Gemini…), sans clé.')),
       h('li', {}, h('b', {}, t('Demander à l’IA de Lisaneo')), ' : ', t('si une clé est configurée ; la réponse est gardée avec le texte.'))),
-    h('p', { class: 'muted small', style: { marginBottom: 0 } }, t('Chaque requête demande des versets tirés uniquement de Bibles protestantes, sans invention, dans une approche historique et littéraire fidèle à la tradition évangélique. Vérifiez toujours les réponses avec la Bible.')));
+    h('p', { class: 'muted small', style: { marginBottom: 0 } }, t('Chaque requête demande des versets tirés uniquement de Bibles protestantes, sans invention, dans une approche historique et littéraire. Vérifie toujours les réponses avec la Bible.')));
   el.append(intro);
   for (const p of PROMPTS) {
     const out = h('div');
@@ -40,14 +40,14 @@ export async function promptsPanel(el, getCtx, ai) {
       h('div', { class: 'row' },
         h('button', { class: 'btn small primary', type: 'button', onclick: async () => {
           const { ref, doc } = getCtx();
-          if (!ref) return toast(t('Indiquez d’abord le passage.'), 'error');
-          toast(await copy(copyText(p, ref, doc)) ? t('Requête copiée : collez-la dans ChatGPT ou Gemini.') : t('Copie impossible'), 'success', 4000);
+          if (!ref) return toast(t('Indique d’abord le passage.'), 'error');
+          toast(await copy(copyText(p, ref, doc)) ? t('Requête copiée : colle-la dans ChatGPT ou Gemini.') : t('Copie impossible'), 'success', 4000);
         } }, icon('copy', 16), t('Copier la requête')),
         h('a', { class: 'btn small ghost', href: 'https://chatgpt.com/', target: '_blank', rel: 'noopener' }, 'ChatGPT ↗'),
         h('a', { class: 'btn small ghost', href: 'https://gemini.google.com/', target: '_blank', rel: 'noopener' }, 'Gemini ↗'),
         ai ? h('button', { class: 'btn small ai', type: 'button', onclick: async () => {
           const { ref, doc } = getCtx();
-          if (!ref) return toast(t('Indiquez d’abord le passage.'), 'error');
+          if (!ref) return toast(t('Indique d’abord le passage.'), 'error');
           const prompt = (doc && doc.content ? docContext(doc) + '\n\n' : '') + p.text(ref, doc);
           const txt = await runAI(out, prompt, t('L’IA étudie le passage…'));
           if (!txt) return;
@@ -73,7 +73,7 @@ export async function promptsView(el) {
   const update = () => cards.querySelectorAll('.prompt-card').forEach(c => c.refresh && c.refresh());
   pick.addEventListener('change', () => { doc = docs.find(d => d.id === pick.value) || null; if (doc) ref.value = doc.title; update(); });
   ref.addEventListener('input', () => { if (doc && ref.value !== doc.title) { doc = null; pick.value = ''; } update(); });
-  el.append(h('a', { class: 'btn ghost small no-print', href: '#/' }, icon('back', 18), t('Accueil')),
+  el.append(h('a', { class: 'btn ghost small no-print', href: '#/bible' }, icon('back', 18), t('Bible')),
     h('h1', {}, t('Requêtes d’étude')),
     h('div', { class: 'card' },
       docs.length ? h('label', { class: 'field' }, h('span', {}, t('Un passage de ma bibliothèque')), pick) : null,

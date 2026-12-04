@@ -33,15 +33,15 @@ export async function pairView(el, [code]) {
   try { history.replaceState(null, '', location.pathname + '#/appairer'); } catch {}
   if (!data || !data.t) {
     el.append(h('div', { class: 'card empty' }, icon('sync', 40), h('h2', {}, t('Lien d’appairage invalide')),
-      h('p', {}, t('Sur l’appareil déjà synchronisé, ouvrez Réglages → Synchronisation → « Ajouter un appareil », puis scannez le QR code.')),
+      h('p', {}, t('Sur l’appareil déjà synchronisé, ouvre Moi → Synchronisation entre appareils → « Ajouter un appareil », puis scanne le QR code.')),
       h('a', { class: 'btn', href: '#/reglages' }, t('Ouvrir les réglages'))));
     return;
   }
   const had = await getSetting('local:sync:token', '');
   el.append(h('div', { class: 'card pair-card' }, icon('sync', 40), h('h1', {}, t('Synchroniser cet appareil')),
-    h('p', {}, t('Cet appareil va partager la même bibliothèque que votre autre appareil : textes, fiches, quiz, flashcards, progrès et réglages (sauf les clés d’IA, qui restent propres à chaque appareil).')),
+    h('p', {}, t('Cet appareil va partager la même bibliothèque que ton autre appareil : textes, fiches, quiz, flashcards, progrès et réglages (sauf les clés d’IA, qui restent propres à chaque appareil).')),
     had && had !== data.t ? h('p', { class: 'small ai-note card' }, t('Un autre accès de synchronisation était déjà enregistré ici : il sera remplacé.')) : null,
-    h('p', { class: 'muted small' }, t('Ce que vous avez déjà sur cet appareil est conservé et fusionné : la version la plus récente de chaque élément l’emporte.')),
+    h('p', { class: 'muted small' }, t('Ce que tu as déjà sur cet appareil est conservé et fusionné : la version la plus récente de chaque élément l’emporte.')),
     h('div', { class: 'row' },
       h('button', { class: 'btn primary', onclick: async ev => {
         const b = ev.currentTarget; b.disabled = true;

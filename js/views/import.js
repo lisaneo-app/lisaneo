@@ -24,7 +24,7 @@ export async function importView(el, args) {
   const tabs = [['bible', t('Bible'), 'book'], ['texte', t('Coller'), 'doc'], ['fichier', t('PDF, photo'), 'upload']];
   // #/ajouter/bible/<livre>/<chapitre> (v0.9.5, depuis un plan de lecture) : passage déjà choisi.
   const preset = args[0] === 'bible' && +args[1] >= 1 && +args[1] <= 66 && +args[2] >= 1 && +args[2] <= BOOKS[+args[1] - 1][2] ? [+args[1], +args[2]] : null;
-  let mode = args[0] === 'demo' ? 'texte' : preset ? 'bible' : (await getSetting('local:import:mode', 'bible'));
+  let mode = args[0] === 'demo' ? 'texte' : (preset || args[0] === 'bible') ? 'bible' : (await getSetting('local:import:mode', 'bible'));
   if (!tabs.some(x => x[0] === mode)) mode = 'bible';
   const body = h('div');
   const tabBar = h('div', { class: 'tabs', role: 'tablist' });
@@ -54,7 +54,7 @@ function bibleForm(preset) {
   book.addEventListener('change', fillCh);
   const v1 = h('input', { type: 'number', min: 1, placeholder: t('tous'), 'aria-label': t('Du verset') });
   const v2 = h('input', { type: 'number', min: 1, placeholder: t('tous'), 'aria-label': t('Au verset') });
-  const quick = h('input', { type: 'text', placeholder: t('Ou tapez une référence : Jean 3:16-21, Ps 23, 1 Co 13…') });
+  const quick = h('input', { type: 'text', placeholder: t('Ou tape une référence : Jean 3:16-21, Ps 23, 1 Co 13…') });
   const out = h('div');
 
   const go = async (useQuick) => {
@@ -80,7 +80,7 @@ function bibleForm(preset) {
         h('button', { class: 'btn primary', onclick: () => save({ title: title.value.trim() || refLabel(p.ref), kind: 'bible', version, ref: refLabel(p.ref), content: p.text }) }, icon('plus'), t('Ajouter à ma bibliothèque'))));
     } catch (e) {
       out.replaceChildren(h('div', { class: 'card ai-note' }, h('p', {}, e.message),
-        h('p', { class: 'muted small' }, t('Astuce : vous pouvez aussi coller le texte dans l’onglet « Coller ».'))));
+        h('p', { class: 'muted small' }, t('Astuce : tu peux aussi coller le texte dans l’onglet « Coller ».'))));
     }
   };
   quick.addEventListener('keydown', e => { if (e.key === 'Enter') go(true); });
@@ -94,7 +94,7 @@ function bibleForm(preset) {
       h('div', { class: 'row', style: { marginTop: '12px' } }, h('button', { class: 'btn primary', onclick: () => go(false) }, t('Afficher le passage'))),
       h('hr'),
       h('div', { class: 'row' }, h('div', { style: { flex: '1 1 220px' } }, quick), h('button', { class: 'btn', onclick: () => go(true) }, icon('search', 18), t('Chercher')))),
-    h('p', { class: 'muted small' }, t('Segond 21, NEG, Colombe… sont protégées par le droit d’auteur : elles ne sont pas incluses. Si vous en possédez une, collez vous-même le passage dans l’onglet « Coller » et indiquez la version.')),
+    h('p', { class: 'muted small' }, t('Segond 21, NEG, Colombe… sont protégées par le droit d’auteur : elles ne sont pas incluses. Si tu en possèdes une, colle toi-même le passage dans l’onglet « Coller » et indique la version.')),
     out);
 }
 
@@ -104,7 +104,7 @@ function textForm(preset, note) {
   const version = h('input', { type: 'text', placeholder: t('Ex. : Segond 21 (copie personnelle)') });
   const versionField = h('label', { class: 'field', style: { display: 'none' } }, h('span', {}, t('Version biblique')), version);
   kind.addEventListener('change', () => { versionField.style.display = kind.value === 'bible' ? '' : 'none'; });
-  const content = h('textarea', { rows: 12, placeholder: t('Collez votre texte ici. Pour un passage biblique, gardez si possible les numéros de versets en début de ligne.') });
+  const content = h('textarea', { rows: 12, placeholder: t('Colle ton texte ici. Pour un passage biblique, garde si possible les numéros de versets en début de ligne.') });
   if (preset) content.value = preset.content;
   const tags = h('input', { type: 'text', placeholder: t('Ex. : évangiles, paraboles') });
   return h('div', { class: 'card' }, note || null,
@@ -161,12 +161,12 @@ function fileForm() {
   const fail = e => {
     if (e && e.name === 'AbortError') { out.replaceChildren(h('p', { class: 'muted small' }, t('Lecture annulée.'))); return; }
     out.replaceChildren(h('div', { class: 'card ai-note' }, h('p', {}, (e && e.message) || t('Lecture impossible.')),
-      h('p', { class: 'muted small' }, t('Vous pouvez aussi copier le texte et le coller dans l’onglet « Coller ».'))));
+      h('p', { class: 'muted small' }, t('Tu peux aussi copier le texte et le coller dans l’onglet « Coller ».'))));
   };
 
   const result = (title, text, warn) => {
     const note = h('div', { class: 'ocr-note small' }, icon('help', 18),
-      h('span', {}, warn || t('Relisez le texte reconnu et corrigez-le si besoin avant de l’ajouter.')));
+      h('span', {}, warn || t('Relis le texte reconnu et corrige-le si besoin avant de l’ajouter.')));
     out.replaceChildren(textForm({ title, content: text }, note));
     out.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
@@ -178,11 +178,11 @@ function fileForm() {
     try {
       const res = await ocrImages(images, { lang: lang.value, ...pr });
       const text = res.map(r => r.text).filter(Boolean).join('\n\n');
-      if (normalize(text).length < 3) return fail(new Error(t('Aucun texte n’a été reconnu. Essayez une photo plus nette, bien éclairée et prise bien en face.')));
+      if (normalize(text).length < 3) return fail(new Error(t('Aucun texte n’a été reconnu. Essaie une photo plus nette, bien éclairée et prise bien en face.')));
       const conf = Math.min(...res.map(r => r.confidence));
       queue.length = 0; drawQueue();
       const first = text.split('\n')[0].trim();
-      result(first.length >= 3 && first.length <= 70 ? first.replace(/[.:;,]$/, '') : title + t(' du ') + new Date().toLocaleDateString(locale()), text, conf < 70 ? t('Lecture difficile (photo floue, sombre ou écriture manuscrite) : relisez attentivement et corrigez le texte avant de l’ajouter.') : null);
+      result(first.length >= 3 && first.length <= 70 ? first.replace(/[.:;,]$/, '') : title + t(' du ') + new Date().toLocaleDateString(locale()), text, conf < 70 ? t('Lecture difficile (photo floue, sombre ou écriture manuscrite) : relis attentivement et corrige le texte avant de l’ajouter.') : null);
     } catch (e) { fail(e); }
   }
 
@@ -197,7 +197,7 @@ function fileForm() {
         const res = await ocrImages(pdfPageImages(doc, todo), { lang: lang.value, unit: 'page', numbers: todo, ...pr });
         todo.forEach((n, k) => { pages[n - 1] = res[k].text; });
         warn = (scanned.length === pages.length ? t('PDF scanné : le texte a été reconnu à partir des images des pages.') : scanned.length + t(' page(s) scannée(s) ont été lues à partir de leur image.'))
-          + (scanned.length > MAX_OCR_PAGES ? ' ' + t('Seules les {n} premières pages scannées ont été lues.', { n: MAX_OCR_PAGES }) : '') + ' ' + t('Relisez le texte avant de l’ajouter.');
+          + (scanned.length > MAX_OCR_PAGES ? ' ' + t('Seules les {n} premières pages scannées ont été lues.', { n: MAX_OCR_PAGES }) : '') + ' ' + t('Relis le texte avant de l’ajouter.');
       }
       doc.destroy && doc.destroy();
       const text = pages.filter(Boolean).join('\n\n');
@@ -230,7 +230,7 @@ function fileForm() {
       const f = texts[0];
       if (/\.(lisaneo|json)$/i.test(f.name)) return handlePack(f);
       if (f.size > 5 * 1024 * 1024) return toast(t('Fichier trop volumineux (5 Mo maximum).'), 'error');
-      return result(baseName(f), await f.text(), t('Vérifiez le texte importé avant de l’ajouter.'));
+      return result(baseName(f), await f.text(), t('Vérifie le texte importé avant de l’ajouter.'));
     }
     for (const f of imgs) {
       if (f.size > 25 * 1024 * 1024) { toast(t('Photo trop volumineuse : ') + f.name, 'error'); continue; }
@@ -243,7 +243,7 @@ function fileForm() {
   cam.addEventListener('change', () => { take(cam.files); cam.value = ''; });
 
   const zone = h('div', { class: 'card dropzone' },
-    h('p', {}, t('Ajoutez un '), h('b', {}, 'PDF'), t(', une ou plusieurs '), h('b', {}, 'photos'), t(' de pages (livre, cours, notes, feuille de chants…) ou un fichier texte, ou bien un paquet « .lisaneo » reçu d’une autre personne. Le texte est lu directement sur votre appareil : rien n’est envoyé sur Internet.')),
+    h('p', {}, t('Ajoute un '), h('b', {}, 'PDF'), t(', une ou plusieurs '), h('b', {}, 'photos'), t(' de pages (livre, cours, notes, feuille de chants…) ou un fichier texte, ou bien un paquet « .lisaneo » reçu d’une autre personne. Le texte est lu directement sur ton appareil : rien n’est envoyé sur Internet.')),
     h('div', { class: 'row' },
       h('button', { class: 'btn primary', onclick: () => pick.click() }, icon('file', 18), t('Choisir un fichier')),
       h('button', { class: 'btn', onclick: () => cam.click() }, icon('camera', 18), t('Prendre une photo'))),

@@ -29,7 +29,7 @@ export async function searchView(el, [initial = '']) {
   const run = () => {
     const q = input.value.trim();
     history.replaceState(null, '', '#/recherche/' + encodeURIComponent(q));
-    if (q.length < 2) { out.replaceChildren(h('p', { class: 'muted' }, docs.length ? t('Tapez au moins 2 lettres. Les accents et majuscules sont ignorés.') : t('Votre bibliothèque est vide.'))); return; }
+    if (q.length < 2) { out.replaceChildren(h('p', { class: 'muted' }, docs.length ? t('Tape au moins 2 lettres. Les accents et majuscules sont ignorés.') : t('Ta bibliothèque est vide.'))); return; }
     let total = 0;
     const blocks = [];
     for (const d of docs) {

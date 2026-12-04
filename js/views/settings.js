@@ -10,9 +10,11 @@ import { deleteWithUndo } from './library.js';
 import { LEVELS, getLevel, setLevel } from '../core/profile.js';
 import { readTools } from '../core/readsize.js';
 
-export async function settingsView(el) {
-  el.append(h('h1', {}, t('Réglages')));
-  if (!isPersistent()) el.append(h('div', { class: 'card ai-note' }, h('p', {}, t('Attention : ce navigateur n’autorise pas le stockage local. Vos données seront perdues à la fermeture. Installez l’application ou utilisez un navigateur normal (pas en navigation privée).'))));
+export async function settingsView(el, [sec] = []) {
+  el.append(h('a', { class: 'btn ghost small no-print', href: '#/moi' }, icon('back', 18), t('Moi')), h('h1', {}, t('Réglages')));
+  // #/reglages/<section> (depuis la rubrique Moi, v1.0) : on fait défiler jusqu'à la section demandée.
+  if (sec) setTimeout(() => { const x = document.getElementById('set-' + (sec === 'donnees' ? 'sauvegarde' : sec)); if (x) x.scrollIntoView({ block: 'start' }); }, 150);
+  if (!isPersistent()) el.append(h('div', { class: 'card ai-note' }, h('p', {}, t('Attention : ce navigateur n’autorise pas le stockage local. Tes données seront perdues à la fermeture. Installe l’application ou utilise un navigateur normal (pas en navigation privée).'))));
 
   // Apparence
   const theme = h('select', {}, [['auto', t('Automatique (suit l’appareil)')], ['light', t('Clair')], ['dark', t('Sombre')]].map(([v, l]) => h('option', { value: v }, l)));
@@ -22,7 +24,7 @@ export async function settingsView(el) {
   const lang = h('select', {}, LANGS.map(([v, l]) => h('option', { value: v, lang: v }, l)));
   lang.value = LANG;
   lang.addEventListener('change', () => { setLang(lang.value); location.reload(); });
-  el.append(h('section', { class: 'card' }, h('h2', {}, t('Apparence')),
+  el.append(h('section', { class: 'card', id: 'set-apparence' }, h('h2', {}, t('Apparence')),
     h('label', { class: 'field' }, h('span', {}, 'Langue / Language'), lang),
     h('p', { class: 'muted small' }, t('Les nouvelles fiches, quiz et réponses de l’IA sont préparés dans cette langue. Ce qui existe déjà n’est pas traduit.')),
     h('label', { class: 'field' }, h('span', {}, t('Thème')), theme),
@@ -41,8 +43,8 @@ export async function settingsView(el) {
     });
     pick.append(lab);
   }
-  el.append(h('section', { class: 'card' }, h('h2', {}, t('Mon profil d’étude')),
-    h('p', { class: 'muted small' }, t('Votre niveau de connaissance de la Bible. L’IA adapte son ton et la profondeur de ses explications (fiches, quiz, explications des réponses, synthèses…). Sans IA, rien ne change.')),
+  el.append(h('section', { class: 'card', id: 'set-profil' }, h('h2', {}, t('Mon profil d’étude')),
+    h('p', { class: 'muted small' }, t('Ton niveau de connaissance de la Bible. L’IA adapte son ton et la profondeur de ses explications (fiches, quiz, explications des réponses, synthèses…). Sans IA, rien ne change.')),
     pick));
 
   // Objectif et rappel
@@ -50,14 +52,14 @@ export async function settingsView(el) {
   goal.addEventListener('change', async () => { const n = Math.max(0, Math.min(500, Math.round(+goal.value || 0))); goal.value = n; await setSetting('goal:daily', n); toast(n ? t('Objectif : ') + n + t(' par jour') : t('Objectif désactivé'), 'success'); });
   const hour = h('input', { type: 'time', value: await getSetting('local:reminder:time', '19:00') });
   hour.addEventListener('change', () => setSetting('local:reminder:time', hour.value || '19:00'));
-  el.append(h('section', { class: 'card' }, h('h2', {}, t('Objectif et rappel')),
+  el.append(h('section', { class: 'card', id: 'set-objectif' }, h('h2', {}, t('Objectif et rappel')),
     h('label', { class: 'field' }, h('span', {}, t('Objectif quotidien (cartes révisées + questions de quiz ; 0 pour désactiver)')), goal),
     h('label', { class: 'field' }, h('span', {}, t('Heure du rappel')), hour),
-    h('p', { class: 'muted small' }, t('Le rappel s’ajoute à l’agenda de votre téléphone ou ordinateur (Google Agenda, Calendrier Apple, Outlook…) : il vous prévient chaque jour à l’heure choisie, même quand Lisaneo est fermé, et le lien ouvre directement la révision. Pour l’arrêter, supprimez l’événement « Lisaneo : moment de révision » de votre agenda.')),
+    h('p', { class: 'muted small' }, t('Le rappel s’ajoute à l’agenda de ton téléphone ou ordinateur (Google Agenda, Calendrier Apple, Outlook…) : il te prévient chaque jour à l’heure choisie, même quand Lisaneo est fermé, et le lien ouvre directement la révision. Pour l’arrêter, supprime l’événement « Lisaneo : moment de révision » de ton agenda.')),
     h('button', { class: 'btn', onclick: async () => {
       const url = location.origin + location.pathname.replace(/index\.html$/, '') + '#/reviser';
       download('lisaneo-rappel.ics', reminderICS(hour.value, +goal.value, url), 'text/calendar');
-      toast(t('Ouvrez le fichier téléchargé pour l’ajouter à votre agenda'), 'success', 6000);
+      toast(t('Ouvre le fichier téléchargé pour l’ajouter à ton agenda'), 'success', 6000);
     } }, icon('download', 18), t('Ajouter le rappel à mon agenda'))));
 
   // IA
@@ -66,7 +68,7 @@ export async function settingsView(el) {
   const aiBox = h('div');
   const drawAI = async () => {
     const p = PROVIDERS[prov.value];
-    const key = h('input', { type: 'password', autocomplete: 'off', placeholder: t('Collez votre clé API ici'), value: await getSetting('local:ai:key:' + prov.value, '') });
+    const key = h('input', { type: 'password', autocomplete: 'off', placeholder: t('Colle ta clé API ici'), value: await getSetting('local:ai:key:' + prov.value, '') });
     const model = h('select', {}, p.models.map(m => h('option', { value: m.id }, m.label)), h('option', { value: '__custom' }, t('Autre modèle…')));
     const custom = h('input', { type: 'text', placeholder: t('Nom exact du modèle') });
     const savedModel = await getSetting('local:ai:model:' + prov.value, p.models[0].id);
@@ -92,25 +94,25 @@ export async function settingsView(el) {
           finally { b.disabled = false; b.textContent = t('Tester la connexion'); }
         } }, t('Tester la connexion')),
         h('button', { class: 'btn ghost', onclick: async () => { key.value = ''; await saveAll(); toast(t('Clé supprimée de cet appareil')); } }, t('Effacer la clé'))),
-      h('p', { class: 'muted small', style: { marginTop: '10px' } }, t('Votre clé reste uniquement sur cet appareil (elle n’est jamais synchronisée) et n’est envoyée qu’au fournisseur choisi. Conseil : fixez un plafond de dépenses mensuel dans la console du fournisseur.')));
+      h('p', { class: 'muted small', style: { marginTop: '10px' } }, t('Ta clé reste uniquement sur cet appareil (elle n’est jamais synchronisée) et n’est envoyée qu’au fournisseur choisi. Conseil : fixe un plafond de dépenses mensuel dans la console du fournisseur.')));
   };
   prov.addEventListener('change', drawAI);
   await drawAI();
-  el.append(h('section', { class: 'card' }, h('h2', {}, t('Intelligence artificielle (facultatif)')),
+  el.append(h('section', { class: 'card', id: 'set-ia' }, h('h2', {}, t('Intelligence artificielle (facultatif)')),
     h('p', { class: 'muted small' }, t('Sans clé, toutes les fonctions marchent en mode automatique. Avec une clé, les fiches, quiz, cartes et plans sont rédigés par l’IA.')),
     h('label', { class: 'field' }, h('span', {}, t('Fournisseur')), prov), aiBox));
 
   // Synchronisation
   const showQr = h('button', { class: 'btn', onclick: async () => {
     const link = await pairLink();
-    if (!link) return toast(t('Ajoutez d’abord votre jeton GitHub et synchronisez une première fois.'), 'error', 5000);
+    if (!link) return toast(t('Ajoute d’abord ton jeton GitHub et synchronise une première fois.'), 'error', 5000);
     let c;
     try { c = await qrCanvas(link, t('QR code pour ajouter un appareil')); } catch { return toast(t('QR code indisponible hors ligne la première fois.'), 'error'); }
     pairBox.replaceChildren(h('div', { class: 'qr-box' }, c, h('div', {},
-      h('p', { class: 'small', style: { marginTop: 0 } }, t('Scannez ce QR code avec l’autre appareil.')),
-      h('p', { class: 'small ai-note card', style: { padding: '8px 10px' } }, t('Il contient votre accès de synchronisation : ne le montrez qu’à vos propres appareils et ne le partagez pas en photo.')),
+      h('p', { class: 'small', style: { marginTop: 0 } }, t('Scanne ce QR code avec l’autre appareil.')),
+      h('p', { class: 'small ai-note card', style: { padding: '8px 10px' } }, t('Il contient ton accès de synchronisation : ne le montre qu’à tes propres appareils et ne le partage pas en photo.')),
       h('div', { class: 'row' },
-        h('button', { class: 'btn small', onclick: async () => { try { await navigator.clipboard.writeText(link); toast(t('Lien copié : ouvrez-le sur l’autre appareil (par exemple en vous l’envoyant à vous-même).'), 'success', 5000); } catch { toast(t('Copie impossible'), 'error'); } } }, icon('link', 16), t('Copier le lien')),
+        h('button', { class: 'btn small', onclick: async () => { try { await navigator.clipboard.writeText(link); toast(t('Lien copié : ouvre-le sur l’autre appareil (par exemple en te l’envoyant à toi-même).'), 'success', 5000); } catch { toast(t('Copie impossible'), 'error'); } } }, icon('link', 16), t('Copier le lien')),
         h('button', { class: 'btn small ghost', onclick: () => pairBox.replaceChildren(showQr) }, t('Masquer'))))));
   } }, icon('qr', 18), t('Afficher le QR code'));
   const pairBox = h('div', {}, showQr);
@@ -118,14 +120,14 @@ export async function settingsView(el) {
   const autoSync = h('input', { type: 'checkbox' }); autoSync.checked = await getSetting('local:sync:auto', false);
   const last = await getSetting('local:sync:last', 0);
   const status = h('p', { class: 'muted small' }, last ? t('Dernière synchronisation : ') + new Date(last).toLocaleString(locale()) : t('Jamais synchronisé.'));
-  el.append(h('section', { class: 'card' }, h('h2', {}, t('Synchronisation entre appareils')),
-    h('p', { class: 'small' }, t('Gratuit, grâce à un « Gist » privé sur votre compte GitHub. Utilisez le même jeton sur chaque appareil.')),
+  el.append(h('section', { class: 'card', id: 'set-synchro' }, h('h2', {}, t('Synchronisation entre appareils')),
+    h('p', { class: 'small' }, t('Gratuit, grâce à un « Gist » privé sur ton compte GitHub. Utilise le même jeton sur chaque appareil.')),
     h('details', {}, h('summary', { class: 'small', style: { cursor: 'pointer', fontWeight: 600 } }, t('Comment obtenir un jeton (2 minutes)')),
       h('ol', { class: 'small' },
-        h('li', {}, t('Créez un compte gratuit sur github.com (si besoin).')),
-        h('li', {}, t('Ouvrez '), h('a', { href: 'https://github.com/settings/tokens/new?scopes=gist&description=Lisaneo%20sync', target: '_blank', rel: 'noopener' }, t('cette page')), t(' (Settings → Developer settings → Tokens (classic)).')),
-        h('li', {}, t('Cochez uniquement « gist », choisissez « No expiration » ou une longue durée, puis « Generate token ».')),
-        h('li', {}, t('Copiez le jeton et collez-le ci-dessous, sur chaque appareil.')))),
+        h('li', {}, t('Crée un compte gratuit sur github.com (si besoin).')),
+        h('li', {}, t('Ouvre '), h('a', { href: 'https://github.com/settings/tokens/new?scopes=gist&description=Lisaneo%20sync', target: '_blank', rel: 'noopener' }, t('cette page')), t(' (Settings → Developer settings → Tokens (classic)).')),
+        h('li', {}, t('Coche uniquement « gist », choisis « No expiration » ou une longue durée, puis « Generate token ».')),
+        h('li', {}, t('Copie le jeton et colle-le ci-dessous, sur chaque appareil.')))),
     h('label', { class: 'field', style: { marginTop: '10px' } }, h('span', {}, t('Jeton GitHub (permission « gist »)')), token),
     h('label', { class: 'row small', style: { marginBottom: '12px', cursor: 'pointer' } }, autoSync, t('Synchroniser automatiquement (à l’ouverture et après chaque modification)')),
     h('div', { class: 'row' },
@@ -140,7 +142,7 @@ export async function settingsView(el) {
       h('button', { class: 'btn ghost', onclick: async () => { await setSetting('local:sync:token', token.value.trim()); await setSetting('local:sync:auto', autoSync.checked); refreshSyncStatus('idle'); toast(t('Enregistré')); } }, t('Enregistrer'))),
     status,
     h('h3', {}, t('Ajouter un appareil')),
-    h('p', { class: 'small muted' }, t('Après une première synchronisation réussie ici : affichez le QR code, puis scannez-le avec l’appareil photo du téléphone ou de la tablette. Lisaneo s’y ouvre et propose d’activer la synchronisation, sans rien recopier.')),
+    h('p', { class: 'small muted' }, t('Après une première synchronisation réussie ici : affiche le QR code, puis scanne-le avec l’appareil photo du téléphone ou de la tablette. Lisaneo s’y ouvre et propose d’activer la synchronisation, sans rien recopier.')),
     pairBox));
 
   // Sauvegarde
@@ -151,24 +153,24 @@ export async function settingsView(el) {
     catch (e) { toast(t('Import impossible : ') + e.message, 'error', 6000); }
     file.value = '';
   });
-  el.append(h('section', { class: 'card' }, h('h2', {}, t('Sauvegarde')),
-    h('p', { class: 'small muted' }, t('Exportez toutes vos données dans un fichier, pour les garder ou les transférer sans compte. L’import fusionne : rien n’est écrasé par une version plus ancienne.')),
+  el.append(h('section', { class: 'card', id: 'set-sauvegarde' }, h('h2', {}, t('Sauvegarde')),
+    h('p', { class: 'small muted' }, t('Exporte toutes tes données dans un fichier, pour les garder ou les transférer sans compte. L’import fusionne : rien n’est écrasé par une version plus ancienne.')),
     h('div', { class: 'row' },
       h('button', { class: 'btn', onclick: async () => download('lisaneo-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(await snapshot())) }, icon('download', 18), t('Exporter')),
       h('button', { class: 'btn', onclick: () => file.click() }, icon('upload', 18), t('Importer')), file)));
 
   // Données
-  el.append(h('section', { class: 'card' }, h('h2', {}, t('Données')),
-    h('p', { class: 'small muted' }, t('« Vider la bibliothèque » supprime tous vos textes et leurs fiches, quiz et flashcards, y compris sur vos appareils synchronisés, mais garde vos réglages. « Tout effacer sur cet appareil » remet cet appareil à zéro sans toucher aux autres.')),
+  el.append(h('section', { class: 'card', id: 'set-donnees' }, h('h2', {}, t('Données')),
+    h('p', { class: 'small muted' }, t('« Vider la bibliothèque » supprime tous tes textes et leurs fiches, quiz et flashcards, y compris sur tes appareils synchronisés, mais garde tes réglages. « Tout effacer sur cet appareil » remet cet appareil à zéro sans toucher aux autres.')),
     h('div', { class: 'row' },
     h('button', { class: 'btn ghost', onclick: async () => {
       const docs = await all('docs');
-      if (!docs.length) return toast(t('Votre bibliothèque est déjà vide.'));
-      if (!await confirmBox(t('Vider toute la bibliothèque ({n} textes) ? Les fiches, quiz et flashcards liés seront aussi supprimés, y compris sur vos appareils synchronisés. Vos réglages sont conservés.', { n: docs.length }), t('Vider la bibliothèque'), true)) return;
+      if (!docs.length) return toast(t('Ta bibliothèque est déjà vide.'));
+      if (!await confirmBox(t('Vider toute la bibliothèque ({n} textes) ? Les fiches, quiz et flashcards liés seront aussi supprimés, y compris sur tes appareils synchronisés. Tes réglages sont conservés.', { n: docs.length }), t('Vider la bibliothèque'), true)) return;
       await deleteWithUndo(docs.map(d => d.id));
     } }, icon('trash', 18), t('Vider la bibliothèque')),
     h('button', { class: 'btn ghost', onclick: async () => {
-      if (!await confirmBox(t('Effacer TOUTES les données de cet appareil (textes, cartes, progrès, réglages) ? Exportez d’abord une sauvegarde si besoin.'), t('Tout effacer'), true)) return;
+      if (!await confirmBox(t('Effacer TOUTES les données de cet appareil (textes, cartes, progrès, réglages) ? Exporte d’abord une sauvegarde si besoin.'), t('Tout effacer'), true)) return;
       for (const s of STORES) for (const x of await all(s, { includeDeleted: true })) await purge(s, x.id);
       toast(t('Données effacées')); location.hash = '#/';
     } }, icon('trash', 18), t('Tout effacer sur cet appareil')))));
