@@ -22,14 +22,16 @@ Cette histoire forme une trilogie avec la brebis perdue et la drachme perdue. Le
 
 export async function importView(el, args) {
   const tabs = [['bible', t('Bible'), 'book'], ['texte', t('Coller'), 'doc'], ['fichier', t('PDF, photo'), 'upload']];
-  let mode = args[0] === 'demo' ? 'texte' : (await getSetting('local:import:mode', 'bible'));
+  // #/ajouter/bible/<livre>/<chapitre> (v0.9.5, depuis un plan de lecture) : passage déjà choisi.
+  const preset = args[0] === 'bible' && +args[1] >= 1 && +args[1] <= 66 && +args[2] >= 1 && +args[2] <= BOOKS[+args[1] - 1][2] ? [+args[1], +args[2]] : null;
+  let mode = args[0] === 'demo' ? 'texte' : preset ? 'bible' : (await getSetting('local:import:mode', 'bible'));
   if (!tabs.some(x => x[0] === mode)) mode = 'bible';
   const body = h('div');
   const tabBar = h('div', { class: 'tabs', role: 'tablist' });
   const draw = () => {
     tabBar.replaceChildren(...tabs.map(([id, label, ic]) => h('button', { class: 'tab' + (mode === id ? ' active' : ''), role: 'tab', 'aria-selected': String(mode === id),
       onclick: () => { mode = id; setSetting('local:import:mode', id); draw(); } }, icon(ic, 18), label)));
-    body.replaceChildren(mode === 'bible' ? bibleForm() : mode === 'texte' ? textForm(args[0] === 'demo' ? DEMO : null) : fileForm());
+    body.replaceChildren(mode === 'bible' ? bibleForm(preset) : mode === 'texte' ? textForm(args[0] === 'demo' ? DEMO : null) : fileForm());
   };
   el.append(h('h1', {}, t('Ajouter un texte')), tabBar, body);
   draw();
@@ -41,14 +43,14 @@ async function save(doc) {
   location.hash = '#/doc/' + d.id;
 }
 
-function bibleForm() {
+function bibleForm(preset) {
   const tr = h('select', { 'aria-label': t('Version') }, TRANSLATIONS.map(x => h('option', { value: x.id }, x.name + ' — ' + x.note)));
-  getSetting('local:bible:tr', defaultTranslation()).then(v => { tr.value = v; });
+  getSetting('local:bible:tr', defaultTranslation()).then(v => { tr.value = v; if (preset) go(false); });
   tr.addEventListener('change', () => setSetting('local:bible:tr', tr.value));
   const book = h('select', { 'aria-label': t('Livre') }, BOOKS.map((b, i) => h('option', { value: i }, bookName(i))));
   const chap = h('select', { 'aria-label': t('Chapitre') });
   const fillCh = () => chap.replaceChildren(...Array.from({ length: BOOKS[book.value][2] }, (_, i) => h('option', { value: i + 1 }, t('Chapitre ') + (i + 1))));
-  book.value = 42; fillCh(); chap.value = 3;
+  book.value = preset ? preset[0] - 1 : 42; fillCh(); chap.value = preset ? preset[1] : 3;
   book.addEventListener('change', fillCh);
   const v1 = h('input', { type: 'number', min: 1, placeholder: t('tous'), 'aria-label': t('Du verset') });
   const v2 = h('input', { type: 'number', min: 1, placeholder: t('tous'), 'aria-label': t('Au verset') });

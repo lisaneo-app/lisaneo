@@ -17,7 +17,7 @@ export async function pairLink() {
 // QR code dessiné dans un canevas (bibliothèque locale js/lib/qrcode.mjs, aucun service extérieur).
 export async function qrCanvas(text, label) {
   const qrcode = (await import('../lib/qrcode.mjs')).default;
-  const qr = qrcode(0, 'M'); qr.addData(text, 'Byte'); qr.make();
+  const qr = qrcode(0, text.length > 1200 ? 'L' : 'M'); qr.addData(text, 'Byte'); qr.make();
   const n = qr.getModuleCount(), q = 4, px = Math.max(3, Math.floor(560 / (n + q * 2)));
   const c = h('canvas', { class: 'qr', width: (n + q * 2) * px, height: (n + q * 2) * px, role: 'img', 'aria-label': label });
   const x = c.getContext('2d');

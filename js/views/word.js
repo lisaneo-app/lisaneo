@@ -14,6 +14,8 @@ import { isDue } from '../core/srs.js';
 import { playSlides } from '../core/slides.js';
 import { reviewSession } from '../modules/reviewer.js';
 import { getWordNote, saveWordNote, allWordNotes, vocabCards } from '../core/wordnotes.js';
+import { logWordStudy } from '../core/streak.js';
+import { shareWordPanel } from './wordshare.js';
 
 export async function wordView(el, [key, q]) {
   await loadShowEn();
@@ -559,6 +561,7 @@ async function wordPage(el, rawKey) {
   catch (err) { el.append(h('div', { class: 'card empty' }, h('p', {}, err.message))); return; }
   if (!e) { el.append(h('div', { class: 'card empty' }, h('h2', {}, t('Mot introuvable')), h('p', {}, t('Aucun mot biblique ne porte le numéro {k}.', { k: rawKey })))); return; }
   await loadVmap().catch(() => {});
+  logWordStudy(e.key).catch(() => {}); // compte dans la série de jours d'étude (v0.9.5)
   const lang = wordLang(e), rtl = lang !== 'grc';
   const ai = await aiReady();
   const fe = await frEntry(e.key), fm = frMode() && fe;
@@ -613,7 +616,8 @@ async function wordPage(el, rawKey) {
       try { playSlides(await wordSlides(e, fe, groups, wn, semRes.s, await get('outputs', 'mot:' + e.key)), { title: translit(e.x, e.key) }); }
       catch (err) { toast(err.message, 'error'); }
       b.disabled = false;
-    } }, icon('slides', 18), t('Diaporama'))), sheet);
+    } }, icon('slides', 18), t('Diaporama')),
+    h('button', { class: 'btn', onclick: () => shareWordPanel(e, translit(e.x, e.key)).catch(err => toast(err.message, 'error')) }, icon('share', 18), t('Partager'))), sheet);
   el.append(notesCard(e, wn, hero.querySelector('.w-big')));
 
   // Étymologie

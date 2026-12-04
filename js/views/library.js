@@ -1,9 +1,12 @@
 import { h, icon, fmtDate, toast, confirmBox } from '../core/ui.js';
-import { t } from '../core/i18n.js';
+import { t, tn } from '../core/i18n.js';
 import { all, removeDocsDeep, restoreDeleted } from '../core/store.js';
 import { isDue, mastery } from '../core/srs.js';
 import { wordCount } from '../core/text.js';
 import { getGoal, todayProgress } from '../core/goal.js';
+import { getStats } from '../core/streak.js';
+import { activePlans } from '../core/plans.js';
+import { todayCard } from './plans.js';
 
 // Suppression de textes avec possibilité d'annuler pendant 10 secondes (v0.9.1).
 export async function deleteWithUndo(ids, after) {
@@ -27,7 +30,11 @@ export async function libraryView(el) {
   const hour = new Date().getHours();
   const hello = hour < 12 ? t('Bonjour') : hour < 18 ? t('Bon après-midi') : t('Bonsoir');
 
-  const [goal, prog] = await Promise.all([getGoal(), todayProgress()]);
+  const [goal, prog, st, plans] = await Promise.all([getGoal(), todayProgress(), getStats(), activePlans()]);
+  const reading = plans.filter(a => !a.finished);
+  // Série de jours d'étude (v0.9.5)
+  const streakBox = st.streak ? h('a', { class: 'hero-streak', href: '#/progres', title: t('Ma série de jours d’étude') }, icon('flame', 18),
+    h('b', {}, tn(st.streak, '{n} jour d’affilée', '{n} jours d’affilée')), st.today ? '' : h('span', {}, ' · ' + t('étudiez aujourd’hui pour la garder'))) : null;
   const goalBox = goal && docs.length ? h('a', { class: 'goal', href: due ? '#/reviser' : '#/progres', title: t('Objectif du jour : cartes révisées et questions de quiz') },
     h('div', { class: 'row between small', style: { flexWrap: 'nowrap' } }, h('span', {}, prog.total >= goal ? t('🎉 Objectif du jour atteint !') : t('Objectif du jour')),
       h('b', {}, Math.min(prog.total, 999) + ' / ' + goal)),
@@ -37,7 +44,10 @@ export async function libraryView(el) {
     h('p', {}, due ? t(due > 1 ? '{n} cartes à réviser aujourd’hui.' : '{n} carte à réviser aujourd’hui.', { n: due }) : docs.length ? t('Aucune révision en attente. Choisissez un texte à approfondir.') : t('Commencez par ajouter un texte : un passage biblique, un cours, un article…')),
     h('div', { class: 'row' },
       due ? h('a', { class: 'btn', href: '#/reviser' }, icon('cards'), t('Réviser maintenant')) : null,
-      h('a', { class: 'btn', href: '#/ajouter' }, icon('plus'), t('Ajouter un texte'))), goalBox));
+      h('a', { class: 'btn', href: '#/ajouter' }, icon('plus'), t('Ajouter un texte')),
+      reading.length ? null : h('a', { class: 'btn', href: '#/plans' }, icon('calendar'), t('Plan de lecture'))), goalBox, streakBox));
+  // Lecture du jour des plans en cours (v0.9.5)
+  el.append(...reading.map(a => todayCard(a, () => libraryView(clearEl(el)), { home: true })));
 
   if (window.__ETUDE_PREVIEW) el.append(h('div', { class: 'card ai-note' }, h('p', { style: { margin: 0 } },
     t('Aperçu de démonstration : ici, la Bible en ligne, l\u2019IA, la synchronisation, l\u2019impression et l\u2019installation sont bloquées par la page d\u2019aperçu. Essayez le texte d\u2019exemple ou collez un texte : tout le reste fonctionne. Toutes les fonctions marchent une fois l\u2019application hébergée (voir le Guide).'))));
