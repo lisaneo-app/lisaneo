@@ -66,15 +66,17 @@ const unb64url = str => {
 const pipe = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
 
 // « z » = compressé (navigateurs récents), « j » = non compressé (repli pour les anciens navigateurs).
-export async function encodePack(pack) {
-  const raw = new TextEncoder().encode(JSON.stringify(pack));
+// Données quelconques ↔ code compact pour un lien (v0.9.5 : aussi utilisé pour partager l'étude d'un mot).
+export async function encodeData(obj) {
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
   if (typeof CompressionStream === 'function') {
     try { return 'z' + b64url(await pipe(raw, new CompressionStream('deflate-raw'))); } catch {}
   }
   return 'j' + b64url(raw);
 }
+export const encodePack = pack => encodeData(pack);
 
-export async function decodePack(code) {
+export async function decodeData(code) {
   code = String(code || '').trim();
   let bytes;
   try { bytes = unb64url(code.slice(1)); } catch { throw broken(); }
@@ -84,8 +86,9 @@ export async function decodePack(code) {
   } else if (code[0] !== 'j') throw broken();
   let data;
   try { data = JSON.parse(new TextDecoder().decode(bytes)); } catch { throw broken(); }
-  return checkPack(data);
+  return data;
 }
+export async function decodePack(code) { return checkPack(await decodeData(code)); }
 function broken() {
   return new Error(t('Ce lien est incomplet ou abîmé (certaines messageries coupent les liens trop longs). Demandez plutôt le fichier « .lisaneo ».'));
 }
