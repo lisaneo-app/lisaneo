@@ -76,3 +76,49 @@ export async function setDayDone(id, day, on) {
   await put('kv', { id: key(id), value: { start: st.start, done: [...done].sort((a, b) => a - b) } });
   if (on) await logActivity('lecture', { plan: id, day });
 }
+
+// Méditation du jour (v0.9.6) : questions qui changent chaque jour, sans IA et sans téléchargement.
+const THINK = [
+  () => t('Qu’est-ce que ce passage m’apprend sur Dieu ?'),
+  () => t('Quel verset me frappe le plus aujourd’hui, et pourquoi ?'),
+  () => t('Qu’est-ce que ce passage révèle sur Jésus-Christ ?'),
+  () => t('Y a-t-il une promesse à recevoir ?'),
+  () => t('Y a-t-il un commandement à suivre ou un exemple à imiter ?'),
+  () => t('Y a-t-il un péché à éviter ou une mise en garde ?'),
+  () => t('Qu’est-ce que ce passage dit de l’être humain et de son besoin de Dieu ?'),
+  () => t('Quel mot ou quelle expression revient plusieurs fois ? Que souligne-t-il ?'),
+  () => t('Comment les personnes de ce passage réagissent-elles à Dieu ?'),
+  () => t('Quelle question ce passage me pose-t-il personnellement ?'),
+  () => t('Comment ce passage s’accorde-t-il avec le reste de la Bible ?'),
+  () => t('Si je devais résumer ce passage en une phrase, que dirais-je ?')
+];
+const LIVE = [
+  () => t('Quelle petite chose concrète puis-je faire aujourd’hui à la lumière de ce texte ?'),
+  () => t('À qui pourrais-je partager ce que j’ai lu ?'),
+  () => t('Quelle attitude ce texte m’invite-t-il à changer ?'),
+  () => t('Pour quoi puis-je dire merci à Dieu aujourd’hui ?'),
+  () => t('Quel verset vais-je garder en tête toute la journée ?'),
+  () => t('Comment ce texte peut-il m’aider dans une situation que je vis ?'),
+  () => t('Quelle relation ce texte m’encourage-t-il à soigner ?')
+];
+const PRAY = [
+  () => t('Remerciez Dieu pour ce que vous avez découvert dans ce passage.'),
+  () => t('Demandez à Dieu de vous aider à mettre en pratique ce que vous avez lu.'),
+  () => t('Confiez à Dieu une personne à qui ce texte vous fait penser.'),
+  () => t('Transformez le verset qui vous a touché en prière, avec vos mots.'),
+  () => t('Louez Dieu pour qui il est, d’après ce passage.'),
+  () => t('Présentez à Dieu une inquiétude, à la lumière de ce texte.'),
+  () => t('Demandez à Dieu de vous faire comprendre ce qui reste obscur.')
+];
+export function meditation(day) {
+  return { think: THINK[day % THINK.length](), live: LIVE[(day * 3) % LIVE.length](), pray: PRAY[(day * 5) % PRAY.length]() };
+}
+
+// Carnet du jour : une courte note par plan et par jour (synchronisée), id « plannote:<plan>:<jour> ».
+const noteKey = (id, day) => 'plannote:' + id + ':' + day;
+export async function getDayNote(id, day) { const r = await get('kv', noteKey(id, day)); return (r && typeof r.value === 'string') ? r.value : ''; }
+export async function setDayNote(id, day, text) {
+  const v = String(text || '').slice(0, 5000);
+  if (v.trim()) await put('kv', { id: noteKey(id, day), value: v });
+  else if (await get('kv', noteKey(id, day))) await remove('kv', noteKey(id, day));
+}

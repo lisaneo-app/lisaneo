@@ -2,6 +2,8 @@
 // La clé API reste sur l'appareil (réglage « local: », jamais synchronisé) et part uniquement vers le fournisseur choisi.
 import { t } from './i18n.js';
 import { getSetting, setSetting } from './store.js';
+import { levelInstruction } from './profile.js';
+import { FRAME } from './prompts.js';
 
 export const PROVIDERS = {
   anthropic: {
@@ -168,7 +170,10 @@ export async function ask(prompt, { maxTokens = 16000 } = {}) {
   if (prompt.length > MAX_CHARS) throw new Error(t('Texte trop long pour une seule analyse IA. Découpez-le en plusieurs textes.'));
   if (!navigator.onLine) throw new Error(t('Pas de connexion Internet : l’IA est indisponible hors ligne.'));
   try {
-    return await c.p.call({ key: c.key, model: c.model, system: SYSTEM, prompt, maxTokens });
+    // Profil de niveau (v0.9.6) : ajouté à la consigne générale pour adapter le ton.
+    let system = SYSTEM + '\n' + FRAME();
+    try { system += '\n' + await levelInstruction(); } catch {}
+    return await c.p.call({ key: c.key, model: c.model, system, prompt, maxTokens });
   } catch (e) {
     if (e instanceof TypeError) throw new Error(t('Impossible de joindre le fournisseur d’IA (connexion ou blocage réseau).'));
     throw e;
