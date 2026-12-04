@@ -129,7 +129,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); outlin
 .doc-item .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: var(--primary-soft); color: var(--primary); }
 .doc-item .ic.bible { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 70%, var(--text)); }
 .doc-item h3 { margin: 0 0 2px; overflow-wrap: anywhere; }
-.reading { font-family: var(--font-read); font-size: 1.08rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reading { font-family: var(--font-read); font-size: calc(1.08rem * var(--read-scale, 1)); line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
 .reading.clamp { max-height: 260px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 .verse-n { color: var(--primary); font-family: var(--font-ui); font-size: .75em; font-weight: 700; vertical-align: super; margin-right: 3px; }
 .progress { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
@@ -317,7 +317,7 @@ a.card.result:hover { border-color: var(--primary); }
 .cmp-row { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 8px 0; border-top: 1px solid var(--border); }
 .cmp-row:first-of-type { border-top: 0; }
 .cmp-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.cmp-text { margin: 0; font-family: var(--font-read); font-size: 1.02rem; line-height: 1.65; overflow-wrap: anywhere; }
+.cmp-text { margin: 0; font-family: var(--font-read); font-size: calc(1.02rem * var(--read-scale, 1)); line-height: 1.65; overflow-wrap: anywhere; }
 .cmp-text .diff { text-decoration: underline; text-decoration-color: var(--warm); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 @media (min-width: 700px) { .cmp-row { grid-template-columns: 130px 1fr; gap: 12px; align-items: baseline; } }
 details.xref > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
@@ -596,7 +596,7 @@ a.word:hover, a.word:focus-visible { border-color: var(--primary); background: v
 .plan-pct { color: var(--primary); font-size: 1.1rem; white-space: nowrap; }
 .plan-read { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 8px; }
 .plan-read h3 { margin: 12px 0 4px; }
-.plan-read .reading { font-size: 1rem; }
+.plan-read .reading { font-size: calc(1rem * var(--read-scale, 1)); }
 .plan-list > summary { cursor: pointer; font-weight: 600; }
 .plan-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 12px; margin-top: 10px; max-height: 420px; overflow: auto; }
 .plan-day { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--border); cursor: pointer; min-width: 0; }
@@ -629,3 +629,30 @@ a.word:hover, a.word:focus-visible { border-color: var(--primary); background: v
 .share-verses { padding-left: 18px; line-height: 1.6; }
 .share-verses li { margin: 4px 0; }
 @media (max-width: 480px) { .plan-item { flex-wrap: wrap; } .plan-item .btn { width: 100%; justify-content: center; } }
+
+/* v0.9.6 : taille du texte, versets à toucher, explications IA du quiz, profil, méditation des plans */
+.read-size { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+.read-size .rs-btn { min-width: 44px; padding-left: 8px; padding-right: 8px; font-weight: 700; }
+.read-size .rs-val { min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.verse-n.tap { cursor: pointer; border-radius: 6px; padding: 0 3px; margin-left: -1px; transition: background .15s; }
+.verse-n.tap:hover, .verse-n.tap:focus-visible { background: var(--primary-soft); outline: none; }
+@media (pointer: coarse) { .verse-n.tap { padding: 2px 5px; } }
+.ai-explain { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--accent); overflow-wrap: anywhere; }
+.ai-explain .lbl { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.ai-explain p { margin: 4px 0 0; }
+.btn.why { margin-top: 8px; }
+.level-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.level-pick label { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; min-width: 0; }
+.level-pick label.on { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.level-pick input { margin-top: 3px; flex: none; }
+.level-pick b { display: block; }
+.medit { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+.medit h4 { margin: 0 0 6px; font-size: 1rem; }
+.medit ol { margin: 0; padding-left: 1.3em; }
+.medit li { margin: 6px 0; }
+.medit li b { color: var(--primary); }
+.medit .q { font-family: var(--font-read); font-style: italic; }
+.medit textarea { width: 100%; margin-top: 8px; }
+.prompt-card .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+.prompt-text { font-family: var(--font-read); font-style: italic; margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); overflow-wrap: anywhere; }
+.prompt-answer { margin-top: 10px; }
