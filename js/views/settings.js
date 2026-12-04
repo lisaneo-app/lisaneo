@@ -7,6 +7,8 @@ import { pairLink, qrCanvas } from './pair.js';
 import { APP_VERSION, applyTheme } from '../app.js';
 import { getGoal, reminderICS } from '../core/goal.js';
 import { deleteWithUndo } from './library.js';
+import { LEVELS, getLevel, setLevel } from '../core/profile.js';
+import { readTools } from '../core/readsize.js';
 
 export async function settingsView(el) {
   el.append(h('h1', {}, t('Réglages')));
@@ -23,7 +25,25 @@ export async function settingsView(el) {
   el.append(h('section', { class: 'card' }, h('h2', {}, t('Apparence')),
     h('label', { class: 'field' }, h('span', {}, 'Langue / Language'), lang),
     h('p', { class: 'muted small' }, t('Les nouvelles fiches, quiz et réponses de l’IA sont préparés dans cette langue. Ce qui existe déjà n’est pas traduit.')),
-    h('label', { class: 'field' }, h('span', {}, t('Thème')), theme)));
+    h('label', { class: 'field' }, h('span', {}, t('Thème')), theme),
+    readTools()));
+
+  // Profil de niveau biblique (v0.9.6)
+  const lvl = await getLevel();
+  const pick = h('div', { class: 'level-pick', role: 'radiogroup', 'aria-label': t('Mon niveau') });
+  for (const L of LEVELS) {
+    const inp = h('input', { type: 'radio', name: 'level', value: L.id, checked: L.id === lvl });
+    const lab = h('label', { class: L.id === lvl ? 'on' : '' }, inp, h('span', {}, h('b', {}, L.name()), h('span', { class: 'muted small' }, L.desc())));
+    inp.addEventListener('change', async () => {
+      await setLevel(L.id);
+      pick.querySelectorAll('label').forEach(x => x.classList.toggle('on', x === lab));
+      toast(t('Niveau : {n}', { n: L.name() }), 'success');
+    });
+    pick.append(lab);
+  }
+  el.append(h('section', { class: 'card' }, h('h2', {}, t('Mon profil d’étude')),
+    h('p', { class: 'muted small' }, t('Votre niveau de connaissance de la Bible. L’IA adapte son ton et la profondeur de ses explications (fiches, quiz, explications des réponses, synthèses…). Sans IA, rien ne change.')),
+    pick));
 
   // Objectif et rappel
   const goal = h('input', { type: 'number', min: '0', max: '500', step: '5', inputmode: 'numeric', value: String(await getGoal()) });

@@ -3,12 +3,14 @@ import { h, icon, toast, confirmBox, spinner } from '../core/ui.js';
 import { t, tn } from '../core/i18n.js';
 import { getSetting } from '../core/store.js';
 import { fetchChapter, bookName, defaultTranslation, TRANSLATIONS } from '../core/bible.js';
-import { PLANS, planDays, dayLabel, activePlans, startPlan, stopPlan, setDayDone } from '../core/plans.js';
+import { PLANS, planDays, dayLabel, activePlans, startPlan, stopPlan, setDayDone, meditation, getDayNote, setDayNote } from '../core/plans.js';
+import { readTools } from '../core/readsize.js';
 
 // Texte des chapitres d'un jour, lu en ligne (puis gardé hors ligne).
-async function readingBox(chs) {
+async function readingBox(chs, plan, day) {
   const tr = await getSetting('local:bible:tr', defaultTranslation());
   const box = h('div', { class: 'plan-read' }, spinner(t('Récupération du passage…')));
+  const med = await meditationBox(plan, day);
   (async () => {
     try {
       const parts = [];
@@ -18,10 +20,31 @@ async function readingBox(chs) {
           h('a', { class: 'btn small ghost no-print', href: '#/ajouter/bible/' + b + '/' + c }, icon('plus', 16), t('Étudier ce chapitre')));
       }
       const name = (TRANSLATIONS.find(x => x.id === tr) || {}).name || '';
-      box.replaceChildren(...parts, h('p', { class: 'muted small' }, name));
-    } catch (e) { box.replaceChildren(h('p', { class: 'ai-note' }, e.message)); }
+      box.replaceChildren(readTools(), ...parts, h('p', { class: 'muted small' }, name), med);
+    } catch (e) { box.replaceChildren(h('p', { class: 'ai-note' }, e.message), med); }
   })();
   return box;
+}
+
+// Méditation guidée (v0.9.6) : prier, lire, réfléchir, vivre, prier ; avec un petit carnet du jour.
+async function meditationBox(plan, day) {
+  const m = meditation(day);
+  const ta = h('textarea', { rows: 3, placeholder: t('Ce que je retiens aujourd’hui (facultatif)'), 'aria-label': t('Mon carnet du jour') });
+  ta.value = await getDayNote(plan.id, day);
+  const state = h('span', { class: 'muted small', 'aria-live': 'polite' });
+  let timer;
+  const save = async () => { clearTimeout(timer); await setDayNote(plan.id, day, ta.value); state.textContent = ta.value.trim() ? t('Enregistré') : ''; };
+  ta.addEventListener('input', () => { state.textContent = ''; clearTimeout(timer); timer = setTimeout(save, 800); });
+  ta.addEventListener('blur', save);
+  return h('div', { class: 'medit' },
+    h('h4', {}, '🙏 ' + t('Méditer ce passage')),
+    h('ol', {},
+      h('li', {}, h('b', {}, t('Prier')), ' : ', t('« Ouvre mes yeux, pour que je contemple les merveilles de ta loi ! » (Psaume 119:18)')),
+      h('li', {}, h('b', {}, t('Lire')), ' : ', t('lisez lentement, puis relisez le verset qui vous parle le plus.')),
+      h('li', {}, h('b', {}, t('Réfléchir')), ' : ', h('span', { class: 'q' }, m.think)),
+      h('li', {}, h('b', {}, t('Vivre')), ' : ', h('span', { class: 'q' }, m.live)),
+      h('li', {}, h('b', {}, t('Prier')), ' : ', m.pray)),
+    h('label', { class: 'field', style: { margin: '10px 0 0' } }, h('span', {}, t('Mon carnet du jour')), ta), state);
 }
 
 // Carte « Lecture du jour » (accueil et page des plans).
@@ -38,7 +61,7 @@ export function todayCard(a, redraw, { home = false } = {}) {
   const slot = h('div');
   const read = h('button', { class: 'btn small', onclick: async () => {
     if (slot.firstChild) { slot.replaceChildren(); read.setAttribute('aria-expanded', 'false'); return; }
-    read.setAttribute('aria-expanded', 'true'); slot.replaceChildren(await readingBox(days[a.next]));
+    read.setAttribute('aria-expanded', 'true'); slot.replaceChildren(await readingBox(days[a.next], a.plan, a.next));
   } }, icon('book', 16), t('Lire'));
   const doneBtn = h('button', { class: 'btn small primary', onclick: async () => {
     await setDayDone(a.plan.id, a.next, true);
@@ -54,7 +77,7 @@ export async function plansView(el) {
     const act = await activePlans();
     const on = new Set(act.map(a => a.plan.id));
     const blocks = [h('h1', {}, t('Plans de lecture')),
-      h('p', { class: 'muted' }, t('Lisez la Bible à votre rythme : chaque jour, quelques chapitres. Cochez « J’ai lu » ; chaque lecture compte dans votre série de jours d’étude.'))];
+      h('p', { class: 'muted' }, t('Lisez la Bible à votre rythme : chaque jour, quelques chapitres, suivis d’une courte méditation guidée (réfléchir, vivre, prier) et d’un carnet personnel. Cochez « J’ai lu » ; chaque lecture compte dans votre série de jours d’étude.'))];
     for (const a of act) {
       const days = planDays(a.plan);
       const list = h('div', { class: 'plan-days' }, days.map((chs, i) => h('label', { class: 'plan-day' + (a.done.has(i) ? ' on' : '') },

@@ -45,7 +45,8 @@ export async function libraryView(el) {
     h('div', { class: 'row' },
       due ? h('a', { class: 'btn', href: '#/reviser' }, icon('cards'), t('Réviser maintenant')) : null,
       h('a', { class: 'btn', href: '#/ajouter' }, icon('plus'), t('Ajouter un texte')),
-      reading.length ? null : h('a', { class: 'btn', href: '#/plans' }, icon('calendar'), t('Plan de lecture'))), goalBox, streakBox));
+      reading.length ? null : h('a', { class: 'btn', href: '#/plans' }, icon('calendar'), t('Plan de lecture')),
+      h('a', { class: 'btn', href: '#/requetes' }, icon('spark'), t('Requêtes d’étude'))), goalBox, streakBox));
   // Lecture du jour des plans en cours (v0.9.5)
   el.append(...reading.map(a => todayCard(a, () => libraryView(clearEl(el)), { home: true })));
 

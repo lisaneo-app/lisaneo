@@ -9,6 +9,7 @@ import { MODULES } from '../modules/index.js';
 import { aiReady } from '../core/ai.js';
 import { splitVerses } from '../core/bible.js';
 import { wordCount, readingMinutes } from '../core/text.js';
+import { readTools } from '../core/readsize.js';
 
 export async function docView(el, [id, modId, term]) {
   const doc = await get('docs', id);
@@ -40,9 +41,19 @@ export async function docView(el, [id, modId, term]) {
 
 async function readView(el, doc, term) {
   const lines = doc.kind === 'bible' ? splitVerses(doc.content) : null;
-  const build = () => h('div', { class: 'reading' }, lines && lines.some(l => l.v)
-    ? lines.map(l => [l.v ? h('span', { class: 'verse-n' }, l.v) : null, l.t + '\n'])
+  const verses = !!(lines && lines.some(l => l.v));
+  // Versets (v0.9.6) : toucher le numéro d'un verset le surligne en entier (pratique sur téléphone).
+  const build = () => h('div', { class: 'reading' }, verses
+    ? lines.map((l, i) => [l.v ? h('span', { class: 'verse-n tap', 'data-i': i, role: 'button', tabindex: '0', title: t('Surligner le verset {v}', { v: l.v }),
+      'aria-label': t('Surligner le verset {v}', { v: l.v }) }, l.v) : null, l.t + '\n'])
     : doc.content);
+  // Position du verset i dans le texte visible (mêmes règles que pour une sélection : espaces retirés aux bords).
+  const verseRange = i => {
+    let pos = 0;
+    for (let k = 0; k < i; k++) pos += lines[k].t.length + 1;
+    const raw = lines[i].t, lead = raw.length - raw.trimStart().length, quote = raw.trim();
+    return quote ? { start: pos + lead, end: pos + lead + quote.length, quote } : null;
+  };
   let notes = (await loadOutput(doc.id, 'notes')) || { items: [] };
   if (!Array.isArray(notes.items)) notes.items = [];
   const card = h('div', { class: 'card' });
@@ -91,10 +102,26 @@ async function readView(el, doc, term) {
     const r = await modal(t('Surlignage'), h('div', {}, h('blockquote', { class: 'quote' }, a.quote), dots, h('label', { class: 'field', style: { marginTop: '10px' } }, h('span', {}, t('Note')), ta)),
       [{ label: t('Supprimer'), value: 'del', class: 'ghost' }, { label: t('Annuler'), value: null, class: 'ghost' }, { label: t('Enregistrer'), value: 'ok', class: 'primary' }]);
     if (r === 'del') notes.items = notes.items.filter(x => x.id !== a.id);
-    else if (r === 'ok') Object.assign(a, { note: ta.value.trim(), color });
+    else if (r === 'ok') { Object.assign(a, { note: ta.value.trim(), color }); setSetting('local:verseColor', color); }
     else return;
     await save(); paint();
   };
+
+  const tapVerse = async i => {
+    const r = verseRange(i);
+    if (!r) return;
+    const same = notes.items.find(a => a.start === r.start && a.end === r.end && a.quote === r.quote);
+    if (same) return editNote(same);
+    const color = await getSetting('local:verseColor', 'jaune');
+    const a = { id: uid(), ...r, color: COLORS.some(c => c[0] === color) ? color : 'jaune', note: '', at: Date.now() };
+    notes.items.push(a);
+    await save(); paint();
+    const m = text.querySelector(`mark[data-id="${a.id}"]`);
+    if (m) { m.classList.add('flash'); setTimeout(() => m.classList.remove('flash'), 1000); }
+    toast(t('Verset {v} surligné. Touchez-le pour une note ou une autre couleur.', { v: lines[i].v }), 'success', 2500);
+  };
+  card.addEventListener('click', e => { const v = e.target.closest('.verse-n.tap'); if (v) tapVerse(+v.dataset.i); });
+  card.addEventListener('keydown', e => { const v = e.target.closest('.verse-n.tap'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapVerse(+v.dataset.i); } });
 
   // Barre flottante qui apparaît quand on sélectionne un passage.
   const bar = h('div', { class: 'hl-bar no-print', role: 'toolbar', 'aria-label': t('Surligner la sélection') },
@@ -137,8 +164,10 @@ async function readView(el, doc, term) {
 
   paint();
   const audio = await speechBar(() => text, doc.kind === 'bible');
-  el.append(audio,
-    h('p', { class: 'muted small no-print', style: { marginTop: 0 } }, t('Astuce : sélectionnez un passage pour le surligner ou y ajouter une note.')),
+  el.append(audio, readTools(),
+    h('p', { class: 'muted small no-print', style: { marginTop: 0 } }, verses
+      ? t('Astuce : touchez le numéro d’un verset pour le surligner, ou sélectionnez un passage pour le surligner ou y ajouter une note.')
+      : t('Astuce : sélectionnez un passage pour le surligner ou y ajouter une note.')),
     card, list,
     h('div', { class: 'row no-print' },
       h('button', { class: 'btn', onclick: () => editDoc(doc) }, icon('edit', 18), t('Modifier')),
