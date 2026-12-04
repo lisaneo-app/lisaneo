@@ -1,10 +1,11 @@
-// Requêtes d'étude biblique (v0.9.6) : 5 modèles prêts à l'emploi, avec le passage inséré.
+// Requêtes d'étude biblique (v0.9.6, 6e requête « Observer » en v1.1) : 6 modèles prêts à l'emploi, avec le passage inséré.
 // Utilisables avec l'IA de Lisaneo (clé de l'utilisateur) ou en copier-coller dans une IA gratuite (ChatGPT, Gemini).
 import { t, LANG } from './i18n.js';
 import { TRANSLATIONS } from './bible.js';
 
 // Cadre commun : rappelé en tête de chaque requête copiée, et ajouté à la consigne de l'IA de Lisaneo.
-export const FRAME = () => t(`Règles à respecter : cite uniquement des versets tirés de Bibles protestantes, avec leur référence exacte ; n’invente rien et n’extrapole pas (si tu n’es pas sûr, dis-le simplement) ; ancre tes réponses dans la tradition et la sensibilité évangéliques ; adopte une approche historique et littéraire du texte, selon la tradition théologique évangélique ; réponds clairement, sans jargon inutile.`);
+// v1.1 : méthode 5 W + H (observer avant d'interpréter), demandée par Berti.
+export const FRAME = () => t(`Règles à respecter : commence par observer le texte comme un enquêteur (qui, quoi, quand, où, pourquoi, comment ?) avant de l’interpréter, et distingue clairement ce que dit le texte de ton interprétation ; cite uniquement des versets tirés de Bibles protestantes, avec leur référence exacte ; n’invente rien et n’extrapole pas (si tu n’es pas sûr, dis-le simplement) ; ancre tes réponses dans la tradition et la sensibilité évangéliques ; adopte une approche historique et littéraire du texte, selon la tradition théologique évangélique ; réponds clairement, sans jargon inutile.`);
 
 // Versions à comparer : les versions libres incluses dans la langue de l'interface, plus la version personnelle
 // du texte si l'utilisateur l'a importée lui-même (par exemple une Segond 21 collée).
@@ -15,6 +16,8 @@ export function compareVersions(doc) {
 }
 
 export const PROMPTS = [
+  { id: 'observer', icon: 'eye', title: () => t('Observer le texte (5 W + H)'), use: () => t('Pour bien voir ce que dit le texte avant de l’interpréter, à la manière des Béréens.'),
+    text: ref => t('Observe le passage {ref} comme un enquêteur, avant toute interprétation, avec la méthode 5 W + H. Qui ? (l’auteur, les destinataires, les personnages) Quoi ? (les événements, les actions, les mots répétés, les idées principales) Quand ? (le moment historique, les indications de temps) Où ? (les lieux, les déplacements, le contexte géographique) Pourquoi ? (le but de l’auteur, les raisons pour lesquelles les personnages agissent) Comment ? (le déroulement, la logique du raisonnement). Pour chaque réponse, cite le verset qui la justifie et signale ce que le texte ne précise pas.', { ref }) },
   { id: 'contexte', icon: 'map', title: () => t('Contexte historique et culturel'), use: () => t('Idéal avant d’aborder un nouveau livre ou un passage difficile à situer dans le temps.'),
     text: ref => t('Agis comme un spécialiste de l’histoire biblique. Explique-moi le contexte historique, géographique et culturel du passage {ref}. Qui parle à qui, quelle est l’époque, et quelles coutumes de l’époque faut-il connaître pour bien comprendre ce texte ?', { ref }) },
   { id: 'structure', icon: 'doc', title: () => t('Structure et idée principale'), use: () => t('Pour ne pas se perdre dans les détails d’un long texte ou d’une épître.'),

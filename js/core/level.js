@@ -5,9 +5,10 @@ import { t } from './i18n.js';
 import { all } from './store.js';
 import { studyStats } from './streak.js';
 import { activePlans } from './plans.js';
+import { MYSTERIES } from './mysteries.js';
 
 // Points gagnés pour chaque action.
-export const POINTS = { day: 10, answer: 2, card: 1, feynman: 15, lecture: 10, mot: 5, doc: 5 };
+export const POINTS = { day: 10, answer: 2, card: 1, feynman: 15, lecture: 10, mot: 5, doc: 5, mystere: 5, observer: 15 };
 
 // Rangs : seuils de points croissants. Le libellé est traduit à l'affichage.
 export const RANKS = [
@@ -31,7 +32,10 @@ export const BADGES = [
   ['lecture7', 'calendar', '7 jours de plan', c => c.lecture >= 7],
   ['plan1', 'calendar', 'Plan terminé', c => c.plansDone >= 1],
   ['mots10', 'type', '10 mots étudiés', c => c.words >= 10],
-  ['feynman1', 'bulb', 'Explique-le !', c => c.feynman >= 1]
+  ['feynman1', 'bulb', 'Explique-le !', c => c.feynman >= 1],
+  ['enqueteur', 'eye', 'Enquêteur', c => c.observer >= 1],
+  ['mysteres7', 'key', '7 mystères médités', c => c.mysteres >= 7],
+  ['mysteres45', 'key', 'Tout le parcours des mystères', c => c.mysteres >= MYSTERIES.length]
 ];
 
 export function rankOf(points) {
@@ -59,10 +63,13 @@ export function computeScore({ acts = [], cards = [], docs = [], plansDone = 0 }
     days: st.total, best: st.best, streak: st.streak, today: st.today,
     docs: docs.length, quiz: quizzes.length, perfect: quizzes.filter(a => a.total && a.score >= a.total).length,
     cards: reviewed, mastered: cards.filter(x => x.reps && x.interval >= 21).length,
-    lecture, plansDone, words, feynman: by('feynman').length
+    lecture, plansDone, words, feynman: by('feynman').length,
+    // v1.1 : un mystère et une grille d'observation ne comptent qu'une fois chacun.
+    mysteres: new Set(by('mystere').map(a => a.key)).size, observer: new Set(by('observer').map(a => a.docId)).size
   };
   const points = c.days * POINTS.day + answers * POINTS.answer + reviewed * POINTS.card + c.feynman * POINTS.feynman
-    + c.lecture * POINTS.lecture + by('mot').length * POINTS.mot + c.docs * POINTS.doc;
+    + c.lecture * POINTS.lecture + by('mot').length * POINTS.mot + c.docs * POINTS.doc
+    + c.mysteres * POINTS.mystere + c.observer * POINTS.observer;
   const badges = BADGES.map(([id, icon, name, ok]) => ({ id, icon, name: t(name), on: !!ok(c) }));
   return { points, rank: rankOf(points), badges, earned: badges.filter(b => b.on).length, counts: c, streak: st };
 }
