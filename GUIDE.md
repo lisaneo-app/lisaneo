@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.1.3
+# Guide de Lisaneo — version 1.1.4
 
 ## Présentation
 Lisaneo est une application gratuite pour **travailler sur n'importe quel texte littéraire, la Bible en particulier**. À partir d'un passage, d'un cours ou d'un article, elle prépare en quelques secondes une fiche de synthèse, un quiz, des flashcards, une carte mentale, un plan pour parler en public, une animation de groupe ou un exercice d'explication (méthode Feynman), et t'aide à **observer le texte comme un enquêteur** (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter. Pour la Bible, elle ajoute le **mystère du jour**, la comparaison des versions, les références croisées, l'étude des mots hébreux et grecs et des plans de lecture avec méditation guidée.
