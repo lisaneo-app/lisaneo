@@ -1,7 +1,7 @@
-# Lisaneo guide — version 1.0.0
+# Lisaneo guide — version 1.1.0
 
 ## Overview
-Lisaneo is a free app for **working on any literary text, the Bible in particular**. From a passage, a lesson or an article, it prepares in a few seconds a summary sheet, a quiz, flashcards, a mind map, an outline for public speaking, a group activity or an explanation exercise (Feynman technique). For the Bible, it adds version comparison, cross-references, Hebrew and Greek word studies and reading plans with a guided reflection.
+Lisaneo is a free app for **working on any literary text, the Bible in particular**. From a passage, a lesson or an article, it prepares in a few seconds a summary sheet, a quiz, flashcards, a mind map, an outline for public speaking, a group activity or an explanation exercise (Feynman technique), and helps you **observe the text like an investigator** (who, what, when, where, why, how?) before interpreting it. For the Bible, it adds the **mystery of the day**, version comparison, cross-references, Hebrew and Greek word studies and reading plans with a guided reflection.
 
 - **100% free**, no account, no ads.
 - **With or without artificial intelligence**: everything works without AI; with a key (free Gemini, Claude or OpenAI), content is written by the AI and adapted to your level.
@@ -28,13 +28,16 @@ Lisaneo is a free app for **working on any literary text, the Bible in particula
 
 ### 2. Finding your way: five sections, five colours
 On a phone, the sections are in the bar at the bottom of the screen; on a computer or a tablet in landscape, in the left-hand column. Each section has its own colour, used on its titles, buttons and cards:
-- **Today** (orange): what to do today.
-- **Bible** (indigo): read a chapter, reading plans, Hebrew and Greek words, study prompts.
+- **Today** (sky blue): what to do today.
+- **Bible** (indigo): read a chapter, mystery of the day, reading plans, Hebrew and Greek words, study prompts.
 - **Study** (turquoise): your library of texts and their tools.
 - **Review** (raspberry): flashcards, quizzes, exams, words to review. The badge shows the cards waiting.
-- **Me** (green): your rank, badges, progress, settings and this guide.
+- **Me** (light plum): your rank, badges, progress, settings and this guide.
 
 At the top of every screen: the section title, your **streak** (🔥 days in a row) and your **points** (⭐), the **+** button to add a text (on Today and Study) and the language choice.
+
+- **? button** next to each section's title: a bubble explains in a few words what it is for. In a text, each tool also has its own **?** (Observe, Feynman, mind map, flashcards and spaced repetition, public speaking, group activity, Hebrew and Greek words…): what it is for, how to use it in three steps and an example.
+- **Guided tour**: on first launch, bubbles present the five sections one by one, the + button, your streak and your points. “Next” to move on, “Skip” to stop. To replay it: **Guide → Replay the guided tour**, or “Guided tour” in a section's bubble.
 
 ### 3. Choose the language
 - **FR | EN** buttons at the top of every screen: tap the language you want and the app reloads straight away.
@@ -44,13 +47,14 @@ At the top of every screen: the section title, your **streak** (🔥 days in a r
 ### 4. Today
 - **Card of the day**: the number of cards to review, with “Review now”, and your study **streak**.
 - **To do today**: the **daily goal** (progress ring), cards to review and the **reading of the day** from your plans (“Read”, “I've read it”, “All days”).
+- **Mystery of the day**: one mystery of the Bible explained each day (see part 14).
 - **My progress**: your **rank**, your points, what you still need for the next rank and your next badge.
 - **Resume**: the texts you opened last.
 
 ### 5. Rank, points and badges
-- You earn points by studying: each study day (+10), each right quiz answer (+2), each card reviewed (+1), each reading plan day (+10), each Hebrew or Greek word studied (+5), each Feynman explanation (+15), each text added (+5).
+- You earn points by studying: each study day (+10), each right quiz answer (+2), each card reviewed (+1), each reading plan day (+10), each Hebrew or Greek word studied (+5), each Feynman explanation (+15), each observation grid at least half filled in (+15, once per text), each mystery meditated (+5, once per mystery), each text added (+5).
 - Points raise your **rank**: Curious, Reader, Explorer, Disciple, Witness, Messenger, Builder, Teacher, Sage, Pillar.
-- **15 badges** reward regularity and milestones (3, 7, 30 and 100 days in a row, first quiz, perfect score, 100 cards reviewed, plan completed, 10 words studied…). They are in **Me → My badges**; the ones still to earn are greyed out.
+- **18 badges** reward regularity and milestones (3, 7, 30 and 100 days in a row, first quiz, perfect score, 100 cards reviewed, plan completed, 10 words studied, Investigator, 7 mysteries meditated, all the mysteries…). They are in **Me → My badges**; the ones still to earn are greyed out.
 - Points are worked out from your activity: they are the same on all your synced devices.
 
 ### 6. Add a text
@@ -73,7 +77,7 @@ At the top of every screen: the section title, your **streak** (🔥 days in a r
 ### 8. A text: four tool families
 At the top of a text: its progress (sheet done, best quiz, cards learned), then four big coloured buttons. Each family opens its tools just below:
 - **Read** (indigo): Text, Words (Bible passages), Compare, References.
-- **Understand** (turquoise): Sheet, Mind map, Feynman, AI prompts (Bible passages).
+- **Understand** (turquoise): Observe, Sheet, Mind map, Feynman, AI prompts (Bible passages).
 - **Practise** (raspberry): Quiz (with a timed exam), Flashcards.
 - **Share** (violet): Public speaking, Activity, Export.
 Lisaneo remembers the last tool you used in each family.
@@ -86,7 +90,11 @@ Lisaneo remembers the last tool you used in each family.
 - **Listen**: read aloud with your device's voice (free, often offline), verse by verse or sentence by sentence, with the current part highlighted; pause, speed and voice can be adjusted.
 - **Edit**, **Print**, **Delete**: buttons under the text.
 
-### 10. Understand: sheet, mind map, Feynman
+### 10. Understand: observe, sheet, mind map, Feynman
+- **Observe (5 W + H)**: before interpreting a text, observe it like an investigator, like the Bereans who searched the Scriptures daily (Acts 17:11). Six questions: **Who?** (the author, the recipients, the characters), **What?** (the events, the actions, the repeated words, the main ideas), **When?** (the historical moment, the time markers), **Where?** (the places, where the characters come from and go to, the geographical context), **Why?** (the author's purpose, the characters' reasons) and **How?** (how things unfold, the logic of the argument).
+  - **Without AI**: fill in the grid yourself; under each box, **clues spotted in the text** help you (names, recurring words, time markers, possible places, sentences giving a reason, linking words). Your grid is saved automatically.
+  - **With AI**: “AI suggestions” proposes, for each question, what the text says (with verses for a Bible passage), inventing nothing, then a short historical background and questions to move on to interpretation. “Add to my grid” takes up a suggestion.
+  - “Copy my grid” copies it to share; “Clear” empties it.
 - **Sheet**: main idea, key ideas, keywords and key verses of the text. “Generate (no AI)” or “Generate with AI”; the sheet stays editable and can be printed to PDF.
 - **Mind map**: the text's ideas as a coloured tree. Editable (one idea per line, two spaces for a sub-idea), downloadable as an SVG image.
 - **Feynman technique**: explain the text in your own words; the app spots the ideas you missed, or the AI gives you detailed feedback with a mark out of 10.
@@ -112,11 +120,12 @@ Lisaneo remembers the last tool you used in each family.
   - **Slideshow**: show the text or prepared content. Next: right arrow, space, tap or swipe; full screen with F, Esc to quit.
   - **Share**: “Copy link”, “Send…”, **QR code** or “Download the file” (.lisaneo). Your highlights are only included if you tick the box; your review progress is never shared. For a copyrighted Bible version, share only with people who own it too.
 
-### 14. Bible: read, compare, references
+### 14. Bible: read, compare, references, mysteries
 - **Bible → Continue reading** reopens the last Bible passage; **Open a chapter** adds a new one.
 - **Compare** (Read family of a passage): the same passage in Segond 1910, Darby, Martin, King James and your own version (for example a Segond 21 you pasted). Words that differ are underlined. The passage is recognised from the text's title (“John 3:16-18”).
 - **References**: for each verse, related passages from the whole Bible, most relevant first. Tap a reference to read it, then “Add to my library” (source: OpenBible.info, CC-BY).
 - **My passages**: the Bible passages you opened last.
+- **Mystery of the day**: in the Bible, a mystery is a purpose of God long hidden and then revealed (Romans 16:25-26). Each day, Lisaneo explains one, in Bible order, from Genesis to Revelation: the offspring of the woman, the Passover, the virgin and Immanuel, Daniel's kingdoms, the Trinity, the Church made of Jews and Gentiles, the mansions in the Father's house… Each mystery gives the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this mystery” ticks it. **Bible → Mystery of the day** shows the whole journey, with your progress. The explanations are built into the app: no AI or connection needed.
 
 ### 15. Hebrew and Greek words
 - **Find a word**: Bible → “Study a Bible word”, type an English or French word (love, grace, covenant…), a Strong's number (H7225, G26), a transliteration (shalom, agape) or the original word.
@@ -128,11 +137,11 @@ Lisaneo remembers the last tool you used in each family.
 - **“Show English”** box: English meanings and lexicon definitions. Sources: STEPBible.org (Tyndale House, CC BY 4.0), Strong's dictionary (public domain, OpenScriptures CC BY-SA), Louis Segond 1910 (public domain).
 
 ### 16. Study prompts (with the AI of your choice)
-- Five ready-to-use study prompts, with your passage already filled in: **Historical and cultural context**, **Structure and main idea**, **Key words and translations**, **Links with other passages** and **Reflection or group sharing**.
+- Six ready-to-use study prompts, with your passage already filled in: **Observe the text (5 W + H)**, **Historical and cultural context**, **Structure and main idea**, **Key words and translations**, **Links with other passages** and **Reflection or group sharing**.
 - Where to find them: **Bible → Study prompts** (choose a passage from your library or type a reference, for example “John 4:1-26”), or **Understand → AI prompts** in a Bible passage.
 - **Copy the prompt**: paste it into a free AI (ChatGPT, Gemini…), with no key or setup; the “ChatGPT” and “Gemini” buttons open those sites.
 - **Ask Lisaneo's AI**: if a key is set up; the answer appears under the prompt and is kept with the text.
-- Each prompt states the answer rules: verses only from Protestant Bibles, nothing invented or extrapolated, a historical and literary approach. Always check the answers against the Bible.
+- Each prompt states the answer rules: observe the text before interpreting it, verses only from Protestant Bibles, nothing invented or extrapolated, a historical and literary approach. Always check the answers against the Bible.
 
 ### 17. Reading plans and reflection
 - **Bible → Reading plans**: John in 21 days, Mark in 16 days, Psalms in 30 days, Proverbs in a month, New Testament in 90 days, the whole Bible in a year, then “Start”.
@@ -145,12 +154,12 @@ Lisaneo remembers the last tool you used in each family.
 - **Gemini (free, recommended to start)**: at aistudio.google.com, “Get API key” → “Create API key” (no credit card). Recommended model: **Gemini Flash**; if the free quota is reached, wait a minute or choose **Gemini Flash-Lite**.
 - **Claude** (console.anthropic.com) and **OpenAI** (platform.openai.com): pay-as-you-go, separate from subscriptions. Set a spending limit.
 - **My study profile** (Me): choose your level, **Beginner**, **Intermediate** or **Advanced**. The AI adapts its tone and the depth of its explanations. Your level follows your other devices; without AI, it changes nothing.
-- **Answer rules**: Lisaneo's AI quotes only verses from Protestant Bibles, invents nothing (it must say when it is not sure) and follows a historical and literary approach.
+- **Answer rules**: Lisaneo's AI first observes the text (who, what, when, where, why, how?) before interpreting it, distinguishes what the text says from its interpretation, quotes only verses from Protestant Bibles, invents nothing (it must say when it is not sure) and follows a historical and literary approach.
 - The key stays on the device, is never synced and is only sent to the chosen provider: paste it on each device. AI answers can contain mistakes: always check against the text.
 
 ### 19. Me: progress, goal and settings
 - **My rank** and **My badges** (see part 5), your streak, quiz score, study days and cards learned.
-- **My progress**: streak, record, next milestone (3, 7, 14, 30, 50, 100, 365 days), **12-week calendar**, quiz average, card memorisation and activity over the last 14 days. A study day counts: a review, a quiz, the Feynman technique, a reading from a plan or opening a word page.
+- **My progress**: streak, record, next milestone (3, 7, 14, 30, 50, 100, 365 days), **12-week calendar**, quiz average, card memorisation and activity over the last 14 days. A study day counts: a review, a quiz, the Feynman technique, an observation grid, a mystery meditated, a reading from a plan or opening a word page.
 - **Goal and reminder**: daily goal (cards reviewed + quiz questions; 0 to hide it) and **daily reminder**: choose the time → “Add the reminder to my calendar”, then open the downloaded file.
 - **Appearance, language, text size**: language, theme (automatic, light, dark), text size.
 - **Sync between devices**, **Backup and data**, **User guide**.
@@ -159,7 +168,7 @@ Lisaneo remembers the last tool you used in each family.
 - **Automatic sync (free)** through a private GitHub Gist: create a GitHub token with only the “gist” permission, paste it in Me → Sync between devices, then “Sync now” and tick “Sync automatically”.
 - **Add a device**: on the device already synced, “Add a device” → “Show the QR code”, to scan with the other device (or “Copy link”). The QR code contains your access: only show it to your own devices.
 - **Indicator** at the top of the screen: “Synced 2 min ago”, “Syncing…”, “Offline”… (just an icon on a phone).
-- Synced: texts, highlights, notes, summaries, quizzes, flashcards, plans and journals, word notes, level and text size; points and badges are worked out again from your activity. Kept on each device: AI key, token, theme, language.
+- Synced: texts, highlights, notes, summaries, observation grids, mysteries meditated, quizzes, flashcards, plans and journals, word notes, level and text size; points and badges are worked out again from your activity. Kept on each device: AI key, token, theme, language.
 - **Export / Import** (Me → Backup and data): one file holds everything; importing merges without overwriting newer items.
 - **Data**: “Empty the library” (deletes your texts everywhere) or “Erase everything on this device” (this device only).
 
