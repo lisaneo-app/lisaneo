@@ -26,7 +26,7 @@ import { mysteriesView } from './views/mysteries.js';
 import { getScore, fmtPts } from './core/level.js';
 import { maybeStartTour, helpPop } from './core/tour.js';
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.1.1';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // Les libellés sont traduits au moment de l'affichage (t()).
@@ -78,9 +78,28 @@ function langSwitch() {
   return box;
 }
 
+// v1.1.1 : logo animé au premier affichage (signets qui se déploient, étincelle qui scintille).
+// Le SVG est lu une fois ; ensuite (ou s'il n'est pas encore prêt) on garde l'image simple.
+// L'animation est coupée par CSS si l'appareil demande de réduire les animations.
+let logoSvg = null, logoN = 0;
+const logoPlayed = { nav: false, top: false };
+fetch('icons/logo.svg').then(r => (r.ok ? r.text() : null)).then(x => { logoSvg = x; }).catch(() => {});
+function logoEl(cls, where) {
+  const first = !logoPlayed[where];
+  logoPlayed[where] = true;   // une seule fois, au premier affichage : jamais en changeant d'écran
+  if (first && logoSvg && logoSvg.startsWith('<svg')) {
+    const n = ++logoN;
+    const span = h('span', { class: cls + ' logo-anim', 'aria-hidden': 'true' });
+    // identifiants rendus uniques (le logo peut figurer deux fois dans la page)
+    span.innerHTML = logoSvg.replace(/id="(\w+)"/g, `id="$1-l${n}"`).replace(/url\(#(\w+)\)/g, `url(#$1-l${n})`);
+    return span;
+  }
+  return h('img', { class: cls, src: 'icons/logo.svg', alt: '' });
+}
+
 function buildNav(dueCount) {
   const cur = rubOf(parse().name);
-  clear(side).append(h('a', { class: 'brand', href: '#/' }, h('img', { src: 'icons/logo.svg', alt: '' }), h('span', { class: 'wordmark' }, 'Lisaneo')),
+  clear(side).append(h('a', { class: 'brand', href: '#/' }, logoEl('brand-logo', 'nav'), h('span', { class: 'wordmark' }, 'Lisaneo')),
     h('a', { class: 'side-add', href: '#/ajouter' }, icon('plus'), t('Ajouter un texte')));
   clear(bottom);
   for (const n of NAV) {
@@ -120,7 +139,7 @@ async function topBar(route) {
   const score = lv ? scoreChip(lv) : null;
   const add = (home || route === 'etudier') ? h('a', { class: 'top-add', href: '#/ajouter', title: t('Ajouter un texte'), 'aria-label': t('Ajouter un texte') }, icon('plus', 20)) : null;
   return h('div', { class: 'topbar' },
-    home ? h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }) : null,
+    home ? logoEl('logo', 'top') : null,
     h('span', { class: 'title' }, t(n.label)),
     // Bulle d'aide de la rubrique (v1.1).
     h('button', { class: 'help-btn', type: 'button', title: t('Aide : {r}', { r: t(n.label) }), 'aria-label': t('Aide : {r}', { r: t(n.label) }), 'aria-expanded': 'false',
