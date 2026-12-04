@@ -15,14 +15,16 @@ import { guideView } from './views/guide.js';
 import { searchView } from './views/search.js';
 import { receiveView } from './views/receive.js';
 import { wordView } from './views/word.js';
+import { plansView } from './views/plans.js';
+import { wordShareView } from './views/wordshare.js';
 
-export const APP_VERSION = '0.9.4';
+export const APP_VERSION = '0.9.5';
 
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
-  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' },
+  { href: '#/', label: 'Accueil', icon: 'home', match: r => r === '' || r === 'doc' || r === 'recherche' || r === 'recevoir' || r === 'plans' },
   { href: '#/ajouter', label: 'Ajouter', icon: 'plus', match: r => r === 'ajouter' },
-  { href: '#/mot', label: 'Mots', icon: 'type', match: r => r === 'mot' },
+  { href: '#/mot', label: 'Mots', icon: 'type', match: r => r === 'mot' || r === 'partage-mot' },
   { href: '#/reviser', label: 'Réviser', icon: 'cards', match: r => r === 'reviser', badge: true },
   { href: '#/progres', label: 'Progrès', icon: 'chart', match: r => r === 'progres' },
   { href: '#/reglages', label: 'Réglages', icon: 'gear', match: r => r === 'reglages' || r === 'guide' }
@@ -100,7 +102,7 @@ async function render() {
   const view = h('div', { class: 'view' });
   const top = h('div', { class: 'topbar' }, h('img', { class: 'logo', src: 'icons/logo.svg', alt: '' }), h('span', { class: 'title wordmark' }, 'Lisaneo'), h('span', { class: 'spacer' }), syncPill, langSwitch());
   try {
-    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView };
+    const views = { '': libraryView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView };
     const fn = views[name] || libraryView;
     await fn(view, args);
   } catch (e) {
