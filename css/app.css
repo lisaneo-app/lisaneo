@@ -907,3 +907,37 @@ a.strong, .strong { font-weight: 700; text-decoration: none; color: var(--primar
 .help-ex { margin-top: 8px !important; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
 .help-ex b { color: var(--primary); }
 .help-pop { max-height: calc(100vh - 24px); overflow-y: auto; }
+
+/* v1.1.2 : bandeaux de couleur plus compacts (demande de Berti : trop hauts pour le peu de texte).
+   Ordinateur et tablette : texte à gauche, boutons à droite sur la même hauteur.
+   Téléphone : marges, titre et boutons réduits, boutons côte à côte. */
+.hero { padding: 16px 20px; border-radius: 20px; margin-bottom: 14px; }
+.hero .kicker { font-size: .68rem; padding: 3px 9px; gap: 5px; }
+.hero .kicker svg { width: 13px; height: 13px; }
+.hero h1 { font-size: 1.4rem; margin: 6px 0 2px; line-height: 1.2; }
+.hero p { margin: 0; font-size: .95rem; }
+.hero .row { margin-top: 10px; gap: 8px; }
+.hero .btn { min-height: 38px; padding: 7px 14px; font-size: .92rem; border-radius: 11px; gap: 6px; }
+.hero .btn svg { width: 17px; height: 17px; }
+.hero .hero-streak { margin-top: 10px; padding: 4px 11px; font-size: .82rem; border-radius: 14px; }
+.hero .hero-streak > svg { width: 15px; height: 15px; }
+.hero .progress.light { margin-top: 10px; }
+.hero::after { width: 180px; height: 180px; right: -60px; top: -80px; }
+.hero::before { width: 120px; height: 120px; bottom: -70px; }
+@media (min-width: 720px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; padding: 18px 24px; }
+  .hero > * { grid-column: 1; justify-self: start; }
+  .hero > .row { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; justify-content: flex-end; align-self: center; flex-wrap: nowrap; }
+  .hero > .progress { justify-self: stretch; }
+  .hero h1 { font-size: 1.55rem; }
+}
+@media (max-width: 599px) {
+  .hero { padding: 12px 14px; border-radius: 18px; }
+  .hero h1 { font-size: 1.2rem; margin: 5px 0 1px; }
+  .hero p { font-size: .88rem; }
+  .hero .row { margin-top: 9px; flex-wrap: nowrap; }
+  .hero .btn { min-height: 36px; padding: 6px 11px; font-size: .86rem; }
+  /* Aujourd'hui : « Ajouter un texte » est déjà le bouton + de l'en-tête */
+  .hero .btn.glass[href="#/ajouter"] { display: none; }
+  .hero .hero-streak { margin-top: 8px; font-size: .78rem; padding: 3px 10px; }
+}
