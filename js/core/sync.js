@@ -23,9 +23,9 @@ export async function snapshot() {
 
 // Fusionne des données externes dans la base locale. Renvoie le nombre d'éléments mis à jour.
 export async function merge(data) {
-  if (data && data.lisaneo && data.doc) throw new Error(t('C’est un texte partagé : ouvrez-le avec Ajouter → PDF, photo.'));
+  if (data && data.lisaneo && data.doc) throw new Error(t('C’est un texte partagé : ouvre-le avec Ajouter → PDF, photo.'));
   if (!data || typeof data !== 'object' || !data.stores) throw new Error(t('Fichier de sauvegarde non reconnu.'));
-  if ((data.format || 1) > FORMAT) throw new Error(t('Sauvegarde créée par une version plus récente : mettez l’application à jour.'));
+  if ((data.format || 1) > FORMAT) throw new Error(t('Sauvegarde créée par une version plus récente : mets l’application à jour.'));
   let n = 0;
   for (const s of SYNC_STORES) {
     for (const rec of data.stores[s] || []) {
@@ -77,7 +77,7 @@ async function readGist(token, id) {
 
 export async function syncNow() {
   const token = await getSetting('local:sync:token', '');
-  if (!token) throw new Error(t('Ajoutez d’abord un jeton GitHub dans Réglages → Synchronisation.'));
+  if (!token) throw new Error(t('Ajoute d’abord un jeton GitHub dans Réglages → Synchronisation.'));
   let id = await getSetting('local:sync:gistId', '');
   if (!id) id = await findGist(token);
   let pulled = 0;

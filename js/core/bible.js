@@ -98,7 +98,7 @@ export async function fetchChapter(tr, book, chapter) {
   const url = `https://api.getbible.net/v2/${tr}/${book}/${chapter}.json`;
   let res;
   try { res = await fetch(url); }
-  catch { throw new Error(t('Pas de connexion au service biblique en ligne. Vérifiez Internet, ou collez le texte vous-même.')); }
+  catch { throw new Error(t('Pas de connexion au service biblique en ligne. Vérifie Internet, ou colle le texte toi-même.')); }
   if (!res.ok) throw new Error(t('Passage introuvable pour cette version ({s}).', { s: res.status }));
   const j = await res.json();
   const verses = (j.verses || []).map(v => ({ v: v.verse, t: clean(v.text) }));

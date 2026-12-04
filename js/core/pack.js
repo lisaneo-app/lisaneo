@@ -81,7 +81,7 @@ export async function decodeData(code) {
   let bytes;
   try { bytes = unb64url(code.slice(1)); } catch { throw broken(); }
   if (code[0] === 'z') {
-    if (typeof DecompressionStream !== 'function') throw new Error(t('Votre navigateur est trop ancien pour ouvrir ce lien. Mettez-le à jour, ou demandez le fichier « .lisaneo ».'));
+    if (typeof DecompressionStream !== 'function') throw new Error(t('Ton navigateur est trop ancien pour ouvrir ce lien. Mets-le à jour, ou demande le fichier « .lisaneo ».'));
     try { bytes = await pipe(bytes, new DecompressionStream('deflate-raw')); } catch { throw broken(); }
   } else if (code[0] !== 'j') throw broken();
   let data;
@@ -90,7 +90,7 @@ export async function decodeData(code) {
 }
 export async function decodePack(code) { return checkPack(await decodeData(code)); }
 function broken() {
-  return new Error(t('Ce lien est incomplet ou abîmé (certaines messageries coupent les liens trop longs). Demandez plutôt le fichier « .lisaneo ».'));
+  return new Error(t('Ce lien est incomplet ou abîmé (certaines messageries coupent les liens trop longs). Demande plutôt le fichier « .lisaneo ».'));
 }
 
 export function packLink(code) {
@@ -101,9 +101,9 @@ export function packLink(code) {
 const str = (v, max) => String(v ?? '').slice(0, max);
 export function checkPack(p) {
   if (!p || typeof p !== 'object') throw new Error(t('Fichier non reconnu.'));
-  if (p.stores) throw new Error(t('C’est une sauvegarde complète : utilisez Réglages → Sauvegarde → Importer.'));
+  if (p.stores) throw new Error(t('C’est une sauvegarde complète : utilise Réglages → Sauvegarde → Importer.'));
   if (!p.lisaneo || !p.doc) throw new Error(t('Ce n’est pas un paquet Lisaneo.'));
-  if (p.lisaneo > PACK_FORMAT) throw new Error(t('Paquet créé par une version plus récente de Lisaneo : mettez l’application à jour.'));
+  if (p.lisaneo > PACK_FORMAT) throw new Error(t('Paquet créé par une version plus récente de Lisaneo : mets l’application à jour.'));
   const d = p.doc;
   const content = str(d.content, MAX_CONTENT);
   if (!content.trim()) throw new Error(t('Ce paquet ne contient pas de texte.'));

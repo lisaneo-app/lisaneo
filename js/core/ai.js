@@ -8,7 +8,7 @@ import { FRAME } from './prompts.js';
 export const PROVIDERS = {
   anthropic: {
     name: t('Claude (Anthropic)'),
-    keyHelp: t('Créez une clé sur console.anthropic.com → API Keys. Facturation à l’usage, distincte de l’abonnement Claude Pro.'),
+    keyHelp: t('Crée une clé sur console.anthropic.com → API Keys. Facturation à l’usage, distincte de l’abonnement Claude Pro.'),
     keyUrl: 'https://console.anthropic.com/settings/keys',
     models: [
       { id: 'claude-opus-5-5', label: t('Claude Opus 5.5 (le plus capable)') },
@@ -41,7 +41,7 @@ export const PROVIDERS = {
   },
   openai: {
     name: t('OpenAI (ChatGPT)'),
-    keyHelp: t('Créez une clé sur platform.openai.com → API keys (payant à l’usage).'),
+    keyHelp: t('Crée une clé sur platform.openai.com → API keys (payant à l’usage).'),
     keyUrl: 'https://platform.openai.com/api-keys',
     models: [{ id: 'gpt-5-mini', label: 'gpt-5-mini' }, { id: 'gpt-5', label: 'gpt-5' }],
     async call({ key, model, system, prompt }) {
@@ -101,16 +101,16 @@ export const PROVIDERS = {
       // Modèle surchargé ou trop lent : bascule automatique sur Flash-Lite (autre capacité chez Google, très rapide).
       if ((r.status === 503 || r.status === 504 || r.status === 500) && model !== LITE) ({ r, j } = await send(LITE));
       if (!r.ok) {
-        if (r.status === 429) throw new Error(t('Quota gratuit Gemini atteint pour le moment : patientez une minute (ou jusqu’à demain si la limite du jour est atteinte), ou choisissez Gemini Flash-Lite dans les réglages.'));
-        if (r.status === 503 || r.status === 500) throw new Error(t('Gemini est momentanément surchargé chez Google : réessayez dans quelques minutes.'));
-        if (r.status === 504) throw new Error(t('Gemini ne répond pas (plus d’une minute et demie d’attente) : réessayez plus tard ou avec un texte plus court.'));
-        if (r.status === 400 && /api key/i.test(j?.error?.message || '')) throw new Error(apiError(401, t('clé Gemini invalide : recopiez-la depuis aistudio.google.com')));
+        if (r.status === 429) throw new Error(t('Quota gratuit Gemini atteint pour le moment : patiente une minute (ou jusqu’à demain si la limite du jour est atteinte), ou choisis Gemini Flash-Lite dans les réglages.'));
+        if (r.status === 503 || r.status === 500) throw new Error(t('Gemini est momentanément surchargé chez Google : réessaie dans quelques minutes.'));
+        if (r.status === 504) throw new Error(t('Gemini ne répond pas (plus d’une minute et demie d’attente) : réessaie plus tard ou avec un texte plus court.'));
+        if (r.status === 400 && /api key/i.test(j?.error?.message || '')) throw new Error(apiError(401, t('clé Gemini invalide : recopie-la depuis aistudio.google.com')));
         throw new Error(apiError(r.status, j?.error?.message));
       }
       if (j.promptFeedback?.blockReason) throw new Error(t('Gemini a bloqué cette demande (filtre de sécurité : ') + j.promptFeedback.blockReason + ').');
       const cand = j.candidates?.[0];
       const text = (cand?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
-      if (!text) throw new Error(cand?.finishReason === 'MAX_TOKENS' ? t('Réponse coupée : le texte est trop long pour cette analyse. Découpez-le.') : t('Réponse vide de Gemini') + (cand?.finishReason ? ' (' + cand.finishReason + ')' : '') + '.');
+      if (!text) throw new Error(cand?.finishReason === 'MAX_TOKENS' ? t('Réponse coupée : le texte est trop long pour cette analyse. Découpe-le.') : t('Réponse vide de Gemini') + (cand?.finishReason ? ' (' + cand.finishReason + ')' : '') + '.');
       return text;
     }
   }
@@ -140,9 +140,9 @@ function apiError(status, msg) {
     400: t('Requête refusée par le fournisseur'),
     401: t('Clé API invalide ou expirée'),
     403: t('Accès refusé (clé ou droits du compte)'),
-    404: t('Modèle introuvable : vérifiez le nom du modèle dans les réglages'),
-    429: t('Trop de demandes ou crédit épuisé : réessayez plus tard'),
-    500: t('Le fournisseur rencontre une erreur'), 529: t('Le fournisseur est surchargé : réessayez dans un moment')
+    404: t('Modèle introuvable : vérifie le nom du modèle dans les réglages'),
+    429: t('Trop de demandes ou crédit épuisé : réessaie plus tard'),
+    500: t('Le fournisseur rencontre une erreur'), 529: t('Le fournisseur est surchargé : réessaie dans un moment')
   }[status] || (t('Erreur ') + status);
   return msg ? base + ' — ' + msg : base;
 }
@@ -166,8 +166,8 @@ const MAX_CHARS = 400000;
 
 export async function ask(prompt, { maxTokens = 16000 } = {}) {
   const c = await aiConfig();
-  if (!c.key) throw new Error(t('Aucune clé API : ajoutez-la dans Réglages → Intelligence artificielle.'));
-  if (prompt.length > MAX_CHARS) throw new Error(t('Texte trop long pour une seule analyse IA. Découpez-le en plusieurs textes.'));
+  if (!c.key) throw new Error(t('Aucune clé API : ajoute-la dans Réglages → Intelligence artificielle.'));
+  if (prompt.length > MAX_CHARS) throw new Error(t('Texte trop long pour une seule analyse IA. Découpe-le en plusieurs textes.'));
   if (!navigator.onLine) throw new Error(t('Pas de connexion Internet : l’IA est indisponible hors ligne.'));
   try {
     // Profil de niveau (v0.9.6) : ajouté à la consigne générale pour adapter le ton.

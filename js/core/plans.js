@@ -102,13 +102,13 @@ const LIVE = [
   () => t('Quelle relation ce texte m’encourage-t-il à soigner ?')
 ];
 const PRAY = [
-  () => t('Remerciez Dieu pour ce que vous avez découvert dans ce passage.'),
-  () => t('Demandez à Dieu de vous aider à mettre en pratique ce que vous avez lu.'),
-  () => t('Confiez à Dieu une personne à qui ce texte vous fait penser.'),
-  () => t('Transformez le verset qui vous a touché en prière, avec vos mots.'),
-  () => t('Louez Dieu pour qui il est, d’après ce passage.'),
-  () => t('Présentez à Dieu une inquiétude, à la lumière de ce texte.'),
-  () => t('Demandez à Dieu de vous faire comprendre ce qui reste obscur.')
+  () => t('Remercie Dieu pour ce que tu as découvert dans ce passage.'),
+  () => t('Demande à Dieu de t’aider à mettre en pratique ce que tu as lu.'),
+  () => t('Confie à Dieu une personne à qui ce texte te fait penser.'),
+  () => t('Transforme le verset qui t’a touché en prière, avec tes mots.'),
+  () => t('Loue Dieu pour qui il est, d’après ce passage.'),
+  () => t('Présente à Dieu une inquiétude, à la lumière de ce texte.'),
+  () => t('Demande à Dieu de te faire comprendre ce qui reste obscur.')
 ];
 export function meditation(day) {
   return { think: THINK[day % THINK.length](), live: LIVE[(day * 3) % LIVE.length](), pray: PRAY[(day * 5) % PRAY.length]() };

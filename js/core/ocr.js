@@ -37,7 +37,7 @@ function tesseract() {
 }
 
 function offline(e) {
-  const err = new Error(t('Impossible de télécharger l’outil de lecture. Vérifiez votre connexion Internet (nécessaire la première fois).'));
+  const err = new Error(t('Impossible de télécharger l’outil de lecture. Vérifie ta connexion Internet (nécessaire la première fois).'));
   err.cause = e;
   return err;
 }
@@ -154,7 +154,7 @@ export async function readPdf(file, { onProgress = () => {}, signal } = {}) {
   let doc;
   try { doc = await lib.getDocument({ data, isEvalSupported: false }).promise; }
   catch (e) {
-    if (e && e.name === 'PasswordException') throw new Error(t('Ce PDF est protégé par un mot de passe : ouvrez-le, puis enregistrez une copie sans protection.'));
+    if (e && e.name === 'PasswordException') throw new Error(t('Ce PDF est protégé par un mot de passe : ouvre-le, puis enregistre une copie sans protection.'));
     throw new Error(t('PDF illisible ou endommagé.'));
   }
   const pages = [];

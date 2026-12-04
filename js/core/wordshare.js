@@ -42,7 +42,7 @@ export const encodeWordShare = p => encodeData(p);
 export async function decodeWordShare(code) {
   let data;
   try { data = await decodeData(code); }
-  catch { throw new Error(t('Ce lien est incomplet ou abîmé (certaines messageries coupent les liens trop longs). Demandez à la personne de vous le renvoyer.')); }
+  catch { throw new Error(t('Ce lien est incomplet ou abîmé (certaines messageries coupent les liens trop longs). Demande à la personne de te le renvoyer.')); }
   return checkWordShare(data);
 }
 export const wordShareLink = code => location.origin + location.pathname + '#/partage-mot/' + code;

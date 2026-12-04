@@ -31,7 +31,7 @@ export function playSlides(slides, { title = '' } = {}) {
       s.kicker ? h('div', { class: 'slide-kicker' }, s.kicker) : null,
       s.title ? h('h2', { class: 'slide-title' }, s.title) : null,
       s.body ? h('div', { class: 'slide-body' }, s.body) : null,
-      s.reveal ? (shown ? h('div', { class: 'slide-reveal' }, s.reveal) : h('div', { class: 'slide-hint' }, t('Touchez l’écran ou appuyez sur → pour voir la réponse'))) : null));
+      s.reveal ? (shown ? h('div', { class: 'slide-reveal' }, s.reveal) : h('div', { class: 'slide-hint' }, t('Touche l’écran ou appuie sur → pour voir la réponse'))) : null));
     count.textContent = (i + 1) + ' / ' + slides.length;
     bar.style.width = ((i + (needReveal ? 0.5 : 1)) / slides.length * 100) + '%';
     fit(stage.firstChild);
