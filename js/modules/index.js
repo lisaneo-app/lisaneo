@@ -12,6 +12,7 @@ import compare from './compare.js';
 import references from './references.js';
 import words from './words.js';
 import exporter from './export.js';
+import prompts from './prompts.js';
 
 // « only » (facultatif) : le module n'apparaît que pour certains textes (ex. passages bibliques).
-export const MODULES = [words, summary, quiz, flashcards, mindmap, sermon, animation, feynman, compare, references, exporter];
+export const MODULES = [words, summary, quiz, flashcards, mindmap, sermon, animation, feynman, compare, references, prompts, exporter];

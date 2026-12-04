@@ -5,6 +5,38 @@ import { keySentences, keywords, cloze, sentences, extractJSON } from '../core/t
 import { newCard } from '../core/srs.js';
 import { loadOutput, saveOutput, aiButton, runAI, docContext } from './common.js';
 
+// Explication d'une réponse par l'IA (v0.9.6) : à la demande, gardée avec le quiz pour ne pas la redemander.
+function explainPrompt(doc, q, picked) {
+  const letters = q.options.map((o, k) => String.fromCharCode(65 + k) + '. ' + o).join('\n');
+  const wrong = Number.isInteger(picked) && picked !== q.answer;
+  return docContext(doc) + '\n\n' + t(`Voici une question de quiz sur ce texte.
+Question : {q}
+Propositions :
+{o}
+Bonne réponse : {a}`, { q: q.q, o: letters, a: q.options[q.answer] }) + (wrong ? '\n' + t('Réponse choisie par l’utilisateur : {u}', { u: q.options[picked] }) : '') + '\n\n' +
+    t(`Explique en 3 à 6 phrases, en texte simple (sans titre ni liste), pourquoi la bonne réponse est juste, en t’appuyant sur le texte (cite le verset ou la phrase utile). Désigne les propositions par leur contenu, jamais par leur lettre.`) +
+    (wrong ? ' ' + t('Explique aussi, avec bienveillance, pourquoi la réponse choisie ne convient pas.') : '') + ' ' + t('Termine par une courte idée à retenir.');
+}
+
+function explainBox(q) {
+  return h('div', { class: 'ai-explain' }, h('span', { class: 'lbl' }, '✦ ' + t('Explication de l’IA (à vérifier)')), q.aiExplain.split(/\n+/).map(p => h('p', {}, p)));
+}
+
+// Bouton « Pourquoi ? » sous une question corrigée.
+function whyButton(doc, q, picked, onExplain) {
+  const slot = h('div');
+  if (q.aiExplain) { slot.append(explainBox(q)); return slot; }
+  const btn = h('button', { class: 'btn small ai why', type: 'button', onclick: async () => {
+    const txt = await runAI(slot, explainPrompt(doc, q, picked), t('L’IA prépare l’explication…'));
+    if (!txt) return;
+    q.aiExplain = txt.replace(/^```\w*\n?|```$/g, '').replace(/^#+\s*/gm, '').trim();
+    btn.remove(); slot.append(explainBox(q));
+    if (onExplain) onExplain(q);
+  } }, icon('spark', 16), t('Pourquoi ? Explication de l’IA'));
+  slot.append(btn);
+  return slot;
+}
+
 // Questions sans IA : phrases importantes transformées en textes à trous, avec 3 leurres tirés des mots-clés.
 export function autoQuiz(doc, n = 10) {
   const kws = keywords(doc.content, 40);
@@ -53,6 +85,12 @@ export default {
       h('option', { value: 'train' }, t('Entraînement (correction immédiate)')),
       h('option', { value: 'exam' }, t('Examen chronométré (') + SECONDS_PER_Q + t(' s par question)')));
     const wrongOf = () => (data && Array.isArray(data.wrong) ? data.questions.filter(q => data.wrong.includes(q.q)) : []);
+    const onExplain = async q => {
+      if (!data || !Array.isArray(data.questions)) return;
+      const orig = data.questions.find(x => x.q === q.q);
+      if (orig) orig.aiExplain = q.aiExplain;
+      await saveOutput(doc.id, 'quiz', data);
+    };
     const saveWrong = async list => { if (!data) return; data = { ...data, wrong: list.map(q => q.q) }; await saveOutput(doc.id, 'quiz', data); };
     const start = (qs, opts = {}) => {
       stage.replaceChildren();
@@ -67,7 +105,7 @@ export default {
       const pending = wrongOf();
       if (!retry && !exam && pending.length) stage.append(h('div', { class: 'row', style: { marginBottom: '10px' } },
         h('button', { class: 'btn small', onclick: () => start(shuffle(pending)) }, icon('sync', 16), t('Rattrapage de mes ') + pending.length + t(' erreur(s)'))));
-      play(stage, doc, list, { exam, retry, onRestart: () => start(null), onRetry: wrong => start(wrong), onWrong: saveWrong });
+      play(stage, doc, list, { exam, retry, ai, onRestart: () => start(null), onRetry: wrong => start(wrong), onWrong: saveWrong, onExplain });
     };
     mode.addEventListener('change', () => start(null, { keepOrder: true }));
     const count = h('select', { 'aria-label': t('Nombre de questions') }, [5, 10, 15, 20].map(n => h('option', { value: n }, n + t(' questions'))));
@@ -96,7 +134,7 @@ export default {
 
 const fmtTime = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
-function play(stage, doc, qs, { exam, retry, onRestart, onRetry, onWrong }) {
+function play(stage, doc, qs, { exam, retry, ai, onRestart, onRetry, onWrong, onExplain }) {
   let i = 0, score = 0, timer = null, finished = false;
   const answers = [];
   const wrong = [];
@@ -119,6 +157,7 @@ function play(stage, doc, qs, { exam, retry, onRestart, onRetry, onWrong }) {
     const q = qs[i];
     const next = h('button', { class: 'btn primary', style: { display: 'none' }, onclick: () => { i++; step(); } }, i + 1 < qs.length ? t('Question suivante') : t('Voir le résultat'));
     const expl = h('p', { class: 'muted small', style: { display: 'none' } }, q.explain ? t('Explication : ') + q.explain : '');
+    const why = h('div');
     const scoreChip = h('span', { class: 'chip accent', 'aria-live': 'polite' }, t('Score : ') + score);
     const opts = q.options.map((o, k) => h('button', { class: 'option', onclick: () => {
       opts.forEach(b => b.disabled = true);
@@ -129,13 +168,14 @@ function play(stage, doc, qs, { exam, retry, onRestart, onRetry, onWrong }) {
       if (k === q.answer) { scoreChip.textContent = t('Score : ') + score; scoreChip.animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300 }); }
       else opts[k].classList.add('bad');
       expl.style.display = q.explain ? '' : 'none'; next.style.display = '';
+      if (ai) why.append(whyButton(doc, q, k, onExplain));
       next.focus();
     } }, o));
     area.append(h('div', { class: 'card' },
       h('div', { class: 'row between' }, h('span', { class: 'chip' }, (retry ? t('Rattrapage · ') : exam ? t('Examen · ') : '') + `Question ${i + 1} / ${qs.length}`), exam ? clock : scoreChip),
       h('div', { class: 'progress', style: { margin: '12px 0' } }, h('i', { style: { width: (i / qs.length * 100) + '%' } })),
       h('h3', { style: { fontFamily: 'var(--font-read)', fontWeight: 500, fontSize: '1.1rem' } }, q.q),
-      opts, expl, next));
+      opts, expl, why, next));
   };
   const finish = async () => {
     if (finished) return;
@@ -169,7 +209,8 @@ function play(stage, doc, qs, { exam, retry, onRestart, onRetry, onWrong }) {
           h('p', { style: { margin: '0 0 4px', fontWeight: 600 } }, (k + 1) + '. ' + q.q),
           !ok ? h('p', { class: 'small', style: { margin: 0 } }, h('span', { class: 'chip warm' }, a === undefined ? t('Sans réponse') : t('Votre réponse : ') + q.options[a])) : null,
           h('p', { class: 'small', style: { margin: '4px 0 0' } }, h('span', { class: 'chip accent' }, (ok ? '✓ ' : t('Bonne réponse : ')) + q.options[q.answer])),
-          q.explain ? h('p', { class: 'muted small', style: { margin: '4px 0 0' } }, q.explain) : null);
+          q.explain ? h('p', { class: 'muted small', style: { margin: '4px 0 0' } }, q.explain) : null,
+          ai ? whyButton(doc, q, a, onExplain) : null);
       })));
   };
   step();
