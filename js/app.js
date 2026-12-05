@@ -27,7 +27,7 @@ import { mysteriesView } from './views/mysteries.js';
 import { getScore, fmtPts } from './core/level.js';
 import { maybeStartTour, helpPop } from './core/tour.js';
 
-export const APP_VERSION = '1.3.0';
+export const APP_VERSION = '1.3.1';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // Les libellés sont traduits au moment de l'affichage (t()).
