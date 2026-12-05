@@ -989,3 +989,9 @@ a.strong, .strong { font-weight: 700; text-decoration: none; color: var(--primar
   .chat-acts { gap: 6px; } .chat-acts .btn { padding: 6px 10px; font-size: .84rem; gap: 6px; }
   .chat-form textarea { font-size: .95rem; }
 }
+
+/* v1.3 : Trésor du jour, filtre par série */
+.myst-filter { gap: 8px; margin: 22px 0 4px; flex-wrap: wrap; }
+.myst-filter .chip { text-decoration: none; color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent); background: var(--surface); gap: 5px; }
+.myst-filter .chip.on { background: var(--rub-g); color: #fff; border-color: transparent; }
+.myst-filter .chip.on .muted { color: rgba(255,255,255,.85); }
