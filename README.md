@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.3.0
+# Guide de Lisaneo — version 1.3.1
 
 ## Présentation
 Lisaneo est une application gratuite pour **travailler sur n'importe quel texte littéraire, la Bible en particulier**. À partir d'un passage, d'un cours ou d'un article, elle prépare en quelques secondes une fiche de synthèse, un quiz, des flashcards, une carte mentale, un plan pour parler en public, une animation de groupe ou un exercice d'explication (méthode Feynman), et t'aide à **observer le texte comme un enquêteur** (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter. Pour la Bible, elle ajoute le **trésor du jour**, la comparaison des versions, les références croisées, l'étude des mots hébreux et grecs et des plans de lecture avec méditation guidée.
@@ -33,6 +33,8 @@ Sur téléphone, les rubriques sont dans la barre en bas de l'écran ; sur ordin
 - **Étudier** (turquoise) : ta bibliothèque de textes et leurs outils.
 - **Réviser** (framboise) : flashcards, quiz, examen, mots à revoir. La pastille indique les cartes en attente.
 - **Moi** (prune clair) : ton rang, tes badges, tes progrès, les réglages et ce guide.
+
+Dans chaque rubrique, les **pastilles d'icônes** ont une couleur par fonction, la même partout : violet pour les questions à l'IA, ambre pour le trésor du jour et ta série, sarcelle pour les plans et le calendrier, indigo pour les mots hébreux et grecs, rose pour les flashcards, corail pour les quiz.
 
 En haut de chaque écran : le titre de la rubrique, ta **série** (🔥 jours d'affilée) et tes **points** (⭐), le bouton **+** pour ajouter un texte (sur Aujourd'hui et Étudier) et le choix de la langue.
 
@@ -206,7 +208,7 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
 
 ---
 
-# Lisaneo guide — version 1.3.0
+# Lisaneo guide — version 1.3.1
 
 ## Overview
 Lisaneo is a free app for **working on any literary text, the Bible in particular**. From a passage, a lesson or an article, it prepares in a few seconds a summary sheet, a quiz, flashcards, a mind map, an outline for public speaking, a group activity or an explanation exercise (Feynman technique), and helps you **observe the text like an investigator** (who, what, when, where, why, how?) before interpreting it. For the Bible, it adds the **treasure of the day**, version comparison, cross-references, Hebrew and Greek word studies and reading plans with a guided reflection.
@@ -241,6 +243,8 @@ On a phone, the sections are in the bar at the bottom of the screen; on a comput
 - **Study** (turquoise): your library of texts and their tools.
 - **Review** (raspberry): flashcards, quizzes, exams, words to review. The badge shows the cards waiting.
 - **Me** (light plum): your rank, badges, progress, settings and this guide.
+
+In every section, the **icon badges** have one colour per function, the same everywhere: violet for questions to the AI, amber for the treasure of the day and your streak, teal for plans and the calendar, indigo for Hebrew and Greek words, pink for flashcards, coral for quizzes.
 
 At the top of every screen: the section title, your **streak** (🔥 days in a row) and your **points** (⭐), the **+** button to add a text (on Today and Study) and the language choice.
 
