@@ -995,3 +995,25 @@ a.strong, .strong { font-weight: 700; text-decoration: none; color: var(--primar
 .myst-filter .chip { text-decoration: none; color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent); background: var(--surface); gap: 5px; }
 .myst-filter .chip.on { background: var(--rub-g); color: #fff; border-color: transparent; }
 .myst-filter .chip.on .muted { color: rgba(255,255,255,.85); }
+
+/* v1.3.1 : une couleur par fonction. Chaque pastille porte data-tone (teinte de la palette commune) ; la couleur de la rubrique reste sur le bandeau, le menu et les boutons. */
+[data-tone="indigo"]   { --t1: #5C6BC0; --t2: #3F51B5; }
+[data-tone="bleu"]     { --t1: #3B82F6; --t2: #1D4ED8; }
+[data-tone="ciel"]     { --t1: #0EA5E9; --t2: #0369A1; }
+[data-tone="sarcelle"] { --t1: #14B8A6; --t2: #0F766E; }
+[data-tone="vert"]     { --t1: #10B981; --t2: #047857; }
+[data-tone="ambre"]    { --t1: #E8930C; --t2: #B45309; }
+[data-tone="orange"]   { --t1: #FB8C4B; --t2: #C2410C; }
+[data-tone="corail"]   { --t1: #FF7F57; --t2: #D9480F; }
+[data-tone="rose"]     { --t1: #EC4899; --t2: #BE185D; }
+[data-tone="framboise"]{ --t1: #F43F5E; --t2: #9F1239; }
+[data-tone="prune"]    { --t1: #B866AC; --t2: #7F3A75; }
+[data-tone="violet"]   { --t1: #8B5CF6; --t2: #6D28D9; }
+[data-tone="lavande"]  { --t1: #A78BFA; --t2: #7C3AED; }
+[data-tone] { --t-soft: color-mix(in srgb, var(--t2) 11%, #fff); --t-ink: var(--t2); }
+:root[data-theme="dark"] [data-tone] { --t-soft: color-mix(in srgb, var(--t1) 20%, #1A1D2B); --t-ink: color-mix(in srgb, var(--t1) 62%, #fff); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [data-tone] { --t-soft: color-mix(in srgb, var(--t1) 20%, #1A1D2B); --t-ink: color-mix(in srgb, var(--t1) 62%, #fff); } }
+.tile-ic[data-tone] { background: var(--t-soft); color: var(--t-ink); }
+.tile-ic.solid[data-tone] { background: linear-gradient(135deg, var(--t1) 0%, var(--t2) 100%); color: #fff;
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--t2) 70%, transparent); }
+.card.tile[data-tone] .tile-big { color: var(--t-ink); }
