@@ -80,7 +80,7 @@ export async function todayView(el) {
   if (!reading.length) left.append(h('a', { class: 'card row link-card', href: '#/plans', 'data-rub': 'bib' }, tileIc('calendar', 'bib'),
     h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Lire la Bible chaque jour')), h('div', { class: 'muted small' }, t('Choisis un plan de lecture : Jean en 21 jours, les Psaumes en 30 jours…'))), icon('next')));
 
-  // Mystère du jour (v1.1).
+  // Trésor du jour (v1.1, quatre séries depuis v1.3).
   left.append(...await todayMystery());
 
   right.append(h('h2', { class: 'sec-h' }, t('Ma progression')), rankCard(sc));

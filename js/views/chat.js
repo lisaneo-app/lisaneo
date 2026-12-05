@@ -5,7 +5,8 @@ import { t } from '../core/i18n.js';
 import { get, put } from '../core/store.js';
 import { aiReady, aiConfig } from '../core/ai.js';
 import { getLevel, LEVELS } from '../core/profile.js';
-import { MYSTERIES, todayIndex, textOf } from '../core/mysteries.js';
+import { textOf } from '../core/mysteries.js';
+import { todayTreasure } from '../core/treasures.js';
 import { listConvs, getConv, newConv, deleteConv, askChat, MAX_CONVS } from '../core/chat.js';
 import { tileIc } from './today.js';
 
@@ -15,8 +16,8 @@ function suggestions(doc) {
   if (doc) return doc.kind === 'bible'
     ? [t('Explique ce passage simplement'), t('Quel est le contexte historique ?'), t('Que nous apprend ce passage sur Jésus ?'), t('Quels mots clés faut-il retenir ?')]
     : [t('Résume les idées principales de ce texte'), t('Quels passages de la Bible éclairent ce texte ?'), t('Quels mots clés faut-il retenir ?')];
-  const m = textOf(MYSTERIES[todayIndex()]);
-  return [t('Explique-moi le mystère du jour : {t}', { t: m.t }), t('Que signifie « grâce » dans la Bible ?'), t('Par où commencer pour lire la Bible ?'), t('Qui a écrit les évangiles ?')];
+  const m = textOf(todayTreasure());
+  return [t('Explique-moi le trésor du jour : {t}', { t: m.t }), t('Que signifie « grâce » dans la Bible ?'), t('Par où commencer pour lire la Bible ?'), t('Qui a écrit les évangiles ?')];
 }
 
 function bubbleA(m) {

@@ -43,7 +43,7 @@ export async function bibleView(el) {
   left.append(wordSearch(),
     h('div', { class: 'tiles' },
       h('a', { class: 'card tile', href: '#/question' }, tileIc('chat'), h('b', {}, t('Poser une question')), h('span', { class: 'muted small' }, t('L’IA répond avec ses références'))),
-      h('a', { class: 'card tile', href: '#/mysteres' }, tileIc('key'), h('b', {}, t('Mystère du jour')), h('span', { class: 'muted small' }, t('De la Genèse à l’Apocalypse'))),
+      h('a', { class: 'card tile', href: '#/mysteres' }, tileIc('key'), h('b', {}, t('Trésor du jour')), h('span', { class: 'muted small' }, t('Révélations, prophéties, versets difficiles…'))),
       h('a', { class: 'card tile', href: '#/plans' }, tileIc('calendar'), h('b', {}, t('Plans de lecture')), h('span', { class: 'muted small' }, t('Un peu chaque jour, avec une méditation guidée'))),
       h('a', { class: 'card tile', href: '#/requetes' }, tileIc('spark'), h('b', {}, t('Requêtes d’étude')), h('span', { class: 'muted small' }, t('Des questions prêtes pour l’IA'))),
       h('a', { class: 'card tile', href: '#/mot' }, tileIc('type'), h('b', {}, t('Mots hébreux et grecs')), h('span', { class: 'muted small' }, t('Recherche, fiches et mes mots'))),
