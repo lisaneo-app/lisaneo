@@ -1,5 +1,5 @@
 // Fonctionnement hors ligne. Changer VERSION à chaque mise à jour pour que les appareils récupèrent les nouveaux fichiers.
-const VERSION = 'lisaneo-v1.3.0';
+const VERSION = 'lisaneo-v1.3.1';
 const LIBS = 'lisaneo-libs'; // pdf.js et Tesseract (versions figées), gardés entre les mises à jour
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
