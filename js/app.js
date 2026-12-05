@@ -22,17 +22,18 @@ import { promptsView } from './views/prompts.js';
 import { todayView } from './views/today.js';
 import { bibleView } from './views/bible.js';
 import { meView } from './views/me.js';
+import { chatView } from './views/chat.js';
 import { mysteriesView } from './views/mysteries.js';
 import { getScore, fmtPts } from './core/level.js';
 import { maybeStartTour, helpPop } from './core/tour.js';
 
-export const APP_VERSION = '1.1.4';
+export const APP_VERSION = '1.2.0';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
   { href: '#/', rub: 'sun', label: 'Aujourd’hui', icon: 'sun', routes: [''] },
-  { href: '#/bible', rub: 'bib', label: 'Bible', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres'] },
+  { href: '#/bible', rub: 'bib', label: 'Bible', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres', 'question'] },
   { href: '#/etudier', rub: 'stu', label: 'Étudier', icon: 'doc', routes: ['etudier', 'doc', 'recherche', 'ajouter', 'recevoir'] },
   { href: '#/reviser', rub: 'rev', label: 'Réviser', icon: 'cards', routes: ['reviser'], badge: true },
   { href: '#/moi', rub: 'me', label: 'Moi', icon: 'user', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer'] }
@@ -167,7 +168,7 @@ async function render() {
   const view = h('div', { class: 'view' });
   const top = await topBar(name);
   try {
-    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView, mysteres: mysteriesView };
+    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView, mysteres: mysteriesView, question: chatView };
     const fn = views[name] || todayView;
     await fn(view, args);
   } catch (e) {
