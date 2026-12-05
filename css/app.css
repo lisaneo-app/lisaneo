@@ -1017,3 +1017,60 @@ a.strong, .strong { font-weight: 700; text-decoration: none; color: var(--primar
 .tile-ic.solid[data-tone] { background: linear-gradient(135deg, var(--t1) 0%, var(--t2) 100%); color: #fff;
   box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--t2) 70%, transparent); }
 .card.tile[data-tone] .tile-big { color: var(--t-ink); }
+
+/* v1.4.0 : parcours guidés d'étude. Chaque étape garde la teinte de sa fonction (data-tone), le parcours est framboise. */
+.path-btn { white-space: nowrap; }
+.path-btn[data-tone] { color: var(--t-ink); border-color: color-mix(in srgb, var(--t1) 45%, var(--border)); }
+.parcours-steps-mini { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; position: relative; z-index: 1; }
+.parcours-steps-mini .psm { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700;
+  background: rgba(255,255,255,.92); color: var(--t2); box-shadow: 0 2px 6px -2px rgba(0,0,0,.25); }
+.parcours-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-bottom: 14px; }
+.parcours-mini { align-items: center; gap: 12px; margin-bottom: 14px; }
+.parcours-grid .parcours-mini { margin-bottom: 0; }
+.parcours-mini .pm-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parcours-mini .progress { height: 7px; }
+.parcours-mini .progress > i, .parcours-head .progress > i { background: linear-gradient(90deg, #F43F5E, #9F1239); }
+.parcours-head { margin-bottom: 14px; box-shadow: var(--shadow), 0 10px 24px -16px rgba(159,18,57,.45); }
+.parcours-head .ph-title { margin: 0; font-size: 1.35rem; overflow-wrap: anywhere; }
+.parcours-head .progress { margin-top: 12px; }
+.parcours-head .plan-pct { color: #BE123C; }
+:root[data-theme="dark"] .parcours-head .plan-pct { color: #FDA4AF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .parcours-head .plan-pct { color: #FDA4AF; } }
+.pts-chip { white-space: nowrap; }
+.parcours-intro { margin-top: 6px; }
+.parcours-preview { list-style: none; padding: 0; margin: 16px 0 10px; display: grid; gap: 10px; }
+.parcours-preview li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: var(--t-soft); }
+.parcours-preview li .tile-ic { background: var(--surface); }
+.parcours-path { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; position: relative; }
+.parcours-path::before { content: ''; position: absolute; left: 33px; top: 30px; bottom: 30px; width: 3px; border-radius: 3px; background: var(--border); }
+.ps { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.ps.current { border-color: color-mix(in srgb, var(--t1) 55%, var(--border)); box-shadow: var(--shadow), 0 10px 24px -14px color-mix(in srgb, var(--t2) 60%, transparent); }
+.ps > details > summary { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; min-width: 0; }
+.ps > details > summary::-webkit-details-marker { display: none; }
+.ps-num { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; font-weight: 800;
+  background: linear-gradient(135deg, var(--t1), var(--t2)); color: #fff; box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--t2) 70%, transparent); position: relative; z-index: 1; }
+.ps:not(.done):not(.current) .ps-num { background: var(--surface-2); color: var(--muted); box-shadow: none; border: 2px solid var(--border); }
+.ps .tile-ic { width: 36px; height: 36px; border-radius: 11px; }
+.ps-title { flex: 1; min-width: 0; font-weight: 800; font-size: 1.05rem; }
+.ps-ok { background: var(--t-soft); color: var(--t-ink); }
+.ps-now { background: linear-gradient(135deg, var(--t1), var(--t2)); color: #fff; }
+.ps-body { padding: 0 14px 14px 64px; }
+.ps-goal { margin: 0 0 10px; }
+.ps-links { margin-bottom: 10px; }
+.ps-done { margin-top: 10px; }
+.ps-questions { margin: 0; padding-left: 1.2em; font-family: var(--font-read); font-style: italic; }
+.ps-questions li { margin: 4px 0; }
+.ps-body textarea { width: 100%; }
+.ps.done .ps-title { color: var(--muted); }
+.parcours-end { margin-top: 14px; border: 2px solid color-mix(in srgb, #F43F5E 40%, var(--border)); }
+@media (max-width: 520px) {
+  .ps-body { padding: 0 12px 12px 12px; }
+  .ps .tile-ic { display: none; }
+  .parcours-path::before { left: 31px; }
+}
+@media (max-width: 520px) { .parcours-head .ph-title { font-size: 1.12rem; } }
+.path-btn { white-space: normal; flex-wrap: wrap; text-align: left; }
+.path-btn .path-sub { font-weight: 500; }
+@media (max-width: 420px) { .path-btn .path-sub { display: none; } }
+a.chip-btn { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.doc-top .btn.nowrap { white-space: nowrap; flex-shrink: 0; }
