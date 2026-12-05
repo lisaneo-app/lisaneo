@@ -1,7 +1,7 @@
-# Lisaneo guide — version 1.2.0
+# Lisaneo guide — version 1.3.0
 
 ## Overview
-Lisaneo is a free app for **working on any literary text, the Bible in particular**. From a passage, a lesson or an article, it prepares in a few seconds a summary sheet, a quiz, flashcards, a mind map, an outline for public speaking, a group activity or an explanation exercise (Feynman technique), and helps you **observe the text like an investigator** (who, what, when, where, why, how?) before interpreting it. For the Bible, it adds the **mystery of the day**, version comparison, cross-references, Hebrew and Greek word studies and reading plans with a guided reflection.
+Lisaneo is a free app for **working on any literary text, the Bible in particular**. From a passage, a lesson or an article, it prepares in a few seconds a summary sheet, a quiz, flashcards, a mind map, an outline for public speaking, a group activity or an explanation exercise (Feynman technique), and helps you **observe the text like an investigator** (who, what, when, where, why, how?) before interpreting it. For the Bible, it adds the **treasure of the day**, version comparison, cross-references, Hebrew and Greek word studies and reading plans with a guided reflection.
 
 - **100% free**, no account, no ads.
 - **With or without artificial intelligence**: everything works without AI; with a key (free Gemini, Claude or OpenAI), content is written by the AI and adapted to your level.
@@ -29,7 +29,7 @@ Lisaneo is a free app for **working on any literary text, the Bible in particula
 ### 2. Finding your way: five sections, five colours
 On a phone, the sections are in the bar at the bottom of the screen; on a computer or a tablet in landscape, in the left-hand column. Each section has its own colour, used on its titles, buttons and cards:
 - **Today** (sky blue): what to do today.
-- **Bible** (indigo): read a chapter, ask a question, mystery of the day, reading plans, Hebrew and Greek words, study prompts.
+- **Bible** (indigo): read a chapter, ask a question, treasure of the day, reading plans, Hebrew and Greek words, study prompts.
 - **Study** (turquoise): your library of texts and their tools.
 - **Review** (raspberry): flashcards, quizzes, exams, words to review. The badge shows the cards waiting.
 - **Me** (light plum): your rank, badges, progress, settings and this guide.
@@ -47,14 +47,14 @@ At the top of every screen: the section title, your **streak** (🔥 days in a r
 ### 4. Today
 - **Card of the day**: the number of cards to review, with “Review now”, and your study **streak**.
 - **To do today**: the **daily goal** (progress ring), cards to review and the **reading of the day** from your plans (“Read”, “I've read it”, “All days”).
-- **Mystery of the day**: one mystery of the Bible explained each day (see part 14).
+- **Treasure of the day**: each day, one treasure of the Bible explained: a revelation, a Scripture quoted by Jesus, a fulfilled prophecy or a hard verse (see part 14).
 - **My progress**: your **rank**, your points, what you still need for the next rank and your next badge.
 - **Resume**: the texts you opened last.
 
 ### 5. Rank, points and badges
-- You earn points by studying: each study day (+10), each right quiz answer (+2), each card reviewed (+1), each reading plan day (+10), each Hebrew or Greek word studied (+5), each Feynman explanation (+15), each observation grid at least half filled in (+15, once per text), each mystery meditated (+5, once per mystery), each text added (+5).
+- You earn points by studying: each study day (+10), each right quiz answer (+2), each card reviewed (+1), each reading plan day (+10), each Hebrew or Greek word studied (+5), each Feynman explanation (+15), each observation grid at least half filled in (+15, once per text), each treasure meditated (+5, once per treasure), each text added (+5).
 - Points raise your **rank**: Curious, Reader, Explorer, Disciple, Witness, Messenger, Builder, Teacher, Sage, Pillar.
-- **18 badges** reward regularity and milestones (3, 7, 30 and 100 days in a row, first quiz, perfect score, 100 cards reviewed, plan completed, 10 words studied, Investigator, 7 mysteries meditated, all the mysteries…). They are in **Me → My badges**; the ones still to earn are greyed out.
+- **19 badges** reward regularity and milestones (3, 7, 30 and 100 days in a row, first quiz, perfect score, 100 cards reviewed, plan completed, 10 words studied, Investigator, 7 treasures meditated, all the revelations, all the treasures of the year…). They are in **Me → My badges**; the ones still to earn are greyed out.
 - Points are worked out from your activity: they are the same on all your synced devices.
 
 ### 6. Add a text
@@ -120,12 +120,17 @@ Lisaneo remembers the last tool you used in each family.
   - **Slideshow**: show the text or prepared content. Next: right arrow, space, tap or swipe; full screen with F, Esc to quit.
   - **Share**: “Copy link”, “Send…”, **QR code** or “Download the file” (.lisaneo). Your highlights are only included if you tick the box; your review progress is never shared. For a copyrighted Bible version, share only with people who own it too.
 
-### 14. Bible: read, ask a question, compare, references, mysteries
+### 14. Bible: read, ask a question, compare, references, treasure of the day
 - **Bible → Continue reading** reopens the last Bible passage; **Open a chapter** adds a new one.
 - **Compare** (Read family of a passage): the same passage in Segond 1910, Darby, Martin, King James and your own version (for example a Segond 21 you pasted). Words that differ are underlined. The passage is recognised from the text's title (“John 3:16-18”).
 - **References**: for each verse, related passages from the whole Bible, most relevant first. Tap a reference to read it, then “Add to my library” (source: OpenBible.info, CC-BY).
 - **My passages**: the Bible passages you opened last.
-- **Mystery of the day**: in the Bible, a mystery is a purpose of God long hidden and then revealed (Romans 16:25-26). Each day, Lisaneo explains one, in Bible order, from Genesis to Revelation: the offspring of the woman, the Passover, the virgin and Immanuel, Daniel's kingdoms, the Trinity, the Church made of Jews and Gentiles, the mansions in the Father's house… Each mystery opens with **What is revealed**, in one clear sentence, then gives the explanation, the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this mystery” ticks it. **Bible → Mystery of the day** shows the whole journey, with your progress. The explanations are built into the app: no AI or connection needed.
+- **Treasure of the day**: each day Lisaneo explains one treasure of the Bible, alternating four series of 91 texts (364 days, then the cycle starts again):
+  - **Revelation**: a mystery, that is, a purpose of God long hidden and then revealed (Romans 16:25-26), in Bible order, from Genesis to Revelation: the offspring of the woman, the ark, the Passover, the smitten rock, the suffering servant, the torn veil, grace…
+  - **Jesus quotes Scripture**: an Old Testament passage quoted by Jesus, and what he draws from it.
+  - **Fulfilled prophecy**: an Old Testament announcement, and how it was fulfilled.
+  - **Hard verse**: an often misunderstood passage, with the common interpretations, presented without taking sides where Christians differ.
+  Each treasure opens with one clear sentence (**What is revealed**, **What Jesus draws from it**, **How it was fulfilled** or **Common interpretations**), then gives the explanation, the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this passage” ticks it. **Bible → Treasure of the day** shows the four series, with a filter by series and your progress. Quotations come from the King James Version (Louis Segond 1910 in French). The texts are built into the app: no AI or connection needed.
 - **Ask a question** (with an AI key): Bible → “Ask a question”, or the **Ask a question** button at the top of each text, which then serves as context. The AI answers in a few paragraphs, at your Bible level, and each reference it cites becomes a chip that opens the passage. Suggested questions help you start, and you can follow up with another question: the AI remembers the latest exchanges. **Keep the answer** adds it to your library; **Make a study sheet** adds it and opens its sheet. Your last 20 conversations are kept in **My questions** and synced; the bin deletes one. Answers are marked “to be checked”.
 
 ### 15. Hebrew and Greek words
@@ -160,7 +165,7 @@ Lisaneo remembers the last tool you used in each family.
 
 ### 19. Me: progress, goal and settings
 - **My rank** and **My badges** (see part 5), your streak, quiz score, study days and cards learned.
-- **My progress**: streak, record, next milestone (3, 7, 14, 30, 50, 100, 365 days), **12-week calendar**, quiz average, card memorisation and activity over the last 14 days. A study day counts: a review, a quiz, the Feynman technique, an observation grid, a mystery meditated, a reading from a plan or opening a word page.
+- **My progress**: streak, record, next milestone (3, 7, 14, 30, 50, 100, 365 days), **12-week calendar**, quiz average, card memorisation and activity over the last 14 days. A study day counts: a review, a quiz, the Feynman technique, an observation grid, a treasure meditated, a reading from a plan or opening a word page.
 - **Goal and reminder**: daily goal (cards reviewed + quiz questions; 0 to hide it) and **daily reminder**: choose the time → “Add the reminder to my calendar”, then open the downloaded file.
 - **Appearance, language, text size**: language, theme (automatic, light, dark), text size.
 - **Sync between devices**, **Backup and data**, **User guide**.
@@ -169,7 +174,7 @@ Lisaneo remembers the last tool you used in each family.
 - **Automatic sync (free)** through a private GitHub Gist: create a GitHub token with only the “gist” permission, paste it in Me → Sync between devices, then “Sync now” and tick “Sync automatically”.
 - **Add a device**: on the device already synced, “Add a device” → “Show the QR code”, to scan with the other device (or “Copy link”). The QR code contains your access: only show it to your own devices.
 - **Indicator** at the top of the screen: “Synced 2 min ago”, “Syncing…”, “Offline”… (just an icon on a phone).
-- Synced: texts, highlights, notes, summaries, observation grids, mysteries meditated, quizzes, flashcards, plans and journals, word notes, level and text size; points and badges are worked out again from your activity. Kept on each device: AI key, token, theme, language.
+- Synced: texts, highlights, notes, summaries, observation grids, treasures meditated, quizzes, flashcards, plans and journals, word notes, level and text size; points and badges are worked out again from your activity. Kept on each device: AI key, token, theme, language.
 - **Export / Import** (Me → Backup and data): one file holds everything; importing merges without overwriting newer items.
 - **Data**: “Empty the library” (deletes your texts everywhere) or “Erase everything on this device” (this device only).
 
