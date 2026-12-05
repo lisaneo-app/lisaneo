@@ -1,7 +1,7 @@
-# Guide de Lisaneo — version 1.3.1
+# Guide de Lisaneo — version 1.4.0
 
 ## Présentation
-Lisaneo est une application gratuite pour **travailler sur n'importe quel texte littéraire, la Bible en particulier**. À partir d'un passage, d'un cours ou d'un article, elle prépare en quelques secondes une fiche de synthèse, un quiz, des flashcards, une carte mentale, un plan pour parler en public, une animation de groupe ou un exercice d'explication (méthode Feynman), et t'aide à **observer le texte comme un enquêteur** (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter. Pour la Bible, elle ajoute le **trésor du jour**, la comparaison des versions, les références croisées, l'étude des mots hébreux et grecs et des plans de lecture avec méditation guidée.
+Lisaneo est une application gratuite pour **travailler sur n'importe quel texte littéraire, la Bible en particulier**. À partir d'un passage, d'un cours ou d'un article, elle prépare en quelques secondes une fiche de synthèse, un quiz, des flashcards, une carte mentale, un plan pour parler en public, une animation de groupe ou un exercice d'explication (méthode Feynman), et t'aide à **observer le texte comme un enquêteur** (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter. Des **parcours guidés** te font avancer pas à pas : lire, observer, comprendre, mémoriser, appliquer. Pour la Bible, elle ajoute le **trésor du jour**, la comparaison des versions, les références croisées, l'étude des mots hébreux et grecs et des plans de lecture avec méditation guidée.
 
 - **100 % gratuite**, sans compte, sans publicité.
 - **Avec ou sans intelligence artificielle** : tout fonctionne sans IA ; avec une clé (Gemini gratuit, Claude ou OpenAI), les contenus sont rédigés par l'IA et adaptés à ton niveau.
@@ -15,7 +15,7 @@ Lisaneo est une application gratuite pour **travailler sur n'importe quel texte 
 3. Le texte s'ouvre dans la famille **Lire** : touche le numéro d'un verset pour le surligner.
 4. Explore les quatre familles d'outils du texte : **Lire**, **Comprendre**, **S'entraîner**, **Transmettre**, et touche « Générer ».
 5. Reviens chaque jour sur **Aujourd'hui** : tes cartes à revoir, ta lecture du jour, ta série et tes points.
-6. Facultatif : ajoute une clé d'IA gratuite (partie 18) et choisis ton niveau (Moi → Mon profil d'étude).
+6. Facultatif : ajoute une clé d'IA gratuite (partie 19) et choisis ton niveau (Moi → Mon profil d'étude).
 
 ## Mode d'emploi
 
@@ -34,7 +34,7 @@ Sur téléphone, les rubriques sont dans la barre en bas de l'écran ; sur ordin
 - **Réviser** (framboise) : flashcards, quiz, examen, mots à revoir. La pastille indique les cartes en attente.
 - **Moi** (prune clair) : ton rang, tes badges, tes progrès, les réglages et ce guide.
 
-Dans chaque rubrique, les **pastilles d'icônes** ont une couleur par fonction, la même partout : violet pour les questions à l'IA, ambre pour le trésor du jour et ta série, sarcelle pour les plans et le calendrier, indigo pour les mots hébreux et grecs, rose pour les flashcards, corail pour les quiz.
+Dans chaque rubrique, les **pastilles d'icônes** ont une couleur par fonction, la même partout : violet pour les questions à l'IA, ambre pour le trésor du jour et ta série, sarcelle pour les plans et le calendrier, indigo pour les mots hébreux et grecs, rose pour les flashcards, corail pour les quiz, framboise pour les parcours guidés.
 
 En haut de chaque écran : le titre de la rubrique, ta **série** (🔥 jours d'affilée) et tes **points** (⭐), le bouton **+** pour ajouter un texte (sur Aujourd'hui et Étudier) et le choix de la langue.
 
@@ -49,14 +49,15 @@ En haut de chaque écran : le titre de la rubrique, ta **série** (🔥 jours d'
 ### 4. Aujourd'hui
 - **Carte du jour** : le nombre de cartes à revoir, avec « Réviser maintenant », et ta **série** de jours d'étude.
 - **À faire aujourd'hui** : l'**objectif du jour** (anneau de progression), les cartes à revoir et la **lecture du jour** de tes plans (« Lire », « J'ai lu », « Tous les jours »).
-- **Trésor du jour** : chaque jour, un trésor de la Bible expliqué : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile (voir partie 14).
+- **Mes parcours guidés** : les parcours en cours, avec l'étape suivante (voir partie 12).
+- **Trésor du jour** : chaque jour, un trésor de la Bible expliqué : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile (voir partie 15).
 - **Ma progression** : ton **rang**, tes points, ce qu'il te manque pour le rang suivant et ton prochain badge.
 - **Reprendre** : les derniers textes ouverts.
 
 ### 5. Rang, points et badges
-- Tu gagnes des points en étudiant : chaque jour d'étude (+10), chaque bonne réponse à un quiz (+2), chaque carte révisée (+1), chaque jour d'un plan de lecture (+10), chaque mot hébreu ou grec étudié (+5), chaque explication Feynman (+15), chaque grille d'observation remplie à moitié au moins (+15, une fois par texte), chaque trésor médité (+5, une fois par trésor), chaque texte ajouté (+5).
+- Tu gagnes des points en étudiant : chaque jour d'étude (+10), chaque bonne réponse à un quiz (+2), chaque carte révisée (+1), chaque jour d'un plan de lecture (+10), chaque mot hébreu ou grec étudié (+5), chaque explication Feynman (+15), chaque grille d'observation remplie à moitié au moins (+15, une fois par texte), chaque trésor médité (+5, une fois par trésor), chaque étape d'un parcours guidé (+5) et chaque parcours terminé (+25), chaque texte ajouté (+5).
 - Les points font monter ton **rang** : Curieux, Lecteur, Explorateur, Disciple, Témoin, Messager, Bâtisseur, Enseignant, Sage, Pilier.
-- **19 badges** récompensent la régularité et les étapes (3, 7, 30 et 100 jours d'affilée, premier quiz, sans faute, 100 cartes révisées, plan terminé, 10 mots étudiés, Enquêteur, 7 trésors médités, toutes les révélations, tous les trésors de l'année…). Ils sont dans **Moi → Mes badges** ; ceux qui restent à gagner sont grisés.
+- **21 badges** récompensent la régularité et les étapes (3, 7, 30 et 100 jours d'affilée, premier quiz, sans faute, 100 cartes révisées, plan terminé, 10 mots étudiés, Enquêteur, 7 trésors médités, toutes les révélations, tous les trésors de l'année, premier parcours…). Ils sont dans **Moi → Mes badges** ; ceux qui restent à gagner sont grisés.
 - Les points sont calculés à partir de ton activité : ils sont les mêmes sur tous tes appareils synchronisés.
 
 ### 6. Ajouter un texte
@@ -82,7 +83,7 @@ En haut d'un texte : sa progression (fiche faite, meilleur quiz, cartes acquises
 - **Comprendre** (turquoise) : Observer, Fiche, Carte mentale, Feynman, Requêtes IA (passages bibliques).
 - **S'entraîner** (framboise) : Quiz (avec examen chronométré), Flashcards.
 - **Transmettre** (violet) : Parler en public, Animation, Exporter.
-Lisaneo se souvient du dernier outil utilisé dans chaque famille.
+Lisaneo se souvient du dernier outil utilisé dans chaque famille. Le bouton **Parcours guidé**, en haut du texte, enchaîne ces outils dans l'ordre (voir partie 12).
 
 ### 9. Lire un texte
 - **Taille du texte** : boutons **A− / A+** au-dessus du texte (de 85 % à 175 %). Le réglage s'applique à toutes tes lectures et suit tes autres appareils.
@@ -108,13 +109,23 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
 - À la fin : **quiz de rattrapage** sur tes seules erreurs et « Transformer mes erreurs en flashcards ».
 - **Flashcards** : cartes recto/verso à **répétition espacée** (comme Anki), créées automatiquement ou avec l'IA, et modifiables. Après chaque carte, note-toi : À revoir, Difficile, Bien, Facile ; le délai avant la prochaine révision s'adapte.
 
-### 12. Réviser
+### 12. Parcours guidés
+Un parcours guidé t'emmène pas à pas dans l'étude d'un texte, en **cinq étapes** : **Lire**, **Observer**, **Comprendre**, **Mémoriser**, **Appliquer**.
+- **Commencer** : en haut d'un texte, touche **Parcours guidé**, puis « Commencer ce parcours ». Tu peux aussi passer par **Étudier → Parcours guidés** ou **Bible → Parcours guidés**, qui proposent tes textes et quelques passages pour débuter (Psaume 23, Jean 3, Luc 15…).
+- **Chaque étape** donne une consigne courte et ouvre le bon outil : le texte, la grille Observer, la fiche, la carte mentale, Feynman ou « Poser une question », le quiz ou les flashcards. Quand l'étape est faite, touche **C'est fait**.
+- Les étapes déjà faites avec les outils (grille d'observation remplie, fiche, carte mentale, explication Feynman, quiz ou flashcards) sont **cochées toutes seules**.
+- **Appliquer** : deux questions pour réfléchir, puis écris ce que tu retiens et ce que tu vas en faire. Ta note est enregistrée.
+- **Points** : +5 par étape, +25 quand le parcours est terminé ; badges « Premier parcours » et « 5 parcours ». Un parcours en cours apparaît sur **Aujourd'hui**.
+- **Un livre entier** : à la fin d'un parcours sur un chapitre, « Continuer le livre » ouvre le chapitre suivant pour un nouveau parcours.
+- L'avancement est sauvegardé et synchronisé. « Arrêter ce parcours » efface les étapes cochées et la note, pas le texte ni ses fiches, quiz et cartes.
+
+### 13. Réviser
 - **Révision du jour** : toutes les cartes à revoir, tous textes confondus ; « C'est parti ! » lance la séance.
 - **Modes** : Flashcards, **Mes mots** (vocabulaire hébreu et grec), Quiz et Examen chronométré (sur le dernier texte où tu as fait un quiz).
 - **Ma semaine** : un rond par jour, rempli quand tu as étudié.
 - **Par texte** : le nombre de cartes de chaque texte et celles à revoir.
 
-### 13. Transmettre : parler en public, animation, exporter
+### 14. Transmettre : parler en public, animation, exporter
 - **Parler en public** : un plan de prise de parole à partir du texte (idée centrale, introduction, **trois points** avec explication, illustration et application, conclusion, passages parallèles). Choisis la **durée** (15 à 45 minutes) et le **contexte** : Méditation, Réunion de jeunes, Groupe de maison, Étude biblique, Évangélisation ou Temps personnel.
 - **Animation** : une séance clé en main pour enfants, ados, adultes ou familles : brise-glace, lecture vivante, questions, activité, prière et matériel.
 - **Exporter** :
@@ -122,7 +133,7 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
   - **Diaporama** : projette le texte ou un contenu préparé. Suivant : flèche droite, espace, toucher ou balayer ; plein écran avec F, Échap pour quitter.
   - **Partager** : « Copier le lien », « Envoyer… », **QR code** ou « Télécharger le fichier » (.lisaneo). Tes surlignages ne sont joints que si tu coches la case ; ta progression de révision n'est jamais partagée. Pour une version biblique sous droits, ne partage qu'avec des personnes qui la possèdent aussi.
 
-### 14. Bible : lire, poser une question, comparer, références, trésor du jour
+### 15. Bible : lire, poser une question, comparer, références, trésor du jour
 - **Bible → Continuer la lecture** rouvre le dernier passage biblique ; **Ouvrir un chapitre** en ajoute un nouveau.
 - **Comparer** (famille Lire d'un passage) : le même passage en Segond 1910, Darby, Martin, King James et dans ta propre version (par exemple une Segond 21 que tu as collée). Les mots qui diffèrent sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
 - **Références** : pour chaque verset, les passages liés de toute la Bible, les plus pertinents d'abord. Touche une référence pour la lire, puis « Ajouter à ma bibliothèque » (source : OpenBible.info, CC-BY).
@@ -135,7 +146,7 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
   Chaque trésor commence par une phrase bien visible (**Ce qui est révélé**, **Ce que Jésus en tire**, **Comment elle s'est accomplie** ou **Les interprétations courantes**), puis donne l'explication, le passage à lire, quelques références pour aller plus loin et une question **À méditer**. « J'ai médité ce passage » le coche. **Bible → Trésor du jour** montre les quatre séries, avec un filtre par série et ta progression. Les citations viennent de la Segond 1910 (King James en anglais). Les textes sont inclus dans l'application : pas besoin d'IA ni de connexion.
 - **Poser une question** (avec une clé d'IA) : Bible → « Poser une question », ou le bouton **Poser une question** en haut de chaque texte, qui sert alors de contexte. L'IA répond en quelques paragraphes, selon ton niveau biblique, et chaque référence citée devient une pastille qui ouvre le passage. Des questions te sont proposées pour démarrer, et tu peux enchaîner sur une autre question : l'IA se souvient des derniers échanges. **Garder la réponse** l'ajoute à ta bibliothèque ; **Faire une fiche** l'ajoute et ouvre sa fiche. Les 20 dernières conversations sont gardées dans **Mes questions** et synchronisées ; la corbeille en efface une. Les réponses sont marquées « à vérifier ».
 
-### 15. Mots hébreux et grecs
+### 16. Mots hébreux et grecs
 - **Trouver un mot** : Bible → « Étudier un mot de la Bible », tape un mot français (amour, grâce, alliance…), un numéro Strong (H7225, G26), une translittération (shalom, agapê) ou le mot original.
 - **Mots d'un passage biblique** (famille Lire) : le texte original mot à mot ; sous chaque mot, sa translittération à la française, le mot de la Segond 1910 qui le traduit et son numéro Strong. Touche un mot pour sa **bulle** (traductions, occurrences, « Ouvrir la fiche », « Flashcard »). Le cadre **« Mots-clés du passage »** propose les mots les plus marquants.
 - **Fiche d'un mot** : traductions dans la Segond, étymologie, **racine et famille**, **champ sémantique**, **première occurrence**, **Fil du mot** (frise de la Genèse à l'Apocalypse), évolution dans l'Ancienne puis la Nouvelle Alliance (avec la Septante), **perspective eschatologique**, **concordance** filtrable, et synthèse avec l'IA (facultative, « à vérifier »).
@@ -144,20 +155,20 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
 - **Mes mots** : tes mots surlignés ou annotés, et « Réviser mes mots » (aussi dans Réviser → Mes mots).
 - Case **« Afficher l'anglais »** : sens anglais et définitions des lexiques. Sources : STEPBible.org (Tyndale House, CC BY 4.0), dictionnaire de Strong (domaine public, OpenScriptures CC BY-SA), Louis Segond 1910 (domaine public).
 
-### 16. Requêtes d'étude (avec l'IA de ton choix)
+### 17. Requêtes d'étude (avec l'IA de ton choix)
 - Six requêtes d'étude prêtes à l'emploi, avec ton passage déjà inséré : **Observer le texte (5 W + H)**, **Contexte historique et culturel**, **Structure et idée principale**, **Mots-clés et traductions**, **Liens avec d'autres passages** et **Méditation ou partage en groupe**.
 - Où les trouver : **Bible → Requêtes d'étude** (choisis un passage de ta bibliothèque ou tape une référence, par exemple « Jean 4:1-26 »), ou **Comprendre → Requêtes IA** dans un passage biblique.
 - **Copier la requête** : à coller dans une IA gratuite (ChatGPT, Gemini…), sans clé ni réglage ; les boutons « ChatGPT » et « Gemini » ouvrent ces sites.
 - **Demander à l'IA de Lisaneo** : si une clé est configurée ; la réponse s'affiche sous la requête et reste gardée avec le texte.
 - Chaque requête précise les règles de réponse : observer le texte avant de l'interpréter, versets tirés uniquement de Bibles protestantes, rien d'inventé ni d'extrapolé, approche historique et littéraire. Vérifie toujours les réponses avec la Bible.
 
-### 17. Plans de lecture et méditation
+### 18. Plans de lecture et méditation
 - **Bible → Plans de lecture** : Jean en 21 jours, Marc en 16 jours, Psaumes en 30 jours, Proverbes en un mois, Nouveau Testament en 90 jours, toute la Bible en un an, puis « Commencer ».
 - La **lecture du jour** apparaît sur Aujourd'hui et dans Bible. « Lire » affiche les chapitres dans ta version, suivis de **« Méditer ce passage »** : prier, lire lentement, réfléchir (une question qui change chaque jour), vivre (une application concrète), prier.
 - **Mon carnet du jour** : note en une ou deux phrases ce que tu retiens ; c'est enregistré automatiquement et synchronisé.
 - « J'ai lu » coche le jour et passe au suivant. En cas de retard, Lisaneo l'indique sans rien te faire perdre. « Tous les jours » montre la liste du plan ; « Étudier ce chapitre » l'ajoute à ta bibliothèque. Plusieurs plans peuvent être suivis en même temps ; « Arrêter ce plan » efface ses cases cochées.
 
-### 18. Intelligence artificielle (facultative)
+### 19. Intelligence artificielle (facultative)
 - Moi → Intelligence artificielle : choisis le fournisseur, colle ta clé, « Enregistrer » puis « Tester la connexion ».
 - **Gemini (gratuit, conseillé pour commencer)** : sur aistudio.google.com, « Get API key » → « Create API key » (aucune carte bancaire). Modèle conseillé : **Gemini Flash** ; si le quota gratuit est atteint, patiente une minute ou choisis **Gemini Flash-Lite**.
 - **Claude** (console.anthropic.com) et **OpenAI** (platform.openai.com) : facturés à l'usage, séparément des abonnements. Fixe un plafond de dépenses.
@@ -165,14 +176,14 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
 - **Cadre des réponses** : l'IA de Lisaneo observe d'abord le texte (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter, distingue ce que dit le texte de son interprétation, cite uniquement des versets de Bibles protestantes, n'invente rien (elle doit dire quand elle n'est pas sûre) et suit une approche historique et littéraire.
 - La clé reste sur l'appareil, n'est jamais synchronisée et n'est envoyée qu'au fournisseur choisi : colle-la sur chaque appareil. Les réponses de l'IA peuvent contenir des erreurs : vérifie toujours avec le texte.
 
-### 19. Moi : progrès, objectif et réglages
+### 20. Moi : progrès, objectif et réglages
 - **Mon rang** et **Mes badges** (voir partie 5), ta série, ta réussite aux quiz, tes jours d'étude et tes cartes acquises.
 - **Mes progrès** : série, record, prochain palier (3, 7, 14, 30, 50, 100, 365 jours), **calendrier des 12 dernières semaines**, moyenne aux quiz, mémorisation des cartes et activité des 14 derniers jours. Compte comme jour d'étude : une révision, un quiz, la méthode Feynman, une grille d'observation, un trésor médité, une lecture d'un plan ou l'ouverture de la fiche d'un mot.
 - **Objectif et rappel** : objectif quotidien (cartes révisées + questions de quiz ; 0 pour le masquer) et **rappel quotidien** : choisis l'heure → « Ajouter le rappel à mon agenda », puis ouvre le fichier téléchargé.
 - **Apparence, langue, taille du texte** : langue, thème (automatique, clair, sombre), taille du texte.
 - **Synchronisation entre appareils**, **Sauvegarde et données**, **Guide d'utilisation**.
 
-### 20. Synchroniser et sauvegarder
+### 21. Synchroniser et sauvegarder
 - **Synchronisation automatique (gratuite)** via un Gist privé GitHub : crée un jeton GitHub avec la seule permission « gist », colle-le dans Moi → Synchronisation entre appareils, puis « Synchroniser maintenant » et coche « Synchroniser automatiquement ».
 - **Ajouter un appareil** : sur l'appareil déjà synchronisé, « Ajouter un appareil » → « Afficher le QR code », à scanner avec l'autre appareil (ou « Copier le lien »). Le QR code contient ton accès : montre-le uniquement à tes propres appareils.
 - **Indicateur** en haut de l'écran : « Synchronisé il y a 2 min », « Synchronisation… », « Hors ligne »… (sur téléphone, une simple icône).
@@ -180,7 +191,7 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
 - **Exporter / Importer** (Moi → Sauvegarde et données) : un fichier contient tout ; l'import fusionne sans écraser les éléments plus récents.
 - **Données** : « Vider la bibliothèque » (supprime tes textes partout) ou « Tout effacer sur cet appareil » (seulement cet appareil).
 
-### 21. Confidentialité
+### 22. Confidentialité
 - Pas de compte, pas de publicité, pas de serveur : tes données restent dans ton navigateur (et dans ton Gist privé si tu actives la synchronisation).
 - Le texte n'est envoyé au fournisseur d'IA que lorsque tu touches un bouton IA ; ton niveau y est joint pour adapter la réponse.
 - Les PDF et photos importés sont lus sur ton appareil.
@@ -205,13 +216,14 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
 - **v1.1** : mystère du jour (`js/core/mysteries.js` : 46 mystères rédigés en français et en anglais, de la Genèse à l'Apocalypse, 91 depuis la v1.3 ; `js/views/mysteries.js` : carte sur Aujourd'hui et page `#/mysteres`) ; outil « Observer (5 W + H) » (`js/modules/observer.js`, famille Comprendre : grille enregistrée dans « outputs », indices repérés sans IA, suggestions de l'IA en JSON). Points et badges : activités `mystere` (une fois par mystère) et `observer` (une fois par texte) dans `js/core/level.js`. Visite guidée et bulles d'aide « ? » : `js/core/tour.js` (réglage local `local:tour:done`).
 - **v1.2** : bandeau « Ce qui est révélé » (champ `rv` de chaque mystère) ; « Poser une question » (`js/core/chat.js`, `js/views/chat.js`, adresse `#/question`) : conversations rangées dans « kv » (`chat:<id>`, 20 au plus), donc synchronisées.
 - **v1.3** : Trésor du jour (`js/core/treasures.js` : tableau `SERIES` et `todayTreasure`). Quatre séries de 91 textes, même format que `mysteries.js` : Révélation (`js/core/mysteries.js`, ordre canonique), Jésus cite l'Écriture (`js/core/series/jesus.js`, id `j-…`), Prophétie accomplie (`js/core/series/prophecies.js`, id `p-…`), Verset difficile (`js/core/series/hard.js`, id `d-…`). Jour d → série d mod 4, entrée ⌊d/4⌋ mod 91, à partir du 5 décembre 2026. Format : `r` [livre, chapitre, versets] en numérotation Segond 1910, `e`/`e2` quand la numérotation King James diffère (certains psaumes, Ecclésiaste 12, Osée 12…). Page `#/mysteres/<série>` avec filtre ; activités toujours de type `mystere` ; badges « 7 trésors médités », « Toutes les révélations », « Tous les trésors de l'année ».
+- **v1.4** : parcours guidés d'étude (`js/core/parcours.js` : tableau `STEPS` des cinq étapes, détection des étapes déjà faites ; `js/views/parcours.js` : adresses `#/parcours` et `#/parcours/<texte>`). Avancement rangé dans « kv » (`parcours:<texte>` : début, étapes faites, note), donc synchronisé ; points calculés dans `js/core/level.js` à partir de cet avancement (5 par étape, 25 par parcours terminé) ; activité `etape` pour la série de jours.
 
 ---
 
-# Lisaneo guide — version 1.3.1
+# Lisaneo guide — version 1.4.0
 
 ## Overview
-Lisaneo is a free app for **working on any literary text, the Bible in particular**. From a passage, a lesson or an article, it prepares in a few seconds a summary sheet, a quiz, flashcards, a mind map, an outline for public speaking, a group activity or an explanation exercise (Feynman technique), and helps you **observe the text like an investigator** (who, what, when, where, why, how?) before interpreting it. For the Bible, it adds the **treasure of the day**, version comparison, cross-references, Hebrew and Greek word studies and reading plans with a guided reflection.
+Lisaneo is a free app for **working on any literary text, the Bible in particular**. From a passage, a lesson or an article, it prepares in a few seconds a summary sheet, a quiz, flashcards, a mind map, an outline for public speaking, a group activity or an explanation exercise (Feynman technique), and helps you **observe the text like an investigator** (who, what, when, where, why, how?) before interpreting it. **Guided paths** take you forward step by step: read, observe, understand, memorise, apply. For the Bible, it adds the **treasure of the day**, version comparison, cross-references, Hebrew and Greek word studies and reading plans with a guided reflection.
 
 - **100% free**, no account, no ads.
 - **With or without artificial intelligence**: everything works without AI; with a key (free Gemini, Claude or OpenAI), content is written by the AI and adapted to your level.
@@ -225,7 +237,7 @@ Lisaneo is a free app for **working on any literary text, the Bible in particula
 3. The text opens in the **Read** family: tap a verse number to highlight it.
 4. Explore the text's four tool families: **Read**, **Understand**, **Practise**, **Share**, and tap “Generate”.
 5. Come back to **Today** every day: your cards to review, your reading of the day, your streak and your points.
-6. Optional: add a free AI key (part 18) and choose your level (Me → My study profile).
+6. Optional: add a free AI key (part 19) and choose your level (Me → My study profile).
 
 ## User manual
 
@@ -244,7 +256,7 @@ On a phone, the sections are in the bar at the bottom of the screen; on a comput
 - **Review** (raspberry): flashcards, quizzes, exams, words to review. The badge shows the cards waiting.
 - **Me** (light plum): your rank, badges, progress, settings and this guide.
 
-In every section, the **icon badges** have one colour per function, the same everywhere: violet for questions to the AI, amber for the treasure of the day and your streak, teal for plans and the calendar, indigo for Hebrew and Greek words, pink for flashcards, coral for quizzes.
+In every section, the **icon badges** have one colour per function, the same everywhere: violet for questions to the AI, amber for the treasure of the day and your streak, teal for plans and the calendar, indigo for Hebrew and Greek words, pink for flashcards, coral for quizzes, raspberry for guided paths.
 
 At the top of every screen: the section title, your **streak** (🔥 days in a row) and your **points** (⭐), the **+** button to add a text (on Today and Study) and the language choice.
 
@@ -259,14 +271,15 @@ At the top of every screen: the section title, your **streak** (🔥 days in a r
 ### 4. Today
 - **Card of the day**: the number of cards to review, with “Review now”, and your study **streak**.
 - **To do today**: the **daily goal** (progress ring), cards to review and the **reading of the day** from your plans (“Read”, “I've read it”, “All days”).
-- **Treasure of the day**: each day, one treasure of the Bible explained: a revelation, a Scripture quoted by Jesus, a fulfilled prophecy or a hard verse (see part 14).
+- **My guided paths**: the paths in progress, with the next step (see part 12).
+- **Treasure of the day**: each day, one treasure of the Bible explained: a revelation, a Scripture quoted by Jesus, a fulfilled prophecy or a hard verse (see part 15).
 - **My progress**: your **rank**, your points, what you still need for the next rank and your next badge.
 - **Resume**: the texts you opened last.
 
 ### 5. Rank, points and badges
-- You earn points by studying: each study day (+10), each right quiz answer (+2), each card reviewed (+1), each reading plan day (+10), each Hebrew or Greek word studied (+5), each Feynman explanation (+15), each observation grid at least half filled in (+15, once per text), each treasure meditated (+5, once per treasure), each text added (+5).
+- You earn points by studying: each study day (+10), each right quiz answer (+2), each card reviewed (+1), each reading plan day (+10), each Hebrew or Greek word studied (+5), each Feynman explanation (+15), each observation grid at least half filled in (+15, once per text), each treasure meditated (+5, once per treasure), each guided path step (+5) and each path completed (+25), each text added (+5).
 - Points raise your **rank**: Curious, Reader, Explorer, Disciple, Witness, Messenger, Builder, Teacher, Sage, Pillar.
-- **19 badges** reward regularity and milestones (3, 7, 30 and 100 days in a row, first quiz, perfect score, 100 cards reviewed, plan completed, 10 words studied, Investigator, 7 treasures meditated, all the revelations, all the treasures of the year…). They are in **Me → My badges**; the ones still to earn are greyed out.
+- **21 badges** reward regularity and milestones (3, 7, 30 and 100 days in a row, first quiz, perfect score, 100 cards reviewed, plan completed, 10 words studied, Investigator, 7 treasures meditated, all the revelations, all the treasures of the year, first path…). They are in **Me → My badges**; the ones still to earn are greyed out.
 - Points are worked out from your activity: they are the same on all your synced devices.
 
 ### 6. Add a text
@@ -292,7 +305,7 @@ At the top of a text: its progress (sheet done, best quiz, cards learned), then 
 - **Understand** (turquoise): Observe, Sheet, Mind map, Feynman, AI prompts (Bible passages).
 - **Practise** (raspberry): Quiz (with a timed exam), Flashcards.
 - **Share** (violet): Public speaking, Activity, Export.
-Lisaneo remembers the last tool you used in each family.
+Lisaneo remembers the last tool you used in each family. The **Guided path** button, at the top of the text, takes you through these tools in order (see part 12).
 
 ### 9. Read a text
 - **Text size**: **A− / A+** buttons above the text (85% to 175%). The setting applies to all your reading and follows your other devices.
@@ -318,13 +331,23 @@ Lisaneo remembers the last tool you used in each family.
 - At the end: a **catch-up quiz** on your mistakes only and “Turn my mistakes into flashcards”.
 - **Flashcards**: front/back cards with **spaced repetition** (like Anki), created automatically or with AI, and editable. After each card, rate yourself: Again, Hard, Good, Easy; the delay before the next review adapts.
 
-### 12. Review
+### 12. Guided paths
+A guided path takes you through the study of a text step by step, in **five steps**: **Read**, **Observe**, **Understand**, **Memorise**, **Apply**.
+- **Start**: at the top of a text, tap **Guided path**, then “Start this path”. You can also go through **Study → Guided paths** or **Bible → Guided paths**, which suggest your texts and a few passages to begin with (Psalm 23, John 3, Luke 15…).
+- **Each step** gives a short instruction and opens the right tool: the text, the Observe grid, the sheet, the mind map, Feynman or “Ask a question”, the quiz or the flashcards. When the step is done, tap **Done**.
+- Steps you have already done with the tools (observation grid filled in, sheet, mind map, Feynman explanation, quiz or flashcards) are **ticked automatically**.
+- **Apply**: two questions to reflect on, then write down what you take away and what you will do with it. Your note is saved.
+- **Points**: +5 per step, +25 when the path is completed; “First path” and “5 paths” badges. A path in progress shows on **Today**.
+- **A whole book**: at the end of a path on a chapter, “Continue the book” opens the next chapter for a new path.
+- Progress is backed up and synced. “Stop this path” erases the ticked steps and the note, not the text or its sheets, quizzes and cards.
+
+### 13. Review
 - **Today's review**: all the cards to review, from all texts; “Let's go!” starts the session.
 - **Modes**: Flashcards, **My words** (Hebrew and Greek vocabulary), Quiz and Timed exam (on the last text where you took a quiz).
 - **My week**: one circle per day, filled when you studied.
 - **By text**: the number of cards for each text and those to review.
 
-### 13. Share: public speaking, group activity, export
+### 14. Share: public speaking, group activity, export
 - **Public speaking**: a talk outline from the text (central idea, introduction, **three points** with explanation, illustration and application, conclusion, parallel passages). Choose the **length** (15 to 45 minutes) and the **context**: Devotional, Youth meeting, Home group, Bible study, Outreach or Personal time.
 - **Activity**: a ready-to-use session for children, teens, adults or families: ice-breaker, lively reading, questions, activity, prayer and materials.
 - **Export**:
@@ -332,7 +355,7 @@ Lisaneo remembers the last tool you used in each family.
   - **Slideshow**: show the text or prepared content. Next: right arrow, space, tap or swipe; full screen with F, Esc to quit.
   - **Share**: “Copy link”, “Send…”, **QR code** or “Download the file” (.lisaneo). Your highlights are only included if you tick the box; your review progress is never shared. For a copyrighted Bible version, share only with people who own it too.
 
-### 14. Bible: read, ask a question, compare, references, treasure of the day
+### 15. Bible: read, ask a question, compare, references, treasure of the day
 - **Bible → Continue reading** reopens the last Bible passage; **Open a chapter** adds a new one.
 - **Compare** (Read family of a passage): the same passage in Segond 1910, Darby, Martin, King James and your own version (for example a Segond 21 you pasted). Words that differ are underlined. The passage is recognised from the text's title (“John 3:16-18”).
 - **References**: for each verse, related passages from the whole Bible, most relevant first. Tap a reference to read it, then “Add to my library” (source: OpenBible.info, CC-BY).
@@ -345,7 +368,7 @@ Lisaneo remembers the last tool you used in each family.
   Each treasure opens with one clear sentence (**What is revealed**, **What Jesus draws from it**, **How it was fulfilled** or **Common interpretations**), then gives the explanation, the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this passage” ticks it. **Bible → Treasure of the day** shows the four series, with a filter by series and your progress. Quotations come from the King James Version (Louis Segond 1910 in French). The texts are built into the app: no AI or connection needed.
 - **Ask a question** (with an AI key): Bible → “Ask a question”, or the **Ask a question** button at the top of each text, which then serves as context. The AI answers in a few paragraphs, at your Bible level, and each reference it cites becomes a chip that opens the passage. Suggested questions help you start, and you can follow up with another question: the AI remembers the latest exchanges. **Keep the answer** adds it to your library; **Make a study sheet** adds it and opens its sheet. Your last 20 conversations are kept in **My questions** and synced; the bin deletes one. Answers are marked “to be checked”.
 
-### 15. Hebrew and Greek words
+### 16. Hebrew and Greek words
 - **Find a word**: Bible → “Study a Bible word”, type an English or French word (love, grace, covenant…), a Strong's number (H7225, G26), a transliteration (shalom, agape) or the original word.
 - **Words of a Bible passage** (Read family): the original text word by word; under each word, its transliteration, the Segond 1910 word that translates it and its Strong's number. Tap a word for its **bubble** (translations, occurrences, “Open the word page”, “Flashcard”). The **“Key words of the passage”** box suggests the most striking words.
 - **Word page**: translations, etymology, **root and family**, **semantic field**, **first occurrence**, **Word thread** (timeline from Genesis to Revelation), development through the Old then New Covenant (with the Septuagint), **eschatological perspective**, filterable **concordance**, and an AI synthesis (optional, “to be checked”).
@@ -354,20 +377,20 @@ Lisaneo remembers the last tool you used in each family.
 - **My words**: your highlighted or annotated words, and “Review my words” (also in Review → My words).
 - **“Show English”** box: English meanings and lexicon definitions. Sources: STEPBible.org (Tyndale House, CC BY 4.0), Strong's dictionary (public domain, OpenScriptures CC BY-SA), Louis Segond 1910 (public domain).
 
-### 16. Study prompts (with the AI of your choice)
+### 17. Study prompts (with the AI of your choice)
 - Six ready-to-use study prompts, with your passage already filled in: **Observe the text (5 W + H)**, **Historical and cultural context**, **Structure and main idea**, **Key words and translations**, **Links with other passages** and **Reflection or group sharing**.
 - Where to find them: **Bible → Study prompts** (choose a passage from your library or type a reference, for example “John 4:1-26”), or **Understand → AI prompts** in a Bible passage.
 - **Copy the prompt**: paste it into a free AI (ChatGPT, Gemini…), with no key or setup; the “ChatGPT” and “Gemini” buttons open those sites.
 - **Ask Lisaneo's AI**: if a key is set up; the answer appears under the prompt and is kept with the text.
 - Each prompt states the answer rules: observe the text before interpreting it, verses only from Protestant Bibles, nothing invented or extrapolated, a historical and literary approach. Always check the answers against the Bible.
 
-### 17. Reading plans and reflection
+### 18. Reading plans and reflection
 - **Bible → Reading plans**: John in 21 days, Mark in 16 days, Psalms in 30 days, Proverbs in a month, New Testament in 90 days, the whole Bible in a year, then “Start”.
 - The **reading of the day** appears on Today and in Bible. “Read” shows the chapters in your version, followed by **“Reflect on this passage”**: pray, read slowly, reflect (a question that changes every day), live it (a concrete application), pray.
 - **My journal for today**: write in a sentence or two what you take away; it is saved automatically and synced.
 - “I've read it” ticks the day and moves to the next one. If you fall behind, Lisaneo shows it without making you lose anything. “All days” shows the plan's list; “Study this chapter” adds it to your library. Several plans can run at once; “Stop this plan” clears its ticks.
 
-### 18. Artificial intelligence (optional)
+### 19. Artificial intelligence (optional)
 - Me → Artificial intelligence: choose the provider, paste your key, “Save” then “Test the connection”.
 - **Gemini (free, recommended to start)**: at aistudio.google.com, “Get API key” → “Create API key” (no credit card). Recommended model: **Gemini Flash**; if the free quota is reached, wait a minute or choose **Gemini Flash-Lite**.
 - **Claude** (console.anthropic.com) and **OpenAI** (platform.openai.com): pay-as-you-go, separate from subscriptions. Set a spending limit.
@@ -375,14 +398,14 @@ Lisaneo remembers the last tool you used in each family.
 - **Answer rules**: Lisaneo's AI first observes the text (who, what, when, where, why, how?) before interpreting it, distinguishes what the text says from its interpretation, quotes only verses from Protestant Bibles, invents nothing (it must say when it is not sure) and follows a historical and literary approach.
 - The key stays on the device, is never synced and is only sent to the chosen provider: paste it on each device. AI answers can contain mistakes: always check against the text.
 
-### 19. Me: progress, goal and settings
+### 20. Me: progress, goal and settings
 - **My rank** and **My badges** (see part 5), your streak, quiz score, study days and cards learned.
 - **My progress**: streak, record, next milestone (3, 7, 14, 30, 50, 100, 365 days), **12-week calendar**, quiz average, card memorisation and activity over the last 14 days. A study day counts: a review, a quiz, the Feynman technique, an observation grid, a treasure meditated, a reading from a plan or opening a word page.
 - **Goal and reminder**: daily goal (cards reviewed + quiz questions; 0 to hide it) and **daily reminder**: choose the time → “Add the reminder to my calendar”, then open the downloaded file.
 - **Appearance, language, text size**: language, theme (automatic, light, dark), text size.
 - **Sync between devices**, **Backup and data**, **User guide**.
 
-### 20. Sync and back up
+### 21. Sync and back up
 - **Automatic sync (free)** through a private GitHub Gist: create a GitHub token with only the “gist” permission, paste it in Me → Sync between devices, then “Sync now” and tick “Sync automatically”.
 - **Add a device**: on the device already synced, “Add a device” → “Show the QR code”, to scan with the other device (or “Copy link”). The QR code contains your access: only show it to your own devices.
 - **Indicator** at the top of the screen: “Synced 2 min ago”, “Syncing…”, “Offline”… (just an icon on a phone).
@@ -390,7 +413,7 @@ Lisaneo remembers the last tool you used in each family.
 - **Export / Import** (Me → Backup and data): one file holds everything; importing merges without overwriting newer items.
 - **Data**: “Empty the library” (deletes your texts everywhere) or “Erase everything on this device” (this device only).
 
-### 21. Privacy
+### 22. Privacy
 - No account, no ads, no server: your data stays in your browser (and in your private Gist if you turn on sync).
 - The text is only sent to the AI provider when you tap an AI button; your level is included to adapt the answer.
 - Imported PDFs and photos are read on your device.
@@ -415,3 +438,4 @@ Lisaneo remembers the last tool you used in each family.
 - **v1.1**: mystery of the day (`js/core/mysteries.js`: 46 mysteries written in French and English, from Genesis to Revelation, 91 since v1.3; `js/views/mysteries.js`: card on Today and `#/mysteres` page); “Observe (5 W + H)” tool (`js/modules/observer.js`, Understand family: grid saved in “outputs”, clues spotted without AI, AI suggestions as JSON). Points and badges: `mystere` (once per mystery) and `observer` (once per text) activities in `js/core/level.js`. Guided tour and “?” help bubbles: `js/core/tour.js` (local setting `local:tour:done`).
 - **v1.2**: “What is revealed” banner (`rv` field of each mystery); “Ask a question” (`js/core/chat.js`, `js/views/chat.js`, `#/question` address): conversations stored in “kv” (`chat:<id>`, 20 at most), so they are synced.
 - **v1.3**: Treasure of the day (`js/core/treasures.js`: `SERIES` array and `todayTreasure`). Four series of 91 texts, same format as `mysteries.js`: Revelation (`js/core/mysteries.js`, canonical order), Jesus quotes Scripture (`js/core/series/jesus.js`, ids `j-…`), Fulfilled prophecy (`js/core/series/prophecies.js`, ids `p-…`), Hard verse (`js/core/series/hard.js`, ids `d-…`). Day d → series d mod 4, entry ⌊d/4⌋ mod 91, from 5 December 2026. Format: `r` [book, chapter, verses] in Segond 1910 numbering, `e`/`e2` when the King James numbering differs (some psalms, Ecclesiastes 12, Hosea 12…). `#/mysteres/<series>` page with filter; activities still of type `mystere`; badges “7 treasures meditated”, “All the revelations”, “All the treasures of the year”.
+- **v1.4**: guided study paths (`js/core/parcours.js`: `STEPS` array of the five steps, detection of steps already done; `js/views/parcours.js`: `#/parcours` and `#/parcours/<text>` addresses). Progress stored in “kv” (`parcours:<text>`: start, steps done, note), so it is synced; points computed in `js/core/level.js` from that progress (5 per step, 25 per completed path); `etape` activity for the study-day streak.
