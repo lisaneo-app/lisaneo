@@ -5,6 +5,11 @@ import { all, logActivity } from '../core/store.js';
 import { MYSTERIES, todayIndex, textOf, refText, mainRef, crossRefs, readHref } from '../core/mysteries.js';
 import { tileIc } from './today.js';
 
+// v1.1.5 : les citations bibliques (« … » ou “…”) en italique discret, pour que la révélation ressorte.
+function quotes(str) {
+  return str.split(/(«[^»]*»|“[^”]*”)/).filter(Boolean).map(p => /^[«“]/.test(p) ? h('span', { class: 'myst-cite' }, p) : p);
+}
+
 // Mystères déjà médités (journal d'activité : synchronisé entre appareils comme le reste).
 export async function meditated() {
   return new Set((await all('activity')).filter(a => a.type === 'mystere').map(a => a.key));
@@ -23,7 +28,8 @@ export function mysteryCard(m, { done, today = false, full = true, onDone } = {}
       if (onDone) onDone();
     } }, icon('check', 16), done ? t('Médité') : t('J’ai médité ce mystère'));
   const body = h('div', { class: 'myst-body' },
-    h('p', { class: 'reading' }, x.x),
+    h('div', { class: 'myst-sub' }, t('L’explication')),
+    h('p', { class: 'reading myst-x' }, quotes(x.x)),
     h('div', { class: 'myst-q' }, h('b', {}, t('À méditer')), ' ', x.q),
     h('div', { class: 'row small myst-refs' }, h('span', { class: 'muted' }, t('Pour aller plus loin :')),
       crossRefs(m).map(r => h('a', { class: 'chip', href: readHref(r) }, refText(r)))),
@@ -38,6 +44,10 @@ export function mysteryCard(m, { done, today = false, full = true, onDone } = {}
         h('h3', {}, x.t),
         h('div', { class: 'muted small' }, refText(ref))),
       done ? h('span', { class: 'chip accent', title: t('Médité') }, icon('check', 14)) : null));
+  // v1.1.5 : ce qui est révélé, en évidence, avant l'explication et les versets
+  if (x.rv) card.append(h('div', { class: 'myst-reveal' },
+    h('div', { class: 'myst-reveal-k' }, icon('spark', 16), t('Ce qui est révélé')),
+    h('p', {}, x.rv)));
   if (full) card.append(body);
   else {
     const more = h('button', { class: 'btn ghost small', type: 'button', onclick: () => { more.replaceWith(body); } }, t('Lire l’explication'), icon('next', 16));
