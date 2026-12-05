@@ -6,6 +6,8 @@ import { all } from './store.js';
 import { studyStats } from './streak.js';
 import { activePlans } from './plans.js';
 import { MYSTERIES } from './mysteries.js';
+import { ALL_TREASURES } from './treasures.js';
+const REV_IDS = new Set(MYSTERIES.map(m => m.id));
 
 // Points gagnés pour chaque action.
 export const POINTS = { day: 10, answer: 2, card: 1, feynman: 15, lecture: 10, mot: 5, doc: 5, mystere: 5, observer: 15 };
@@ -34,8 +36,10 @@ export const BADGES = [
   ['mots10', 'type', '10 mots étudiés', c => c.words >= 10],
   ['feynman1', 'bulb', 'Explique-le !', c => c.feynman >= 1],
   ['enqueteur', 'eye', 'Enquêteur', c => c.observer >= 1],
-  ['mysteres7', 'key', '7 mystères médités', c => c.mysteres >= 7],
-  ['mysteres45', 'key', 'Tout le parcours des mystères', c => c.mysteres >= MYSTERIES.length]
+  ['mysteres7', 'key', '7 trésors médités', c => c.mysteres >= 7],
+  ['mysteres45', 'key', 'Toutes les révélations', c => c.revs >= MYSTERIES.length],
+  // v1.3 : toute l'année du Trésor du jour (les quatre séries).
+  ['tresors', 'star', 'Tous les trésors de l’année', c => c.mysteres >= ALL_TREASURES.length]
 ];
 
 export function rankOf(points) {
@@ -65,7 +69,8 @@ export function computeScore({ acts = [], cards = [], docs = [], plansDone = 0 }
     cards: reviewed, mastered: cards.filter(x => x.reps && x.interval >= 21).length,
     lecture, plansDone, words, feynman: by('feynman').length,
     // v1.1 : un mystère et une grille d'observation ne comptent qu'une fois chacun.
-    mysteres: new Set(by('mystere').map(a => a.key)).size, observer: new Set(by('observer').map(a => a.docId)).size
+    // v1.3 : « mysteres » compte les quatre séries du Trésor du jour ; « revs » la seule série Révélation.
+    mysteres: new Set(by('mystere').map(a => a.key)).size, revs: new Set(by('mystere').map(a => a.key).filter(k => REV_IDS.has(k))).size, observer: new Set(by('observer').map(a => a.docId)).size
   };
   const points = c.days * POINTS.day + answers * POINTS.answer + reviewed * POINTS.card + c.feynman * POINTS.feynman
     + c.lecture * POINTS.lecture + by('mot').length * POINTS.mot + c.docs * POINTS.doc
