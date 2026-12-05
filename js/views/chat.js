@@ -53,7 +53,7 @@ export async function chatView(el, args) {
   const lv = LEVELS.find(l => l.id === lvId);
 
   el.append(h('a', { class: 'btn ghost small no-print', href: doc ? '#/doc/' + doc.id : '#/bible' }, icon('back', 18), doc ? doc.title : t('Bible')),
-    h('div', { class: 'chat-head' }, tileIc('chat', 'bib'),
+    h('div', { class: 'chat-head' }, tileIc('chat', 'bib', true, 'violet'),
       h('div', {}, h('h1', { style: { margin: 0 } }, t('Poser une question')),
         h('p', { class: 'muted small', style: { margin: '2px 0 0' } }, t('Une question sur la Bible ou sur le texte que tu étudies : l’IA répond en citant ses références.')))));
 

@@ -10,7 +10,8 @@ import { todayCard } from './plans.js';
 import { todayMystery } from './mysteries.js';
 
 // Pastille d'icône colorée (couleur de la rubrique indiquée, ou de la rubrique courante).
-export const tileIc = (name, rub, solid = true) => h('span', { class: 'tile-ic' + (solid ? ' solid' : ''), 'data-rub': rub || null }, icon(name, 22));
+// v1.3.1 : tone = teinte propre à la fonction (voir TONES dans app.css) ; sans tone, la pastille prend la couleur de la rubrique.
+export const tileIc = (name, rub, solid = true, tone = null) => h('span', { class: 'tile-ic' + (solid ? ' solid' : ''), 'data-rub': rub || null, 'data-tone': tone }, icon(name, 22));
 
 // Carte « Mon rang » : points, rang, prochain palier et prochain badge (visible sur Aujourd'hui et dans Moi).
 export function rankCard(sc, { compact = false } = {}) {
@@ -73,11 +74,11 @@ export async function todayView(el) {
   if (goal) todo.push(h('a', { class: 'card goal-card', href: due ? '#/reviser' : '#/progres', 'data-rub': 'me' }, goalRing(prog.total, goal),
     h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, prog.total >= goal ? t('🎉 Objectif du jour atteint !') : t('Objectif du jour')),
       h('div', { class: 'muted small' }, t('{n} / {g} cartes et questions', { n: Math.min(prog.total, 999), g: goal })))));
-  if (due) todo.push(h('a', { class: 'card tile', href: '#/reviser', 'data-rub': 'rev' }, tileIc('cards', 'rev'),
+  if (due) todo.push(h('a', { class: 'card tile', href: '#/reviser', 'data-rub': 'rev', 'data-tone': 'rose' }, tileIc('cards', 'rev', true, 'rose'),
     h('div', { class: 'tile-big' }, due), h('b', {}, tn(due, 'carte à revoir', 'cartes à revoir')), h('span', { class: 'muted small' }, t('≈ {m} min', { m: Math.max(1, Math.round(due * 0.3)) }))));
   left.append(h('h2', { class: 'sec-h' }, t('À faire aujourd’hui')), ...todo);
   left.append(...reading.map(a => { const c = todayCard(a, () => { el.replaceChildren(); todayView(el); }, { home: true }); c.dataset.rub = 'bib'; return c; }));
-  if (!reading.length) left.append(h('a', { class: 'card row link-card', href: '#/plans', 'data-rub': 'bib' }, tileIc('calendar', 'bib'),
+  if (!reading.length) left.append(h('a', { class: 'card row link-card', href: '#/plans', 'data-rub': 'bib' }, tileIc('calendar', 'bib', true, 'sarcelle'),
     h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Lire la Bible chaque jour')), h('div', { class: 'muted small' }, t('Choisis un plan de lecture : Jean en 21 jours, les Psaumes en 30 jours…'))), icon('next')));
 
   // Trésor du jour (v1.1, quatre séries depuis v1.3).

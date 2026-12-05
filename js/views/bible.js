@@ -42,12 +42,12 @@ export async function bibleView(el) {
 
   left.append(wordSearch(),
     h('div', { class: 'tiles' },
-      h('a', { class: 'card tile', href: '#/question' }, tileIc('chat'), h('b', {}, t('Poser une question')), h('span', { class: 'muted small' }, t('L’IA répond avec ses références'))),
-      h('a', { class: 'card tile', href: '#/mysteres' }, tileIc('key'), h('b', {}, t('Trésor du jour')), h('span', { class: 'muted small' }, t('Révélations, prophéties, versets difficiles…'))),
-      h('a', { class: 'card tile', href: '#/plans' }, tileIc('calendar'), h('b', {}, t('Plans de lecture')), h('span', { class: 'muted small' }, t('Un peu chaque jour, avec une méditation guidée'))),
-      h('a', { class: 'card tile', href: '#/requetes' }, tileIc('spark'), h('b', {}, t('Requêtes d’étude')), h('span', { class: 'muted small' }, t('Des questions prêtes pour l’IA'))),
-      h('a', { class: 'card tile', href: '#/mot' }, tileIc('type'), h('b', {}, t('Mots hébreux et grecs')), h('span', { class: 'muted small' }, t('Recherche, fiches et mes mots'))),
-      h('a', { class: 'card tile', href: '#/recherche' }, tileIc('search'), h('b', {}, t('Rechercher')), h('span', { class: 'muted small' }, t('Un mot dans tous tes textes')))));
+      h('a', { class: 'card tile', href: '#/question' }, tileIc('chat', null, true, 'violet'), h('b', {}, t('Poser une question')), h('span', { class: 'muted small' }, t('L’IA répond avec ses références'))),
+      h('a', { class: 'card tile', href: '#/mysteres' }, tileIc('key', null, true, 'ambre'), h('b', {}, t('Trésor du jour')), h('span', { class: 'muted small' }, t('Révélations, prophéties, versets difficiles…'))),
+      h('a', { class: 'card tile', href: '#/plans' }, tileIc('calendar', null, true, 'sarcelle'), h('b', {}, t('Plans de lecture')), h('span', { class: 'muted small' }, t('Un peu chaque jour, avec une méditation guidée'))),
+      h('a', { class: 'card tile', href: '#/requetes' }, tileIc('spark', null, true, 'lavande'), h('b', {}, t('Requêtes d’étude')), h('span', { class: 'muted small' }, t('Des questions prêtes pour l’IA'))),
+      h('a', { class: 'card tile', href: '#/mot' }, tileIc('type', null, true, 'indigo'), h('b', {}, t('Mots hébreux et grecs')), h('span', { class: 'muted small' }, t('Recherche, fiches et mes mots'))),
+      h('a', { class: 'card tile', href: '#/recherche' }, tileIc('search', null, true, 'ciel'), h('b', {}, t('Rechercher')), h('span', { class: 'muted small' }, t('Un mot dans tous tes textes')))));
 
   if (reading.length) right.append(h('h2', { class: 'sec-h' }, t('Ma lecture du jour')), ...reading.map(a => todayCard(a, () => { el.replaceChildren(); bibleView(el); }, { home: true })));
   right.append(h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Mes passages')),

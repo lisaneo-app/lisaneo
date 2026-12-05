@@ -25,13 +25,13 @@ export async function meView(el) {
   el.append(grid);
 
   left.append(h('div', { class: 'tiles' },
-    h('a', { class: 'card tile', href: '#/progres', 'data-rub': 'sun' }, tileIc('flame', 'sun'), h('div', { class: 'tile-big' }, tn(sc.streak.streak, '{n} jour', '{n} jours')),
+    h('a', { class: 'card tile', href: '#/progres', 'data-rub': 'sun', 'data-tone': 'ambre' }, tileIc('flame', 'sun', true, 'ambre'), h('div', { class: 'tile-big' }, tn(sc.streak.streak, '{n} jour', '{n} jours')),
       h('span', { class: 'muted small' }, t('Série en cours · record : {b}', { b: sc.streak.best }))),
-    h('a', { class: 'card tile', href: '#/progres', 'data-rub': 'rev' }, tileIc('quiz', 'rev'), h('div', { class: 'tile-big' }, avg === null ? '—' : avg + ' %'),
+    h('a', { class: 'card tile', href: '#/progres', 'data-rub': 'rev', 'data-tone': 'corail' }, tileIc('quiz', 'rev', true, 'corail'), h('div', { class: 'tile-big' }, avg === null ? '—' : avg + ' %'),
       h('span', { class: 'muted small' }, t('Réussite moyenne aux quiz'))),
-    h('a', { class: 'card tile', href: '#/progres', 'data-rub': 'bib' }, tileIc('calendar', 'bib'), h('div', { class: 'tile-big' }, c.days),
+    h('a', { class: 'card tile', href: '#/progres', 'data-rub': 'bib', 'data-tone': 'sarcelle' }, tileIc('calendar', 'bib', true, 'sarcelle'), h('div', { class: 'tile-big' }, c.days),
       h('span', { class: 'muted small' }, t('Jours d’étude au total'))),
-    h('a', { class: 'card tile', href: '#/progres', 'data-rub': 'stu' }, tileIc('check', 'stu'), h('div', { class: 'tile-big' }, c.mastered),
+    h('a', { class: 'card tile', href: '#/progres', 'data-rub': 'stu', 'data-tone': 'rose' }, tileIc('check', 'stu', true, 'rose'), h('div', { class: 'tile-big' }, c.mastered),
       h('span', { class: 'muted small' }, t('Cartes acquises')))));
 
   // Badges : gagnés en couleur, les autres en gris avec leur condition.
@@ -51,17 +51,17 @@ export async function meView(el) {
       h('li', {}, t('Chaque texte ajouté : +{n}', { n: POINTS.doc }))),
     h('p', { class: 'muted small', style: { margin: 0 } }, t('Les points sont calculés à partir de ton activité : ils sont les mêmes sur tous tes appareils synchronisés.'))));
 
-  const row = (href, ic, rub, label, sub) => h('a', { class: 'list-row', href }, tileIc(ic, rub, false),
+  const row = (href, ic, tone, label, sub) => h('a', { class: 'list-row', href }, tileIc(ic, null, false, tone),
     h('div', { class: 'lr-text' }, h('b', {}, label), sub ? h('span', { class: 'muted small' }, sub) : null), icon('next'));
   const langName = (LANGS.find(l => l[0] === LANG) || [])[1];
   right.append(h('h2', { class: 'sec-h' }, t('Mon espace')),
     h('div', { class: 'card list-card' },
-      row('#/progres', 'chart', 'me', t('Mes progrès'), t('Calendrier, activité, mémorisation')),
-      row('#/reglages/profil', 'user', 'bib', t('Mon profil d’étude'), t('Niveau biblique pour l’IA')),
-      row('#/reglages/objectif', 'flame', 'sun', t('Objectif et rappel'), null),
-      row('#/reglages/ia', 'spark', 'tra', t('Intelligence artificielle'), t('Facultatif, avec ta propre clé')),
-      row('#/reglages/synchro', 'sync', 'stu', t('Synchronisation entre appareils'), sync ? t('Activée') : t('Désactivée')),
-      row('#/reglages/apparence', 'moon', null, t('Apparence, langue, taille du texte'), langName),
-      row('#/reglages/sauvegarde', 'download', null, t('Sauvegarde et données'), null),
-      row('#/guide', 'help', null, t('Guide d’utilisation'), null)));
+      row('#/progres', 'chart', 'bleu', t('Mes progrès'), t('Calendrier, activité, mémorisation')),
+      row('#/reglages/profil', 'user', 'indigo', t('Mon profil d’étude'), t('Niveau biblique pour l’IA')),
+      row('#/reglages/objectif', 'flame', 'ambre', t('Objectif et rappel'), null),
+      row('#/reglages/ia', 'spark', 'violet', t('Intelligence artificielle'), t('Facultatif, avec ta propre clé')),
+      row('#/reglages/synchro', 'sync', 'sarcelle', t('Synchronisation entre appareils'), sync ? t('Activée') : t('Désactivée')),
+      row('#/reglages/apparence', 'moon', 'lavande', t('Apparence, langue, taille du texte'), langName),
+      row('#/reglages/sauvegarde', 'download', 'vert', t('Sauvegarde et données'), null),
+      row('#/guide', 'help', 'ciel', t('Guide d’utilisation'), null)));
 }

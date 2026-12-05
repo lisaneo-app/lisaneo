@@ -60,11 +60,11 @@ export async function reviewView(el) {
   left.append(h('h2', { class: 'sec-h' }, t('Modes')),
     h('div', { class: 'tiles' },
       h(due.length ? 'button' : 'a', due.length ? { class: 'card tile', type: 'button', onclick: start } : { class: 'card tile', href: '#/etudier' },
-        tileIc('cards'), h('b', {}, t('Flashcards')), h('span', { class: 'muted small' }, due.length ? tn(due.length, '{n} à revoir', '{n} à revoir') : t('Répétition espacée'))),
-      h('a', { class: 'card tile', href: '#/mot/revision', 'data-rub': 'bib' }, tileIc('type', 'bib'), h('b', {}, t('Mes mots')),
+        tileIc('cards', null, true, 'rose'), h('b', {}, t('Flashcards')), h('span', { class: 'muted small' }, due.length ? tn(due.length, '{n} à revoir', '{n} à revoir') : t('Répétition espacée'))),
+      h('a', { class: 'card tile', href: '#/mot/revision', 'data-rub': 'bib', 'data-tone': 'indigo' }, tileIc('type', 'bib', true, 'indigo'), h('b', {}, t('Mes mots')),
         h('span', { class: 'muted small' }, vocab.length ? tn(vocabDue, '{n} mot à revoir', '{n} mots à revoir') : t('Hébreu et grec'))),
-      h('a', { class: 'card tile', href: quizHref }, tileIc('quiz'), h('b', {}, t('Quiz')), h('span', { class: 'muted small' }, lastQuizDoc ? titles[lastQuizDoc.docId] : t('Choisis un texte'))),
-      h('a', { class: 'card tile', href: quizHref }, tileIc('timer'), h('b', {}, t('Examen chronométré')), h('span', { class: 'muted small' }, t('Avec rattrapage des erreurs')))));
+      h('a', { class: 'card tile', href: quizHref }, tileIc('quiz', null, true, 'corail'), h('b', {}, t('Quiz')), h('span', { class: 'muted small' }, lastQuizDoc ? titles[lastQuizDoc.docId] : t('Choisis un texte'))),
+      h('a', { class: 'card tile', href: quizHref }, tileIc('timer', null, true, 'prune'), h('b', {}, t('Examen chronométré')), h('span', { class: 'muted small' }, t('Avec rattrapage des erreurs')))));
 
   // Semaine : un rond par jour (rempli si tu as étudié ce jour-là).
   const days = new Set(acts.map(a => dayKey(a.at)));
