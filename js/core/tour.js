@@ -11,7 +11,7 @@ const DONE = 'local:tour:done';
 export const RUB_HELP = {
   sun: { title: () => t('Aujourd’hui'), text: () => t('Ton tableau de bord du jour : cartes à revoir, lecture du jour, trésor du jour, ta série et tes points. Commence ici chaque jour.') },
   bib: { title: () => t('Bible'), text: () => t('Ouvre un chapitre, suis un plan de lecture, découvre le trésor du jour, pose une question, étudie un mot hébreu ou grec et utilise les requêtes d’étude.') },
-  stu: { title: () => t('Étudier'), text: () => t('Ta bibliothèque : passages bibliques, cours, articles… Ouvre un texte pour ses quatre familles d’outils : Lire, Comprendre, S’entraîner, Transmettre.') },
+  stu: { title: () => t('Étudier'), text: () => t('Ta bibliothèque : passages bibliques, cours, articles… Ouvre un texte pour ses quatre familles d’outils : Lire, Comprendre, S’entraîner, Transmettre, ou suis un parcours guidé pas à pas.') },
   rev: { title: () => t('Réviser'), text: () => t('Tes cartes à revoir au bon moment (répétition espacée), tes mots, les quiz et l’examen chronométré. La pastille indique les cartes en attente.') },
   me: { title: () => t('Moi'), text: () => t('Ton rang, tes badges et tes progrès, ton objectif du jour, les réglages (IA, synchronisation, apparence) et le guide.') }
 };

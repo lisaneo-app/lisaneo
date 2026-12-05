@@ -7,10 +7,11 @@ import { studyStats } from './streak.js';
 import { activePlans } from './plans.js';
 import { MYSTERIES } from './mysteries.js';
 import { ALL_TREASURES } from './treasures.js';
+import { allParcours, parcoursCounts } from './parcours.js';
 const REV_IDS = new Set(MYSTERIES.map(m => m.id));
 
 // Points gagnés pour chaque action.
-export const POINTS = { day: 10, answer: 2, card: 1, feynman: 15, lecture: 10, mot: 5, doc: 5, mystere: 5, observer: 15 };
+export const POINTS = { day: 10, answer: 2, card: 1, feynman: 15, lecture: 10, mot: 5, doc: 5, mystere: 5, observer: 15, etape: 5, parcours: 25 };
 
 // Rangs : seuils de points croissants. Le libellé est traduit à l'affichage.
 export const RANKS = [
@@ -39,7 +40,10 @@ export const BADGES = [
   ['mysteres7', 'key', '7 trésors médités', c => c.mysteres >= 7],
   ['mysteres45', 'key', 'Toutes les révélations', c => c.revs >= MYSTERIES.length],
   // v1.3 : toute l'année du Trésor du jour (les quatre séries).
-  ['tresors', 'star', 'Tous les trésors de l’année', c => c.mysteres >= ALL_TREASURES.length]
+  ['tresors', 'star', 'Tous les trésors de l’année', c => c.mysteres >= ALL_TREASURES.length],
+  // v1.4 : parcours guidés d'étude.
+  ['parcours1', 'route', 'Premier parcours', c => c.parcours >= 1],
+  ['parcours5', 'route', '5 parcours', c => c.parcours >= 5]
 ];
 
 export function rankOf(points) {
@@ -54,7 +58,7 @@ export function rankOf(points) {
 }
 
 // Calcul pur (testable) à partir des listes brutes.
-export function computeScore({ acts = [], cards = [], docs = [], plansDone = 0 }) {
+export function computeScore({ acts = [], cards = [], docs = [], plansDone = 0, parcours = [] }) {
   const st = studyStats(acts);
   const by = type => acts.filter(a => a.type === type);
   const quizzes = by('quiz');
@@ -70,18 +74,21 @@ export function computeScore({ acts = [], cards = [], docs = [], plansDone = 0 }
     lecture, plansDone, words, feynman: by('feynman').length,
     // v1.1 : un mystère et une grille d'observation ne comptent qu'une fois chacun.
     // v1.3 : « mysteres » compte les quatre séries du Trésor du jour ; « revs » la seule série Révélation.
-    mysteres: new Set(by('mystere').map(a => a.key)).size, revs: new Set(by('mystere').map(a => a.key).filter(k => REV_IDS.has(k))).size, observer: new Set(by('observer').map(a => a.docId)).size
+    mysteres: new Set(by('mystere').map(a => a.key)).size, revs: new Set(by('mystere').map(a => a.key).filter(k => REV_IDS.has(k))).size, observer: new Set(by('observer').map(a => a.docId)).size,
+    // v1.4 : étapes et parcours terminés, d'après l'avancement enregistré (une fois par texte).
+    etapes: parcoursCounts(parcours).steps, parcours: parcoursCounts(parcours).finished
   };
   const points = c.days * POINTS.day + answers * POINTS.answer + reviewed * POINTS.card + c.feynman * POINTS.feynman
     + c.lecture * POINTS.lecture + by('mot').length * POINTS.mot + c.docs * POINTS.doc
-    + c.mysteres * POINTS.mystere + c.observer * POINTS.observer;
+    + c.mysteres * POINTS.mystere + c.observer * POINTS.observer
+    + c.etapes * POINTS.etape + c.parcours * POINTS.parcours;
   const badges = BADGES.map(([id, icon, name, ok]) => ({ id, icon, name: t(name), on: !!ok(c) }));
   return { points, rank: rankOf(points), badges, earned: badges.filter(b => b.on).length, counts: c, streak: st };
 }
 
 export async function getScore() {
-  const [acts, cards, docs, plans] = await Promise.all([all('activity'), all('cards'), all('docs'), activePlans()]);
-  return computeScore({ acts, cards, docs, plansDone: plans.filter(p => p.finished).length });
+  const [acts, cards, docs, plans, parcours] = await Promise.all([all('activity'), all('cards'), all('docs'), activePlans(), allParcours()]);
+  return computeScore({ acts, cards, docs, plansDone: plans.filter(p => p.finished).length, parcours });
 }
 
 export const fmtPts = n => Math.round(n).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR');
