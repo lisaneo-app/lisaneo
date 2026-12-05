@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.1.4
+# Guide de Lisaneo — version 1.2.0
 
 ## Présentation
 Lisaneo est une application gratuite pour **travailler sur n'importe quel texte littéraire, la Bible en particulier**. À partir d'un passage, d'un cours ou d'un article, elle prépare en quelques secondes une fiche de synthèse, un quiz, des flashcards, une carte mentale, un plan pour parler en public, une animation de groupe ou un exercice d'explication (méthode Feynman), et t'aide à **observer le texte comme un enquêteur** (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter. Pour la Bible, elle ajoute le **mystère du jour**, la comparaison des versions, les références croisées, l'étude des mots hébreux et grecs et des plans de lecture avec méditation guidée.
@@ -29,7 +29,7 @@ Lisaneo est une application gratuite pour **travailler sur n'importe quel texte 
 ### 2. Se repérer : cinq rubriques, cinq couleurs
 Sur téléphone, les rubriques sont dans la barre en bas de l'écran ; sur ordinateur et tablette en paysage, dans la colonne de gauche. Chaque rubrique a sa couleur, que tu retrouves sur ses titres, ses boutons et ses cartes :
 - **Aujourd'hui** (bleu ciel) : ce qu'il y a à faire aujourd'hui.
-- **Bible** (indigo) : lire un chapitre, mystère du jour, plans de lecture, mots hébreux et grecs, requêtes d'étude.
+- **Bible** (indigo) : lire un chapitre, poser une question, mystère du jour, plans de lecture, mots hébreux et grecs, requêtes d'étude.
 - **Étudier** (turquoise) : ta bibliothèque de textes et leurs outils.
 - **Réviser** (framboise) : flashcards, quiz, examen, mots à revoir. La pastille indique les cartes en attente.
 - **Moi** (prune clair) : ton rang, tes badges, tes progrès, les réglages et ce guide.
@@ -120,12 +120,13 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
   - **Diaporama** : projette le texte ou un contenu préparé. Suivant : flèche droite, espace, toucher ou balayer ; plein écran avec F, Échap pour quitter.
   - **Partager** : « Copier le lien », « Envoyer… », **QR code** ou « Télécharger le fichier » (.lisaneo). Tes surlignages ne sont joints que si tu coches la case ; ta progression de révision n'est jamais partagée. Pour une version biblique sous droits, ne partage qu'avec des personnes qui la possèdent aussi.
 
-### 14. Bible : lire, comparer, références, mystères
+### 14. Bible : lire, poser une question, comparer, références, mystères
 - **Bible → Continuer la lecture** rouvre le dernier passage biblique ; **Ouvrir un chapitre** en ajoute un nouveau.
 - **Comparer** (famille Lire d'un passage) : le même passage en Segond 1910, Darby, Martin, King James et dans ta propre version (par exemple une Segond 21 que tu as collée). Les mots qui diffèrent sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
 - **Références** : pour chaque verset, les passages liés de toute la Bible, les plus pertinents d'abord. Touche une référence pour la lire, puis « Ajouter à ma bibliothèque » (source : OpenBible.info, CC-BY).
 - **Mes passages** : les derniers passages bibliques ouverts.
-- **Mystère du jour** : dans la Bible, un mystère est un dessein de Dieu longtemps caché, puis révélé (Romains 16:25-26). Chaque jour, Lisaneo en explique un, dans l'ordre de la Bible, de la Genèse à l'Apocalypse : la descendance de la femme, la Pâque, la vierge et l'Emmanuel, les royaumes de Daniel, la Trinité, l'Église faite de Juifs et de non-Juifs, les demeures dans la maison du Père… Chaque mystère donne le passage à lire, quelques références pour aller plus loin et une question **À méditer**. « J'ai médité ce mystère » le coche. **Bible → Mystère du jour** montre tout le parcours, avec ta progression. Les explications sont incluses dans l'application : pas besoin d'IA ni de connexion.
+- **Mystère du jour** : dans la Bible, un mystère est un dessein de Dieu longtemps caché, puis révélé (Romains 16:25-26). Chaque jour, Lisaneo en explique un, dans l'ordre de la Bible, de la Genèse à l'Apocalypse : la descendance de la femme, la Pâque, la vierge et l'Emmanuel, les royaumes de Daniel, la Trinité, l'Église faite de Juifs et de non-Juifs, les demeures dans la maison du Père… Chaque mystère commence par **Ce qui est révélé**, en une phrase bien visible, puis donne l'explication, le passage à lire, quelques références pour aller plus loin et une question **À méditer**. « J'ai médité ce mystère » le coche. **Bible → Mystère du jour** montre tout le parcours, avec ta progression. Les explications sont incluses dans l'application : pas besoin d'IA ni de connexion.
+- **Poser une question** (avec une clé d'IA) : Bible → « Poser une question », ou le bouton **Poser une question** en haut de chaque texte, qui sert alors de contexte. L'IA répond en quelques paragraphes, selon ton niveau biblique, et chaque référence citée devient une pastille qui ouvre le passage. Des questions te sont proposées pour démarrer, et tu peux enchaîner sur une autre question : l'IA se souvient des derniers échanges. **Garder la réponse** l'ajoute à ta bibliothèque ; **Faire une fiche** l'ajoute et ouvre sa fiche. Les 20 dernières conversations sont gardées dans **Mes questions** et synchronisées ; la corbeille en efface une. Les réponses sont marquées « à vérifier ».
 
 ### 15. Mots hébreux et grecs
 - **Trouver un mot** : Bible → « Étudier un mot de la Bible », tape un mot français (amour, grâce, alliance…), un numéro Strong (H7225, G26), une translittération (shalom, agapê) ou le mot original.
@@ -198,7 +199,7 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille.
 
 ---
 
-# Lisaneo guide — version 1.1.4
+# Lisaneo guide — version 1.2.0
 
 ## Overview
 Lisaneo is a free app for **working on any literary text, the Bible in particular**. From a passage, a lesson or an article, it prepares in a few seconds a summary sheet, a quiz, flashcards, a mind map, an outline for public speaking, a group activity or an explanation exercise (Feynman technique), and helps you **observe the text like an investigator** (who, what, when, where, why, how?) before interpreting it. For the Bible, it adds the **mystery of the day**, version comparison, cross-references, Hebrew and Greek word studies and reading plans with a guided reflection.
@@ -229,7 +230,7 @@ Lisaneo is a free app for **working on any literary text, the Bible in particula
 ### 2. Finding your way: five sections, five colours
 On a phone, the sections are in the bar at the bottom of the screen; on a computer or a tablet in landscape, in the left-hand column. Each section has its own colour, used on its titles, buttons and cards:
 - **Today** (sky blue): what to do today.
-- **Bible** (indigo): read a chapter, mystery of the day, reading plans, Hebrew and Greek words, study prompts.
+- **Bible** (indigo): read a chapter, ask a question, mystery of the day, reading plans, Hebrew and Greek words, study prompts.
 - **Study** (turquoise): your library of texts and their tools.
 - **Review** (raspberry): flashcards, quizzes, exams, words to review. The badge shows the cards waiting.
 - **Me** (light plum): your rank, badges, progress, settings and this guide.
@@ -320,12 +321,13 @@ Lisaneo remembers the last tool you used in each family.
   - **Slideshow**: show the text or prepared content. Next: right arrow, space, tap or swipe; full screen with F, Esc to quit.
   - **Share**: “Copy link”, “Send…”, **QR code** or “Download the file” (.lisaneo). Your highlights are only included if you tick the box; your review progress is never shared. For a copyrighted Bible version, share only with people who own it too.
 
-### 14. Bible: read, compare, references, mysteries
+### 14. Bible: read, ask a question, compare, references, mysteries
 - **Bible → Continue reading** reopens the last Bible passage; **Open a chapter** adds a new one.
 - **Compare** (Read family of a passage): the same passage in Segond 1910, Darby, Martin, King James and your own version (for example a Segond 21 you pasted). Words that differ are underlined. The passage is recognised from the text's title (“John 3:16-18”).
 - **References**: for each verse, related passages from the whole Bible, most relevant first. Tap a reference to read it, then “Add to my library” (source: OpenBible.info, CC-BY).
 - **My passages**: the Bible passages you opened last.
-- **Mystery of the day**: in the Bible, a mystery is a purpose of God long hidden and then revealed (Romans 16:25-26). Each day, Lisaneo explains one, in Bible order, from Genesis to Revelation: the offspring of the woman, the Passover, the virgin and Immanuel, Daniel's kingdoms, the Trinity, the Church made of Jews and Gentiles, the mansions in the Father's house… Each mystery gives the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this mystery” ticks it. **Bible → Mystery of the day** shows the whole journey, with your progress. The explanations are built into the app: no AI or connection needed.
+- **Mystery of the day**: in the Bible, a mystery is a purpose of God long hidden and then revealed (Romans 16:25-26). Each day, Lisaneo explains one, in Bible order, from Genesis to Revelation: the offspring of the woman, the Passover, the virgin and Immanuel, Daniel's kingdoms, the Trinity, the Church made of Jews and Gentiles, the mansions in the Father's house… Each mystery opens with **What is revealed**, in one clear sentence, then gives the explanation, the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this mystery” ticks it. **Bible → Mystery of the day** shows the whole journey, with your progress. The explanations are built into the app: no AI or connection needed.
+- **Ask a question** (with an AI key): Bible → “Ask a question”, or the **Ask a question** button at the top of each text, which then serves as context. The AI answers in a few paragraphs, at your Bible level, and each reference it cites becomes a chip that opens the passage. Suggested questions help you start, and you can follow up with another question: the AI remembers the latest exchanges. **Keep the answer** adds it to your library; **Make a study sheet** adds it and opens its sheet. Your last 20 conversations are kept in **My questions** and synced; the bin deletes one. Answers are marked “to be checked”.
 
 ### 15. Hebrew and Greek words
 - **Find a word**: Bible → “Study a Bible word”, type an English or French word (love, grace, covenant…), a Strong's number (H7225, G26), a transliteration (shalom, agape) or the original word.
