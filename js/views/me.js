@@ -48,7 +48,9 @@ export async function meView(el) {
       h('li', {}, t('Chaque jour d’un plan de lecture : +{n}', { n: POINTS.lecture })),
       h('li', {}, t('Chaque mot hébreu ou grec étudié : +{n}', { n: POINTS.mot })),
       h('li', {}, t('Chaque explication avec la méthode Feynman : +{n}', { n: POINTS.feynman })),
-      h('li', {}, t('Chaque texte ajouté : +{n}', { n: POINTS.doc }))),
+      h('li', {}, t('Chaque texte ajouté : +{n}', { n: POINTS.doc })),
+      // v1.4 : parcours guidés.
+      h('li', {}, t('Chaque étape d’un parcours guidé : +{n}, et +{m} quand le parcours est terminé', { n: POINTS.etape, m: POINTS.parcours }))),
     h('p', { class: 'muted small', style: { margin: 0 } }, t('Les points sont calculés à partir de ton activité : ils sont les mêmes sur tous tes appareils synchronisés.'))));
 
   const row = (href, ic, tone, label, sub) => h('a', { class: 'list-row', href }, tileIc(ic, null, false, tone),

@@ -3,6 +3,7 @@ import { t, tn } from '../core/i18n.js';
 import { all, removeDocsDeep, restoreDeleted } from '../core/store.js';
 import { isDue, mastery } from '../core/srs.js';
 import { wordCount } from '../core/text.js';
+import { tileIc } from './today.js';
 
 // Suppression de textes avec possibilité d'annuler pendant 10 secondes (v0.9.1).
 export async function deleteWithUndo(ids, after) {
@@ -94,6 +95,9 @@ export async function libraryView(el) {
   el.append(h('div', { class: 'row between', style: { margin: '0 0 12px' } }, h('h1', { style: { margin: 0 } }, t('Ma bibliothèque')),
       h('div', { class: 'row' }, h('span', { class: 'muted small' }, tn(docs.length, '{n} texte', '{n} textes')),
         h('a', { class: 'btn small', href: '#/recherche' }, icon('search', 16), t('Rechercher dans mes textes')), selBtn)),
+    // v1.4 : parcours guidés.
+    h('a', { class: 'card row link-card', href: '#/parcours', style: { marginBottom: '14px' } }, tileIc('route', 'stu', true, 'framboise'),
+      h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Parcours guidés')), h('div', { class: 'muted small' }, t('Étudie un texte pas à pas : lire, observer, comprendre, mémoriser, appliquer.'))), icon('next')),
     h('div', { class: 'row between', style: { marginBottom: '12px', gap: '10px' } }, filters, docs.length > 4 ? h('div', { style: { flex: '1 1 220px', maxWidth: '360px' } }, search) : ''), bar, list);
   drawFilters();
   draw();

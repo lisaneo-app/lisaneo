@@ -8,6 +8,8 @@ import { activePlans } from '../core/plans.js';
 import { getScore, fmtPts } from '../core/level.js';
 import { todayCard } from './plans.js';
 import { todayMystery } from './mysteries.js';
+import { liveParcours, parcoursCard } from './parcours.js';
+import { nextStep } from '../core/parcours.js';
 
 // Pastille d'icône colorée (couleur de la rubrique indiquée, ou de la rubrique courante).
 // v1.3.1 : tone = teinte propre à la fonction (voir TONES dans app.css) ; sans tone, la pastille prend la couleur de la rubrique.
@@ -35,7 +37,7 @@ function goalRing(done, goal) {
 }
 
 export async function todayView(el) {
-  const [docs, cards, goal, prog, plans, sc] = await Promise.all([all('docs'), all('cards'), getGoal(), todayProgress(), activePlans(), getScore()]);
+  const [docs, cards, goal, prog, plans, sc, paths] = await Promise.all([all('docs'), all('cards'), getGoal(), todayProgress(), activePlans(), getScore(), liveParcours()]);
   const titles = new Set(docs.map(d => d.id));
   const due = cards.filter(c => titles.has(c.docId) && isDue(c)).length;
   const reading = plans.filter(a => !a.finished);
@@ -80,6 +82,9 @@ export async function todayView(el) {
   left.append(...reading.map(a => { const c = todayCard(a, () => { el.replaceChildren(); todayView(el); }, { home: true }); c.dataset.rub = 'bib'; return c; }));
   if (!reading.length) left.append(h('a', { class: 'card row link-card', href: '#/plans', 'data-rub': 'bib' }, tileIc('calendar', 'bib', true, 'sarcelle'),
     h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Lire la Bible chaque jour')), h('div', { class: 'muted small' }, t('Choisis un plan de lecture : Jean en 21 jours, les Psaumes en 30 jours…'))), icon('next')));
+
+  // Parcours guidés en cours (v1.4) : les deux plus récents.
+  left.append(...paths.filter(p => nextStep(p)).slice(0, 2).map(p => parcoursCard(p, { home: true })));
 
   // Trésor du jour (v1.1, quatre séries depuis v1.3).
   left.append(...await todayMystery());

@@ -5,6 +5,8 @@ import { all } from '../core/store.js';
 import { activePlans } from '../core/plans.js';
 import { todayCard } from './plans.js';
 import { tileIc } from './today.js';
+import { liveParcours, parcoursCard } from './parcours.js';
+import { nextStep } from '../core/parcours.js';
 
 function wordSearch() {
   const q = h('input', { type: 'search', placeholder: t('Ex. : amour, grâce, H7225, agapē…'), 'aria-label': t('Chercher un mot de la Bible') });
@@ -22,7 +24,7 @@ function wordSearch() {
 }
 
 export async function bibleView(el) {
-  const [docs, plans] = await Promise.all([all('docs'), activePlans()]);
+  const [docs, plans, paths] = await Promise.all([all('docs'), activePlans(), liveParcours()]);
   const bible = docs.filter(d => d.kind === 'bible').sort((a, b) => (b.lastOpened || b.updatedAt) - (a.lastOpened || a.updatedAt));
   const last = bible[0];
   const reading = plans.filter(a => !a.finished);
@@ -47,8 +49,13 @@ export async function bibleView(el) {
       h('a', { class: 'card tile', href: '#/plans' }, tileIc('calendar', null, true, 'sarcelle'), h('b', {}, t('Plans de lecture')), h('span', { class: 'muted small' }, t('Un peu chaque jour, avec une méditation guidée'))),
       h('a', { class: 'card tile', href: '#/requetes' }, tileIc('spark', null, true, 'lavande'), h('b', {}, t('Requêtes d’étude')), h('span', { class: 'muted small' }, t('Des questions prêtes pour l’IA'))),
       h('a', { class: 'card tile', href: '#/mot' }, tileIc('type', null, true, 'indigo'), h('b', {}, t('Mots hébreux et grecs')), h('span', { class: 'muted small' }, t('Recherche, fiches et mes mots'))),
-      h('a', { class: 'card tile', href: '#/recherche' }, tileIc('search', null, true, 'ciel'), h('b', {}, t('Rechercher')), h('span', { class: 'muted small' }, t('Un mot dans tous tes textes')))));
+      h('a', { class: 'card tile', href: '#/recherche' }, tileIc('search', null, true, 'ciel'), h('b', {}, t('Rechercher')), h('span', { class: 'muted small' }, t('Un mot dans tous tes textes')))),
+    // v1.4 : parcours guidés d'étude.
+    h('a', { class: 'card row link-card', href: '#/parcours' }, tileIc('route', null, true, 'framboise'),
+      h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Parcours guidés')), h('div', { class: 'muted small' }, t('Étudie un passage pas à pas : lire, observer, comprendre, mémoriser, appliquer.'))), icon('next')));
 
+  const pathsOn = paths.filter(p => nextStep(p) && p.kind === 'bible').slice(0, 2);
+  if (pathsOn.length) right.append(h('h2', { class: 'sec-h' }, t('Mes parcours en cours')), ...pathsOn.map(p => parcoursCard(p)));
   if (reading.length) right.append(h('h2', { class: 'sec-h' }, t('Ma lecture du jour')), ...reading.map(a => todayCard(a, () => { el.replaceChildren(); bibleView(el); }, { home: true })));
   right.append(h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Mes passages')),
     bible.length > 5 ? h('a', { class: 'small strong', href: '#/etudier' }, t('Tout voir')) : null),

@@ -71,6 +71,8 @@ export async function docView(el, [id, modId, term]) {
     h('h1', {}, doc.title),
     h('p', { class: 'muted small' }, [doc.kind === 'bible' ? (doc.version || t('Bible')) : t('Texte'), wordCount(doc.content) + t(' mots'), readingMinutes(doc.content) + t(' min de lecture'), t('ajouté le ') + fmtDate(doc.createdAt)].join(' · ')),
     await progressLine(doc),
+    // v1.4 : parcours guidé (cinq étapes) sur ce texte.
+    h('div', { class: 'row no-print', style: { margin: '2px 0 10px' } }, h('a', { class: 'btn small path-btn', href: '#/parcours/' + doc.id, 'data-tone': 'framboise' }, icon('route', 18), t('Parcours guidé'), h('span', { class: 'muted small path-sub' }, t('lire, observer, comprendre, mémoriser, appliquer')))),
     h('nav', { class: 'families no-print', 'aria-label': t('Familles d’outils') }, fams.map(f => h('a', { class: 'family' + (f === fam ? ' active' : ''), 'data-rub': f.rub,
       href: famHref[f.id], 'aria-current': f === fam ? 'true' : null }, icon(f.icon, 20), h('span', {}, t(f.label))))),
     h('div', { class: 'tabs', role: 'tablist', 'data-rub': fam.rub, 'aria-label': t(fam.label) }, fam.mods.map(m => h('a', { class: 'tab' + (m.id === mod.id ? ' active' : ''), role: 'tab',

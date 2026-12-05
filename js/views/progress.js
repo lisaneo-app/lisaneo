@@ -55,7 +55,7 @@ export async function progressView(el) {
       : h('p', { class: 'muted' }, t('Aucune carte pour le moment.'))));
 
   const recent = acts.sort((a, b) => b.at - a.at).slice(0, 10);
-  const lbl = { quiz: t('Quiz'), review: t('Révision'), feynman: t('Méthode Feynman'), lecture: t('Lecture biblique'), mot: t('Étude d’un mot'), observer: t('Observation (5 W + H)'), mystere: t('Trésor du jour') };
+  const lbl = { quiz: t('Quiz'), review: t('Révision'), feynman: t('Méthode Feynman'), lecture: t('Lecture biblique'), mot: t('Étude d’un mot'), observer: t('Observation (5 W + H)'), mystere: t('Trésor du jour'), etape: t('Étape de parcours') };
   el.append(h('div', { class: 'card' }, h('h3', {}, t('Dernières activités')),
     recent.length ? recent.map(a => h('div', { class: 'row between', style: { borderTop: '1px solid var(--border)', padding: '8px 0', flexWrap: 'nowrap' } },
       h('div', { style: { minWidth: 0 } }, h('b', {}, lbl[a.type] || a.type), h('div', { class: 'muted small', style: { overflowWrap: 'anywhere' } }, (titles[a.docId] || (a.type === 'review' ? t('Tous textes') : a.type === 'lecture' ? planLabel(a) : a.type === 'mot' ? strongLabel(a.key) : a.type === 'mystere' ? mysteryLabel(a.key) : '')) + ' · ' + new Date(a.at).toLocaleString(locale()))),
