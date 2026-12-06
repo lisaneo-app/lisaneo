@@ -1288,3 +1288,18 @@ a.chip-btn { text-decoration: none; display: inline-flex; align-items: center; g
   .bookhero > .btn { grid-column: 2; grid-row: 1 / span 3; }
 }
 .picker-btn .pb-t .pb-n { font-style: normal; }
+
+/* ----- v1.5.1 : slogan, rang discret, badges à découvrir ----- */
+.top-brand { display: none; flex-direction: column; min-width: 0; line-height: 1.15; }
+.top-brand .wordmark { font-size: 1.2rem; font-weight: 800; }
+.top-brand small { text-wrap: balance; font-size: .72rem; font-weight: 600; color: var(--muted); font-family: var(--font-read); font-style: italic; }
+@media (max-width: 899px) { .topbar .logo ~ .title { display: none; } .top-brand { display: flex; } }
+.sidebar .brand .brand-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.sidebar .brand .slogan { text-wrap: balance; font-size: .72rem; font-weight: 600; color: var(--muted); font-family: var(--font-read); font-style: italic; letter-spacing: 0; }
+.hero .rank-soft { font-size: .9rem; margin: 4px 0 0; }
+.badge-item:not(.on) .badge-ic { background: color-mix(in srgb, #B866AC 10%, var(--surface-2)); color: color-mix(in srgb, #B866AC 55%, var(--muted)); border: 1.5px dashed color-mix(in srgb, #B866AC 35%, transparent); }
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero .parcours-steps-mini { display: none; }
+  .hero .rank-soft { margin-top: 2px; }
+  .hero:has(.rank-soft) .kicker { display: none; }
+}
