@@ -1,8 +1,7 @@
 // Point d'entrée : navigation, coquille de l'application, service worker.
 import { h, clear, icon, toast } from './core/ui.js';
 import { t, LANG, LANGS, setLang } from './core/i18n.js';
-import { all, onChange, getSetting, persistStorage } from './core/store.js';
-import { isDue } from './core/srs.js';
+import { getSetting, persistStorage } from './core/store.js';
 import { startAutoSync, onSyncStatus, syncEnabled, refreshSyncStatus } from './core/sync.js';
 import { pairView } from './views/pair.js';
 import { libraryView } from './views/library.js';
@@ -27,7 +26,7 @@ import { mysteriesView } from './views/mysteries.js';
 import { parcoursView } from './views/parcours.js';
 import { maybeStartTour, helpPop } from './core/tour.js';
 
-export const APP_VERSION = '1.5.0';
+export const APP_VERSION = '1.5.1';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // v1.5 : nouveaux noms (Accueil, Bible, Explorer, Retenir, Mon chemin) ; les adresses (#/etudier, #/reviser, #/moi) restent les mêmes.
@@ -40,6 +39,10 @@ const NAV = [
   { href: '#/moi', rub: 'me', label: 'Mon chemin', sub: 'Mes pas, mes badges', icon: 'route', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer'] }
 ];
 export const rubOf = route => (NAV.find(n => n.routes.includes(route)) || NAV[0]);
+
+// v1.5.1 : slogan de Lisaneo (en-tête du téléphone, barre latérale, titre de la page).
+export const SLOGAN = () => t('Savoure tout texte, la Bible en tête');
+document.title = 'Lisaneo - ' + SLOGAN();
 
 const main = h('main', { class: 'main', id: 'main' });
 const side = h('nav', { class: 'sidebar', 'aria-label': 'Navigation' });
@@ -99,18 +102,18 @@ function logoEl(cls, where) {
   return h('img', { class: cls, src: 'icons/logo.svg', alt: '' });
 }
 
-function buildNav(dueCount) {
+function buildNav() {
   const cur = rubOf(parse().name);
-  clear(side).append(h('a', { class: 'brand', href: '#/' }, logoEl('brand-logo', 'nav'), h('span', { class: 'wordmark' }, 'Lisaneo')),
+  clear(side).append(h('a', { class: 'brand', href: '#/', title: 'Lisaneo - ' + SLOGAN() }, logoEl('brand-logo', 'nav'),
+      h('span', { class: 'brand-txt' }, h('span', { class: 'wordmark' }, 'Lisaneo'), h('small', { class: 'slogan' }, SLOGAN()))),
     h('a', { class: 'side-add', href: '#/ajouter' }, icon('plus'), t('Ajouter un texte')));
   clear(bottom);
   for (const n of NAV) {
     const active = n === cur;
-    const b = n.badge && dueCount ? h('span', { class: 'badge' }, dueCount > 99 ? '99+' : dueCount) : null;
     side.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
-      h('span', { class: 'nav-ic' }, icon(n.icon)), h('span', { class: 'nav-txt' }, t(n.label), h('small', {}, t(n.sub))), b && b.cloneNode(true)));
+      h('span', { class: 'nav-ic' }, icon(n.icon)), h('span', { class: 'nav-txt' }, t(n.label), h('small', {}, t(n.sub)))));
     bottom.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
-      h('span', { class: 'nav-ic' }, icon(n.icon, 22), b), h('span', { class: 'nav-l' }, t(n.label))));
+      h('span', { class: 'nav-ic' }, icon(n.icon, 22)), h('span', { class: 'nav-l' }, t(n.label))));
   }
   side.append(h('div', { style: { flex: 1 } }),
     h('a', { href: '#/recherche', class: 'side-low' }, icon('search'), t('Rechercher')),
@@ -126,6 +129,8 @@ async function topBar(route) {
   const add = (home || route === 'etudier') ? h('a', { class: 'top-add', href: '#/ajouter', title: t('Ajouter un texte'), 'aria-label': t('Ajouter un texte') }, icon('plus', 20)) : null;
   return h('div', { class: 'topbar' },
     home ? logoEl('logo', 'top') : null,
+    // v1.5.1 : sur l'accueil du téléphone, le nom et le slogan à côté du logo.
+    home ? h('span', { class: 'top-brand' }, h('b', { class: 'wordmark' }, 'Lisaneo'), h('small', {}, SLOGAN())) : null,
     h('span', { class: 'title' }, t(n.label)),
     // Bulle d'aide de la rubrique (v1.1).
     h('button', { class: 'help-btn', type: 'button', title: t('Aide : {r}', { r: t(n.label) }), 'aria-label': t('Aide : {r}', { r: t(n.label) }), 'aria-expanded': 'false',
@@ -147,8 +152,7 @@ let renderToken = 0;
 async function render() {
   const token = ++renderToken;
   const { name, args } = parse();
-  const due = (await all('cards')).filter(c => isDue(c)).length;
-  buildNav(due);
+  buildNav(); // v1.5.1 : plus aucun compteur de cartes dans la navigation
   setBadge(0); // v1.5 : plus de compteur sur l'icône de l'application (accueil sans pression)
   const view = h('div', { class: 'view' });
   document.body.classList.remove('has-dock'); // barre d'outils de la Bible (v1.5) : seulement sur la lecture
@@ -173,14 +177,6 @@ async function applyTheme() {
   else document.documentElement.setAttribute('data-theme', theme);
 }
 export { applyTheme };
-
-// Mise à jour des badges sans redessiner toute la page
-let badgeTimer;
-onChange(store => {
-  if (store !== 'cards') return;
-  clearTimeout(badgeTimer);
-  badgeTimer = setTimeout(async () => { const n = (await all('cards')).filter(c => isDue(c)).length; buildNav(n); }, 300);
-});
 
 async function boot() {
   document.body.append(h('div', { class: 'app' }, side, main), bottom);
