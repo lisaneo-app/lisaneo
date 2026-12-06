@@ -40,11 +40,11 @@ export default {
       box.replaceChildren(
         h('div', { class: 'grid stats', style: { marginBottom: '14px' } },
           h('div', { class: 'card stat' }, h('b', {}, cards.length), h('span', { class: 'muted small' }, t('cartes'))),
-          h('div', { class: 'card stat' }, h('b', {}, due.length), h('span', { class: 'muted small' }, t('à réviser'))),
+          h('div', { class: 'card stat' }, h('b', {}, due.length), h('span', { class: 'muted small' }, t('à revoir'))),
           h('div', { class: 'card stat' }, h('b', {}, learned), h('span', { class: 'muted small' }, t('acquises')))),
         h('div', { class: 'row', style: { marginBottom: '14px' } },
           h('button', { class: 'btn primary', disabled: !cards.length, onclick: () => reviewSession(box, due.length ? due : cards.slice(0, 20), { onDone: draw }) },
-            icon('cards', 18), due.length ? t('Réviser ({n})', { n: due.length }) : t('Réviser quand même')),
+            icon('cards', 18), due.length ? t('Revoir ({n})', { n: due.length }) : t('Revoir quand même')),
           h('button', { class: 'btn', onclick: async () => {
             const nc = autoCards(doc, cards);
             for (const c of nc) await put('cards', c);
@@ -66,7 +66,7 @@ export default {
         cards.length ? h('div', { class: 'card' }, h('h3', {}, t('Toutes les cartes')),
           ...cards.map(c => h('div', { class: 'row between', style: { borderTop: '1px solid var(--border)', padding: '10px 0', flexWrap: 'nowrap' } },
             h('div', { style: { minWidth: 0, flex: 1 } }, h('div', { style: { fontWeight: 600, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }, c.front.split('\n').slice(0, 2).join(' ')),
-              h('div', { class: 'muted small' }, [t('Nouvelle'), t('En cours'), t('Acquise')][mastery(c)] + ' · ' + (isDue(c) ? t('à réviser') : t('prochaine : ') + new Date(c.due).toLocaleDateString(locale())))),
+              h('div', { class: 'muted small' }, [t('Nouvelle'), t('En cours'), t('Acquise')][mastery(c)] + ' · ' + (isDue(c) ? t('à revoir') : t('prochaine : ') + new Date(c.due).toLocaleDateString(locale())))),
             h('button', { class: 'btn icon ghost', title: t('Modifier'), 'aria-label': t('Modifier'), onclick: () => editCard(doc, c, draw) }, icon('edit', 18)),
             h('button', { class: 'btn icon ghost', title: t('Supprimer'), 'aria-label': t('Supprimer'), onclick: async () => { if (await confirmBox(t('Supprimer cette carte ?'), t('Supprimer'), true)) { await remove('cards', c.id); draw(); } } }, icon('trash', 18)))))
           : h('div', { class: 'card empty' }, icon('cards', 40), h('p', {}, t('Pas encore de cartes pour ce texte.'))));
