@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.5.2
+# Guide de Lisaneo — version 1.6.0
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -8,13 +8,14 @@ Lisaneo est une application gratuite pour **travailler sur n'importe quel texte 
 - **100 % gratuite**, sans compte, sans publicité.
 - **Avec ou sans intelligence artificielle** : tout fonctionne sans IA ; avec une clé (Gemini gratuit, Claude ou OpenAI), les contenus sont rédigés par l'IA et adaptés à ton niveau.
 - **Sur tous tes appareils** : téléphone, tablette, ordinateur (Android, iPhone, Windows, Mac), installable comme une application et utilisable hors ligne.
-- **Tes données restent chez toi** : dans ton appareil, et dans ton propre espace GitHub si tu actives la synchronisation.
+- **Un compagnon pour discuter** : une bulle toujours à portée de main pour parler de la Bible ou du texte que tu lis, comme dans une messagerie, avec ou sans IA.
+- **Tes données restent chez toi** : dans ton appareil, et dans ton propre espace GitHub si tu actives la synchronisation. Lisaneo ne collecte rien.
 - **En français et en anglais.**
 
 ## Bien démarrer en 5 minutes
 1. **Installe** Lisaneo sur ton écran d'accueil (partie 1).
 2. Touche **Bible** : la lecture s'ouvre tout de suite. Le gros bouton du livre (« Jean 1 ▾ ») ouvre les 66 livres, puis les chapitres. Pour un autre texte, touche le bouton **+** (en haut de l'écran) et colle-le.
-3. Autour du texte, touche un outil (Observer, Mots, Question, Surligner, Fiche, Carte, Quiz) : le chapitre rejoint ta bibliothèque et l'outil s'ouvre.
+3. Autour du texte, touche un outil (Observer, Mots, Surligner, Fiche, Carte, Quiz) : le chapitre rejoint ta bibliothèque et l'outil s'ouvre. Une question ? Touche la bulle **Discuter**, au centre de la barre du bas.
 4. Explore les quatre familles d'outils du texte : **Lire**, **Comprendre**, **Mémoriser**, **Transmettre**, et touche « Générer ».
 5. Reviens chaque jour sur l'**Accueil** : le trésor du jour, ta lecture à reprendre et de petites découvertes.
 6. Facultatif : ajoute une clé d'IA gratuite (partie 19) et choisis ton niveau (Mon chemin → Mon profil de lecteur).
@@ -34,14 +35,15 @@ Sur téléphone, les rubriques sont dans la barre en bas de l'écran ; sur ordin
 - **Bible** (indigo) : lire la Bible en un geste et l'enrichir avec les outils ; plans de lecture, trésors, mots hébreux et grecs, questions à poser.
 - **Explorer** (turquoise) : ta bibliothèque de textes et leurs outils.
 - **Retenir** (framboise) : tes cartes, tes mots, les défis et le défi chrono, quand tu veux.
-- **Mon chemin** (prune clair) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages et ce guide.
+- **Mon chemin** (prune clair) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages, ta vie privée et ce guide.
+- **Discuter** (bulle violette au centre de la barre du bas, bouton violet sur ordinateur) : ton compagnon, à tout moment (partie 15).
 
 Dans chaque rubrique, les **pastilles d'icônes** ont une couleur par fonction, la même partout : violet pour les questions à l'IA, ambre pour le trésor du jour et ta série, sarcelle pour les plans et le calendrier, indigo pour les mots hébreux et grecs, rose pour les flashcards, corail pour les quiz, framboise pour les parcours de découverte.
 
 En haut de chaque écran : le titre de la rubrique, le bouton **+** pour ajouter un texte (sur Accueil et Explorer) et le choix de la langue. Ta série et tes points sont dans **Mon chemin**.
 
 - **Bouton ?** à côté du titre de chaque rubrique : une bulle explique en quelques mots à quoi elle sert. Dans un texte, chaque outil a aussi son **?** (Observer, Feynman, carte mentale, flashcards et répétition espacée, Parler en public, animation, mots hébreux et grecs…) : à quoi il sert, comment faire en trois étapes et un exemple.
-- **Visite guidée** : au premier lancement, des bulles présentent une à une les cinq rubriques et le bouton +. « Suivant » pour avancer, « Passer » pour l'arrêter. Pour la revoir : **Guide → Revoir la visite guidée**, ou « Visite guidée » dans la bulle d'une rubrique.
+- **Premier lancement** : deux écrans doux, sans case à cocher : « Ici, tout reste chez toi » (ta vie privée, partie 22), puis « Un compagnon, si tu le souhaites » (l'IA, facultative). Ensuite, la **visite guidée** : des bulles présentent une à une les rubriques, la bulle Discuter et le bouton +. « Suivant » pour avancer, « Passer » pour l'arrêter. Pour la revoir : **Guide → Revoir la visite guidée**, ou « Visite guidée » dans la bulle d'une rubrique.
 
 ### 3. Choisir la langue
 - Boutons **FR | EN** en haut de chaque écran : touche la langue voulue, l'application se recharge aussitôt.
@@ -135,11 +137,11 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
   - **Diaporama** : projette le texte ou un contenu préparé. Suivant : flèche droite, espace, toucher ou balayer ; plein écran avec F, Échap pour quitter.
   - **Partager** : « Copier le lien », « Envoyer… », **QR code** ou « Télécharger le fichier » (.lisaneo). Tes surlignages ne sont joints que si tu coches la case ; où tu en es avec tes cartes n'est jamais partagé. Pour une version biblique sous droits, ne partage qu'avec des personnes qui la possèdent aussi.
 
-### 15. Bible : lire, poser une question, comparer, références, trésor du jour
+### 15. Bible : lire, discuter, comparer, références, trésor du jour
 - **Lire en un geste** : l'onglet **Bible** s'ouvre directement sur la lecture, au dernier chapitre lu et au verset où tu t'étais arrêté. En haut, toujours visibles : chapitre précédent et suivant, le choix de la version (Segond 1910, Darby, Martin, King James) et le gros bouton du livre.
 - **Que veux-tu lire ?** (le bouton du livre) : une recherche rapide (« ps 23 », « jn 3 », « Romains 8 »), des coups de cœur, l'Ancien et le Nouveau Testament, et les **66 livres en pastilles colorées** par groupe : la Loi (or), les Histoires (corail), Poésie et Sagesse (rose), Grands Prophètes (violet), Petits Prophètes (lavande), les Évangiles (indigo), les Actes (ciel), les Lettres (turquoise) et l'Apocalypse (aurore). Chaque livre a une courte accroche et son nombre de chapitres ; le livre en cours est entouré.
 - **Les chapitres** : une grille avec les chapitres **déjà lus** (lus jusqu'au bout), **en cours** et **à découvrir**, et « Reprendre au chapitre… ». Sur ordinateur, livres et chapitres sont côte à côte.
-- **Enrichir ma lecture** : autour du texte (barre en bas sur téléphone, panneau à droite sur ordinateur), **Observer**, **Mots hébreu / grec**, **Poser une question**, **Surligner**, **Fiche**, **Carte des idées** et **Quiz du chapitre**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
+- **Enrichir ma lecture** : autour du texte (barre en bas sur téléphone, panneau à droite sur ordinateur), **Observer**, **Mots hébreu / grec**, **Surligner**, **Fiche**, **Carte des idées** et **Quiz du chapitre**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
 - **Encore plus pour ta lecture** : plans de lecture, trésors de la Bible, mots hébreux et grecs, parcours de découverte, questions à poser et recherche.
 - Un passage avec des versets précis (« Jean 3:16-21 ») s'ajoute toujours par **+ → Bible**.
 - **Comparer** (famille Lire d'un passage) : le même passage en Segond 1910, Darby, Martin, King James et dans ta propre version (par exemple une Segond 21 que tu as collée). Les mots qui diffèrent sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
@@ -151,7 +153,10 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
   - **Prophétie accomplie** : une annonce de l'Ancien Testament, et comment elle s'est accomplie.
   - **Verset difficile** : un passage souvent mal compris, avec les interprétations courantes, présentées sans trancher là où les chrétiens divergent.
   Chaque trésor commence par une phrase bien visible (**Ce qui est révélé**, **Ce que Jésus en tire**, **Comment elle s'est accomplie** ou **Les interprétations courantes**), puis donne l'explication, le passage à lire, quelques références pour aller plus loin et une question **À méditer**. « J'ai médité ce passage » le coche. **Bible → Encore plus pour ta lecture → Les trésors de la Bible** (ou « Tous les trésors » sur l'Accueil) montre les quatre séries, avec un filtre par série et ta progression. Les citations viennent de la Segond 1910 (King James en anglais). Les textes sont inclus dans l'application : pas besoin d'IA ni de connexion.
-- **Poser une question** (avec une clé d'IA) : Bible → « Poser une question », ou le bouton **Poser une question** en haut de chaque texte, qui sert alors de contexte. L'IA répond en quelques paragraphes, selon ton niveau biblique, et chaque référence citée devient une pastille qui ouvre le passage. Des questions te sont proposées pour démarrer, et tu peux enchaîner sur une autre question : l'IA se souvient des derniers échanges. **Garder la réponse** l'ajoute à ta bibliothèque ; **Faire une fiche** l'ajoute et ouvre sa fiche. Les 20 dernières conversations sont gardées dans **Mes questions** et synchronisées ; la corbeille en efface une. Les réponses sont marquées « à vérifier ».
+- **Discuter** (bulle violette au centre de la barre du bas ; bouton violet « Discuter » dans la colonne de gauche sur ordinateur) : ton compagnon, comme dans une messagerie. Touche la bulle pendant que tu lis : il sait de quel texte tu parles (« Je discute de : Jean 8 »).
+  - **Avec l'IA** (ta clé) : il répond en quelques paragraphes, selon ton niveau biblique. Chaque référence citée est un lien qui ouvre le passage. Sous la réponse, **Continuer avec Lisaneo** propose des boutons vers les bons outils : lire un verset, le mot hébreu ou grec, observer, surligner, faire une fiche, un petit défi, un parcours… Sur ordinateur, le texte reste affiché à côté de la conversation.
+  - **Sans IA** : Lisaneo reconnaît le thème de ta question (inquiétude, pardon, deuil, joie, prière, Paul, Moïse… plus de 40 thèmes) ou un passage (« Jean 3 ») et te propose des passages et des outils. Rien ne quitte ton appareil.
+  - Des idées de questions t'attendent à l'ouverture. Tu peux enchaîner : ton compagnon se souvient des derniers échanges. **Garder** ajoute une réponse à ta bibliothèque. Le bouton en haut à droite ouvre **Mes conversations** (les 20 dernières, gardées sur ton appareil et synchronisées si tu l'as choisi) ; la croix à côté de « Je discute de » démarre une conversation sur autre chose. Les réponses de l'IA sont à vérifier dans le texte.
 
 ### 16. Mots hébreux et grecs
 - **Trouver un mot** : Bible → Encore plus pour ta lecture → « Mots hébreux et grecs », tape un mot français (amour, grâce, alliance…), un numéro Strong (H7225, G26), une translittération (shalom, agapê) ou le mot original.
@@ -191,18 +196,21 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **Synchronisation entre appareils**, **Mes trésors à l'abri** (sauvegarde et données), **Bien démarrer** (ce guide).
 
 ### 21. Synchroniser et sauvegarder
-- **Synchronisation automatique (gratuite)** via un Gist privé GitHub : crée un jeton GitHub avec la seule permission « gist », colle-le dans Mon chemin → Synchronisation entre appareils, puis « Synchroniser maintenant » et coche « Synchroniser automatiquement ».
+- **Synchronisation automatique (gratuite)** via un « Gist secret » GitHub (non public) : crée un jeton GitHub avec la seule permission « gist », colle-le dans Mon chemin → Synchronisation entre appareils, puis « Synchroniser maintenant » et coche « Synchroniser automatiquement ».
 - **Ajouter un appareil** : sur l'appareil déjà synchronisé, « Ajouter un appareil » → « Afficher le QR code », à scanner avec l'autre appareil (ou « Copier le lien »). Le QR code contient ton accès : montre-le uniquement à tes propres appareils.
 - **Indicateur** en haut de l'écran : « Synchronisé il y a 2 min », « Synchronisation… », « Hors ligne »… (sur téléphone, une simple icône).
 - Sont synchronisés : textes, surlignages, notes, fiches, grilles d'observation, trésors médités, quiz, flashcards, plans et carnets, notes de mots, niveau et taille du texte ; les points et badges sont recalculés à partir de ton activité. Restent sur chaque appareil : clé d'IA, jeton, thème, langue.
 - **Exporter / Importer** (Mon chemin → Mes trésors à l'abri) : un fichier contient tout ; l'import fusionne sans écraser les éléments plus récents.
 - **Données** : « Vider la bibliothèque » (supprime tes textes partout) ou « Tout effacer sur cet appareil » (seulement cet appareil).
 
-### 22. Confidentialité
-- Pas de compte, pas de publicité, pas de serveur : tes données restent dans ton navigateur (et dans ton Gist privé si tu actives la synchronisation).
-- Le texte n'est envoyé au fournisseur d'IA que lorsque tu touches un bouton IA ; ton niveau y est joint pour adapter la réponse.
-- Les PDF et photos importés sont lus sur ton appareil.
-- Un lien de partage contient le texte lui-même, après le signe « # » de l'adresse : cette partie n'est jamais transmise au site. Toute personne qui a le lien peut lire le texte.
+### 22. Ta vie privée
+**Ici, tout reste chez toi.** Lisaneo ne collecte rien : pas de compte, pas de publicité, aucune revente, et même aucun serveur pour recevoir tes données. Tes textes, tes notes et ton chemin sont rangés dans ton appareil. Au premier lancement, un écran te le rappelle ; le détail est dans **Mon chemin → Ta vie privée**. Seuls partent, et seulement quand tu le demandes :
+- **Le texte de la Bible** : un chapitre ouvert est demandé au service gratuit getBible (seule la référence est envoyée), puis gardé sur ton appareil.
+- **L'IA** (si tu l'actives) : ta question, le texte dont tu discutes (6 000 caractères au plus) et les derniers échanges partent directement de ton appareil vers le fournisseur choisi, avec ta clé, jamais par Lisaneo. Claude et OpenAI n'utilisent pas, par défaut, les échanges de leur API pour entraîner leurs IA. Gemini gratuit : pas dans l'Union européenne, en Suisse et au Royaume-Uni ; ailleurs, Google peut s'en servir pour améliorer ses services. N'écris pas d'informations très personnelles dans tes questions.
+- **La synchronisation** (si tu l'actives) : tes données, sans tes clés, vont dans un « Gist secret » de ton propre compte GitHub, non public ; garde son adresse pour toi.
+- **Les PDF et photos** sont lus sur ton appareil (les outils de lecture sont téléchargés une fois depuis jsDelivr).
+- **Un lien de partage** contient le texte lui-même, après le signe « # » de l'adresse : cette partie n'est jamais transmise au site. Toute personne qui a le lien peut lire le texte.
+- **L'application** est servie par GitHub Pages, qui voit l'adresse IP de l'appareil (comme tout site) mais rien de ce que tu écris. Les polices sont incluses dans l'application.
 
 ## Pour les développeurs
 - Application web statique, sans compilation : HTML, CSS, JavaScript (modules ES).
@@ -227,10 +235,11 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **v1.5** : accueil joyeux et Bible en un geste. Rubriques renommées à l'écran (Accueil, Bible, Explorer, Retenir, Mon chemin) sans changer les adresses (`#/`, `#/bible`, `#/etudier`, `#/reviser`, `#/moi`) ; points retirés de l'en-tête. `js/core/books.js` : les 66 livres (groupe, couleur, accroche FR/EN, noms courts) ; `js/core/daily.js` : mot du jour et livre à découvrir. `js/views/bible.js` : lecteur `#/bible` (dernière position, réglage synchronisé `bible:pos`, verset local `local:bible:verse`, chapitres lus `bible:read`), `#/bible/<livre>/<chapitre>`, sélecteur `#/bible/livres[/at|nt|<livre>]` ; les outils du lecteur créent le texte dans la bibliothèque au premier usage (`ensureDoc`). `js/views/today.js` : Accueil (trésor du jour, Ma lecture, Découvrir, Quand tu veux).
 - **v1.5.1** : noms plus chaleureux et slogan « Lisaneo - Savoure tout texte, la Bible en tête » (`SLOGAN` dans `js/app.js` : titre de la page, en-tête de l'accueil sur téléphone, barre latérale ; `index.html`, `manifest.webmanifest`). Vocabulaire scolaire adouci dans toutes les vues et dans `js/i18n/en.js` (Mon aventure, Mon profil de lecteur, Mon rythme, Mon compagnon IA, Mes trésors à l'abri, Bien démarrer, Parcours de découverte, Questions à poser, famille Mémoriser, défi chrono…). Mon chemin : bandeau « Ton aventure continue », rang discret, badges « à découvrir ». Plus aucun compteur de cartes dans la navigation (code de la pastille retiré de `buildNav`).
 - **v1.5.2** : écran d'ouverture doux (`#splash` dans `index.html` : logo, Lisaneo et slogan, thème et langue repris du dernier passage via `localStorage` `lisaneo:theme` et `lisaneo:lang`) ; la coquille (menu du bas, barre latérale) n'est ajoutée qu'une fois le premier écran prêt (`boot()` dans `js/app.js`), ce qui supprime l'écran vide qui clignotait au démarrage. Rendu tablette vérifié en portrait et en paysage.
+- **v1.6.0** : « Discuter » façon messagerie. Bulle au centre de la barre du bas et bouton dans la barre latérale (`TALK` et `talkHref()` dans `js/app.js` : la bulle mène à `#/question/b/<livre>/<chap>` depuis la Bible, `#/question/d/<texte>` depuis un texte). `js/views/chat.js` : écran plein écran (classe `chat-mode` sur `body`, hauteur réelle via `visualViewport`), texte à côté sur ordinateur, `#/question/ia` (présentation du compagnon). `js/core/chat.js` : contexte `ctx` de la conversation, ligne « Actions : » de l'IA transformée en boutons (liste fermée `ACT_WORDS`, toute action inconnue est ignorée), réponses sans IA (`askLocal`). `js/core/themes.js` : 43 thèmes (mots-clés FR et EN, passages, mot à étudier) pour le chat sans IA. `js/core/privacy.js` : deux écrans au premier lancement (réglage `local:welcome:done`, avant la visite guidée) ; `js/views/privacy.js` : page `#/confidentialite`. Polices Inter et Lora incluses (`fonts/`, plus aucun appel à Google Fonts). L'outil « Question » de la Bible est remplacé par la bulle.
 
 ---
 
-# Lisaneo guide — version 1.5.2
+# Lisaneo guide — version 1.6.0
 
 *Lisaneo - Savour every text, the Bible above all*
 
@@ -240,13 +249,14 @@ Lisaneo is a free app for **working on any literary text, the Bible in particula
 - **100% free**, no account, no ads.
 - **With or without artificial intelligence**: everything works without AI; with a key (free Gemini, Claude or OpenAI), content is written by the AI and adapted to your level.
 - **On all your devices**: phone, tablet, computer (Android, iPhone, Windows, Mac), installable like an app and usable offline.
-- **Your data stays with you**: on your device, and in your own GitHub space if you turn on sync.
+- **A companion to chat with**: a bubble always at hand to talk about the Bible or the text you are reading, like in a messaging app, with or without AI.
+- **Your data stays with you**: on your device, and in your own GitHub space if you turn on sync. Lisaneo collects nothing.
 - **In French and English.**
 
 ## Get started in 5 minutes
 1. **Install** Lisaneo on your home screen (part 1).
 2. Tap **Bible**: reading opens straight away. The big book button (“John 1 ▾”) opens all 66 books, then the chapters. For another text, tap the **+** button (top of the screen) and paste it.
-3. Around the text, tap a tool (Observe, Words, Question, Highlight, Summary, Map, Quiz): the chapter joins your library and the tool opens.
+3. Around the text, tap a tool (Observe, Words, Highlight, Summary, Map, Quiz): the chapter joins your library and the tool opens. A question? Tap the **Chat** bubble in the middle of the bottom bar.
 4. Explore the text's four tool families: **Read**, **Understand**, **Memorise**, **Share**, and tap “Generate”.
 5. Come back to **Home** every day: the treasure of the day, your reading to resume and little discoveries.
 6. Optional: add a free AI key (part 19) and choose your level (My journey → My reader profile).
@@ -266,14 +276,15 @@ On a phone, the sections are in the bar at the bottom of the screen; on a comput
 - **Bible** (indigo): read the Bible in one tap and enrich it with the tools; reading plans, treasures, Hebrew and Greek words, questions to ask.
 - **Explore** (turquoise): your library of texts and their tools.
 - **Remember** (raspberry): your cards, your words, challenges and the timed challenge, whenever you like.
-- **My journey** (light plum): your adventure, badges to discover, days in a row, your rhythm, settings and this guide.
+- **My journey** (light plum): your adventure, badges to discover, days in a row, your rhythm, settings, your privacy and this guide.
+- **Chat** (violet bubble in the middle of the bottom bar, violet button on a computer): your companion, any time (part 15).
 
 In every section, the **icon badges** have one colour per function, the same everywhere: violet for questions to the AI, amber for the treasure of the day and your streak, teal for plans and the calendar, indigo for Hebrew and Greek words, pink for flashcards, coral for quizzes, raspberry for discovery paths.
 
 At the top of every screen: the section title, the **+** button to add a text (on Home and Explore) and the language choice. Your streak and points are in **My journey**.
 
 - **? button** next to each section's title: a bubble explains in a few words what it is for. In a text, each tool also has its own **?** (Observe, Feynman, mind map, flashcards and spaced repetition, public speaking, group activity, Hebrew and Greek words…): what it is for, how to use it in three steps and an example.
-- **Guided tour**: on first launch, bubbles present the five sections one by one and the + button. “Next” to move on, “Skip” to stop. To replay it: **Guide → Replay the guided tour**, or “Guided tour” in a section's bubble.
+- **First launch**: two gentle screens, with no box to tick: “Here, everything stays with you” (your privacy, part 22), then “A companion, if you wish” (AI, optional). Then the **guided tour**: bubbles present the sections, the Chat bubble and the + button one by one. “Next” to move on, “Skip” to stop. To replay it: **Guide → Replay the guided tour**, or “Guided tour” in a section's bubble.
 
 ### 3. Choose the language
 - **FR | EN** buttons at the top of every screen: tap the language you want and the app reloads straight away.
@@ -367,11 +378,11 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
   - **Slideshow**: show the text or prepared content. Next: right arrow, space, tap or swipe; full screen with F, Esc to quit.
   - **Share**: “Copy link”, “Send…”, **QR code** or “Download the file” (.lisaneo). Your highlights are only included if you tick the box; where you are with your cards is never shared. For a copyrighted Bible version, share only with people who own it too.
 
-### 15. Bible: read, ask a question, compare, references, treasure of the day
+### 15. Bible: read, chat, compare, references, treasure of the day
 - **Read in one tap**: the **Bible** tab opens straight onto reading, at the last chapter you read and the verse where you stopped. Always visible at the top: previous and next chapter, the version choice (Segond 1910, Darby, Martin, King James) and the big book button.
 - **What would you like to read?** (the book button): a quick search (“ps 23”, “jn 3”, “Romans 8”), favourites, the Old and New Testaments, and the **66 books as colourful tiles** by group: the Law (gold), History (coral), Poetry and Wisdom (pink), Major Prophets (violet), Minor Prophets (lavender), the Gospels (indigo), Acts (sky blue), the Letters (turquoise) and Revelation (dawn). Each book has a short tagline and its number of chapters; the current book is circled.
 - **The chapters**: a grid showing chapters **already read** (read to the end), **in progress** and **to discover**, and “Resume at chapter…”. On a computer, books and chapters sit side by side.
-- **Enrich my reading**: around the text (bar at the bottom on a phone, panel on the right on a computer), **Observe**, **Hebrew / Greek words**, **Ask a question**, **Highlight**, **Summary**, **Idea map** and **Chapter quiz**. The first time you use a tool, the chapter joins your library (once per chapter and version), then the tool opens.
+- **Enrich my reading**: around the text (bar at the bottom on a phone, panel on the right on a computer), **Observe**, **Hebrew / Greek words**, **Highlight**, **Summary**, **Idea map** and **Chapter quiz**. The first time you use a tool, the chapter joins your library (once per chapter and version), then the tool opens.
 - **More for your reading**: reading plans, Bible treasures, Hebrew and Greek words, discovery paths, questions to ask and search.
 - A passage with specific verses (“John 3:16-21”) is still added with **+ → Bible**.
 - **Compare** (Read family of a passage): the same passage in Segond 1910, Darby, Martin, King James and your own version (for example a Segond 21 you pasted). Words that differ are underlined. The passage is recognised from the text's title (“John 3:16-18”).
@@ -383,7 +394,10 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
   - **Fulfilled prophecy**: an Old Testament announcement, and how it was fulfilled.
   - **Hard verse**: an often misunderstood passage, with the common interpretations, presented without taking sides where Christians differ.
   Each treasure opens with one clear sentence (**What is revealed**, **What Jesus draws from it**, **How it was fulfilled** or **Common interpretations**), then gives the explanation, the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this passage” ticks it. **Bible → More for your reading → Bible treasures** (or “All treasures” on Home) shows the four series, with a filter by series and your progress. Quotations come from the King James Version (Louis Segond 1910 in French). The texts are built into the app: no AI or connection needed.
-- **Ask a question** (with an AI key): Bible → “Ask a question”, or the **Ask a question** button at the top of each text, which then serves as context. The AI answers in a few paragraphs, at your Bible level, and each reference it cites becomes a chip that opens the passage. Suggested questions help you start, and you can follow up with another question: the AI remembers the latest exchanges. **Keep the answer** adds it to your library; **Make a summary sheet** adds it and opens its sheet. Your last 20 conversations are kept in **My questions** and synced; the bin deletes one. Answers are marked “to be checked”.
+- **Chat** (violet bubble in the middle of the bottom bar; violet “Chat” button in the left-hand column on a computer): your companion, like in a messaging app. Tap the bubble while you read: it knows which text you are talking about (“I’m chatting about: John 8”).
+  - **With AI** (your key): it answers in a few paragraphs, at your Bible level. Each reference it cites is a link that opens the passage. Under the answer, **Keep going with Lisaneo** offers buttons to the right tools: read a verse, the Hebrew or Greek word, observe, highlight, make a summary sheet, a little challenge, a discovery path… On a computer, the text stays next to the conversation.
+  - **Without AI**: Lisaneo recognises the theme of your question (worry, forgiveness, grief, joy, prayer, Paul, Moses… more than 40 themes) or a passage (“John 3”) and suggests passages and tools. Nothing leaves your device.
+  - Question ideas are waiting when you open it. You can follow up: your companion remembers the latest exchanges. **Keep** adds an answer to your library. The button at the top right opens **My conversations** (the last 20, kept on your device and synced if you chose to); the cross next to “I’m chatting about” starts a conversation about something else. AI answers should be checked against the text.
 
 ### 16. Hebrew and Greek words
 - **Find a word**: Bible → More for your reading → “Hebrew and Greek words”, type an English or French word (love, grace, covenant…), a Strong's number (H7225, G26), a transliteration (shalom, agape) or the original word.
@@ -423,18 +437,21 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **Sync between devices**, **My treasures kept safe** (backup and data), **Getting started** (this guide).
 
 ### 21. Sync and back up
-- **Automatic sync (free)** through a private GitHub Gist: create a GitHub token with only the “gist” permission, paste it in My journey → Sync between devices, then “Sync now” and tick “Sync automatically”.
+- **Automatic sync (free)** through a “secret” GitHub Gist (not public): create a GitHub token with only the “gist” permission, paste it in My journey → Sync between devices, then “Sync now” and tick “Sync automatically”.
 - **Add a device**: on the device already synced, “Add a device” → “Show the QR code”, to scan with the other device (or “Copy link”). The QR code contains your access: only show it to your own devices.
 - **Indicator** at the top of the screen: “Synced 2 min ago”, “Syncing…”, “Offline”… (just an icon on a phone).
 - Synced: texts, highlights, notes, summaries, observation grids, treasures meditated, quizzes, flashcards, plans and journals, word notes, level and text size; points and badges are worked out again from your activity. Kept on each device: AI key, token, theme, language.
 - **Export / Import** (My journey → My treasures kept safe): one file holds everything; importing merges without overwriting newer items.
 - **Data**: “Empty the library” (deletes your texts everywhere) or “Erase everything on this device” (this device only).
 
-### 22. Privacy
-- No account, no ads, no server: your data stays in your browser (and in your private Gist if you turn on sync).
-- The text is only sent to the AI provider when you tap an AI button; your level is included to adapt the answer.
-- Imported PDFs and photos are read on your device.
-- A share link contains the text itself, after the “#” sign of the address: this part is never sent to the website. Anyone with the link can read the text.
+### 22. Your privacy
+**Here, everything stays with you.** Lisaneo collects nothing: no account, no ads, no reselling, and not even a server to receive your data. Your texts, notes and journey are stored on your device. A screen reminds you of this on first launch; the details are in **My journey → Your privacy**. Only these leave your device, and only when you ask:
+- **The Bible text**: an opened chapter is requested from the free getBible service (only the reference is sent), then kept on your device.
+- **AI** (if you turn it on): your question, the text you are chatting about (6,000 characters at most) and the latest exchanges go straight from your device to the provider you chose, with your key, never through Lisaneo. By default, Claude and OpenAI do not use exchanges through their API to train their AI. Free Gemini: not in the European Union, Switzerland and the United Kingdom; elsewhere, Google may use them to improve its services. Don’t write very personal information in your questions.
+- **Sync** (if you turn it on): your data, without your keys, goes to a “secret Gist” in your own GitHub account, which is not public; keep its address to yourself.
+- **PDFs and photos** are read on your device (the reading tools are downloaded once from jsDelivr).
+- **A share link** contains the text itself, after the “#” sign of the address: this part is never sent to the website. Anyone with the link can read the text.
+- **The app** is served by GitHub Pages, which sees the device's IP address (like any website) but nothing you write. The fonts are included in the app.
 
 ## For developers
 - Static web app, no build step: HTML, CSS, JavaScript (ES modules).
@@ -459,3 +476,4 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **v1.5**: joyful home and one-tap Bible. Sections renamed on screen (Home, Bible, Explore, Remember, My journey) without changing the addresses (`#/`, `#/bible`, `#/etudier`, `#/reviser`, `#/moi`); points removed from the header. `js/core/books.js`: the 66 books (group, colour, FR/EN hook, short names); `js/core/daily.js`: word of the day and book to discover. `js/views/bible.js`: reader `#/bible` (last position, synced setting `bible:pos`, local verse `local:bible:verse`, chapters read `bible:read`), `#/bible/<book>/<chapter>`, picker `#/bible/livres[/at|nt|<book>]`; reader tools create the text in the library on first use (`ensureDoc`). `js/views/today.js`: Home (treasure of the day, My reading, Discover, Whenever you like).
 - **v1.5.1**: warmer names and the tagline “Lisaneo - Savour every text, the Bible above all” (`SLOGAN` in `js/app.js`: page title, Home header on phones, sidebar; `index.html`, `manifest.webmanifest`). School vocabulary softened in every view and in `js/i18n/en.js` (My adventure, My reader profile, My rhythm, My AI companion, My treasures kept safe, Getting started, Discovery paths, Questions to ask, Memorise family, timed challenge…). My journey: “Your adventure continues” banner, discreet rank, badges “to discover”. No more card counter in the navigation (badge code removed from `buildNav`).
 - **v1.5.2**: gentle opening screen (`#splash` in `index.html`: logo, Lisaneo and tagline, theme and language taken from the last visit via `localStorage` `lisaneo:theme` and `lisaneo:lang`); the shell (bottom bar, sidebar) is only added once the first screen is ready (`boot()` in `js/app.js`), which removes the blank screen that flashed at start-up. Tablet layout checked in portrait and landscape.
+- **v1.6.0**: messaging-style “Chat”. Bubble in the middle of the bottom bar and button in the sidebar (`TALK` and `talkHref()` in `js/app.js`: the bubble leads to `#/question/b/<book>/<chap>` from the Bible, `#/question/d/<text>` from a text). `js/views/chat.js`: full-screen view (`chat-mode` class on `body`, real height via `visualViewport`), text alongside on a computer, `#/question/ia` (companion introduction). `js/core/chat.js`: conversation context `ctx`, the AI's “Actions:” line turned into buttons (closed list `ACT_WORDS`, any unknown action is ignored), answers without AI (`askLocal`). `js/core/themes.js`: 43 themes (FR and EN keywords, passages, word to study) for the chat without AI. `js/core/privacy.js`: two screens on first launch (setting `local:welcome:done`, before the guided tour); `js/views/privacy.js`: `#/confidentialite` page. Inter and Lora fonts included (`fonts/`, no more calls to Google Fonts). The Bible's “Question” tool is replaced by the bubble.

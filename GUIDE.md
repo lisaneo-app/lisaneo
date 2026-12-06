@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.5.2
+# Guide de Lisaneo — version 1.6.0
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -8,13 +8,14 @@ Lisaneo est une application gratuite pour **travailler sur n'importe quel texte 
 - **100 % gratuite**, sans compte, sans publicité.
 - **Avec ou sans intelligence artificielle** : tout fonctionne sans IA ; avec une clé (Gemini gratuit, Claude ou OpenAI), les contenus sont rédigés par l'IA et adaptés à ton niveau.
 - **Sur tous tes appareils** : téléphone, tablette, ordinateur (Android, iPhone, Windows, Mac), installable comme une application et utilisable hors ligne.
-- **Tes données restent chez toi** : dans ton appareil, et dans ton propre espace GitHub si tu actives la synchronisation.
+- **Un compagnon pour discuter** : une bulle toujours à portée de main pour parler de la Bible ou du texte que tu lis, comme dans une messagerie, avec ou sans IA.
+- **Tes données restent chez toi** : dans ton appareil, et dans ton propre espace GitHub si tu actives la synchronisation. Lisaneo ne collecte rien.
 - **En français et en anglais.**
 
 ## Bien démarrer en 5 minutes
 1. **Installe** Lisaneo sur ton écran d'accueil (partie 1).
 2. Touche **Bible** : la lecture s'ouvre tout de suite. Le gros bouton du livre (« Jean 1 ▾ ») ouvre les 66 livres, puis les chapitres. Pour un autre texte, touche le bouton **+** (en haut de l'écran) et colle-le.
-3. Autour du texte, touche un outil (Observer, Mots, Question, Surligner, Fiche, Carte, Quiz) : le chapitre rejoint ta bibliothèque et l'outil s'ouvre.
+3. Autour du texte, touche un outil (Observer, Mots, Surligner, Fiche, Carte, Quiz) : le chapitre rejoint ta bibliothèque et l'outil s'ouvre. Une question ? Touche la bulle **Discuter**, au centre de la barre du bas.
 4. Explore les quatre familles d'outils du texte : **Lire**, **Comprendre**, **Mémoriser**, **Transmettre**, et touche « Générer ».
 5. Reviens chaque jour sur l'**Accueil** : le trésor du jour, ta lecture à reprendre et de petites découvertes.
 6. Facultatif : ajoute une clé d'IA gratuite (partie 19) et choisis ton niveau (Mon chemin → Mon profil de lecteur).
@@ -34,14 +35,15 @@ Sur téléphone, les rubriques sont dans la barre en bas de l'écran ; sur ordin
 - **Bible** (indigo) : lire la Bible en un geste et l'enrichir avec les outils ; plans de lecture, trésors, mots hébreux et grecs, questions à poser.
 - **Explorer** (turquoise) : ta bibliothèque de textes et leurs outils.
 - **Retenir** (framboise) : tes cartes, tes mots, les défis et le défi chrono, quand tu veux.
-- **Mon chemin** (prune clair) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages et ce guide.
+- **Mon chemin** (prune clair) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages, ta vie privée et ce guide.
+- **Discuter** (bulle violette au centre de la barre du bas, bouton violet sur ordinateur) : ton compagnon, à tout moment (partie 15).
 
 Dans chaque rubrique, les **pastilles d'icônes** ont une couleur par fonction, la même partout : violet pour les questions à l'IA, ambre pour le trésor du jour et ta série, sarcelle pour les plans et le calendrier, indigo pour les mots hébreux et grecs, rose pour les flashcards, corail pour les quiz, framboise pour les parcours de découverte.
 
 En haut de chaque écran : le titre de la rubrique, le bouton **+** pour ajouter un texte (sur Accueil et Explorer) et le choix de la langue. Ta série et tes points sont dans **Mon chemin**.
 
 - **Bouton ?** à côté du titre de chaque rubrique : une bulle explique en quelques mots à quoi elle sert. Dans un texte, chaque outil a aussi son **?** (Observer, Feynman, carte mentale, flashcards et répétition espacée, Parler en public, animation, mots hébreux et grecs…) : à quoi il sert, comment faire en trois étapes et un exemple.
-- **Visite guidée** : au premier lancement, des bulles présentent une à une les cinq rubriques et le bouton +. « Suivant » pour avancer, « Passer » pour l'arrêter. Pour la revoir : **Guide → Revoir la visite guidée**, ou « Visite guidée » dans la bulle d'une rubrique.
+- **Premier lancement** : deux écrans doux, sans case à cocher : « Ici, tout reste chez toi » (ta vie privée, partie 22), puis « Un compagnon, si tu le souhaites » (l'IA, facultative). Ensuite, la **visite guidée** : des bulles présentent une à une les rubriques, la bulle Discuter et le bouton +. « Suivant » pour avancer, « Passer » pour l'arrêter. Pour la revoir : **Guide → Revoir la visite guidée**, ou « Visite guidée » dans la bulle d'une rubrique.
 
 ### 3. Choisir la langue
 - Boutons **FR | EN** en haut de chaque écran : touche la langue voulue, l'application se recharge aussitôt.
@@ -135,11 +137,11 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
   - **Diaporama** : projette le texte ou un contenu préparé. Suivant : flèche droite, espace, toucher ou balayer ; plein écran avec F, Échap pour quitter.
   - **Partager** : « Copier le lien », « Envoyer… », **QR code** ou « Télécharger le fichier » (.lisaneo). Tes surlignages ne sont joints que si tu coches la case ; où tu en es avec tes cartes n'est jamais partagé. Pour une version biblique sous droits, ne partage qu'avec des personnes qui la possèdent aussi.
 
-### 15. Bible : lire, poser une question, comparer, références, trésor du jour
+### 15. Bible : lire, discuter, comparer, références, trésor du jour
 - **Lire en un geste** : l'onglet **Bible** s'ouvre directement sur la lecture, au dernier chapitre lu et au verset où tu t'étais arrêté. En haut, toujours visibles : chapitre précédent et suivant, le choix de la version (Segond 1910, Darby, Martin, King James) et le gros bouton du livre.
 - **Que veux-tu lire ?** (le bouton du livre) : une recherche rapide (« ps 23 », « jn 3 », « Romains 8 »), des coups de cœur, l'Ancien et le Nouveau Testament, et les **66 livres en pastilles colorées** par groupe : la Loi (or), les Histoires (corail), Poésie et Sagesse (rose), Grands Prophètes (violet), Petits Prophètes (lavande), les Évangiles (indigo), les Actes (ciel), les Lettres (turquoise) et l'Apocalypse (aurore). Chaque livre a une courte accroche et son nombre de chapitres ; le livre en cours est entouré.
 - **Les chapitres** : une grille avec les chapitres **déjà lus** (lus jusqu'au bout), **en cours** et **à découvrir**, et « Reprendre au chapitre… ». Sur ordinateur, livres et chapitres sont côte à côte.
-- **Enrichir ma lecture** : autour du texte (barre en bas sur téléphone, panneau à droite sur ordinateur), **Observer**, **Mots hébreu / grec**, **Poser une question**, **Surligner**, **Fiche**, **Carte des idées** et **Quiz du chapitre**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
+- **Enrichir ma lecture** : autour du texte (barre en bas sur téléphone, panneau à droite sur ordinateur), **Observer**, **Mots hébreu / grec**, **Surligner**, **Fiche**, **Carte des idées** et **Quiz du chapitre**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
 - **Encore plus pour ta lecture** : plans de lecture, trésors de la Bible, mots hébreux et grecs, parcours de découverte, questions à poser et recherche.
 - Un passage avec des versets précis (« Jean 3:16-21 ») s'ajoute toujours par **+ → Bible**.
 - **Comparer** (famille Lire d'un passage) : le même passage en Segond 1910, Darby, Martin, King James et dans ta propre version (par exemple une Segond 21 que tu as collée). Les mots qui diffèrent sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
@@ -151,7 +153,10 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
   - **Prophétie accomplie** : une annonce de l'Ancien Testament, et comment elle s'est accomplie.
   - **Verset difficile** : un passage souvent mal compris, avec les interprétations courantes, présentées sans trancher là où les chrétiens divergent.
   Chaque trésor commence par une phrase bien visible (**Ce qui est révélé**, **Ce que Jésus en tire**, **Comment elle s'est accomplie** ou **Les interprétations courantes**), puis donne l'explication, le passage à lire, quelques références pour aller plus loin et une question **À méditer**. « J'ai médité ce passage » le coche. **Bible → Encore plus pour ta lecture → Les trésors de la Bible** (ou « Tous les trésors » sur l'Accueil) montre les quatre séries, avec un filtre par série et ta progression. Les citations viennent de la Segond 1910 (King James en anglais). Les textes sont inclus dans l'application : pas besoin d'IA ni de connexion.
-- **Poser une question** (avec une clé d'IA) : Bible → « Poser une question », ou le bouton **Poser une question** en haut de chaque texte, qui sert alors de contexte. L'IA répond en quelques paragraphes, selon ton niveau biblique, et chaque référence citée devient une pastille qui ouvre le passage. Des questions te sont proposées pour démarrer, et tu peux enchaîner sur une autre question : l'IA se souvient des derniers échanges. **Garder la réponse** l'ajoute à ta bibliothèque ; **Faire une fiche** l'ajoute et ouvre sa fiche. Les 20 dernières conversations sont gardées dans **Mes questions** et synchronisées ; la corbeille en efface une. Les réponses sont marquées « à vérifier ».
+- **Discuter** (bulle violette au centre de la barre du bas ; bouton violet « Discuter » dans la colonne de gauche sur ordinateur) : ton compagnon, comme dans une messagerie. Touche la bulle pendant que tu lis : il sait de quel texte tu parles (« Je discute de : Jean 8 »).
+  - **Avec l'IA** (ta clé) : il répond en quelques paragraphes, selon ton niveau biblique. Chaque référence citée est un lien qui ouvre le passage. Sous la réponse, **Continuer avec Lisaneo** propose des boutons vers les bons outils : lire un verset, le mot hébreu ou grec, observer, surligner, faire une fiche, un petit défi, un parcours… Sur ordinateur, le texte reste affiché à côté de la conversation.
+  - **Sans IA** : Lisaneo reconnaît le thème de ta question (inquiétude, pardon, deuil, joie, prière, Paul, Moïse… plus de 40 thèmes) ou un passage (« Jean 3 ») et te propose des passages et des outils. Rien ne quitte ton appareil.
+  - Des idées de questions t'attendent à l'ouverture. Tu peux enchaîner : ton compagnon se souvient des derniers échanges. **Garder** ajoute une réponse à ta bibliothèque. Le bouton en haut à droite ouvre **Mes conversations** (les 20 dernières, gardées sur ton appareil et synchronisées si tu l'as choisi) ; la croix à côté de « Je discute de » démarre une conversation sur autre chose. Les réponses de l'IA sont à vérifier dans le texte.
 
 ### 16. Mots hébreux et grecs
 - **Trouver un mot** : Bible → Encore plus pour ta lecture → « Mots hébreux et grecs », tape un mot français (amour, grâce, alliance…), un numéro Strong (H7225, G26), une translittération (shalom, agapê) ou le mot original.
@@ -191,15 +196,18 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **Synchronisation entre appareils**, **Mes trésors à l'abri** (sauvegarde et données), **Bien démarrer** (ce guide).
 
 ### 21. Synchroniser et sauvegarder
-- **Synchronisation automatique (gratuite)** via un Gist privé GitHub : crée un jeton GitHub avec la seule permission « gist », colle-le dans Mon chemin → Synchronisation entre appareils, puis « Synchroniser maintenant » et coche « Synchroniser automatiquement ».
+- **Synchronisation automatique (gratuite)** via un « Gist secret » GitHub (non public) : crée un jeton GitHub avec la seule permission « gist », colle-le dans Mon chemin → Synchronisation entre appareils, puis « Synchroniser maintenant » et coche « Synchroniser automatiquement ».
 - **Ajouter un appareil** : sur l'appareil déjà synchronisé, « Ajouter un appareil » → « Afficher le QR code », à scanner avec l'autre appareil (ou « Copier le lien »). Le QR code contient ton accès : montre-le uniquement à tes propres appareils.
 - **Indicateur** en haut de l'écran : « Synchronisé il y a 2 min », « Synchronisation… », « Hors ligne »… (sur téléphone, une simple icône).
 - Sont synchronisés : textes, surlignages, notes, fiches, grilles d'observation, trésors médités, quiz, flashcards, plans et carnets, notes de mots, niveau et taille du texte ; les points et badges sont recalculés à partir de ton activité. Restent sur chaque appareil : clé d'IA, jeton, thème, langue.
 - **Exporter / Importer** (Mon chemin → Mes trésors à l'abri) : un fichier contient tout ; l'import fusionne sans écraser les éléments plus récents.
 - **Données** : « Vider la bibliothèque » (supprime tes textes partout) ou « Tout effacer sur cet appareil » (seulement cet appareil).
 
-### 22. Confidentialité
-- Pas de compte, pas de publicité, pas de serveur : tes données restent dans ton navigateur (et dans ton Gist privé si tu actives la synchronisation).
-- Le texte n'est envoyé au fournisseur d'IA que lorsque tu touches un bouton IA ; ton niveau y est joint pour adapter la réponse.
-- Les PDF et photos importés sont lus sur ton appareil.
-- Un lien de partage contient le texte lui-même, après le signe « # » de l'adresse : cette partie n'est jamais transmise au site. Toute personne qui a le lien peut lire le texte.
+### 22. Ta vie privée
+**Ici, tout reste chez toi.** Lisaneo ne collecte rien : pas de compte, pas de publicité, aucune revente, et même aucun serveur pour recevoir tes données. Tes textes, tes notes et ton chemin sont rangés dans ton appareil. Au premier lancement, un écran te le rappelle ; le détail est dans **Mon chemin → Ta vie privée**. Seuls partent, et seulement quand tu le demandes :
+- **Le texte de la Bible** : un chapitre ouvert est demandé au service gratuit getBible (seule la référence est envoyée), puis gardé sur ton appareil.
+- **L'IA** (si tu l'actives) : ta question, le texte dont tu discutes (6 000 caractères au plus) et les derniers échanges partent directement de ton appareil vers le fournisseur choisi, avec ta clé, jamais par Lisaneo. Claude et OpenAI n'utilisent pas, par défaut, les échanges de leur API pour entraîner leurs IA. Gemini gratuit : pas dans l'Union européenne, en Suisse et au Royaume-Uni ; ailleurs, Google peut s'en servir pour améliorer ses services. N'écris pas d'informations très personnelles dans tes questions.
+- **La synchronisation** (si tu l'actives) : tes données, sans tes clés, vont dans un « Gist secret » de ton propre compte GitHub, non public ; garde son adresse pour toi.
+- **Les PDF et photos** sont lus sur ton appareil (les outils de lecture sont téléchargés une fois depuis jsDelivr).
+- **Un lien de partage** contient le texte lui-même, après le signe « # » de l'adresse : cette partie n'est jamais transmise au site. Toute personne qui a le lien peut lire le texte.
+- **L'application** est servie par GitHub Pages, qui voit l'adresse IP de l'appareil (comme tout site) mais rien de ce que tu écris. Les polices sont incluses dans l'application.
