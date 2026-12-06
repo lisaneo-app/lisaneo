@@ -46,7 +46,7 @@ export function bookBadge(i, cls = '') {
 }
 
 // Le chapitre comme texte de la bibliothèque (créé au premier outil utilisé, puis réutilisé).
-async function ensureDoc(tr, b, c, verses) {
+export async function ensureDoc(tr, b, c, verses) {
   const version = trName(tr);
   const ref = chapLabel(b, c);
   const docs = await all('docs');
@@ -59,10 +59,10 @@ async function ensureDoc(tr, b, c, verses) {
 }
 
 // Outils autour du texte : [id, icône, libellé court, libellé long, description, teinte, destination]
+// v1.6 : « Question » est remplacé par la bulle « Discuter » (barre du bas, barre latérale), qui connaît le chapitre ouvert.
 const TOOLS = [
   ['observer', 'eye', 'Observer', 'Observer', 'Qui, quoi, où, quand, pourquoi, comment', 'ciel', id => '#/doc/' + id + '/observer'],
   ['mots', 'alpha', 'Mots', 'Mots hébreu / grec', 'Le passage dans sa langue d’origine', 'indigo', id => '#/doc/' + id + '/mots'],
-  ['question', 'chat', 'Question', 'Poser une question', 'L’IA répond avec ses références', 'violet', id => '#/question/d/' + id],
   ['surligner', 'pen', 'Surligner', 'Surligner', 'Couleurs et notes sur les versets', 'ambre', id => '#/doc/' + id + '/lire'],
   ['fiche', 'doc', 'Fiche', 'Fiche', 'Les idées clés du chapitre', 'sarcelle', id => '#/doc/' + id + '/fiche'],
   ['carte', 'map', 'Carte', 'Carte des idées', 'Le chapitre en carte mentale', 'rose', id => '#/doc/' + id + '/carte'],

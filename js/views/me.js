@@ -68,5 +68,6 @@ export async function meView(el) {
       row('#/reglages/synchro', 'sync', 'sarcelle', t('Synchronisation entre appareils'), sync ? t('Activée') : t('Désactivée')),
       row('#/reglages/apparence', 'moon', 'lavande', t('Apparence, langue, taille du texte'), langName),
       row('#/reglages/sauvegarde', 'download', 'vert', t('Mes trésors à l’abri'), null),
+      row('#/confidentialite', 'shield', 'framboise', t('Ta vie privée'), t('Ici, tout reste chez toi')),
       row('#/guide', 'help', 'ciel', t('Bien démarrer'), null)));
 }

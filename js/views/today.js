@@ -107,7 +107,7 @@ export async function todayView(el) {
     h('div', { class: 'discover' },
       disc('#/mot/' + w.key, 'indigo', 'alpha', t('Mot du jour'), h('span', { class: 'big', lang: w.he ? 'he' : 'grc', dir: w.he ? 'rtl' : null }, w.orig), w.tr + ' · ' + w.gloss),
       disc('#/bible/livres/' + (bk + 1), 'ambre', 'book', t('Un livre à découvrir'), h('span', { class: 'big book-big', style: groupVars(bookGroup(bk)) }, bookName(bk)), bookHook(bk) + ' · ' + tn(BOOKS[bk][2], '{n} chapitre', '{n} chapitres')),
-      disc('#/question', 'violet', 'chat', t('Une question ?'), null, t('Pose-la : l’IA répond avec ses références.')),
+      disc('#/question', 'violet', 'chat', t('Une question ?'), null, t('Discute avec ton compagnon, à tout moment.')),
       path ? disc('#/parcours/' + path.docId, 'framboise', 'route', t('Mon parcours'), null, (path.title || t('Texte')) + ' · ' + t('étape {n} sur {m}', { n: STEPS.indexOf(nextStep(path)) + 1, m: STEPS.length }))
         : disc('#/parcours', 'framboise', 'route', t('Un parcours de découverte'), null, t('Lire, observer, comprendre, pas à pas.'))));
 

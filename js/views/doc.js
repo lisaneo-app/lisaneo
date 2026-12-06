@@ -67,7 +67,7 @@ export async function docView(el, [id, modId, term]) {
     h('div', { class: 'row doc-top', style: { marginBottom: '6px' } },
       h('a', { class: 'btn ghost small no-print', href: '#/etudier' }, icon('back', 18), t('Ma bibliothèque')),
       h('span', { class: 'spacer', style: { flex: 1 } }),
-      h('a', { class: 'btn small no-print ask-btn', href: '#/question/d/' + doc.id, 'data-rub': 'bib' }, icon('chat', 18), t('Poser une question'))),
+      h('a', { class: 'btn small no-print ask-btn', href: '#/question/d/' + doc.id, 'data-rub': 'bib' }, icon('chat', 18), t('Discuter'))),
     h('h1', {}, doc.title),
     h('p', { class: 'muted small' }, [doc.kind === 'bible' ? (doc.version || t('Bible')) : t('Texte'), wordCount(doc.content) + t(' mots'), readingMinutes(doc.content) + t(' min de lecture'), t('ajouté le ') + fmtDate(doc.createdAt)].join(' · ')),
     await progressLine(doc),
