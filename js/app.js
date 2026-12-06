@@ -25,20 +25,30 @@ import { chatView } from './views/chat.js';
 import { mysteriesView } from './views/mysteries.js';
 import { parcoursView } from './views/parcours.js';
 import { maybeStartTour, helpPop } from './core/tour.js';
+import { maybeWelcome } from './core/privacy.js';
+import { privacyView } from './views/privacy.js';
 
-export const APP_VERSION = '1.5.2';
+export const APP_VERSION = '1.6.0';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // v1.5 : nouveaux noms (Accueil, Bible, Explorer, Retenir, Mon chemin) ; les adresses (#/etudier, #/reviser, #/moi) restent les mêmes.
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
   { href: '#/', rub: 'sun', label: 'Accueil', sub: 'Ton rendez-vous du jour', icon: 'sun', routes: [''] },
-  { href: '#/bible', rub: 'bib', label: 'Bible', sub: 'Lire en un geste', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres', 'question'] },
+  { href: '#/bible', rub: 'bib', label: 'Bible', sub: 'Lire en un geste', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres'] },
   { href: '#/etudier', rub: 'stu', label: 'Explorer', sub: 'Ma bibliothèque', icon: 'compass', routes: ['etudier', 'doc', 'recherche', 'ajouter', 'recevoir', 'parcours'] },
   { href: '#/reviser', rub: 'rev', label: 'Retenir', sub: 'Cartes et défis', icon: 'cards', routes: ['reviser'] },
-  { href: '#/moi', rub: 'me', label: 'Mon chemin', sub: 'Mes pas, mes badges', icon: 'route', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer'] }
+  { href: '#/moi', rub: 'me', label: 'Mon chemin', sub: 'Mes pas, mes badges', icon: 'route', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer', 'confidentialite'] }
 ];
-export const rubOf = route => (NAV.find(n => n.routes.includes(route)) || NAV[0]);
+// v1.6 : « Discuter » (ton compagnon) : bulle au centre de la barre du bas, bouton dans la barre latérale.
+const TALK = { href: '#/question', rub: 'bib', label: 'Discuter', sub: 'Ton compagnon', icon: 'chat', routes: ['question'] };
+export const rubOf = route => (TALK.routes.includes(route) ? TALK : NAV.find(n => n.routes.includes(route)) || NAV[0]);
+// La bulle connaît le texte en cours : un chapitre de la Bible ou un texte de la bibliothèque.
+function talkHref({ name, args }) {
+  if (name === 'bible' && args[0] !== 'livres') return +args[0] >= 1 && +args[1] >= 1 ? '#/question/b/' + args[0] + '/' + args[1] : '#/question/b';
+  if ((name === 'doc' || name === 'parcours') && args[0]) return '#/question/d/' + args[0];
+  return '#/question';
+}
 
 // v1.5.1 : slogan de Lisaneo (en-tête du téléphone, barre latérale, titre de la page).
 export const SLOGAN = () => t('Savoure tout texte, la Bible en tête');
@@ -108,13 +118,18 @@ function buildNav() {
       h('span', { class: 'brand-txt' }, h('span', { class: 'wordmark' }, 'Lisaneo'), h('small', { class: 'slogan' }, SLOGAN()))),
     h('a', { class: 'side-add', href: '#/ajouter' }, icon('plus'), t('Ajouter un texte')));
   clear(bottom);
-  for (const n of NAV) {
+  const talk = talkHref(parse()), talkOn = cur === TALK;
+  NAV.forEach((n, i) => {
     const active = n === cur;
     side.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
       h('span', { class: 'nav-ic' }, icon(n.icon)), h('span', { class: 'nav-txt' }, t(n.label), h('small', {}, t(n.sub)))));
     bottom.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
       h('span', { class: 'nav-ic' }, icon(n.icon, 22)), h('span', { class: 'nav-l' }, t(n.label))));
-  }
+    if (i === 1) bottom.append(h('a', { href: talk, class: 'talk' + (talkOn ? ' active' : ''), 'aria-current': talkOn ? 'page' : null, title: t('Discuter avec ton compagnon') },
+      h('span', { class: 'talk-btn' }, icon('chat', 25)), h('span', { class: 'nav-l' }, t('Discuter'))));
+  });
+  side.append(h('a', { href: talk, class: 'side-talk' + (talkOn ? ' active' : ''), 'aria-current': talkOn ? 'page' : null },
+    h('span', { class: 'nav-ic' }, icon('chat')), h('span', { class: 'nav-txt' }, t('Discuter'), h('small', {}, t('Ton compagnon')))));
   side.append(h('div', { style: { flex: 1 } }),
     h('a', { href: '#/recherche', class: 'side-low' }, icon('search'), t('Rechercher')),
     h('a', { href: '#/guide', class: 'side-low' }, icon('help'), t('Guide') + ' v' + APP_VERSION));
@@ -155,10 +170,10 @@ async function render() {
   buildNav(); // v1.5.1 : plus aucun compteur de cartes dans la navigation
   setBadge(0); // v1.5 : plus de compteur sur l'icône de l'application (accueil sans pression)
   const view = h('div', { class: 'view' });
-  document.body.classList.remove('has-dock'); // barre d'outils de la Bible (v1.5) : seulement sur la lecture
+  document.body.classList.remove('has-dock', 'chat-mode'); // v1.6 : écran de discussion plein écran // barre d'outils de la Bible (v1.5) : seulement sur la lecture
   const top = await topBar(name);
   try {
-    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView, mysteres: mysteriesView, question: chatView, parcours: parcoursView };
+    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView, mysteres: mysteriesView, question: chatView, parcours: parcoursView, confidentialite: privacyView };
     const fn = views[name] || todayView;
     await fn(view, args);
   } catch (e) {
@@ -197,7 +212,8 @@ async function boot() {
     hideSplash();
   }
   persistStorage();
-  maybeStartTour(); // visite guidée au premier lancement (v1.1)
+  // v1.6 : au premier lancement, deux écrans doux (ta vie privée, le compagnon IA), puis la visite guidée.
+  maybeWelcome().then(r => { if (r !== 'ia') maybeStartTour(); });
   // Synchronisation automatique (v0.9.3) : à l'ouverture, au retour dans l'application et après chaque modification.
   startAutoSync(r => { toast(t('Synchronisé : {n} élément(s) reçu(s)', { n: r.pulled }), 'success'); applyReadSize(); render(); });
   refreshSyncStatus('idle');
