@@ -29,7 +29,7 @@ export async function shareable(key) {
 
 export function checkWordShare(p) {
   if (!p || typeof p !== 'object' || p.lisaneo !== 'mot' || typeof p.key !== 'string' || !KEY_RE.test(p.key))
-    throw new Error(t('Ce lien ne contient pas l’étude d’un mot.'));
+    throw new Error(t('Ce lien ne contient pas la découverte d’un mot.'));
   const out = { key: p.key };
   if (typeof p.note === 'string' && p.note.trim()) out.note = p.note.slice(0, MAX.note);
   if (COLORS.some(([c]) => c === p.color)) out.color = p.color;

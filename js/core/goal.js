@@ -22,10 +22,10 @@ export function reminderICS(hhmm, goal, appUrl) {
   const day = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const esc = s => s.replace(/[\;,]/g, m => '\\' + m);
-  const text = goal ? t('Objectif du jour : {n} cartes ou questions.', { n: goal }) : t('Quelques minutes de révision.');
+  const text = goal ? t('Mon petit défi du jour : {n} cartes ou questions.', { n: goal }) : t('Quelques minutes avec tes cartes.');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lisaneo//Rappel//FR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
     'UID:lisaneo-rappel-quotidien@lisaneo', 'DTSTAMP:' + stamp, `DTSTART:${day}T${hh}${mm}00`, 'DURATION:PT15M', 'RRULE:FREQ=DAILY',
-    'SUMMARY:' + esc(t('Lisaneo : moment de révision')), 'DESCRIPTION:' + esc(text + ' ' + appUrl), 'URL:' + appUrl,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(t('Lisaneo : moment de révision')), 'TRIGGER:PT0M', 'END:VALARM',
+    'SUMMARY:' + esc(t('Lisaneo : ton petit moment')), 'DESCRIPTION:' + esc(text + ' ' + appUrl), 'URL:' + appUrl,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(t('Lisaneo : ton petit moment')), 'TRIGGER:PT0M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
 }

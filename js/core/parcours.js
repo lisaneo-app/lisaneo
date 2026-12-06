@@ -14,7 +14,7 @@ export const STEPS = [
   { id: 'comprendre', icon: 'bulb', tone: 'ambre', title: () => t('Comprendre'),
     goal: () => t('Fais la fiche de synthèse ou la carte mentale, ou explique le texte avec tes mots (méthode Feynman). Une question ? Pose-la.') },
   { id: 'memoriser', icon: 'cards', tone: 'rose', title: () => t('Mémoriser'),
-    goal: () => t('Fais un quiz sur le texte ou crée des flashcards, puis révise-les les jours suivants.') },
+    goal: () => t('Fais un quiz sur le texte ou crée des flashcards, puis retrouve-les les jours suivants.') },
   { id: 'appliquer', icon: 'heart', tone: 'prune', title: () => t('Appliquer'),
     goal: () => t('Écris ce que tu retiens et ce que tu vas en faire concrètement.') }
 ];

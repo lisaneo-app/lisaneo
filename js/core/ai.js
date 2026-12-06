@@ -166,7 +166,7 @@ const MAX_CHARS = 400000;
 
 export async function ask(prompt, { maxTokens = 16000 } = {}) {
   const c = await aiConfig();
-  if (!c.key) throw new Error(t('Aucune clé API : ajoute-la dans Réglages → Intelligence artificielle.'));
+  if (!c.key) throw new Error(t('Aucune clé API : ajoute-la dans Mon chemin → Mon compagnon IA.'));
   if (prompt.length > MAX_CHARS) throw new Error(t('Texte trop long pour une seule analyse IA. Découpe-le en plusieurs textes.'));
   if (!navigator.onLine) throw new Error(t('Pas de connexion Internet : l’IA est indisponible hors ligne.'));
   try {

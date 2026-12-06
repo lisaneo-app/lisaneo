@@ -11,9 +11,9 @@ const DONE = 'local:tour:done';
 export const RUB_HELP = {
   sun: { title: () => t('Accueil'), text: () => t('Ton rendez-vous du jour : le trésor du jour, ta lecture à reprendre, le mot du jour et un livre à découvrir. Les cartes et ta série attendent en bas, sans pression.') },
   bib: { title: () => t('Bible'), text: () => t('Lis la Bible en un geste : le bouton du livre ouvre les 66 livres, puis les chapitres. Autour du texte : observer, mots hébreux et grecs, question, surligner, fiche, carte, quiz.') },
-  stu: { title: () => t('Explorer'), text: () => t('Ta bibliothèque : passages bibliques, cours, articles… Ouvre un texte pour ses quatre familles d’outils : Lire, Comprendre, S’entraîner, Transmettre, ou suis un parcours guidé pas à pas.') },
+  stu: { title: () => t('Explorer'), text: () => t('Ta bibliothèque : passages bibliques, articles, notes… Ouvre un texte pour ses quatre familles d’outils : Lire, Comprendre, Mémoriser, Transmettre, ou suis un parcours de découverte pas à pas.') },
   rev: { title: () => t('Retenir'), text: () => t('Ce que tu veux garder en mémoire, quand tu veux : tes cartes (répétition espacée), tes mots hébreux et grecs, les défis et le défi chrono.') },
-  me: { title: () => t('Mon chemin'), text: () => t('Tes pas : ton rang, tes badges, ta série et tes progrès, ton intention du jour, les réglages (IA, synchronisation, apparence) et le guide.') }
+  me: { title: () => t('Mon chemin'), text: () => t('Ton aventure : tes jours de suite, tes badges, ce que tu as découvert, ton rythme, les réglages (IA, synchronisation, apparence) et le guide.') }
 };
 
 // Étapes de la visite : cible (sélecteurs essayés dans l'ordre, le premier visible est retenu).
