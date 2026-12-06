@@ -77,13 +77,13 @@ const mixOptions = q => { const o = shuffle(q.options.map((s, k) => ({ t: s, k }
 
 export default {
   id: 'quiz', label: t('Quiz'), icon: 'quiz',
-  desc: t('Teste-toi : QCM générés à partir du texte, en entraînement ou en examen chronométré. Les erreurs peuvent devenir un quiz de rattrapage ou des flashcards.'),
+  desc: t('Joue avec le texte : des questions à choix multiples, en douceur ou en défi chrono. Tes erreurs peuvent devenir une seconde chance ou des flashcards.'),
   async render(el, { doc, ai }) {
     let data = await loadOutput(doc.id, 'quiz');
     const stage = h('div');
     const mode = h('select', { 'aria-label': t('Mode') },
-      h('option', { value: 'train' }, t('Entraînement (correction immédiate)')),
-      h('option', { value: 'exam' }, t('Examen chronométré (') + SECONDS_PER_Q + t(' s par question)')));
+      h('option', { value: 'train' }, t('En douceur (réponse tout de suite)')),
+      h('option', { value: 'exam' }, t('Défi chrono (') + SECONDS_PER_Q + t(' s par question)')));
     const wrongOf = () => (data && Array.isArray(data.wrong) ? data.questions.filter(q => data.wrong.includes(q.q)) : []);
     const onExplain = async q => {
       if (!data || !Array.isArray(data.questions)) return;
@@ -158,21 +158,21 @@ function play(stage, doc, qs, { exam, retry, ai, onRestart, onRetry, onWrong, on
     const next = h('button', { class: 'btn primary', style: { display: 'none' }, onclick: () => { i++; step(); } }, i + 1 < qs.length ? t('Question suivante') : t('Voir le résultat'));
     const expl = h('p', { class: 'muted small', style: { display: 'none' } }, q.explain ? t('Explication : ') + q.explain : '');
     const why = h('div');
-    const scoreChip = h('span', { class: 'chip accent', 'aria-live': 'polite' }, t('Score : ') + score);
+    const scoreChip = h('span', { class: 'chip accent', 'aria-live': 'polite' }, t('Bonnes réponses : ') + score);
     const opts = q.options.map((o, k) => h('button', { class: 'option', onclick: () => {
       opts.forEach(b => b.disabled = true);
       answers[i] = k;
       if (k === q.answer) score++; else wrong.push(q);
       if (exam) { opts[k].classList.add('picked'); setTimeout(() => { i++; step(); }, 250); return; }
       opts[q.answer].classList.add('good');
-      if (k === q.answer) { scoreChip.textContent = t('Score : ') + score; scoreChip.animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300 }); }
+      if (k === q.answer) { scoreChip.textContent = t('Bonnes réponses : ') + score; scoreChip.animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300 }); }
       else opts[k].classList.add('bad');
       expl.style.display = q.explain ? '' : 'none'; next.style.display = '';
       if (ai) why.append(whyButton(doc, q, k, onExplain));
       next.focus();
     } }, o));
     area.append(h('div', { class: 'card' },
-      h('div', { class: 'row between' }, h('span', { class: 'chip' }, (retry ? t('Rattrapage · ') : exam ? t('Examen · ') : '') + `Question ${i + 1} / ${qs.length}`), exam ? clock : scoreChip),
+      h('div', { class: 'row between' }, h('span', { class: 'chip' }, (retry ? t('Seconde chance · ') : exam ? t('Défi chrono · ') : '') + `Question ${i + 1} / ${qs.length}`), exam ? clock : scoreChip),
       h('div', { class: 'progress', style: { margin: '12px 0' } }, h('i', { style: { width: (i / qs.length * 100) + '%' } })),
       h('h3', { style: { fontFamily: 'var(--font-read)', fontWeight: 500, fontSize: '1.1rem' } }, q.q),
       opts, expl, why, next));
@@ -189,7 +189,7 @@ function play(stage, doc, qs, { exam, retry, ai, onRestart, onRetry, onWrong, on
     if (onWrong && !retry) await onWrong(wrong);
     const msg = pct === 100 ? t('Parfait, bravo !') : pct >= 70 ? t('Très bien !') : pct >= 40 ? t('Bon début, continue !') : t('Relis la fiche puis réessaie.');
     area.append(h('div', { class: 'card', style: { textAlign: 'center' } },
-      retry ? h('span', { class: 'chip' }, t('Quiz de rattrapage')) : exam ? h('span', { class: 'chip warm' }, t('Examen · ') + fmtTime(used) + t(' utilisées sur ') + fmtTime(limit)) : null,
+      retry ? h('span', { class: 'chip' }, t('Quiz seconde chance')) : exam ? h('span', { class: 'chip warm' }, t('Défi chrono · ') + fmtTime(used) + t(' utilisées sur ') + fmtTime(limit)) : null,
       h('div', { class: 'stat' }, h('b', {}, score + ' / ' + qs.length), h('span', { class: 'muted' }, pct + t(' % de bonnes réponses'))),
       h('p', { style: { marginTop: '10px' } }, msg),
       h('div', { class: 'row', style: { justifyContent: 'center' } },

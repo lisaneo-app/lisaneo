@@ -13,7 +13,7 @@ export function reviewSession(el, cards, { onDone, docTitles = {} } = {}) {
     if (!queue.length) {
       if (done) logActivity('review', { score: good, total: done });
       el.append(h('div', { class: 'card empty' }, icon('check', 44), h('h2', {}, t('Séance terminée !')),
-        h('p', {}, done ? t('{done} révision(s), {good} réussie(s).', { done, good }) : t('Aucune carte à revoir.')),
+        h('p', {}, done ? t('{done} carte(s) revue(s), dont {good} bien retenue(s).', { done, good }) : t('Aucune carte ne t’attend pour l’instant.')),
         onDone ? h('button', { class: 'btn primary', onclick: onDone }, t('Continuer')) : null));
       return;
     }

@@ -29,7 +29,7 @@ export async function runAI(target, prompt, label = t('L’IA prépare ton conte
 }
 
 export function docContext(doc) {
-  return t('Titre : {title}', { title: doc.title }) + '\n' + (doc.kind === 'bible' ? t('Type : passage biblique ({v})', { v: doc.version || t('version non précisée') }) : t('Type : texte d’étude')) + '\n\n<texte>\n' + doc.content + '\n</texte>';
+  return t('Titre : {title}', { title: doc.title }) + '\n' + (doc.kind === 'bible' ? t('Type : passage biblique ({v})', { v: doc.version || t('version non précisée') }) : t('Type : texte à explorer')) + '\n\n<texte>\n' + doc.content + '\n</texte>';
 }
 
 // Mise en forme légère : « ## Titre », « - point », « **gras** », lignes simples = paragraphes.

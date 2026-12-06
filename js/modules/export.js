@@ -65,7 +65,7 @@ function pdfCard(doc, g, have) {
 }
 
 export function buildPrintPack(doc, g, keys, { answers = true } = {}) {
-  const meta = [doc.kind === 'bible' ? (doc.version || t('Bible')) : t('Texte d’étude'), t('préparé avec Lisaneo le ') + fmtDate(Date.now())].join(' · ');
+  const meta = [doc.kind === 'bible' ? (doc.version || t('Bible')) : t('Texte à explorer'), t('préparé avec Lisaneo le ') + fmtDate(Date.now())].join(' · ');
   const root = h('div', { class: 'print-pack' },
     h('header', { class: 'pp-head' },
       h('img', { src: 'icons/logo.svg', alt: '', width: 34, height: 34 }),
@@ -100,7 +100,7 @@ export function buildPrintPack(doc, g, keys, { answers = true } = {}) {
         h('tbody', {}, g.flashcards.map(c => h('tr', {}, h('td', {}, c.front), h('td', {}, c.back))))));
     }
   }
-  root.append(h('footer', { class: 'pp-foot' }, t('Lisaneo — application gratuite d’étude · lisaneo-app.github.io/lisaneo')));
+  root.append(h('footer', { class: 'pp-foot' }, t('Lisaneo - Savoure tout texte, la Bible en tête · lisaneo-app.github.io/lisaneo')));
   return root;
 }
 
