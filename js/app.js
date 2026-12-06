@@ -26,7 +26,7 @@ import { mysteriesView } from './views/mysteries.js';
 import { parcoursView } from './views/parcours.js';
 import { maybeStartTour, helpPop } from './core/tour.js';
 
-export const APP_VERSION = '1.5.1';
+export const APP_VERSION = '1.5.2';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // v1.5 : nouveaux noms (Accueil, Bible, Explorer, Retenir, Mon chemin) ; les adresses (#/etudier, #/reviser, #/moi) restent les mêmes.
@@ -173,17 +173,29 @@ async function render() {
 
 async function applyTheme() {
   const theme = await getSetting('local:theme', 'auto');
+  try { localStorage.setItem('lisaneo:theme', theme); } catch {} // v1.5.2 : repris par l'écran d'ouverture
   if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', theme);
 }
 export { applyTheme };
 
+// v1.5.2 : l'écran d'ouverture (index.html) s'efface en douceur dès que l'accueil est prêt.
+function hideSplash() {
+  const sp = document.getElementById('splash');
+  if (!sp) return;
+  requestAnimationFrame(() => { sp.classList.add('off'); setTimeout(() => sp.remove(), 400); });
+}
+setTimeout(hideSplash, 8000); // sécurité : jamais bloqué sur l'écran d'ouverture
+
 async function boot() {
-  document.body.append(h('div', { class: 'app' }, side, main), bottom);
   await applyTheme();
   await applyReadSize();
   window.addEventListener('hashchange', render);
-  await render();
+  // v1.5.2 : la coquille (menu du bas) n'apparaît qu'avec le premier écran prêt : plus d'écran vide qui clignote.
+  try { await render(); } finally {
+    document.body.append(h('div', { class: 'app' }, side, main), bottom);
+    hideSplash();
+  }
   persistStorage();
   maybeStartTour(); // visite guidée au premier lancement (v1.1)
   // Synchronisation automatique (v0.9.3) : à l'ouverture, au retour dans l'application et après chaque modification.
