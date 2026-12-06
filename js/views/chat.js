@@ -10,7 +10,7 @@ import { todayTreasure } from '../core/treasures.js';
 import { listConvs, getConv, newConv, deleteConv, askChat, MAX_CONVS } from '../core/chat.js';
 import { tileIc } from './today.js';
 
-const refHref = r => '#/ajouter/bible/' + r.book + '/' + r.chapter;
+const refHref = r => '#/bible/' + r.book + '/' + r.chapter; // v1.5 : ouvre la lecture de la Bible
 
 function suggestions(doc) {
   if (doc) return doc.kind === 'bible'

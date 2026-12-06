@@ -514,18 +514,18 @@ async function wordSlides(e, fe, groups, wn, sem, saved) {
 // Révision espacée des mots (v0.9.4) : « #/mot/revision ».
 async function reviewWordsPage(el) {
   el.append(h('div', { class: 'row no-print', style: { marginBottom: '6px' } }, h('a', { class: 'btn ghost small', href: '#/mot' }, icon('back', 18), t('Mots'))),
-    h('h1', {}, t('Réviser mes mots')));
+    h('h1', {}, t('Revoir mes mots')));
   const cards = await vocabCards();
   const due = cards.filter(c => isDue(c)).sort((a, b) => a.due - b.due);
   const box = h('div');
   el.append(box);
-  if (!cards.length) { box.append(h('div', { class: 'card empty' }, icon('cards', 44), h('h2', {}, t('Aucun mot à réviser')), h('p', {}, t('Sur la fiche d’un mot, touche « Ajouter aux flashcards » ; dans un passage biblique, l’onglet Mots peut ajouter tout le vocabulaire du passage.')), h('a', { class: 'btn primary', href: '#/mot' }, t('Chercher un mot')))); return; }
+  if (!cards.length) { box.append(h('div', { class: 'card empty' }, icon('cards', 44), h('h2', {}, t('Aucun mot à revoir')), h('p', {}, t('Sur la fiche d’un mot, touche « Ajouter aux flashcards » ; dans un passage biblique, l’onglet Mots peut ajouter tout le vocabulaire du passage.')), h('a', { class: 'btn primary', href: '#/mot' }, t('Chercher un mot')))); return; }
   if (!due.length) {
     const next = cards.reduce((m, c) => Math.min(m, c.due), Infinity);
     box.append(h('div', { class: 'card empty' }, icon('check', 44), h('h2', {}, t('Tous tes mots sont à jour !')),
       h('p', {}, t('Prochaine révision : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '.'))); return;
   }
-  box.append(h('p', { class: 'muted' }, t('{n} mot(s) à réviser. Lis le mot hébreu ou grec, cherche son sens, puis retourne la carte et note-toi.', { n: due.length })));
+  box.append(h('p', { class: 'muted' }, t('{n} mot(s) à revoir. Lis le mot hébreu ou grec, cherche son sens, puis retourne la carte et note-toi.', { n: due.length })));
   const session = h('div');
   box.append(session);
   reviewSession(session, due.slice(0, 40), { docTitles: { [VOCAB_ID]: t('Vocabulaire biblique (hébreu et grec)') }, onDone: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
@@ -541,8 +541,8 @@ async function myWordsCard() {
   const fr = LANG === 'fr' ? { H: await frGlosses('H'), G: await frGlosses('G') } : null;
   return h('div', { class: 'card my-words' }, h('h2', {}, icon('star-on', 20), ' ', t('Mes mots')),
     cards.length ? h('div', { class: 'row between' },
-      h('span', {}, t('{n} mot(s) dans tes flashcards, {d} à réviser aujourd’hui.', { n: cards.length, d: due })),
-      h('a', { class: 'btn ' + (due ? 'primary' : ''), href: '#/mot/revision' }, icon('cards', 18), due ? t('Réviser mes mots ({n})', { n: due }) : t('Réviser mes mots'))) : null,
+      h('span', {}, t('{n} mot(s) dans tes flashcards, {d} à revoir aujourd’hui.', { n: cards.length, d: due })),
+      h('a', { class: 'btn ' + (due ? 'primary' : ''), href: '#/mot/revision' }, icon('cards', 18), due ? t('Revoir mes mots ({n})', { n: due }) : t('Revoir mes mots'))) : null,
     notes.length ? [h('h3', {}, t('Mots surlignés ou annotés')), h('div', { class: 'row' }, notes.slice(0, 40).map(n => {
       const r = byKey.get(n.key);
       return h('a', { class: 'chip word-chip' + (n.color ? ' hl-' + n.color : ''), href: '#/mot/' + n.key },
@@ -596,7 +596,7 @@ async function wordPage(el, rawKey) {
   drawSheet(saved && saved.data);
   el.append(h('div', { class: 'row no-print', style: { margin: '12px 0' } },
     vcard ? h('a', { class: 'btn', href: '#/mot/revision', title: t('Prochaine révision : ') + new Date(vcard.due).toLocaleDateString(locale()) },
-      icon('cards', 18), isDue(vcard) ? t('À réviser aujourd’hui') : t('Dans tes flashcards · révision le {d}', { d: new Date(vcard.due).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }))
+      icon('cards', 18), isDue(vcard) ? t('À revoir aujourd’hui') : t('Dans tes flashcards · révision le {d}', { d: new Date(vcard.due).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }))
     : h('button', { class: 'btn primary', onclick: async ev => {
       const b = ev.currentTarget; b.disabled = true;
       const n = await addVocab([e]); b.disabled = false;

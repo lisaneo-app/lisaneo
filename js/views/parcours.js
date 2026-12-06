@@ -59,7 +59,7 @@ export async function parcoursView(el, args) {
     tileIc(d.kind === 'bible' ? 'book' : 'doc', d.kind === 'bible' ? 'bib' : 'stu', false),
     h('div', { class: 'lr-text' }, h('b', {}, d.title), h('span', { class: 'muted small' }, d.kind === 'bible' ? (d.version || t('Bible')) : t('Texte'))),
     h('span', { class: 'chip' }, icon('route', 14), t('Commencer'))))),
-    ...(free.length > 12 ? [h('p', { class: 'muted small' }, t('Tes autres textes : ouvre-les depuis « Étudier », puis touche « Parcours guidé ».'))] : []));
+    ...(free.length > 12 ? [h('p', { class: 'muted small' }, t('Tes autres textes : ouvre-les depuis « Explorer », puis touche « Parcours guidé ».'))] : []));
   el.append(h('div', { class: 'card' },
     h('h3', { style: { marginTop: 0 } }, t('Un passage de la Bible pour commencer')),
     h('p', { class: 'muted small' }, t('Ajoute le chapitre à ta bibliothèque, puis touche « Parcours guidé » sous le titre du texte.')),
@@ -158,7 +158,7 @@ async function pathView(el, docId) {
       h('div', { class: 'row' },
         nx && !nx.end ? h('a', { class: 'btn primary', href: '#/ajouter/bible/' + nx.book + '/' + nx.chapter }, icon('next', 18), t('Continuer le livre : {r}', { r: chapLabel(nx.book, nx.chapter) })) : null,
         nx && nx.end ? h('span', { class: 'chip' }, icon('book', 14), t('Fin du livre de {b}', { b: bookName(nx.book - 1) })) : null,
-        h('a', { class: 'btn', href: '#/reviser' }, icon('cards', 18), t('Réviser')),
+        h('a', { class: 'btn', href: '#/reviser' }, icon('cards', 18), t('Retenir')),
         h('a', { class: 'btn ghost', href: '#/parcours' }, icon('route', 18), t('Un autre parcours')))));
     if (finishedNow) toast(t('🎉 Parcours terminé : +{p} points !', { p: POINTS.parcours }), 'success');
   }

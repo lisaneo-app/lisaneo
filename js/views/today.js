@@ -1,21 +1,27 @@
-// Rubrique « Aujourd'hui » (v1.0) : ce qu'il y a à faire aujourd'hui, la série, le rang et la reprise.
+// Rubrique « Accueil » (v1.5 : accueil joyeux). D'abord ce qui donne envie : une salutation, le trésor du jour,
+// la lecture à reprendre, de petites découvertes. Les cartes à revoir, la série et l'objectif viennent en bas, sans pression.
 import { h, icon } from '../core/ui.js';
 import { t, tn } from '../core/i18n.js';
-import { all } from '../core/store.js';
+import { all, get } from '../core/store.js';
 import { isDue } from '../core/srs.js';
 import { getGoal, todayProgress } from '../core/goal.js';
 import { activePlans } from '../core/plans.js';
 import { getScore, fmtPts } from '../core/level.js';
+import { bookName, BOOKS } from '../core/bible.js';
+import { bookHook, bookGroup, groupVars } from '../core/books.js';
+import { wordOfDay, bookOfDay } from '../core/daily.js';
 import { todayCard } from './plans.js';
-import { todayMystery } from './mysteries.js';
-import { liveParcours, parcoursCard } from './parcours.js';
-import { nextStep } from '../core/parcours.js';
+import { todayTreasure } from '../core/treasures.js';
+import { mysteryCard, meditated } from './mysteries.js';
+import { liveParcours } from './parcours.js';
+import { nextStep, STEPS } from '../core/parcours.js';
+import { lastPosition, lastVerse, bookBadge, chapLabel } from './bible.js';
 
 // Pastille d'icône colorée (couleur de la rubrique indiquée, ou de la rubrique courante).
 // v1.3.1 : tone = teinte propre à la fonction (voir TONES dans app.css) ; sans tone, la pastille prend la couleur de la rubrique.
 export const tileIc = (name, rub, solid = true, tone = null) => h('span', { class: 'tile-ic' + (solid ? ' solid' : ''), 'data-rub': rub || null, 'data-tone': tone }, icon(name, 22));
 
-// Carte « Mon rang » : points, rang, prochain palier et prochain badge (visible sur Aujourd'hui et dans Moi).
+// Carte « Mon rang » : points, rang, prochain palier et prochain badge (rubrique Mon chemin).
 export function rankCard(sc, { compact = false } = {}) {
   const r = sc.rank;
   const nextBadge = sc.badges.find(b => !b.on);
@@ -31,74 +37,89 @@ export function rankCard(sc, { compact = false } = {}) {
     !compact && nextBadge ? h('div', { class: 'muted small', style: { marginTop: '8px' } }, t('Prochain badge : {b}', { b: nextBadge.name })) : null);
 }
 
-function goalRing(done, goal) {
-  const pct = goal ? Math.min(100, Math.round(done / goal * 100)) : 0;
-  return h('div', { class: 'ring', style: { '--p': pct }, role: 'img', 'aria-label': t('{p} % de l’objectif du jour', { p: pct }) }, h('span', {}, pct + ' %'));
+// « Continuer ma lecture » : le dernier chapitre ouvert dans la Bible, avec le verset où l'on s'est arrêté.
+async function readingCard(plans, redraw) {
+  const pos = await lastPosition();
+  const card = h('div', { class: 'card reading-card', 'data-rub': 'bib' });
+  if (pos) {
+    const v = await lastVerse(pos);
+    const cached = await get('kv', `local:bible:${pos.tr}:${pos.b}:${pos.c}`).catch(() => null);
+    const verse = cached && Array.isArray(cached.value) ? (cached.value.find(x => x.v === v) || cached.value[0]) : null;
+    card.append(...[h('div', { class: 'rc-top' }, bookBadge(pos.b - 1),
+      h('div', { style: { flex: 1, minWidth: 0 } }, h('div', { class: 'kicker-s' }, t('Continuer ma lecture')), h('h3', {}, chapLabel(pos.b, pos.c)),
+        h('div', { class: 'muted small' }, v && v > 1 ? t('Tu t’es arrêté au verset {v}', { v }) : bookHook(pos.b - 1)))),
+      verse ? h('a', { class: 'quote', href: '#/bible/' + pos.b + '/' + pos.c }, h('sup', {}, verse.v), verse.t) : null,
+      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/bible/' + pos.b + '/' + pos.c }, icon('book', 18), t('Reprendre la lecture')),
+        h('a', { class: 'btn', href: '#/bible/livres' }, icon('search', 18), t('Autre livre')))].filter(Boolean));
+  } else {
+    card.append(h('div', { class: 'rc-top' }, h('span', { class: 'tile-ic solid', 'data-tone': 'indigo' }, icon('book', 22)),
+      h('div', { style: { flex: 1, minWidth: 0 } }, h('div', { class: 'kicker-s' }, t('Ouvrir la Bible')), h('h3', {}, t('Que veux-tu lire aujourd’hui ?')),
+        h('div', { class: 'muted small' }, t('Les 66 livres, en un geste.')))),
+      h('div', { class: 'row', style: { marginTop: '12px' } }, h('a', { class: 'btn primary', href: '#/bible/livres' }, icon('book', 18), t('Choisir un livre')),
+        h('a', { class: 'btn', href: '#/bible/19/23' }, t('Psaume 23'))));
+  }
+  // Plans de lecture en cours : la lecture du jour, à ton rythme.
+  for (const a of plans) { const c = todayCard(a, redraw, { home: true }); c.classList.add('plan-in'); card.append(c); }
+  return card;
 }
 
+const disc = (href, tone, ic, title, big, sub, extra = {}) => h('a', { class: 'card disc', href, 'data-tone': tone, ...extra },
+  h('span', { class: 'tile-ic solid', 'data-tone': tone }, icon(ic, 22)), h('b', {}, title), big || null, h('span', { class: 'muted small' }, sub));
+
 export async function todayView(el) {
-  const [docs, cards, goal, prog, plans, sc, paths] = await Promise.all([all('docs'), all('cards'), getGoal(), todayProgress(), activePlans(), getScore(), liveParcours()]);
-  const titles = new Set(docs.map(d => d.id));
-  const due = cards.filter(c => titles.has(c.docId) && isDue(c)).length;
+  const [docs, cards, goal, prog, plans, sc, paths, done] = await Promise.all([all('docs'), all('cards'), getGoal(), todayProgress(), activePlans(), getScore(), liveParcours(), meditated()]);
+  const ids = new Set(docs.map(d => d.id));
+  const due = cards.filter(c => ids.has(c.docId) && isDue(c)).length;
   const reading = plans.filter(a => !a.finished);
   const st = sc.streak;
   const hour = new Date().getHours();
-  const hello = hour < 12 ? t('Bonjour') : hour < 18 ? t('Bon après-midi') : t('Bonsoir');
+  const hello = hour < 5 ? t('Bonsoir') : hour < 12 ? t('Bonjour') : hour < 18 ? t('Bon après-midi') : t('Bonsoir');
+  const redraw = () => { el.replaceChildren(); todayView(el); };
 
   if (window.__ETUDE_PREVIEW) el.append(h('div', { class: 'card ai-note' }, h('p', { style: { margin: 0 } },
     t('Aperçu de démonstration : ici, la Bible en ligne, l’IA, la synchronisation, l’impression et l’installation sont bloquées par la page d’aperçu. Essaie le texte d’exemple ou colle un texte : tout le reste fonctionne. Toutes les fonctions marchent une fois l’application hébergée (voir le Guide).'))));
 
-  // Carte principale du jour.
-  const msg = !docs.length ? t('Commence par ajouter un texte : un passage de la Bible, un cours, un article…')
-    : due ? tn(due, 'Tu as {n} carte à revoir aujourd’hui.', 'Tu as {n} cartes à revoir aujourd’hui.')
-    : reading.length ? t('Ta lecture du jour t’attend.') : t('Aucune révision en attente : choisis un texte à approfondir.');
-  const streakLine = h('div', { class: 'hero-streak' }, icon('flame', 18), h('span', {}, st.streak
-    ? [h('b', {}, tn(st.streak, '{n} jour d’affilée', '{n} jours d’affilée')), ' · ', st.today ? t('bravo, ta série continue !') : t('étudie aujourd’hui pour la garder')]
-    : t('Étudie aujourd’hui pour lancer ta série !').replace(' !', '\u00a0!')));
-  el.append(h('section', { class: 'hero' },
-    h('span', { class: 'kicker' }, icon('sun', 16), new Date().toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })),
-    h('h1', {}, docs.length ? t('{h} !', { h: hello }) : t('Bienvenue sur Lisaneo !')),
-    h('p', {}, msg),
-    h('div', { class: 'row' },
-      due ? h('a', { class: 'btn', href: '#/reviser' }, icon('cards'), t('Réviser maintenant')) : null,
-      !docs.length ? h('a', { class: 'btn', href: '#/ajouter/demo' }, icon('play'), t('Essayer avec un texte d’exemple')) : null,
-      h('a', { class: 'btn' + (due || !docs.length ? ' glass' : ''), href: '#/ajouter' }, icon('plus'), t('Ajouter un texte'))),
-    streakLine));
+  // Salutation (bandeau compact).
+  el.append(h('section', { class: 'hero hello' },
+    h('span', { class: 'kicker' }, icon(hour >= 18 || hour < 5 ? 'moon' : 'sun', 16), new Date().toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })),
+    h('h1', {}, docs.length || st.streak ? t('{h}, quelle joie de te revoir !', { h: hello }) : t('Bienvenue sur Lisaneo !')),
+    h('p', {}, docs.length || st.streak ? t('Un trésor t’attend aujourd’hui. Prends ton temps, savoure.') : t('Ouvre la Bible, découvre le trésor du jour, ou ajoute ton propre texte.')),
+    !docs.length ? h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/bible/livres' }, icon('book'), t('Ouvrir la Bible')),
+      h('a', { class: 'btn glass', href: '#/ajouter' }, icon('plus'), t('Ajouter un texte'))) : null,
+    h('span', { class: 'hello-sparks', 'aria-hidden': 'true' }, icon('spark', 22), icon('spark', 12), icon('spark', 9))));
 
-  // Rang et points : bien visibles (choix de Berti, v1.0).
+  // Trésor du jour (en premier) et lecture à reprendre.
+  const tm = todayTreasure();
   const grid = h('div', { class: 'today-grid' });
-  el.append(grid);
   const left = h('div', { class: 'stack-col' }), right = h('div', { class: 'stack-col' });
   grid.append(left, right);
+  el.append(grid);
+  left.append(h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Trésor du jour')),
+      h('a', { class: 'small strong', href: '#/mysteres', 'data-rub': 'tra' }, t('Tous les trésors'))),
+    mysteryCard(tm, { done: done.has(tm.id), today: true, full: false }));
+  right.append(h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Ma lecture'))), await readingCard(reading, redraw));
 
-  // À faire aujourd'hui
-  const todo = [];
-  if (goal) todo.push(h('a', { class: 'card goal-card', href: due ? '#/reviser' : '#/progres', 'data-rub': 'me' }, goalRing(prog.total, goal),
-    h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, prog.total >= goal ? t('🎉 Objectif du jour atteint !') : t('Objectif du jour')),
-      h('div', { class: 'muted small' }, t('{n} / {g} cartes et questions', { n: Math.min(prog.total, 999), g: goal })))));
-  if (due) todo.push(h('a', { class: 'card tile', href: '#/reviser', 'data-rub': 'rev', 'data-tone': 'rose' }, tileIc('cards', 'rev', true, 'rose'),
-    h('div', { class: 'tile-big' }, due), h('b', {}, tn(due, 'carte à revoir', 'cartes à revoir')), h('span', { class: 'muted small' }, t('≈ {m} min', { m: Math.max(1, Math.round(due * 0.3)) }))));
-  left.append(h('h2', { class: 'sec-h' }, t('À faire aujourd’hui')), ...todo);
-  left.append(...reading.map(a => { const c = todayCard(a, () => { el.replaceChildren(); todayView(el); }, { home: true }); c.dataset.rub = 'bib'; return c; }));
-  if (!reading.length) left.append(h('a', { class: 'card row link-card', href: '#/plans', 'data-rub': 'bib' }, tileIc('calendar', 'bib', true, 'sarcelle'),
-    h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Lire la Bible chaque jour')), h('div', { class: 'muted small' }, t('Choisis un plan de lecture : Jean en 21 jours, les Psaumes en 30 jours…'))), icon('next')));
+  // Découvrir : de petites joies à ouvrir.
+  const w = wordOfDay();
+  const bk = bookOfDay();
+  const path = paths.find(p => nextStep(p));
+  el.append(h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Découvrir')), h('span', { class: 'muted small' }, t('Des petites joies à ouvrir'))),
+    h('div', { class: 'discover' },
+      disc('#/mot/' + w.key, 'indigo', 'alpha', t('Mot du jour'), h('span', { class: 'big', lang: w.he ? 'he' : 'grc', dir: w.he ? 'rtl' : null }, w.orig), w.tr + ' · ' + w.gloss),
+      disc('#/bible/livres/' + (bk + 1), 'ambre', 'book', t('Un livre à découvrir'), h('span', { class: 'big book-big', style: groupVars(bookGroup(bk)) }, bookName(bk)), bookHook(bk) + ' · ' + tn(BOOKS[bk][2], '{n} chapitre', '{n} chapitres')),
+      disc('#/question', 'violet', 'chat', t('Une question ?'), null, t('Pose-la : l’IA répond avec ses références.')),
+      path ? disc('#/parcours/' + path.docId, 'framboise', 'route', t('Mon parcours'), null, (path.title || t('Texte')) + ' · ' + t('étape {n} sur {m}', { n: STEPS.indexOf(nextStep(path)) + 1, m: STEPS.length }))
+        : disc('#/parcours', 'framboise', 'route', t('Un parcours guidé'), null, t('Lire, observer, comprendre, pas à pas.'))));
 
-  // Parcours guidés en cours (v1.4) : les deux plus récents.
-  left.append(...paths.filter(p => nextStep(p)).slice(0, 2).map(p => parcoursCard(p, { home: true })));
-
-  // Trésor du jour (v1.1, quatre séries depuis v1.3).
-  left.append(...await todayMystery());
-
-  right.append(h('h2', { class: 'sec-h' }, t('Ma progression')), rankCard(sc));
-
-  // Reprendre : les derniers textes ouverts.
-  const recent = docs.slice().sort((a, b) => (b.lastOpened || b.updatedAt) - (a.lastOpened || a.updatedAt)).slice(0, 3);
-  if (recent.length) right.append(h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Reprendre')), h('a', { class: 'small strong', href: '#/etudier', 'data-rub': 'stu' }, t('Tout voir'))),
-    h('div', { class: 'card list-card', 'data-rub': 'stu' }, recent.map(d => {
-      const dc = cards.filter(c => c.docId === d.id);
-      const pct = dc.length ? Math.round(dc.filter(c => c.reps && c.interval >= 21).length / dc.length * 100) : null;
-      return h('a', { class: 'list-row', href: '#/doc/' + d.id }, tileIc(d.kind === 'bible' ? 'book' : 'doc', d.kind === 'bible' ? 'bib' : 'stu', false),
-        h('div', { class: 'lr-text' }, h('b', {}, d.title), h('span', { class: 'muted small' }, d.kind === 'bible' ? (d.version || t('Bible')) : t('Texte'))),
-        pct !== null ? h('span', { class: 'chip' }, t('{p} % acquis', { p: pct })) : icon('next'));
-    })));
+  // Quand tu veux : sans pression.
+  const rows = [];
+  const row = (href, ic, tone, title, sub) => h('a', { class: 'g-row', href }, h('span', { class: 'tile-ic', 'data-tone': tone }, icon(ic, 18)),
+    h('span', { class: 'g-t' }, h('b', {}, title), h('span', {}, sub)), icon('next', 18));
+  if (due) rows.push(row('#/reviser', 'cards', 'rose', t('Quelques cartes t’attendent quand tu veux'), t('Environ {m} min, ou juste 5 pour commencer', { m: Math.max(1, Math.round(due * 0.3)) })));
+  if (st.streak) rows.push(row('#/moi', 'leaf', 'prune', tn(st.streak, '{n} jour avec la Parole', '{n} jours de suite avec la Parole'), st.today ? t('Belle régularité, continue en douceur') : t('Un petit moment aujourd’hui la prolonge')));
+  if (goal) rows.push(row('#/progres', 'heart', 'ciel', t('Mon intention du jour'), prog.total >= goal ? t('Accomplie, bravo !') : t('{n} sur {g} déjà vécus', { n: Math.min(prog.total, 999), g: goal })));
+  const lastText = docs.filter(d => d.kind !== 'bible').sort((a, b) => (b.lastOpened || b.updatedAt) - (a.lastOpened || a.updatedAt))[0];
+  if (lastText) rows.push(row('#/doc/' + lastText.id, 'compass', 'sarcelle', t('Reprendre « {t} »', { t: lastText.title }), t('Dans Explorer, ma bibliothèque')));
+  if (rows.length) el.append(h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Quand tu veux')), h('span', { class: 'muted small' }, t('Sans pression'))),
+    h('div', { class: 'card gentle' }, rows));
 }

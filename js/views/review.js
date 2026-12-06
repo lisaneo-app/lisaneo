@@ -1,4 +1,4 @@
-// Rubrique « Réviser » (v1.0) : révision du jour (répétition espacée), mots, quiz et examen par texte, semaine.
+// Rubrique « Retenir » (v1.0, renommée en v1.5) : cartes à revoir (répétition espacée), mots, défis et défi chrono, semaine. Ton doux, sans pression.
 import { h, icon } from '../core/ui.js';
 import { t, tn, locale } from '../core/i18n.js';
 import { all } from '../core/store.js';
@@ -17,8 +17,8 @@ export async function reviewView(el) {
   const session = h('div', { id: 'session' });
   const start = () => {
     hub.hidden = true;
-    session.replaceChildren(h('button', { class: 'btn ghost small', onclick: () => { session.replaceChildren(); hub.hidden = false; } }, icon('back', 18), t('Réviser')),
-      h('p', { class: 'muted' }, tn(due.length, '{n} carte à réviser, tous textes confondus.', '{n} cartes à réviser, tous textes confondus.')));
+    session.replaceChildren(h('button', { class: 'btn ghost small', onclick: () => { session.replaceChildren(); hub.hidden = false; } }, icon('back', 18), t('Retenir')),
+      h('p', { class: 'muted' }, tn(due.length, '{n} carte à revoir, tous textes confondus.', '{n} cartes à revoir, tous textes confondus.')));
     const box = h('div');
     session.append(box);
     reviewSession(box, due.slice(0, 50), { docTitles: titles, onDone: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
@@ -30,21 +30,22 @@ export async function reviewView(el) {
   // Carte principale
   if (due.length) {
     hub.append(h('section', { class: 'hero' },
-      h('span', { class: 'kicker' }, icon('cards', 16), t('Révision du jour')),
-      h('h1', {}, tn(due.length, '{n} carte à revoir', '{n} cartes à revoir')),
-      h('p', {}, t('Environ {m} min · {d} texte(s)', { m: Math.max(1, Math.round(due.length * 0.3)), d: new Set(due.map(c => c.docId)).size })),
-      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: start }, icon('play'), t('C’est parti !')))));
+      h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
+      h('h1', {}, t('Quelques cartes t’attendent quand tu veux')),
+      h('p', { class: 'hero-sub' }, t('Cinq minutes suffisent. Ce que tu retiens aujourd’hui t’accompagnera demain.')),
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: start }, icon('play'), t('Commencer en douceur')),
+        h('span', { class: 'hero-note' }, tn(due.length, '{n} carte prête', '{n} cartes prêtes')))));
   } else if (live.length) {
     const next = live.reduce((m, c) => Math.min(m, c.due), Infinity);
     hub.append(h('section', { class: 'hero' },
-      h('span', { class: 'kicker' }, icon('check', 16), t('Révision du jour')),
-      h('h1', {}, t('Tout est à jour !')),
+      h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
+      h('h1', {}, t('Tout est à jour, bravo !')),
       h('p', {}, t('Prochaine révision : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', hour: '2-digit', minute: '2-digit' }) + '.'),
       h('p', { class: 'small', style: { margin: 0 } }, t('La répétition espacée fait revenir chaque carte juste avant l’oubli : reviens demain.'))));
   } else {
     hub.append(h('section', { class: 'hero' },
-      h('span', { class: 'kicker' }, icon('cards', 16), t('Révision du jour')),
-      h('h1', {}, t('Aucune flashcard pour l’instant')),
+      h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
+      h('h1', {}, t('Aucune carte pour l’instant')),
       h('p', {}, t('Ouvre un texte puis « S’entraîner » › « Flashcards » pour créer tes premières cartes.')),
       h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/etudier' }, icon('doc'), t('Ma bibliothèque')))));
   }
@@ -57,24 +58,24 @@ export async function reviewView(el) {
   // Modes
   const lastQuizDoc = acts.filter(a => a.type === 'quiz' && titles[a.docId]).sort((a, b) => b.at - a.at)[0];
   const quizHref = lastQuizDoc ? '#/doc/' + lastQuizDoc.docId + '/quiz' : '#/etudier';
-  left.append(h('h2', { class: 'sec-h' }, t('Modes')),
+  left.append(h('h2', { class: 'sec-h' }, t('Comment veux-tu retenir ?')),
     h('div', { class: 'tiles' },
       h(due.length ? 'button' : 'a', due.length ? { class: 'card tile', type: 'button', onclick: start } : { class: 'card tile', href: '#/etudier' },
-        tileIc('cards', null, true, 'rose'), h('b', {}, t('Flashcards')), h('span', { class: 'muted small' }, due.length ? tn(due.length, '{n} à revoir', '{n} à revoir') : t('Répétition espacée'))),
-      h('a', { class: 'card tile', href: '#/mot/revision', 'data-rub': 'bib', 'data-tone': 'indigo' }, tileIc('type', 'bib', true, 'indigo'), h('b', {}, t('Mes mots')),
+        tileIc('cards', null, true, 'rose'), h('b', {}, t('Cartes')), h('span', { class: 'muted small' }, due.length ? tn(due.length, '{n} prête quand tu veux', '{n} prêtes quand tu veux') : t('Retourne et souviens-toi'))),
+      h('a', { class: 'card tile', href: '#/mot/revision', 'data-rub': 'bib', 'data-tone': 'indigo' }, tileIc('alpha', 'bib', true, 'indigo'), h('b', {}, t('Mes mots')),
         h('span', { class: 'muted small' }, vocab.length ? tn(vocabDue, '{n} mot à revoir', '{n} mots à revoir') : t('Hébreu et grec'))),
-      h('a', { class: 'card tile', href: quizHref }, tileIc('quiz', null, true, 'corail'), h('b', {}, t('Quiz')), h('span', { class: 'muted small' }, lastQuizDoc ? titles[lastQuizDoc.docId] : t('Choisis un texte'))),
-      h('a', { class: 'card tile', href: quizHref }, tileIc('timer', null, true, 'prune'), h('b', {}, t('Examen chronométré')), h('span', { class: 'muted small' }, t('Avec rattrapage des erreurs')))));
+      h('a', { class: 'card tile', href: quizHref }, tileIc('quiz', null, true, 'corail'), h('b', {}, t('Défis')), h('span', { class: 'muted small' }, lastQuizDoc ? titles[lastQuizDoc.docId] : t('Des questions sur un texte'))),
+      h('a', { class: 'card tile', href: quizHref }, tileIc('timer', null, true, 'prune'), h('b', {}, t('Défi chrono')), h('span', { class: 'muted small' }, t('Avec une seconde chance')))));
 
   // Semaine : un rond par jour (rempli si tu as étudié ce jour-là).
   const days = new Set(acts.map(a => dayKey(a.at)));
   const today = dayKey(Date.now());
   const week = Array.from({ length: 7 }, (_, i) => dayKey(today - (6 - i) * DAY + DAY / 2));
-  right.append(h('h2', { class: 'sec-h' }, t('Ma semaine')),
+  right.append(h('h2', { class: 'sec-h' }, t('Mes moments de la semaine')),
     h('div', { class: 'card' }, h('div', { class: 'week' }, week.map(d => h('span', { class: (days.has(d) ? 'on' : '') + (d === today ? ' today' : ''),
       title: new Date(d).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }) },
       new Date(d).toLocaleDateString(locale(), { weekday: 'narrow' })))),
-      h('p', { class: 'muted small', style: { margin: '10px 0 0' } }, t('Chaque jour où tu étudies (révision, quiz, lecture, mot) compte dans ta série.'))));
+      h('p', { class: 'muted small', style: { margin: '10px 0 0' } }, t('Chaque moment avec un texte compte : lecture, trésor, mot, cartes ou défi.'))));
 
   // Cartes par texte
   const byDoc = docs.map(d => ({ d, n: live.filter(c => c.docId === d.id).length, due: due.filter(c => c.docId === d.id).length })).filter(x => x.n).sort((a, b) => b.due - a.due).slice(0, 6);

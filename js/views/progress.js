@@ -21,11 +21,11 @@ export async function progressView(el) {
   const avg = quizzes.length ? Math.round(quizzes.reduce((s, a) => s + a.score / a.total, 0) / quizzes.length * 100) : null;
   const m = [0, 0, 0]; liveCards.forEach(c => m[mastery(c)]++);
 
-  el.append(h('a', { class: 'btn ghost small no-print', href: '#/moi' }, icon('back', 18), t('Moi')), h('h1', {}, t('Mes progrès')), streakCard(st),
+  el.append(h('a', { class: 'btn ghost small no-print', href: '#/moi' }, icon('back', 18), t('Mon chemin')), h('h1', {}, t('Mes progrès')), streakCard(st),
     h('div', { class: 'grid stats', style: { marginBottom: '14px' } },
       h('div', { class: 'card stat' }, h('b', {}, [...st.days].filter(d => d >= dayKey(Date.now() - 29 * DAY)).length), h('span', { class: 'muted small' }, t('jour(s) d’étude sur 30 jours'))),
       h('div', { class: 'card stat' }, h('b', {}, docs.length), h('span', { class: 'muted small' }, t('texte(s) étudié(s)'))),
-      h('div', { class: 'card stat' }, h('b', {}, liveCards.filter(c => isDue(c)).length), h('span', { class: 'muted small' }, t('carte(s) à réviser'))),
+      h('div', { class: 'card stat' }, h('b', {}, liveCards.filter(c => isDue(c)).length), h('span', { class: 'muted small' }, t('carte(s) à revoir'))),
       h('div', { class: 'card stat' }, h('b', {}, avg === null ? '—' : avg + ' %'), h('span', { class: 'muted small' }, t('moyenne aux quiz')))));
 
   el.append(heatmap(acts));

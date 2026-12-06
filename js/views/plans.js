@@ -17,7 +17,7 @@ async function readingBox(chs, plan, day) {
       for (const [b, c] of chs) {
         const vs = await fetchChapter(tr, b, c);
         parts.push(h('h3', {}, bookName(b - 1) + ' ' + c), h('div', { class: 'reading' }, vs.map(v => [h('span', { class: 'verse-n' }, v.v), v.t + '\n'])),
-          h('a', { class: 'btn small ghost no-print', href: '#/ajouter/bible/' + b + '/' + c }, icon('plus', 16), t('Étudier ce chapitre')));
+          h('a', { class: 'btn small ghost no-print', href: '#/bible/' + b + '/' + c }, icon('book', 16), t('Ouvrir dans la Bible')));
       }
       const name = (TRANSLATIONS.find(x => x.id === tr) || {}).name || '';
       box.replaceChildren(readTools(), ...parts, h('p', { class: 'muted small' }, name), med);
@@ -55,7 +55,7 @@ export function todayCard(a, redraw, { home = false } = {}) {
       h('div', { class: 'muted small' }, a.plan.name()),
       a.finished ? h('h3', { style: { margin: '2px 0' } }, t('🎉 Plan terminé !'))
         : h('h3', { style: { margin: '2px 0' } }, t('Jour {d} : {r}', { d: a.next + 1, r: dayLabel(days[a.next]) })),
-      a.late ? h('div', { class: 'chip warm', style: { marginTop: '4px' } }, tn(a.late, '{n} jour de retard', '{n} jours de retard')) : null),
+      a.late ? h('div', { class: 'chip', style: { marginTop: '4px' } }, tn(a.late, '{n} lecture en réserve, à ton rythme', '{n} lectures en réserve, à ton rythme')) : null),
     h('b', { class: 'plan-pct' }, a.pct + ' %'));
   const bar = h('div', { class: 'progress' }, h('i', { style: { width: a.pct + '%' } }));
   const slot = h('div');

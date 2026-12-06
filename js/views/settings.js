@@ -11,7 +11,7 @@ import { LEVELS, getLevel, setLevel } from '../core/profile.js';
 import { readTools } from '../core/readsize.js';
 
 export async function settingsView(el, [sec] = []) {
-  el.append(h('a', { class: 'btn ghost small no-print', href: '#/moi' }, icon('back', 18), t('Moi')), h('h1', {}, t('Réglages')));
+  el.append(h('a', { class: 'btn ghost small no-print', href: '#/moi' }, icon('back', 18), t('Mon chemin')), h('h1', {}, t('Réglages')));
   // #/reglages/<section> (depuis la rubrique Moi, v1.0) : on fait défiler jusqu'à la section demandée.
   if (sec) setTimeout(() => { const x = document.getElementById('set-' + (sec === 'donnees' ? 'sauvegarde' : sec)); if (x) x.scrollIntoView({ block: 'start' }); }, 150);
   if (!isPersistent()) el.append(h('div', { class: 'card ai-note' }, h('p', {}, t('Attention : ce navigateur n’autorise pas le stockage local. Tes données seront perdues à la fermeture. Installe l’application ou utilise un navigateur normal (pas en navigation privée).'))));
