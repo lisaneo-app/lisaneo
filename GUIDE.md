@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.5.1
+# Guide de Lisaneo — version 1.5.2
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
