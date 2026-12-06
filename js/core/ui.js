@@ -139,6 +139,21 @@ const P = {
   route: '<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.8"/>',
   heart: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.9 1.2 5.1 3 1.2-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>',
   flame: '<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 1.5-3 3.5-3 6-1-1-2-2-2.2-3.8C7.6 9.6 5 12.2 5 15a7 7 0 0 0 7 7z"/>',
+  // v1.5 : Explorer, surligner, trésor, groupes de livres bibliques
+  compass: '<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+  pen: '<path d="M15 4l5 5-9.5 9.5H6v-4.5z"/><path d="M4 21h16"/>',
+  gift: '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s0 4 4 4zM12 8s1.5-5 4-4 0 4-4 4z"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>',
+  puzzle: '<path d="M10 3h4v2.5a1.5 1.5 0 0 0 3 0V3h4v7h-2.5a1.5 1.5 0 0 0 0 3H21v8h-7v-2.5a1.5 1.5 0 0 0-3 0V21H3v-7h2.5a1.5 1.5 0 0 0 0-3H3V3h7z"/>',
+  alpha: '<text x="12" y="17.5" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="20" font-weight="700" fill="currentColor" stroke="none">α</text>',
+  scroll: '<path d="M8 3h11a2 2 0 0 1 0 4h-2M8 3a2 2 0 0 0-2 2v12M6 17a2 2 0 1 0 2 2V7h9v12a2 2 0 0 1-2 2H8"/>',
+  crown: '<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  horn: '<path d="M3 10v4h4l9 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6"/>',
+  cross: '<path d="M12 21V3M7 8h10"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  sunrise: '<path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/>',
   'star-on': '<path fill="currentColor" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/>'
 };
 export function icon(name, size = 20) {

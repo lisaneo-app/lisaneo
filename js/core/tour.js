@@ -9,11 +9,11 @@ const DONE = 'local:tour:done';
 
 // Présentation courte de chaque rubrique (bulle « ? » et visite).
 export const RUB_HELP = {
-  sun: { title: () => t('Aujourd’hui'), text: () => t('Ton tableau de bord du jour : cartes à revoir, lecture du jour, trésor du jour, ta série et tes points. Commence ici chaque jour.') },
-  bib: { title: () => t('Bible'), text: () => t('Ouvre un chapitre, suis un plan de lecture, découvre le trésor du jour, pose une question, étudie un mot hébreu ou grec et utilise les requêtes d’étude.') },
-  stu: { title: () => t('Étudier'), text: () => t('Ta bibliothèque : passages bibliques, cours, articles… Ouvre un texte pour ses quatre familles d’outils : Lire, Comprendre, S’entraîner, Transmettre, ou suis un parcours guidé pas à pas.') },
-  rev: { title: () => t('Réviser'), text: () => t('Tes cartes à revoir au bon moment (répétition espacée), tes mots, les quiz et l’examen chronométré. La pastille indique les cartes en attente.') },
-  me: { title: () => t('Moi'), text: () => t('Ton rang, tes badges et tes progrès, ton objectif du jour, les réglages (IA, synchronisation, apparence) et le guide.') }
+  sun: { title: () => t('Accueil'), text: () => t('Ton rendez-vous du jour : le trésor du jour, ta lecture à reprendre, le mot du jour et un livre à découvrir. Les cartes et ta série attendent en bas, sans pression.') },
+  bib: { title: () => t('Bible'), text: () => t('Lis la Bible en un geste : le bouton du livre ouvre les 66 livres, puis les chapitres. Autour du texte : observer, mots hébreux et grecs, question, surligner, fiche, carte, quiz.') },
+  stu: { title: () => t('Explorer'), text: () => t('Ta bibliothèque : passages bibliques, cours, articles… Ouvre un texte pour ses quatre familles d’outils : Lire, Comprendre, S’entraîner, Transmettre, ou suis un parcours guidé pas à pas.') },
+  rev: { title: () => t('Retenir'), text: () => t('Ce que tu veux garder en mémoire, quand tu veux : tes cartes (répétition espacée), tes mots hébreux et grecs, les défis et le défi chrono.') },
+  me: { title: () => t('Mon chemin'), text: () => t('Tes pas : ton rang, tes badges, ta série et tes progrès, ton intention du jour, les réglages (IA, synchronisation, apparence) et le guide.') }
 };
 
 // Étapes de la visite : cible (sélecteurs essayés dans l'ordre, le premier visible est retenu).
@@ -22,7 +22,6 @@ const STEPS = [
   { sel: [], title: () => t('Bienvenue sur Lisaneo !'), text: () => t('Découvre en une minute les cinq rubriques de l’application. Tu peux passer la visite à tout moment.') },
   ...['sun', 'bib', 'stu', 'rev', 'me'].map(r => ({ sel: nav(r), rub: r, title: RUB_HELP[r].title, text: RUB_HELP[r].text })),
   { sel: ['.topbar .top-add', '.sidebar .side-add'], title: () => t('Ajouter un texte'), text: () => t('Ajoute un passage de la Bible, colle un texte, ou importe un PDF ou une photo.') },
-  { sel: ['.topbar .score-chip'], title: () => t('Ta série et tes points'), text: () => t('La flamme compte tes jours d’étude d’affilée, l’étoile tes points. Étudie chaque jour pour monter en rang.') },
   { sel: ['.topbar .help-btn'], title: () => t('Besoin d’aide ?'), text: () => t('Touche « ? » en haut de chaque rubrique pour une courte explication. Tu peux revoir cette visite à tout moment dans le Guide.') }
 ];
 

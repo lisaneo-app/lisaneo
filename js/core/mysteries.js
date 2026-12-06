@@ -295,4 +295,4 @@ export const mainRef = m => (LANG === 'en' && m.e ? m.e : m.r);
 export const crossRefs = m => (LANG === 'en' && m.e2 ? m.e2 : m.x);
 
 // Lien pour ouvrir le chapitre dans « Ouvrir un chapitre ».
-export const readHref = r => '#/ajouter/bible/' + r[0] + '/' + r[1];
+export const readHref = r => '#/bible/' + r[0] + '/' + r[1]; // v1.5 : ouvre la lecture de la Bible
