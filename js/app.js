@@ -25,19 +25,19 @@ import { meView } from './views/me.js';
 import { chatView } from './views/chat.js';
 import { mysteriesView } from './views/mysteries.js';
 import { parcoursView } from './views/parcours.js';
-import { getScore, fmtPts } from './core/level.js';
 import { maybeStartTour, helpPop } from './core/tour.js';
 
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '1.5.0';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
+// v1.5 : nouveaux noms (Accueil, Bible, Explorer, Retenir, Mon chemin) ; les adresses (#/etudier, #/reviser, #/moi) restent les mêmes.
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
-  { href: '#/', rub: 'sun', label: 'Aujourd’hui', icon: 'sun', routes: [''] },
-  { href: '#/bible', rub: 'bib', label: 'Bible', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres', 'question'] },
-  { href: '#/etudier', rub: 'stu', label: 'Étudier', icon: 'doc', routes: ['etudier', 'doc', 'recherche', 'ajouter', 'recevoir', 'parcours'] },
-  { href: '#/reviser', rub: 'rev', label: 'Réviser', icon: 'cards', routes: ['reviser'], badge: true },
-  { href: '#/moi', rub: 'me', label: 'Moi', icon: 'user', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer'] }
+  { href: '#/', rub: 'sun', label: 'Accueil', sub: 'Ton rendez-vous du jour', icon: 'sun', routes: [''] },
+  { href: '#/bible', rub: 'bib', label: 'Bible', sub: 'Lire en un geste', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres', 'question'] },
+  { href: '#/etudier', rub: 'stu', label: 'Explorer', sub: 'Ma bibliothèque', icon: 'compass', routes: ['etudier', 'doc', 'recherche', 'ajouter', 'recevoir', 'parcours'] },
+  { href: '#/reviser', rub: 'rev', label: 'Retenir', sub: 'Cartes et défis', icon: 'cards', routes: ['reviser'] },
+  { href: '#/moi', rub: 'me', label: 'Mon chemin', sub: 'Mes pas, mes badges', icon: 'route', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer'] }
 ];
 export const rubOf = route => (NAV.find(n => n.routes.includes(route)) || NAV[0]);
 
@@ -108,7 +108,7 @@ function buildNav(dueCount) {
     const active = n === cur;
     const b = n.badge && dueCount ? h('span', { class: 'badge' }, dueCount > 99 ? '99+' : dueCount) : null;
     side.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
-      h('span', { class: 'nav-ic' }, icon(n.icon)), t(n.label), b && b.cloneNode(true)));
+      h('span', { class: 'nav-ic' }, icon(n.icon)), h('span', { class: 'nav-txt' }, t(n.label), h('small', {}, t(n.sub))), b && b.cloneNode(true)));
     bottom.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
       h('span', { class: 'nav-ic' }, icon(n.icon, 22), b), h('span', { class: 'nav-l' }, t(n.label))));
   }
@@ -117,28 +117,12 @@ function buildNav(dueCount) {
     h('a', { href: '#/guide', class: 'side-low' }, icon('help'), t('Guide') + ' v' + APP_VERSION));
 }
 
-// Pastille série + points ; mise à jour dès qu'une donnée change (révision, quiz, lecture…).
-const scoreChip = lv => h('a', { class: 'score-chip', href: '#/moi', title: t('Ma série et mes points') },
-  h('span', { class: 'sc-flame' + (lv.streak.today ? ' on' : '') }, icon('flame', 16), lv.streak.streak),
-  h('span', { class: 'sc-star' }, icon('star', 16), fmtPts(lv.points)));
-let scoreTimer = null;
-onChange((store, obj) => {
-  if (!['activity', 'cards', 'docs', 'kv'].includes(store) || (store === 'kv' && obj && String(obj.id).startsWith('local:'))) return;
-  clearTimeout(scoreTimer);
-  scoreTimer = setTimeout(async () => {
-    const old = document.querySelector('.topbar .score-chip');
-    if (!old) return;
-    const lv = await getScore().catch(() => null);
-    if (lv && old.isConnected) old.replaceWith(scoreChip(lv));
-  }, 600);
-});
-
-// En-tête de chaque écran : titre de la rubrique, série et points (toujours visibles, v1.0), langue.
+// En-tête de chaque écran : titre de la rubrique, aide, synchronisation, langue.
+// v1.5 : la série et les points ne sont plus dans l'en-tête (ils sont dans Mon chemin).
 async function topBar(route) {
   const n = rubOf(route);
   const home = n.href === '#/';
-  const lv = await getScore().catch(() => null);
-  const score = lv ? scoreChip(lv) : null;
+  const score = null;
   const add = (home || route === 'etudier') ? h('a', { class: 'top-add', href: '#/ajouter', title: t('Ajouter un texte'), 'aria-label': t('Ajouter un texte') }, icon('plus', 20)) : null;
   return h('div', { class: 'topbar' },
     home ? logoEl('logo', 'top') : null,
@@ -146,7 +130,7 @@ async function topBar(route) {
     // Bulle d'aide de la rubrique (v1.1).
     h('button', { class: 'help-btn', type: 'button', title: t('Aide : {r}', { r: t(n.label) }), 'aria-label': t('Aide : {r}', { r: t(n.label) }), 'aria-expanded': 'false',
       onclick: e => helpPop(e.currentTarget, n.rub) }, '?'),
-    h('span', { class: 'spacer' }), syncPill, score, add, langSwitch());
+    h('span', { class: 'spacer' }), syncPill, add, langSwitch());
 }
 
 // Pastille sur l'icône de l'application installée (Android, ordinateur ; ignoré ailleurs).
@@ -165,8 +149,9 @@ async function render() {
   const { name, args } = parse();
   const due = (await all('cards')).filter(c => isDue(c)).length;
   buildNav(due);
-  setBadge(due);
+  setBadge(0); // v1.5 : plus de compteur sur l'icône de l'application (accueil sans pression)
   const view = h('div', { class: 'view' });
+  document.body.classList.remove('has-dock'); // barre d'outils de la Bible (v1.5) : seulement sur la lecture
   const top = await topBar(name);
   try {
     const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView, mysteres: mysteriesView, question: chatView, parcours: parcoursView };
@@ -194,7 +179,7 @@ let badgeTimer;
 onChange(store => {
   if (store !== 'cards') return;
   clearTimeout(badgeTimer);
-  badgeTimer = setTimeout(async () => { const n = (await all('cards')).filter(c => isDue(c)).length; buildNav(n); setBadge(n); }, 300);
+  badgeTimer = setTimeout(async () => { const n = (await all('cards')).filter(c => isDue(c)).length; buildNav(n); }, 300);
 });
 
 async function boot() {
