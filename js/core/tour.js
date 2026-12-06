@@ -10,7 +10,7 @@ const DONE = 'local:tour:done';
 // Présentation courte de chaque rubrique (bulle « ? » et visite).
 export const RUB_HELP = {
   sun: { title: () => t('Accueil'), text: () => t('Ton rendez-vous du jour : le trésor du jour, ta lecture à reprendre, le mot du jour et un livre à découvrir. Les cartes et ta série attendent en bas, sans pression.') },
-  bib: { title: () => t('Bible'), text: () => t('Lis la Bible en un geste : le bouton du livre ouvre les 66 livres, puis les chapitres. Autour du texte : observer, mots hébreux et grecs, question, surligner, fiche, carte, quiz.') },
+  bib: { title: () => t('Bible'), text: () => t('Lis la Bible en un geste : le bouton du livre ouvre les 66 livres, puis les chapitres. Autour du texte : observer, mots hébreux et grecs, surligner, fiche, carte, quiz.') },
   stu: { title: () => t('Explorer'), text: () => t('Ta bibliothèque : passages bibliques, articles, notes… Ouvre un texte pour ses quatre familles d’outils : Lire, Comprendre, Mémoriser, Transmettre, ou suis un parcours de découverte pas à pas.') },
   rev: { title: () => t('Retenir'), text: () => t('Ce que tu veux garder en mémoire, quand tu veux : tes cartes (répétition espacée), tes mots hébreux et grecs, les défis et le défi chrono.') },
   me: { title: () => t('Mon chemin'), text: () => t('Ton aventure : tes jours de suite, tes badges, ce que tu as découvert, ton rythme, les réglages (IA, synchronisation, apparence) et le guide.') }
@@ -19,8 +19,11 @@ export const RUB_HELP = {
 // Étapes de la visite : cible (sélecteurs essayés dans l'ordre, le premier visible est retenu).
 const nav = rub => [`.bottomnav a[data-rub="${rub}"]`, `.sidebar a[data-rub="${rub}"]`];
 const STEPS = [
-  { sel: [], title: () => t('Bienvenue sur Lisaneo !'), text: () => t('Découvre en une minute les cinq rubriques de l’application. Tu peux passer la visite à tout moment.') },
-  ...['sun', 'bib', 'stu', 'rev', 'me'].map(r => ({ sel: nav(r), rub: r, title: RUB_HELP[r].title, text: RUB_HELP[r].text })),
+  { sel: [], title: () => t('Bienvenue sur Lisaneo !'), text: () => t('Découvre en une minute les rubriques de l’application et la bulle « Discuter ». Tu peux passer la visite à tout moment.') },
+  ...['sun', 'bib'].map(r => ({ sel: nav(r), rub: r, title: RUB_HELP[r].title, text: RUB_HELP[r].text })),
+  // v1.6 : la bulle « Discuter », au centre de la barre du bas.
+  { sel: ['.bottomnav a.talk', '.sidebar a.side-talk'], rub: 'bib', title: () => t('Discuter'), text: () => t('Une question sur la Bible ou sur le texte que tu lis ? Touche la bulle, à tout moment : ton compagnon te répond et t’oriente vers les bons outils.') },
+  ...['stu', 'rev', 'me'].map(r => ({ sel: nav(r), rub: r, title: RUB_HELP[r].title, text: RUB_HELP[r].text })),
   { sel: ['.topbar .top-add', '.sidebar .side-add'], title: () => t('Ajouter un texte'), text: () => t('Ajoute un passage de la Bible, colle un texte, ou importe un PDF ou une photo.') },
   { sel: ['.topbar .help-btn'], title: () => t('Besoin d’aide ?'), text: () => t('Touche « ? » en haut de chaque rubrique pour une courte explication. Tu peux revoir cette visite à tout moment dans le Guide.') }
 ];
