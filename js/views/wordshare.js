@@ -27,12 +27,12 @@ export async function shareWordPanel(e, title) {
   } }, icon('link', 18), t('Copier le lien'));
   const showLink = () => { const ta = h('textarea', { rows: 3, readonly: true, 'aria-label': t('Lien de partage') }); ta.value = link; out.replaceChildren(ta); ta.focus(); ta.select(); };
   const sendBtn = h('button', { class: 'btn', hidden: !navigator.share, onclick: async () => {
-    try { await navigator.share({ title, text: t('Mon étude du mot « {w} » (Lisaneo) :', { w: title }), url: link }); }
+    try { await navigator.share({ title, text: t('Ma découverte du mot « {w} » (Lisaneo) :', { w: title }), url: link }); }
     catch (err) { if (err && err.name !== 'AbortError') showLink(); }
   } }, icon('share', 18), t('Envoyer…'));
   const qrBtn = h('button', { class: 'btn', onclick: async () => {
     if (link.length > QR_MAX) return out.replaceChildren(h('p', { class: 'small ai-note card' }, t('Le lien est trop long pour un QR code ({n} caractères, {max} au maximum). Décoche la synthèse ou utilise « Copier le lien ».', { n: link.length, max: QR_MAX })));
-    try { out.replaceChildren(h('div', { class: 'qr-box' }, await qrCanvas(link, t('QR code du lien de partage')), h('p', { class: 'small' }, t('À scanner avec l’appareil photo d’un téléphone : l’étude s’ouvre dans Lisaneo.')))); }
+    try { out.replaceChildren(h('div', { class: 'qr-box' }, await qrCanvas(link, t('QR code du lien de partage')), h('p', { class: 'small' }, t('À scanner avec l’appareil photo d’un téléphone : la découverte s’ouvre dans Lisaneo.')))); }
     catch { toast(t('QR code indisponible hors ligne la première fois.'), 'error'); }
   } }, icon('qr', 18), t('QR code'));
   async function refresh() {
@@ -44,7 +44,7 @@ export async function shareWordPanel(e, title) {
     out.replaceChildren();
   }
   await refresh();
-  await modal(t('Partager l’étude de ce mot'), h('div', {},
+  await modal(t('Partager ma découverte de ce mot'), h('div', {},
     h('p', { class: 'muted small' }, t('Idéal pour un groupe d’étude : chaque personne ouvre le lien (ou scanne le QR code) et retrouve le mot avec ce que tu as choisi d’y joindre. Le contenu voyage dans le lien lui-même : rien n’est envoyé sur un serveur.')),
     h('div', { class: 'check-grid' }, boxes), info,
     h('div', { class: 'row' }, copyBtn, sendBtn, qrBtn), out), [{ label: t('Fermer'), value: true, class: 'ghost' }]);
@@ -52,7 +52,7 @@ export async function shareWordPanel(e, title) {
 
 // Page de réception.
 export async function wordShareView(el, args) {
-  el.append(h('h1', {}, t('Étude d’un mot partagée avec toi')));
+  el.append(h('h1', {}, t('Découverte d’un mot partagée avec toi')));
   let s, e;
   try { s = await decodeWordShare(args.join('/')); e = await entry(s.key); if (!e) throw new Error(t('Mot introuvable')); }
   catch (err) { el.append(h('div', { class: 'card ai-note' }, h('p', {}, err.message), h('a', { class: 'btn', href: '#/' }, t('Retour à l’accueil')))); return; }

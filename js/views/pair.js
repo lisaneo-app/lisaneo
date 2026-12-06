@@ -39,7 +39,7 @@ export async function pairView(el, [code]) {
   }
   const had = await getSetting('local:sync:token', '');
   el.append(h('div', { class: 'card pair-card' }, icon('sync', 40), h('h1', {}, t('Synchroniser cet appareil')),
-    h('p', {}, t('Cet appareil va partager la même bibliothèque que ton autre appareil : textes, fiches, quiz, flashcards, progrès et réglages (sauf les clés d’IA, qui restent propres à chaque appareil).')),
+    h('p', {}, t('Cet appareil va partager la même bibliothèque que ton autre appareil : textes, fiches, quiz, flashcards, aventure et réglages (sauf les clés d’IA, qui restent propres à chaque appareil).')),
     had && had !== data.t ? h('p', { class: 'small ai-note card' }, t('Un autre accès de synchronisation était déjà enregistré ici : il sera remplacé.')) : null,
     h('p', { class: 'muted small' }, t('Ce que tu as déjà sur cet appareil est conservé et fusionné : la version la plus récente de chaque élément l’emporte.')),
     h('div', { class: 'row' },

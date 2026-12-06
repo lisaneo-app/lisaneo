@@ -29,12 +29,12 @@ export function rankCard(sc, { compact = false } = {}) {
     h('div', { class: 'rank-top' },
       h('span', { class: 'rank-medal' }, icon('trophy', 24), h('b', {}, r.n)),
       h('div', { style: { flex: 1, minWidth: 0 } },
-        h('div', { class: 'rank-name' }, t('Rang {n} · {name}', { n: r.n, name: r.name })),
+        h('div', { class: 'rank-name' }, r.name),
         h('div', { class: 'muted small' }, r.next ? t('{p} points · encore {d} pour devenir {next}', { p: fmtPts(sc.points), d: fmtPts(r.next - sc.points), next: r.nextName })
           : t('{p} points · rang le plus haut atteint !', { p: fmtPts(sc.points) }))),
-      h('span', { class: 'rank-badges', title: t('Badges gagnés') }, icon('star', 16), sc.earned + ' / ' + sc.badges.length)),
+      h('span', { class: 'rank-badges', title: t('Badges trouvés') }, icon('star', 16), sc.earned + ' / ' + sc.badges.length)),
     h('div', { class: 'progress' }, h('i', { style: { width: r.pct + '%' } })),
-    !compact && nextBadge ? h('div', { class: 'muted small', style: { marginTop: '8px' } }, t('Prochain badge : {b}', { b: nextBadge.name })) : null);
+    !compact && nextBadge ? h('div', { class: 'muted small', style: { marginTop: '8px' } }, t('Prochaine découverte : {b}', { b: nextBadge.name })) : null);
 }
 
 // « Continuer ma lecture » : le dernier chapitre ouvert dans la Bible, avec le verset où l'on s'est arrêté.
@@ -109,15 +109,15 @@ export async function todayView(el) {
       disc('#/bible/livres/' + (bk + 1), 'ambre', 'book', t('Un livre à découvrir'), h('span', { class: 'big book-big', style: groupVars(bookGroup(bk)) }, bookName(bk)), bookHook(bk) + ' · ' + tn(BOOKS[bk][2], '{n} chapitre', '{n} chapitres')),
       disc('#/question', 'violet', 'chat', t('Une question ?'), null, t('Pose-la : l’IA répond avec ses références.')),
       path ? disc('#/parcours/' + path.docId, 'framboise', 'route', t('Mon parcours'), null, (path.title || t('Texte')) + ' · ' + t('étape {n} sur {m}', { n: STEPS.indexOf(nextStep(path)) + 1, m: STEPS.length }))
-        : disc('#/parcours', 'framboise', 'route', t('Un parcours guidé'), null, t('Lire, observer, comprendre, pas à pas.'))));
+        : disc('#/parcours', 'framboise', 'route', t('Un parcours de découverte'), null, t('Lire, observer, comprendre, pas à pas.'))));
 
   // Quand tu veux : sans pression.
   const rows = [];
   const row = (href, ic, tone, title, sub) => h('a', { class: 'g-row', href }, h('span', { class: 'tile-ic', 'data-tone': tone }, icon(ic, 18)),
     h('span', { class: 'g-t' }, h('b', {}, title), h('span', {}, sub)), icon('next', 18));
-  if (due) rows.push(row('#/reviser', 'cards', 'rose', t('Quelques cartes t’attendent quand tu veux'), t('Environ {m} min, ou juste 5 pour commencer', { m: Math.max(1, Math.round(due * 0.3)) })));
+  if (due) rows.push(row('#/reviser', 'cards', 'rose', t('Tes cartes t’attendent, quand tu veux'), t('Cinq minutes suffisent pour commencer', { m: Math.max(1, Math.round(due * 0.3)) })));
   if (st.streak) rows.push(row('#/moi', 'leaf', 'prune', tn(st.streak, '{n} jour avec la Parole', '{n} jours de suite avec la Parole'), st.today ? t('Belle régularité, continue en douceur') : t('Un petit moment aujourd’hui la prolonge')));
-  if (goal) rows.push(row('#/progres', 'heart', 'ciel', t('Mon intention du jour'), prog.total >= goal ? t('Accomplie, bravo !') : t('{n} sur {g} déjà vécus', { n: Math.min(prog.total, 999), g: goal })));
+  if (goal) rows.push(row('#/progres', 'heart', 'ciel', t('Mon petit défi du jour'), prog.total >= goal ? t('Accomplie, bravo !') : t('{n} sur {g} déjà vécus', { n: Math.min(prog.total, 999), g: goal })));
   const lastText = docs.filter(d => d.kind !== 'bible').sort((a, b) => (b.lastOpened || b.updatedAt) - (a.lastOpened || a.updatedAt))[0];
   if (lastText) rows.push(row('#/doc/' + lastText.id, 'compass', 'sarcelle', t('Reprendre « {t} »', { t: lastText.title }), t('Dans Explorer, ma bibliothèque')));
   if (rows.length) el.append(h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Quand tu veux')), h('span', { class: 'muted small' }, t('Sans pression'))),

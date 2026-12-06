@@ -18,7 +18,7 @@ export async function reviewView(el) {
   const start = () => {
     hub.hidden = true;
     session.replaceChildren(h('button', { class: 'btn ghost small', onclick: () => { session.replaceChildren(); hub.hidden = false; } }, icon('back', 18), t('Retenir')),
-      h('p', { class: 'muted' }, tn(due.length, '{n} carte à revoir, tous textes confondus.', '{n} cartes à revoir, tous textes confondus.')));
+      h('p', { class: 'muted' }, tn(due.length, 'Tes cartes, tous textes confondus.', 'Tes cartes, tous textes confondus.')));
     const box = h('div');
     session.append(box);
     reviewSession(box, due.slice(0, 50), { docTitles: titles, onDone: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
@@ -31,22 +31,21 @@ export async function reviewView(el) {
   if (due.length) {
     hub.append(h('section', { class: 'hero' },
       h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
-      h('h1', {}, t('Quelques cartes t’attendent quand tu veux')),
+      h('h1', {}, t('Tes cartes t’attendent, quand tu veux')),
       h('p', { class: 'hero-sub' }, t('Cinq minutes suffisent. Ce que tu retiens aujourd’hui t’accompagnera demain.')),
-      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: start }, icon('play'), t('Commencer en douceur')),
-        h('span', { class: 'hero-note' }, tn(due.length, '{n} carte prête', '{n} cartes prêtes')))));
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: start }, icon('play'), t('Commencer en douceur')))));
   } else if (live.length) {
     const next = live.reduce((m, c) => Math.min(m, c.due), Infinity);
     hub.append(h('section', { class: 'hero' },
       h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
       h('h1', {}, t('Tout est à jour, bravo !')),
-      h('p', {}, t('Prochaine révision : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', hour: '2-digit', minute: '2-digit' }) + '.'),
+      h('p', {}, t('Tes cartes reviendront : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', hour: '2-digit', minute: '2-digit' }) + '.'),
       h('p', { class: 'small', style: { margin: 0 } }, t('La répétition espacée fait revenir chaque carte juste avant l’oubli : reviens demain.'))));
   } else {
     hub.append(h('section', { class: 'hero' },
       h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
       h('h1', {}, t('Aucune carte pour l’instant')),
-      h('p', {}, t('Ouvre un texte puis « S’entraîner » › « Flashcards » pour créer tes premières cartes.')),
+      h('p', {}, t('Ouvre un texte puis « Mémoriser » › « Flashcards » pour créer tes premières cartes.')),
       h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/etudier' }, icon('doc'), t('Ma bibliothèque')))));
   }
 
@@ -61,9 +60,9 @@ export async function reviewView(el) {
   left.append(h('h2', { class: 'sec-h' }, t('Comment veux-tu retenir ?')),
     h('div', { class: 'tiles' },
       h(due.length ? 'button' : 'a', due.length ? { class: 'card tile', type: 'button', onclick: start } : { class: 'card tile', href: '#/etudier' },
-        tileIc('cards', null, true, 'rose'), h('b', {}, t('Cartes')), h('span', { class: 'muted small' }, due.length ? tn(due.length, '{n} prête quand tu veux', '{n} prêtes quand tu veux') : t('Retourne et souviens-toi'))),
+        tileIc('cards', null, true, 'rose'), h('b', {}, t('Cartes')), h('span', { class: 'muted small' }, due.length ? tn(due.length, 'Prête quand tu veux', 'Prêtes quand tu veux') : t('Retourne et souviens-toi'))),
       h('a', { class: 'card tile', href: '#/mot/revision', 'data-rub': 'bib', 'data-tone': 'indigo' }, tileIc('alpha', 'bib', true, 'indigo'), h('b', {}, t('Mes mots')),
-        h('span', { class: 'muted small' }, vocab.length ? tn(vocabDue, '{n} mot à revoir', '{n} mots à revoir') : t('Hébreu et grec'))),
+        h('span', { class: 'muted small' }, vocab.length ? tn(vocabDue, 'Un mot à retrouver', 'Des mots à retrouver') : t('Hébreu et grec'))),
       h('a', { class: 'card tile', href: quizHref }, tileIc('quiz', null, true, 'corail'), h('b', {}, t('Défis')), h('span', { class: 'muted small' }, lastQuizDoc ? titles[lastQuizDoc.docId] : t('Des questions sur un texte'))),
       h('a', { class: 'card tile', href: quizHref }, tileIc('timer', null, true, 'prune'), h('b', {}, t('Défi chrono')), h('span', { class: 'muted small' }, t('Avec une seconde chance')))));
 
@@ -81,5 +80,5 @@ export async function reviewView(el) {
   const byDoc = docs.map(d => ({ d, n: live.filter(c => c.docId === d.id).length, due: due.filter(c => c.docId === d.id).length })).filter(x => x.n).sort((a, b) => b.due - a.due).slice(0, 6);
   if (byDoc.length) right.append(h('h2', { class: 'sec-h' }, t('Par texte')), h('div', { class: 'card list-card' }, byDoc.map(x => h('a', { class: 'list-row', href: '#/doc/' + x.d.id + '/flashcards' },
     tileIc(x.d.kind === 'bible' ? 'book' : 'doc', null, false), h('div', { class: 'lr-text' }, h('b', {}, x.d.title), h('span', { class: 'muted small' }, tn(x.n, '{n} carte', '{n} cartes'))),
-    x.due ? h('span', { class: 'chip' }, tn(x.due, '{n} à revoir', '{n} à revoir')) : icon('next')))));
+    x.due ? h('span', { class: 'chip' }, tn(x.due, '{n} prête', '{n} prêtes')) : icon('next')))));
 }

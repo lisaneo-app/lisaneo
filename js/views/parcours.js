@@ -25,7 +25,7 @@ export function parcoursCard(p, { home = false } = {}) {
   return h('a', { class: 'card row link-card parcours-mini', href: '#/parcours/' + p.docId, 'data-rub': 'stu' },
     tileIc('route', 'stu', true, 'framboise'),
     h('div', { style: { flex: 1, minWidth: 0 } },
-      h('div', { class: 'muted small' }, home ? t('Mon parcours guidé') : t('Parcours guidé')),
+      h('div', { class: 'muted small' }, home ? t('Mon parcours de découverte') : t('Parcours de découverte')),
       h('b', { class: 'pm-title' }, p.title || t('Texte')),
       h('div', { class: 'muted small' }, nx ? t('Étape {n} sur {m} : {s}', { n: STEPS.indexOf(nx) + 1, m: STEPS.length, s: nx.title() }) : t('🎉 Parcours terminé !')),
       h('div', { class: 'progress', style: { marginTop: '6px' } }, h('i', { style: { width: pct + '%' } }))),
@@ -47,9 +47,9 @@ export async function parcoursView(el, args) {
   const free = docs.filter(d => !used.has(d.id)).sort((a, b) => (b.kind === 'bible') - (a.kind === 'bible') || (b.lastOpened || b.updatedAt) - (a.lastOpened || a.updatedAt));
 
   el.append(h('section', { class: 'hero' },
-    h('span', { class: 'kicker' }, icon('route', 16), t('Parcours guidés')),
-    h('h1', {}, t('Étudie un texte pas à pas')),
-    h('p', {}, t('Cinq étapes simples sur un passage biblique ou n’importe quel texte : lire, observer, comprendre, mémoriser, appliquer. Chaque étape te rapporte des points.')),
+    h('span', { class: 'kicker' }, icon('route', 16), t('Parcours de découverte')),
+    h('h1', {}, t('Explore un texte pas à pas')),
+    h('p', { class: 'hero-sub' }, t('Cinq étapes simples sur un passage biblique ou n’importe quel texte : lire, observer, comprendre, mémoriser, appliquer. Chaque étape te rapporte des points.')),
     h('div', { class: 'parcours-steps-mini', 'aria-hidden': 'true' }, STEPS.map((s, i) => h('span', { class: 'psm', 'data-tone': s.tone }, icon(s.icon, 16), h('span', {}, (i + 1) + '. ' + s.title()))))));
 
   if (going.length) el.append(h('h2', { class: 'sec-h' }, t('En cours')), h('div', { class: 'grid parcours-grid' }, going.map(p => parcoursCard(p))));
@@ -59,10 +59,10 @@ export async function parcoursView(el, args) {
     tileIc(d.kind === 'bible' ? 'book' : 'doc', d.kind === 'bible' ? 'bib' : 'stu', false),
     h('div', { class: 'lr-text' }, h('b', {}, d.title), h('span', { class: 'muted small' }, d.kind === 'bible' ? (d.version || t('Bible')) : t('Texte'))),
     h('span', { class: 'chip' }, icon('route', 14), t('Commencer'))))),
-    ...(free.length > 12 ? [h('p', { class: 'muted small' }, t('Tes autres textes : ouvre-les depuis « Explorer », puis touche « Parcours guidé ».'))] : []));
+    ...(free.length > 12 ? [h('p', { class: 'muted small' }, t('Tes autres textes : ouvre-les depuis « Explorer », puis touche « Parcours de découverte ».'))] : []));
   el.append(h('div', { class: 'card' },
     h('h3', { style: { marginTop: 0 } }, t('Un passage de la Bible pour commencer')),
-    h('p', { class: 'muted small' }, t('Ajoute le chapitre à ta bibliothèque, puis touche « Parcours guidé » sous le titre du texte.')),
+    h('p', { class: 'muted small' }, t('Ajoute le chapitre à ta bibliothèque, puis touche « Parcours de découverte » sous le titre du texte.')),
     h('div', { class: 'row' }, STARTERS.map(([b, c]) => h('a', { class: 'chip-btn', href: '#/ajouter/bible/' + b + '/' + c }, chapLabel(b, c))),
       h('a', { class: 'chip-btn', href: '#/ajouter' }, icon('plus', 14), t('Autre texte')))));
 
@@ -85,10 +85,10 @@ async function pathView(el, docId) {
   if (!st) {
     el.append(back, h('section', { class: 'card parcours-intro' },
       h('div', { class: 'row', style: { flexWrap: 'nowrap', alignItems: 'flex-start' } }, tileIc('route', 'stu', true, 'framboise'),
-        h('div', { style: { flex: 1, minWidth: 0 } }, h('h1', { style: { margin: '0 0 4px' } }, t('Parcours guidé')), h('p', { class: 'muted', style: { margin: 0 } }, doc.title))),
+        h('div', { style: { flex: 1, minWidth: 0 } }, h('h1', { style: { margin: '0 0 4px' } }, t('Parcours de découverte')), h('p', { class: 'muted', style: { margin: 0 } }, doc.title))),
       h('ol', { class: 'parcours-preview' }, STEPS.map(s => h('li', { 'data-tone': s.tone }, tileIc(s.icon, null, false, s.tone), h('div', {}, h('b', {}, s.title()), h('div', { class: 'muted small' }, s.goal()))))),
       h('p', { class: 'muted small' }, t('{p} points par étape, {q} de plus quand le parcours est terminé. Les étapes déjà faites avec les outils sont cochées toutes seules.', { p: POINTS.etape, q: POINTS.parcours })),
-      h('button', { class: 'btn primary', onclick: async () => { await startParcours(doc); toast(t('Parcours commencé : bonne étude !'), 'success'); redraw(); } }, icon('play', 18), t('Commencer ce parcours'))));
+      h('button', { class: 'btn primary', onclick: async () => { await startParcours(doc); toast(t('Parcours commencé : bonne découverte !'), 'success'); redraw(); } }, icon('play', 18), t('Commencer ce parcours'))));
     return;
   }
 
@@ -105,7 +105,7 @@ async function pathView(el, docId) {
 
   const head = h('section', { class: 'card parcours-head', 'data-rub': 'stu' },
     h('div', { class: 'row', style: { flexWrap: 'nowrap', alignItems: 'center' } }, tileIc('route', 'stu', true, 'framboise'),
-      h('div', { style: { flex: 1, minWidth: 0 } }, h('div', { class: 'muted small' }, t('Parcours guidé')), h('h1', { class: 'ph-title' }, doc.title)),
+      h('div', { style: { flex: 1, minWidth: 0 } }, h('div', { class: 'muted small' }, t('Parcours de découverte')), h('h1', { class: 'ph-title' }, doc.title)),
       h('b', { class: 'plan-pct' }, pct + ' %')),
     h('div', { class: 'progress' }, h('i', { style: { width: pct + '%' } })),
     h('div', { class: 'row between small', style: { marginTop: '8px' } },
@@ -154,7 +154,7 @@ async function pathView(el, docId) {
     const nx = nextChapter(doc);
     el.append(h('section', { class: 'card parcours-end', 'data-rub': 'stu' },
       h('h2', { style: { marginTop: 0 } }, t('🎉 Parcours terminé !')),
-      h('p', {}, t('Bravo : tu as lu, observé, compris, mémorisé et appliqué ce texte. Révise tes cartes les jours suivants pour bien le retenir.')),
+      h('p', {}, t('Bravo : tu as lu, observé, compris, mémorisé et appliqué ce texte. Retrouve tes cartes les jours suivants pour bien le garder en toi.')),
       h('div', { class: 'row' },
         nx && !nx.end ? h('a', { class: 'btn primary', href: '#/ajouter/bible/' + nx.book + '/' + nx.chapter }, icon('next', 18), t('Continuer le livre : {r}', { r: chapLabel(nx.book, nx.chapter) })) : null,
         nx && nx.end ? h('span', { class: 'chip' }, icon('book', 14), t('Fin du livre de {b}', { b: bookName(nx.book - 1) })) : null,

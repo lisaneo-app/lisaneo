@@ -86,7 +86,7 @@ export async function plansView(el) {
       blocks.push(todayCard(a, draw), h('details', { class: 'card plan-list' },
         h('summary', {}, t('Tous les jours du plan ({n} / {d} lus)', { n: a.done.size, d: a.plan.days })), list,
         h('button', { class: 'btn small ghost danger', style: { marginTop: '10px' }, onclick: async () => {
-          if (!await confirmBox(t('Arrêter ce plan ? Les jours cochés seront effacés (tes lectures restent comptées dans tes progrès).'), t('Arrêter le plan'), true)) return;
+          if (!await confirmBox(t('Arrêter ce plan ? Les jours cochés seront effacés (tes lectures restent comptées dans ton aventure).'), t('Arrêter le plan'), true)) return;
           await stopPlan(a.plan.id); draw();
         } }, icon('x', 16), t('Arrêter ce plan'))));
     }

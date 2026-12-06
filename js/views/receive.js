@@ -41,7 +41,7 @@ export async function showPack(box, pack) {
     h('p', {}, t('Contient : '), h('b', {}, [t('le texte'), ...items].join(', ')), '.'),
     h('div', { class: 'reading clamp' }, preview),
     twin ? h('p', { class: 'small ai-note card', style: { margin: '10px 0' } }, t('Tu as déjà ce texte dans ta bibliothèque.')) : null,
-    h('p', { class: 'muted small' }, t('Les flashcards arrivent comme des cartes nouvelles : ta révision commence à zéro. Vérifie que tu connais la personne qui t’a envoyé ce lien.')),
+    h('p', { class: 'muted small' }, t('Les flashcards arrivent comme des cartes nouvelles : tu les découvres depuis le début. Vérifie que tu connais la personne qui t’a envoyé ce lien.')),
     h('div', { class: 'row' }, addBtn,
       twin ? h('a', { class: 'btn', href: '#/doc/' + twin.id }, t('Ouvrir mon exemplaire')) : null,
       h('a', { class: 'btn ghost', href: '#/' }, t('Ne pas ajouter')))));

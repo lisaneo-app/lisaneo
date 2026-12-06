@@ -43,17 +43,17 @@ export async function settingsView(el, [sec] = []) {
     });
     pick.append(lab);
   }
-  el.append(h('section', { class: 'card', id: 'set-profil' }, h('h2', {}, t('Mon profil d’étude')),
+  el.append(h('section', { class: 'card', id: 'set-profil' }, h('h2', {}, t('Mon profil de lecteur')),
     h('p', { class: 'muted small' }, t('Ton niveau de connaissance de la Bible. L’IA adapte son ton et la profondeur de ses explications (fiches, quiz, explications des réponses, synthèses…). Sans IA, rien ne change.')),
     pick));
 
   // Objectif et rappel
   const goal = h('input', { type: 'number', min: '0', max: '500', step: '5', inputmode: 'numeric', value: String(await getGoal()) });
-  goal.addEventListener('change', async () => { const n = Math.max(0, Math.min(500, Math.round(+goal.value || 0))); goal.value = n; await setSetting('goal:daily', n); toast(n ? t('Objectif : ') + n + t(' par jour') : t('Objectif désactivé'), 'success'); });
+  goal.addEventListener('change', async () => { const n = Math.max(0, Math.min(500, Math.round(+goal.value || 0))); goal.value = n; await setSetting('goal:daily', n); toast(n ? t('Petit défi du jour : ') + n + t(' par jour') : t('Pas de petit défi du jour'), 'success'); });
   const hour = h('input', { type: 'time', value: await getSetting('local:reminder:time', '19:00') });
   hour.addEventListener('change', () => setSetting('local:reminder:time', hour.value || '19:00'));
-  el.append(h('section', { class: 'card', id: 'set-objectif' }, h('h2', {}, t('Objectif et rappel')),
-    h('label', { class: 'field' }, h('span', {}, t('Objectif quotidien (cartes révisées + questions de quiz ; 0 pour désactiver)')), goal),
+  el.append(h('section', { class: 'card', id: 'set-objectif' }, h('h2', {}, t('Mon rythme')),
+    h('label', { class: 'field' }, h('span', {}, t('Mon petit défi du jour (cartes revues + questions de quiz ; 0 pour ne pas en avoir)')), goal),
     h('label', { class: 'field' }, h('span', {}, t('Heure du rappel')), hour),
     h('p', { class: 'muted small' }, t('Le rappel s’ajoute à l’agenda de ton téléphone ou ordinateur (Google Agenda, Calendrier Apple, Outlook…) : il te prévient chaque jour à l’heure choisie, même quand Lisaneo est fermé, et le lien ouvre directement la révision. Pour l’arrêter, supprime l’événement « Lisaneo : moment de révision » de ton agenda.')),
     h('button', { class: 'btn', onclick: async () => {
@@ -98,7 +98,7 @@ export async function settingsView(el, [sec] = []) {
   };
   prov.addEventListener('change', drawAI);
   await drawAI();
-  el.append(h('section', { class: 'card', id: 'set-ia' }, h('h2', {}, t('Intelligence artificielle (facultatif)')),
+  el.append(h('section', { class: 'card', id: 'set-ia' }, h('h2', {}, t('Mon compagnon IA (facultatif)')),
     h('p', { class: 'muted small' }, t('Sans clé, toutes les fonctions marchent en mode automatique. Avec une clé, les fiches, quiz, cartes et plans sont rédigés par l’IA.')),
     h('label', { class: 'field' }, h('span', {}, t('Fournisseur')), prov), aiBox));
 
@@ -170,7 +170,7 @@ export async function settingsView(el, [sec] = []) {
       await deleteWithUndo(docs.map(d => d.id));
     } }, icon('trash', 18), t('Vider la bibliothèque')),
     h('button', { class: 'btn ghost', onclick: async () => {
-      if (!await confirmBox(t('Effacer TOUTES les données de cet appareil (textes, cartes, progrès, réglages) ? Exporte d’abord une sauvegarde si besoin.'), t('Tout effacer'), true)) return;
+      if (!await confirmBox(t('Effacer TOUTES les données de cet appareil (textes, cartes, aventure, réglages) ? Exporte d’abord une sauvegarde si besoin.'), t('Tout effacer'), true)) return;
       for (const s of STORES) for (const x of await all(s, { includeDeleted: true })) await purge(s, x.id);
       toast(t('Données effacées')); location.hash = '#/';
     } }, icon('trash', 18), t('Tout effacer sur cet appareil')))));

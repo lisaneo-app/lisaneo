@@ -19,7 +19,7 @@ import { TOOL_HELP } from '../core/toolhelp.js';
 const FAMILIES = [
   { id: 'lire', label: 'Lire', icon: 'book', rub: 'bib', ids: ['lire', 'mots', 'comparer', 'references'] },
   { id: 'comprendre', label: 'Comprendre', icon: 'bulb', rub: 'stu', ids: ['observer', 'fiche', 'carte', 'feynman', 'requetes'] },
-  { id: 'entrainer', label: 'S’entraîner', icon: 'quiz', rub: 'rev', ids: ['quiz', 'flashcards'] },
+  { id: 'entrainer', label: 'Mémoriser', icon: 'quiz', rub: 'rev', ids: ['quiz', 'flashcards'] },
   { id: 'transmettre', label: 'Transmettre', icon: 'megaphone', rub: 'tra', ids: ['predication', 'animation', 'exporter'] }
 ];
 const known = new Set(FAMILIES.flatMap(f => f.ids));
@@ -37,8 +37,8 @@ async function progressLine(doc) {
   if (has('fiche')) chips.push(h('span', { class: 'chip', 'data-rub': 'stu' }, icon('check', 14), t('Fiche')));
   if (has('carte')) chips.push(h('span', { class: 'chip', 'data-rub': 'stu' }, icon('check', 14), t('Carte mentale')));
   if (best !== null) chips.push(h('span', { class: 'chip', 'data-rub': 'rev' }, t('Meilleur quiz : {p} %', { p: best })));
-  if (dc.length) chips.push(h('span', { class: 'chip', 'data-rub': 'rev' }, t('{n} cartes · {p} % acquises', { n: dc.length, p: Math.round(learned / dc.length * 100) })));
-  if (!chips.length) return h('p', { class: 'muted small doc-progress no-print' }, t('Choisis un outil ci-dessous : lire, comprendre, t’entraîner ou transmettre.'));
+  if (dc.length) chips.push(h('span', { class: 'chip', 'data-rub': 'rev' }, t('{n} cartes · {p} % retenues', { n: dc.length, p: Math.round(learned / dc.length * 100) })));
+  if (!chips.length) return h('p', { class: 'muted small doc-progress no-print' }, t('Choisis un outil ci-dessous : lire, comprendre, mémoriser ou transmettre.'));
   return h('div', { class: 'row doc-progress no-print' }, ...chips);
 }
 
@@ -72,7 +72,7 @@ export async function docView(el, [id, modId, term]) {
     h('p', { class: 'muted small' }, [doc.kind === 'bible' ? (doc.version || t('Bible')) : t('Texte'), wordCount(doc.content) + t(' mots'), readingMinutes(doc.content) + t(' min de lecture'), t('ajouté le ') + fmtDate(doc.createdAt)].join(' · ')),
     await progressLine(doc),
     // v1.4 : parcours guidé (cinq étapes) sur ce texte.
-    h('div', { class: 'row no-print', style: { margin: '2px 0 10px' } }, h('a', { class: 'btn small path-btn', href: '#/parcours/' + doc.id, 'data-tone': 'framboise' }, icon('route', 18), t('Parcours guidé'), h('span', { class: 'muted small path-sub' }, t('lire, observer, comprendre, mémoriser, appliquer')))),
+    h('div', { class: 'row no-print', style: { margin: '2px 0 10px' } }, h('a', { class: 'btn small path-btn', href: '#/parcours/' + doc.id, 'data-tone': 'framboise' }, icon('route', 18), t('Parcours de découverte'), h('span', { class: 'muted small path-sub' }, t('lire, observer, comprendre, mémoriser, appliquer')))),
     h('nav', { class: 'families no-print', 'aria-label': t('Familles d’outils') }, fams.map(f => h('a', { class: 'family' + (f === fam ? ' active' : ''), 'data-rub': f.rub,
       href: famHref[f.id], 'aria-current': f === fam ? 'true' : null }, icon(f.icon, 20), h('span', {}, t(f.label))))),
     h('div', { class: 'tabs', role: 'tablist', 'data-rub': fam.rub, 'aria-label': t(fam.label) }, fam.mods.map(m => h('a', { class: 'tab' + (m.id === mod.id ? ' active' : ''), role: 'tab',

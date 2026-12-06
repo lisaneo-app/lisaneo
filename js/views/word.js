@@ -149,7 +149,7 @@ function aiPrompt(e, groups, first, firstText, escha, fe) {
   const occ = e.occ;
   const sample = occ.length <= 45 ? occ : Array.from({ length: 45 }, (_, i) => occ[Math.floor(i * occ.length / 45)]);
   const lines = [
-    t('Mot étudié : {l} ({x}), {lang}, Strong {s}, sens de base (anglais) : « {g} ».', { l: e.l, x: e.x, lang: langLabel(e), s: strongLabel(e.key), g: e.g }),
+    t('Mot découvert : {l} ({x}), {lang}, Strong {s}, sens de base (anglais) : « {g} ».', { l: e.l, x: e.x, lang: langLabel(e), s: strongLabel(e.key), g: e.g }),
     fe ? t('Traductions dans la Segond 1910 : {l}', { l: fe.t.map(([w, n]) => w + ' (' + n + ')').join(', ') }) : '',
     e.dr ? t('Étymologie (Strong) : {d}', { d: e.dr }) : '',
     e.sd ? t('Définition de Strong : {d}', { d: e.sd }) : '',
@@ -258,7 +258,7 @@ async function rootCard(e) {
   fam.sort((a, b) => b.n - a.n);
   const card = h('div', { class: 'card' }, h('h2', {}, t('Racine et famille')));
   if (chain.length > 1) {
-    card.append(h('p', { class: 'muted small' }, t('Chemin de formation, du mot étudié jusqu’à sa racine (selon le dictionnaire de Strong) :')),
+    card.append(h('p', { class: 'muted small' }, t('Chemin de formation, du mot jusqu’à sa racine (selon le dictionnaire de Strong) :')),
       h('div', { class: 'root-chain' }, chain.map((c, i) => [i ? h('span', { class: 'root-arrow', 'aria-hidden': 'true' }, '←') : null,
         h('a', { class: 'chip word-chip' + (i === chain.length - 1 ? ' root' : ''), href: '#/mot/' + c.key }, h('span', { lang: c.key[0] === 'H' ? 'he' : 'grc' }, c.l), ' ', translit(c.x, c.key))])));
   } else if (fam.length) {
@@ -488,7 +488,7 @@ async function wordSlides(e, fe, groups, wn, sem, saved) {
   const frGl = LANG === 'fr' ? { ...(await frGlosses('H')), ...(await frGlosses('G')) } : {};
   const lang = wordLang(e), L = { lang: lang === 'grc' ? 'grc' : 'he', dir: lang === 'grc' ? 'ltr' : 'rtl' };
   const gl = LANG === 'fr' && fe ? fe.t.slice(0, 3).map(x => x[0]).join(', ') : e.g;
-  const S = [{ big: true, kicker: t('Étude d’un mot biblique'), title: e.l,
+  const S = [{ big: true, kicker: t('Découverte d’un mot biblique'), title: e.l,
     body: h('div', {}, h('p', {}, h('b', {}, translit(e.x, e.key)), ' — « ' + gl + ' »'), h('p', { class: 'muted' }, langLabel(e) + ' · Strong ' + strongLabel(e.key) + ' · ' + t('{n} occurrence(s) dans {v} verset(s)', { n: e.n, v: e.occ.length }))) }];
   if (LANG === 'fr' && fe) S.push({ kicker: e.l + ' · ' + translit(e.x, e.key), title: t('Traductions dans la Segond 1910'), body: h('ul', { class: 'slide-list' }, fe.t.map(([w, n]) => h('li', {}, h('b', {}, w), ' — ' + n + '×'))) });
   if (e.dr) S.push({ kicker: e.l, title: t('Étymologie'), body: h('p', { lang: 'en' }, e.dr) });
@@ -523,9 +523,9 @@ async function reviewWordsPage(el) {
   if (!due.length) {
     const next = cards.reduce((m, c) => Math.min(m, c.due), Infinity);
     box.append(h('div', { class: 'card empty' }, icon('check', 44), h('h2', {}, t('Tous tes mots sont à jour !')),
-      h('p', {}, t('Prochaine révision : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '.'))); return;
+      h('p', {}, t('Tes cartes reviendront : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '.'))); return;
   }
-  box.append(h('p', { class: 'muted' }, t('{n} mot(s) à revoir. Lis le mot hébreu ou grec, cherche son sens, puis retourne la carte et note-toi.', { n: due.length })));
+  box.append(h('p', { class: 'muted' }, t('{n} mot(s) t’attendent. Lis le mot hébreu ou grec, cherche son sens, puis retourne la carte et dis comment ça s’est passé.', { n: due.length })));
   const session = h('div');
   box.append(session);
   reviewSession(session, due.slice(0, 40), { docTitles: { [VOCAB_ID]: t('Vocabulaire biblique (hébreu et grec)') }, onDone: () => window.dispatchEvent(new HashChangeEvent('hashchange')) });
@@ -595,8 +595,8 @@ async function wordPage(el, rawKey) {
     renderSheet(data.text)) : '');
   drawSheet(saved && saved.data);
   el.append(h('div', { class: 'row no-print', style: { margin: '12px 0' } },
-    vcard ? h('a', { class: 'btn', href: '#/mot/revision', title: t('Prochaine révision : ') + new Date(vcard.due).toLocaleDateString(locale()) },
-      icon('cards', 18), isDue(vcard) ? t('À revoir aujourd’hui') : t('Dans tes flashcards · révision le {d}', { d: new Date(vcard.due).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }))
+    vcard ? h('a', { class: 'btn', href: '#/mot/revision', title: t('Tes cartes reviendront : ') + new Date(vcard.due).toLocaleDateString(locale()) },
+      icon('cards', 18), isDue(vcard) ? t('À revoir aujourd’hui') : t('Dans tes flashcards · de retour le {d}', { d: new Date(vcard.due).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }))
     : h('button', { class: 'btn primary', onclick: async ev => {
       const b = ev.currentTarget; b.disabled = true;
       const n = await addVocab([e]); b.disabled = false;

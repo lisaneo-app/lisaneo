@@ -55,7 +55,7 @@ export async function chatView(el, args) {
   el.append(h('a', { class: 'btn ghost small no-print', href: doc ? '#/doc/' + doc.id : '#/bible' }, icon('back', 18), doc ? doc.title : t('Bible')),
     h('div', { class: 'chat-head' }, tileIc('chat', 'bib', true, 'violet'),
       h('div', {}, h('h1', { style: { margin: 0 } }, t('Poser une question')),
-        h('p', { class: 'muted small', style: { margin: '2px 0 0' } }, t('Une question sur la Bible ou sur le texte que tu étudies : l’IA répond en citant ses références.')))));
+        h('p', { class: 'muted small', style: { margin: '2px 0 0' } }, t('Une question sur la Bible ou sur le texte que tu lis : l’IA répond en citant ses références.')))));
 
   if (!ai) {
     el.append(h('section', { class: 'card chat-nokey', 'data-rub': 'bib' },
@@ -63,7 +63,7 @@ export async function chatView(el, args) {
       h('p', {}, t('Le chat utilise l’IA de ton choix, avec ta propre clé. La plus simple est gratuite :')),
       h('ol', {}, h('li', {}, t('Va sur aistudio.google.com et connecte-toi avec un compte Google.')),
         h('li', {}, t('Clique sur « Get API key », puis « Create API key », et copie la clé.')),
-        h('li', {}, t('Dans Lisaneo : Moi → Réglages → Intelligence artificielle, choisis Google Gemini et colle la clé.'))),
+        h('li', {}, t('Dans Lisaneo : Mon chemin → Mon compagnon IA, choisis Google Gemini et colle la clé.'))),
       h('a', { class: 'btn primary', href: '#/reglages' }, icon('gear', 18), t('Ouvrir les réglages')),
       h('p', { class: 'muted small' }, t('Tout le reste de Lisaneo fonctionne sans IA.'))));
   }

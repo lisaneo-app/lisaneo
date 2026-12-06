@@ -17,7 +17,7 @@ async function copy(text) {
 // Panneau des 6 requêtes. getCtx() renvoie { ref, doc } au moment du clic.
 export async function promptsPanel(el, getCtx, ai) {
   const intro = h('div', { class: 'card soft' },
-    h('p', { style: { marginTop: 0 } }, t('Six requêtes d’étude prêtes à l’emploi, avec ton passage déjà inséré.')),
+    h('p', { style: { marginTop: 0 } }, t('Six questions prêtes à poser, avec ton passage déjà inséré.')),
     h('ul', { class: 'small', style: { margin: 0 } },
       h('li', {}, h('b', {}, t('Copier la requête')), ' : ', t('à coller dans une IA gratuite (ChatGPT, Gemini…), sans clé.')),
       h('li', {}, h('b', {}, t('Demander à l’IA de Lisaneo')), ' : ', t('si une clé est configurée ; la réponse est gardée avec le texte.'))),
@@ -49,7 +49,7 @@ export async function promptsPanel(el, getCtx, ai) {
           const { ref, doc } = getCtx();
           if (!ref) return toast(t('Indique d’abord le passage.'), 'error');
           const prompt = (doc && doc.content ? docContext(doc) + '\n\n' : '') + p.text(ref, doc);
-          const txt = await runAI(out, prompt, t('L’IA étudie le passage…'));
+          const txt = await runAI(out, prompt, t('L’IA explore le passage…'));
           if (!txt) return;
           const text = txt.replace(/^```\w*\n?|```$/g, '').trim();
           if (doc && doc.id) { const saved = (await loadOutput(doc.id, 'requetes')) || {}; saved[p.id] = { text, at: Date.now(), ref }; await saveOutput(doc.id, 'requetes', saved); await showSaved(); }
@@ -74,7 +74,7 @@ export async function promptsView(el) {
   pick.addEventListener('change', () => { doc = docs.find(d => d.id === pick.value) || null; if (doc) ref.value = doc.title; update(); });
   ref.addEventListener('input', () => { if (doc && ref.value !== doc.title) { doc = null; pick.value = ''; } update(); });
   el.append(h('a', { class: 'btn ghost small no-print', href: '#/bible' }, icon('back', 18), t('Bible')),
-    h('h1', {}, t('Requêtes d’étude')),
+    h('h1', {}, t('Questions à poser')),
     h('div', { class: 'card' },
       docs.length ? h('label', { class: 'field' }, h('span', {}, t('Un passage de ma bibliothèque')), pick) : null,
       h('label', { class: 'field', style: { marginBottom: 0 } }, h('span', {}, t('Passage')), ref)),

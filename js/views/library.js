@@ -83,8 +83,8 @@ export async function libraryView(el) {
         h('div', { style: { flex: 1, minWidth: 0 } },
           h('h3', {}, d.title),
           h('div', { class: 'muted small' }, (d.kind === 'bible' ? (d.version || t('Bible')) + ' · ' : '') + wordCount(d.content) + t(' mots · ') + fmtDate(d.createdAt)),
-          dc.length ? h('div', { style: { marginTop: '8px' } }, h('div', { class: 'progress', title: pct + t(' % acquis') }, h('i', { style: { width: pct + '%' } })),
-            h('div', { class: 'muted small' }, t('{n} cartes · {p} % acquises', { n: dc.length, p: pct }))) : null),
+          dc.length ? h('div', { style: { marginTop: '8px' } }, h('div', { class: 'progress', title: pct + t(' % retenu') }, h('i', { style: { width: pct + '%' } })),
+            h('div', { class: 'muted small' }, t('{n} cartes · {p} % retenues', { n: dc.length, p: pct }))) : null),
         selecting ? null : h('button', { class: 'btn icon ghost doc-del', title: t('Supprimer ce texte'), 'aria-label': t('Supprimer ce texte') + ' : ' + d.title,
           onclick: async e => { e.stopPropagation(); if (await confirmBox(deleteMsg(1), t('Supprimer'), true)) await deleteWithUndo([d.id], refresh); } }, icon('trash', 18)));
     }));
@@ -97,7 +97,7 @@ export async function libraryView(el) {
         h('a', { class: 'btn small', href: '#/recherche' }, icon('search', 16), t('Rechercher dans mes textes')), selBtn)),
     // v1.4 : parcours guidés.
     h('a', { class: 'card row link-card', href: '#/parcours', style: { marginBottom: '14px' } }, tileIc('route', 'stu', true, 'framboise'),
-      h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Parcours guidés')), h('div', { class: 'muted small' }, t('Étudie un texte pas à pas : lire, observer, comprendre, mémoriser, appliquer.'))), icon('next')),
+      h('div', { style: { flex: 1, minWidth: 0 } }, h('b', {}, t('Parcours de découverte')), h('div', { class: 'muted small' }, t('Explore un texte pas à pas : lire, observer, comprendre, mémoriser, appliquer.'))), icon('next')),
     h('div', { class: 'row between', style: { marginBottom: '12px', gap: '10px' } }, filters, docs.length > 4 ? h('div', { style: { flex: '1 1 220px', maxWidth: '360px' } }, search) : ''), bar, list);
   drawFilters();
   draw();
