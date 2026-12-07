@@ -120,6 +120,19 @@ export async function settingsView(el, [sec] = []) {
   const autoSync = h('input', { type: 'checkbox' }); autoSync.checked = await getSetting('local:sync:auto', false);
   const last = await getSetting('local:sync:last', 0);
   const status = h('p', { class: 'muted small' }, last ? t('Dernière synchronisation : ') + new Date(last).toLocaleString(locale()) : t('Jamais synchronisé.'));
+  // v1.6.3 : bilan de la dernière synchronisation, qui reste affiché (pour comparer tes appareils d'un coup d'œil).
+  const report = h('p', { class: 'small sync-report' });
+  const showReport = r => {
+    if (!r || !r.at) { report.hidden = true; return; }
+    report.hidden = false;
+    report.replaceChildren(
+      h('b', {}, t('Dernière synchronisation : ') + new Date(r.at).toLocaleString(locale())), h('br'),
+      t('Reçu de tes autres appareils : {n} élément(s)', { n: r.pulled || 0 }) + ' · ' + (r.sent ? t('envoyé') : t('rien de nouveau à envoyer')), h('br'),
+      t('Dans ta sauvegarde : {c} conversation(s), {d} texte(s)', { c: r.convs || 0, d: r.docs || 0 }) + ' · ' + t('espace {g}', { g: r.gist || '?' }));
+  };
+  const lastReport = await getSetting('local:sync:report', null);
+  showReport(lastReport);
+  if (lastReport && lastReport.at) status.hidden = true;
   el.append(h('section', { class: 'card', id: 'set-synchro' }, h('h2', {}, t('Synchronisation entre appareils')),
     h('p', { class: 'small' }, t('Gratuit, grâce à un « Gist » privé sur ton compte GitHub. Utilise le même jeton sur chaque appareil.')),
     h('details', {}, h('summary', { class: 'small', style: { cursor: 'pointer', fontWeight: 600 } }, t('Comment obtenir un jeton (2 minutes)')),
@@ -135,12 +148,15 @@ export async function settingsView(el, [sec] = []) {
         const b = e.currentTarget;
         await setSetting('local:sync:token', token.value.trim()); await setSetting('local:sync:auto', autoSync.checked);
         b.disabled = true;
-        try { const r = await syncSafe(); toast(t('Synchronisé ! ') + r.pulled + t(' élément(s) reçu(s).'), 'success'); status.textContent = t('Dernière synchronisation : ') + new Date().toLocaleString(locale()); }
-        catch (err) { toast(err.message, 'error', 7000); }
+        try { const r = await syncSafe(); toast(t('Synchronisé ! ') + r.pulled + t(' élément(s) reçu(s).'), 'success'); status.hidden = true; showReport(r); }
+        catch (err) {
+          toast(err.message, 'error', 7000);
+          report.hidden = false; report.replaceChildren(h('b', { class: 'sync-err' }, t('La synchronisation n’a pas abouti : ') + err.message));
+        }
         finally { b.disabled = false; }
       } }, icon('sync', 18), t('Synchroniser maintenant')),
       h('button', { class: 'btn ghost', onclick: async () => { await setSetting('local:sync:token', token.value.trim()); await setSetting('local:sync:auto', autoSync.checked); refreshSyncStatus('idle'); toast(t('Enregistré')); } }, t('Enregistrer'))),
-    status,
+    status, report,
     h('h3', {}, t('Ajouter un appareil')),
     h('p', { class: 'small muted' }, t('Après une première synchronisation réussie ici : affiche le QR code, puis scanne-le avec l’appareil photo du téléphone ou de la tablette. Lisaneo s’y ouvre et propose d’activer la synchronisation, sans rien recopier.')),
     pairBox));

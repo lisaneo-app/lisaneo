@@ -1,7 +1,7 @@
 // Discuter (v1.6, façon messagerie) : #/question (nouvelle conversation), #/question/b/<livre>/<chap> (à propos d'un
 // chapitre de la Bible), #/question/b (dernier chapitre lu), #/question/d/<texte> (à propos d'un texte de la bibliothèque),
 // #/question/c/<conversation> (reprendre), #/question/ia (présentation du compagnon IA, avec tact).
-import { h, icon, toast, confirmBox, modal, fmtDate, uid } from '../core/ui.js';
+import { h, icon, toast, confirmBox, modal, uid } from '../core/ui.js';
 import { t, locale } from '../core/i18n.js';
 import { get, put, getSetting, setSetting } from '../core/store.js';
 import { aiReady, aiConfig } from '../core/ai.js';
@@ -10,7 +10,7 @@ import { textOf } from '../core/mysteries.js';
 import { todayTreasure } from '../core/treasures.js';
 import { BOOKS, fetchChapter, defaultTranslation, TRANSLATIONS } from '../core/bible.js';
 import { refText, localSuggestions } from '../core/themes.js';
-import { listConvs, getConv, newConv, deleteConv, askChat, askLocal, refOf, liveText } from '../core/chat.js';
+import { listConvs, getConv, newConv, deleteConv, askChat, askLocal, refOf, liveText, convInfo, convMeta } from '../core/chat.js';
 import { chapLabel, ensureDoc, lastPosition } from './bible.js';
 import { companionRows, seal } from '../core/privacy.js';
 
@@ -178,19 +178,36 @@ function inviteCard(onLater) {
 }
 
 // ---------- Mes conversations ----------
+// v1.6.3 : une seule présentation pour une conversation, partout (accueil du chat et « Mes conversations ») :
+// titre (première question), dernière question posée, date et heure, nombre d'échanges, texte lié.
+function when(ts) {
+  if (!ts) return '';
+  const d = new Date(ts), now = new Date();
+  const hm = d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+  if (d.toDateString() === now.toDateString()) return t('aujourd’hui à {h}', { h: hm });
+  const opt = { day: 'numeric', month: 'short' }; if (d.getFullYear() !== now.getFullYear()) opt.year = 'numeric';
+  return t('{d} à {h}', { d: d.toLocaleDateString(locale(), opt), h: hm });
+}
+function convCard(c, { onDelete = null } = {}) {
+  const info = convInfo(c);
+  const link = h('a', { class: 'cw-recent', href: '#/question/c/' + encodeURIComponent(c.id), onclick: closeOverlay },
+    h('span', { class: 'd-ic', 'data-tone': 'indigo' }, icon('chat', 16)),
+    h('span', { class: 'cw-recent-t' }, h('b', {}, c.title || t('Conversation')),
+      info.lastQ ? h('span', { class: 'cw-lastq' }, t('Dernière question : '), info.lastQ) : null,
+      h('span', {}, [when(c.at), convMeta(c), c.docTitle].filter(Boolean).join(' · '))),
+    icon('next', 16));
+  if (!onDelete) return link;
+  const row = h('div', { class: 'cw-conv-row' }, link,
+    h('button', { class: 'btn icon ghost small', type: 'button', title: t('Effacer cette conversation'), 'aria-label': t('Effacer cette conversation'),
+      onclick: async () => { if (await confirmBox(t('Effacer cette conversation ?'), t('Effacer'), true)) { await deleteConv(c.id); row.remove(); onDelete(); } } }, icon('trash', 18)));
+  return row;
+}
 async function historyBox(cur, cx, ai, cfg) {
   const lvId = await getLevel();
   const lv = LEVELS.find(l => l.id === lvId);
   const convs = (await listConvs()).filter(c => c.id !== cur.id);
-  const list = h('div', { class: 'list-card cw-hist' });
-  for (const c of convs) {
-    const row = h('div', { class: 'list-row' },
-      h('a', { class: 'lr-text', href: '#/question/c/' + encodeURIComponent(c.id), onclick: closeOverlay }, h('b', {}, c.title || t('Conversation')),
-        h('span', { class: 'muted small' }, [fmtDate(c.at), c.docTitle].filter(Boolean).join(' · '))),
-      h('button', { class: 'btn icon ghost small', type: 'button', title: t('Effacer cette conversation'), 'aria-label': t('Effacer cette conversation'),
-        onclick: async () => { if (await confirmBox(t('Effacer cette conversation ?'), t('Effacer'), true)) { await deleteConv(c.id); row.remove(); } } }, icon('trash', 18)));
-    list.append(row);
-  }
+  const list = h('div', { class: 'cw-hist' });
+  for (const c of convs) list.append(convCard(c, { onDelete: () => {} }));
   const body = h('div', {},
     h('div', { class: 'row', style: { marginBottom: '10px' } },
       h('a', { class: 'btn primary small', href: '#/question', onclick: closeOverlay }, icon('plus', 16), t('Nouvelle conversation')),
@@ -274,7 +291,6 @@ export async function chatView(el, args) {
   };
   async function welcome() {
     const others = (await listConvs()).filter(c => c.id !== conv.id);
-    const last = others[0];
     const cls = ['l', 'r', 'l', 'r2', 'l'];
     return h('div', { class: 'cw-welcome' },
       h('div', { class: 'cw-hello' }, cx ? null : logo('big'),
@@ -284,8 +300,9 @@ export async function chatView(el, args) {
       h('div', { class: 'cw-sugg' }, h('span', { class: 'cw-sugg-h' }, cx && ai ? t('Idées pour ce texte') : t('Pour commencer')),
         suggestions().map((s, i) => h('button', { type: 'button', class: 'cw-sg ' + cls[i % cls.length], onclick: () => go(s) }, s))),
       !ai ? h('a', { class: 'cw-soft', href: '#/question/ia' }, icon('spark', 15), t('Ton compagnon IA, si tu le souhaites')) : null,
-      last && !cx ? h('a', { class: 'cw-recent', href: '#/question/c/' + encodeURIComponent(last.id) }, h('span', { class: 'd-ic', 'data-tone': 'indigo' }, icon('chat', 16)),
-        h('span', { class: 'cw-recent-t' }, h('b', {}, last.title || t('Conversation')), h('span', {}, [fmtDate(last.at), last.docTitle].filter(Boolean).join(' · '))), icon('next', 16)) : null);
+      others.length && !cx ? h('div', { class: 'cw-recents' }, h('span', { class: 'cw-sugg-h' }, t('Reprendre une conversation')),
+        others.slice(0, 2).map(c => convCard(c)),
+        others.length > 2 ? h('button', { type: 'button', class: 'btn ghost small cw-all', onclick: () => historyBox(conv, cx, ai, cfg) }, icon('history', 16), t('Toutes mes conversations ({n})', { n: others.length })) : null) : null);
   }
   async function draw(scrollTo) {
     thread.replaceChildren();
