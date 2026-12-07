@@ -36,10 +36,10 @@ export async function maybeWelcome() {
       if (hash) location.hash = hash;
       resolve(r);
     };
-    const dots = n => skipAi ? null : h('div', { class: 'wl-steps', 'aria-hidden': 'true' }, h('i', { class: n === 1 ? 'on' : '' }), h('i', { class: n === 2 ? 'on' : '' }));
+    const dots = n => skipAi ? [] : [h('div', { class: 'wl-steps', 'aria-hidden': 'true' }, h('i', { class: n === 1 ? 'on' : '' }), h('i', { class: n === 2 ? 'on' : '' }))];
     const step1 = () => {
       const ok = h('button', { class: 'wl-ok', type: 'button', onclick: () => (skipAi ? finish('ok') : step2()) }, t('J’ai compris'));
-      box.replaceChildren(dots(1), seal('shield', 'heart'),
+      box.replaceChildren(...dots(1), seal('shield', 'heart'),
         h('h1', { id: 'wl-title', class: 'pv-title' }, t('Ici, tout reste chez toi')),
         h('p', { class: 'pv-lead' }, t('Avant de commencer, une promesse simple.')),
         h('div', { class: 'pv-list' }, promiseRows()),
@@ -49,7 +49,7 @@ export async function maybeWelcome() {
     };
     const step2 = () => {
       const ok = h('button', { class: 'wl-ok', type: 'button', onclick: () => finish('ia', '#/question/ia') }, t('Découvrir mon compagnon'));
-      box.replaceChildren(dots(2), seal('chat', 'spark'),
+      box.replaceChildren(...dots(2), seal('chat', 'spark'),
         h('h1', { id: 'wl-title', class: 'pv-title' }, t('Un compagnon, si tu le souhaites')),
         h('p', { class: 'pv-lead' }, t('Lisaneo marche très bien sans IA. Mais quand une question te tient à cœur, un compagnon peut t’aider à comprendre.')),
         h('div', { class: 'pv-list' }, companionRows()),

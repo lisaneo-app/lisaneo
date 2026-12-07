@@ -9,6 +9,8 @@
 //   f/<livre>.json    pour chaque verset, le mot de la Segond qui traduit chaque mot hébreu ou grec (même ordre que b/)
 //   t/<H|G><n>.json   pour chaque mot, ses traductions dans la Segond (total et par ensemble de livres)
 //   fr-H.json / fr-G.json   les 3 traductions les plus fréquentes (listes et recherche en français)
+//   d/<H|G><n>.json         définitions françaises (v1.6.1, data/words-defs-build.py)
+//   fr-plus.json            traductions françaises rédigées pour les 161 mots sans équivalent Segond aligné (v1.6.1)
 // Chaque fichier est téléchargé seulement quand on en a besoin, puis gardé hors ligne par le service worker.
 import { t, LANG } from './i18n.js';
 import { bookName, defaultTranslation } from './bible.js';
@@ -28,7 +30,14 @@ export const bookWords = book => load(`b/${book}.json`);
 export const wordIndex = lang => load(`index-${lang}.json`);
 // Français : chargé à part, la page reste utilisable si ces fichiers manquent (hors connexion).
 export const bookFr = book => load(`f/${book}.json`).catch(() => ({}));
-export const frGlosses = lang => load(`fr-${lang}.json`).catch(() => ({}));
+// v1.6.1 : fr-plus.json complète les mots que la Segond ne traduit pas mot pour mot (pronoms suffixes hébreux, οἶδα…).
+const frPlus = () => load('fr-plus.json').catch(() => ({}));
+const FRG = {};
+export const frGlosses = lang => FRG[lang] || (FRG[lang] = Promise.all([load(`fr-${lang}.json`).catch(() => ({})), frPlus()])
+  .then(([a, p]) => {
+    if (!Object.keys(a).length) delete FRG[lang]; // hors connexion : on réessaiera la prochaine fois
+    const o = { ...a }; for (const k in p) if (k[0] === lang && !o[k]) o[k] = p[k]; return o;
+  }));
 export async function frEntry(key) {
   try { return (await load(`t/${key[0]}${Math.floor(+key.slice(1, 5) / 250)}.json`))[key] || null; } catch { return null; }
 }
@@ -37,6 +46,11 @@ export async function frEntry(key) {
 export async function concEntry(key) {
   try { return (await load(`c/${key[0]}${Math.floor(+key.slice(1, 5) / 250)}.json`))[key] || null; } catch { return null; }
 }
+// Définitions françaises (v1.6.1) : d/<H|G><n>.json → { clé: [[définition, « r » relue | « a » traduction automatique], …] }.
+export async function frDefs(key) {
+  try { return (await load(`d/${key[0]}${Math.floor(+key.slice(1, 5) / 250)}.json`))[key] || []; } catch { return []; }
+}
+export const DEF_SOURCE = 'Définitions françaises : projet « Bible Strong » (Joel237-code/bible-strong), adaptations de STEPBible TBESG / Abbott-Smith (CC BY 4.0), du LSJ (Perseus, CC BY-SA 4.0) et du dictionnaire de Strong (Open Scriptures, CC BY-SA 3.0).';
 export const frGloss = async key => key ? ((await frGlosses(key[0]))[key] || '') : '';
 
 // Affichage de l'anglais (case « Afficher l'anglais ») : par défaut, tout est en français ; en anglais si l'appli est en anglais.
@@ -263,7 +277,7 @@ export async function addVocab(entries) {
     have.add(e.key);
     const first = e.occ && e.occ.length ? vidLabel(e.occ[0], defaultTranslation()) : '';
     await loadVmap().catch(() => {});
-    const fg = frMode() ? await frGloss(e.key) : '';
+    const fg = LANG === 'fr' ? await frGloss(e.key) : '';
     const front = e.l + '\n' + translit(e.x, e.key) + ' · ' + strongLabel(e.key);
     const back = (fg ? fg + (showEn() ? ' (' + e.g + ')' : '') : e.g + (e.sd ? '\n' + e.sd : '')) + (first ? '\n' + t('Première occurrence : ') + first : '');
     await put('cards', newCard(VOCAB_ID, front, back, { vocab: e.key }));
