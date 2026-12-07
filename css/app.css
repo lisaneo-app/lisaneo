@@ -1419,7 +1419,17 @@ a.chip-btn { text-decoration: none; display: inline-flex; align-items: center; g
 .cw-recent-t { flex: 1; min-width: 0; } .cw-recent-t b { display: block; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cw-recent-t span { font-size: .74rem; color: var(--muted); }
 .cw-invite { align-self: stretch; flex-shrink: 0; border-radius: 16px; padding: 12px 14px; background: linear-gradient(135deg, color-mix(in srgb, #8B5CF6 12%, var(--surface)), var(--surface)); border: 1px solid color-mix(in srgb, #8B5CF6 30%, var(--border)); box-shadow: var(--shadow); }
 .cw-invite > b { display: flex; gap: 8px; align-items: center; } .cw-invite p { margin: 6px 0 10px; font-size: .86rem; color: var(--muted); }
-.cw-hist .list-row { padding-left: 0; padding-right: 0; }
+/* v1.6.3 : même carte de conversation partout (accueil du chat et « Mes conversations ») */
+.cw-recent-t > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cw-recent-t .cw-lastq { font-size: .8rem; color: var(--text); opacity: .85; margin: 1px 0; }
+.cw-recent > svg:last-child { color: var(--muted); flex-shrink: 0; }
+.cw-recent:hover { border-color: color-mix(in srgb, #8B5CF6 40%, var(--border)); }
+.cw-recents { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.cw-recents .cw-recent { margin-top: 0; }
+.cw-recents .cw-all { align-self: flex-start; }
+.cw-hist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.cw-conv-row { display: flex; align-items: center; gap: 8px; }
+.cw-conv-row .cw-recent { flex: 1; min-width: 0; margin-top: 0; box-shadow: none; }
 @media (max-height: 500px) and (orientation: landscape) {
   .cw-top { padding-top: 6px; padding-bottom: 6px; } .cw-av { width: 32px; height: 32px; } .cw-av img { width: 28px; height: 28px; }
   .cw-foot { display: none; } .cw-form { padding-bottom: max(6px, env(safe-area-inset-bottom)); } .cw-ctx { margin-top: 6px; padding-top: 4px; padding-bottom: 4px; }
@@ -1471,3 +1481,10 @@ a.chip-btn { text-decoration: none; display: inline-flex; align-items: center; g
 .def-more summary { cursor: pointer; color: var(--primary-strong); margin-top: 4px; }
 .def-st { margin-top: 6px; font-size: .78rem; }
 .def-st.auto { opacity: .8; }
+/* v1.6.3 : bilan de synchronisation */
+.sync-report { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--primary, #3F51B5) 7%, var(--surface)); border: 1px solid var(--border); line-height: 1.5; color: var(--muted); }
+.sync-report b { color: var(--text); } .sync-report .sync-err { color: var(--danger); }
+a.chip { text-decoration: none; } /* v1.6.3 : pastilles-liens jamais soulignées */
+/* v1.6.3 : titres et dernière question sur 2 lignes au plus (lisibles sur téléphone) */
+.cw-recent-t b, .cw-recent-t .cw-lastq { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.cw-recent-t > span:last-child { white-space: normal; }
