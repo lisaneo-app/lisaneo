@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.6.2
+# Guide de Lisaneo — version 1.6.3
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -156,7 +156,7 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **Discuter** (bulle violette au centre de la barre du bas ; bouton violet « Discuter » dans la colonne de gauche sur ordinateur) : ton compagnon, comme dans une messagerie. Touche la bulle pendant que tu lis : il sait de quel texte tu parles (« Je discute de : Jean 8 »).
   - **Avec l'IA** (ta clé) : il répond en quelques paragraphes, selon ton niveau biblique. Chaque référence citée est un lien qui ouvre le passage. Sous la réponse, **Continuer avec Lisaneo** propose des boutons vers les bons outils : lire un verset, le mot hébreu ou grec, observer, surligner, faire une fiche, un petit défi, un parcours… Sur ordinateur, le texte reste affiché à côté de la conversation.
   - **Sans IA** : Lisaneo reconnaît le thème de ta question (inquiétude, pardon, deuil, joie, prière, Paul, Moïse… plus de 40 thèmes) ou un passage (« Jean 3 ») et te propose des passages et des outils. Rien ne quitte ton appareil.
-  - Des idées de questions t'attendent à l'ouverture. La réponse s’écrit sous tes yeux dès les premiers mots, comme dans une messagerie ; les références et les boutons apparaissent à la fin. Tu peux enchaîner : ton compagnon se souvient des derniers échanges. **Garder** ajoute une réponse à ta bibliothèque. Le bouton en haut à droite ouvre **Mes conversations** (les 20 dernières, gardées sur ton appareil et synchronisées si tu l'as choisi) ; la croix à côté de « Je discute de » démarre une conversation sur autre chose. Les réponses de l'IA sont à vérifier dans le texte.
+  - Des idées de questions t'attendent à l'ouverture. La réponse s’écrit sous tes yeux dès les premiers mots, comme dans une messagerie ; les références et les boutons apparaissent à la fin. Tu peux enchaîner : ton compagnon se souvient des derniers échanges. **Garder** ajoute une réponse à ta bibliothèque. Le bouton en haut à droite ouvre **Mes conversations** (les 20 dernières, gardées sur ton appareil et synchronisées si tu l'as choisi) : chacune porte le titre de sa première question, puis la **dernière question** posée, le jour et l'heure et le **nombre d'échanges**. Les deux dernières s'affichent de la même façon sous « Reprendre une conversation », à l'ouverture du chat ; la croix à côté de « Je discute de » démarre une conversation sur autre chose. Les réponses de l'IA sont à vérifier dans le texte.
 
 ### 16. Mots hébreux et grecs
 - **Trouver un mot** : Bible → Encore plus pour ta lecture → « Mots hébreux et grecs », tape un mot français (amour, grâce, alliance…), un numéro Strong (H7225, G26), une translittération (shalom, agapê) ou le mot original.
@@ -199,6 +199,8 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **Synchronisation automatique (gratuite)** via un « Gist secret » GitHub (non public) : crée un jeton GitHub avec la seule permission « gist », colle-le dans Mon chemin → Synchronisation entre appareils, puis « Synchroniser maintenant » et coche « Synchroniser automatiquement ».
 - **Ajouter un appareil** : sur l'appareil déjà synchronisé, « Ajouter un appareil » → « Afficher le QR code », à scanner avec l'autre appareil (ou « Copier le lien »). Le QR code contient ton accès : montre-le uniquement à tes propres appareils.
 - **Indicateur** en haut de l'écran : « Synchronisé il y a 2 min », « Synchronisation… », « Hors ligne »… (sur téléphone, une simple icône).
+- **Bilan** sous « Synchroniser maintenant » : l'heure de la dernière synchronisation, ce qui a été reçu de tes autres appareils et envoyé, le nombre de conversations et de textes dans ta sauvegarde et le nom court de ton espace de sauvegarde (le même sur tous tes appareils). En cas de problème, l'erreur y reste affichée.
+- Quand l'application est ouverte, elle se synchronise aussi d'elle-même toutes les 2 minutes ; une modification faite pendant un envoi part juste après, et si deux appareils envoient en même temps, rien n'est écrasé.
 - Sont synchronisés : textes, surlignages, notes, fiches, grilles d'observation, trésors médités, quiz, flashcards, plans et carnets, notes de mots, niveau et taille du texte ; les points et badges sont recalculés à partir de ton activité. Restent sur chaque appareil : clé d'IA, jeton, thème, langue.
 - **Exporter / Importer** (Mon chemin → Mes trésors à l'abri) : un fichier contient tout ; l'import fusionne sans écraser les éléments plus récents.
 - **Données** : « Vider la bibliothèque » (supprime tes textes partout) ou « Tout effacer sur cet appareil » (seulement cet appareil).

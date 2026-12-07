@@ -1,4 +1,4 @@
-# Lisaneo guide — version 1.6.2
+# Lisaneo guide — version 1.6.3
 
 *Lisaneo - Savour every text, the Bible above all*
 
@@ -156,7 +156,7 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **Chat** (violet bubble in the middle of the bottom bar; violet “Chat” button in the left-hand column on a computer): your companion, like in a messaging app. Tap the bubble while you read: it knows which text you are talking about (“I’m chatting about: John 8”).
   - **With AI** (your key): it answers in a few paragraphs, at your Bible level. Each reference it cites is a link that opens the passage. Under the answer, **Keep going with Lisaneo** offers buttons to the right tools: read a verse, the Hebrew or Greek word, observe, highlight, make a summary sheet, a little challenge, a discovery path… On a computer, the text stays next to the conversation.
   - **Without AI**: Lisaneo recognises the theme of your question (worry, forgiveness, grief, joy, prayer, Paul, Moses… more than 40 themes) or a passage (“John 3”) and suggests passages and tools. Nothing leaves your device.
-  - Question ideas are waiting when you open it. The answer is written before your eyes from the very first words, like in a messaging app; references and buttons appear at the end. You can follow up: your companion remembers the latest exchanges. **Keep** adds an answer to your library. The button at the top right opens **My conversations** (the last 20, kept on your device and synced if you chose to); the cross next to “I’m chatting about” starts a conversation about something else. AI answers should be checked against the text.
+  - Question ideas are waiting when you open it. The answer is written before your eyes from the very first words, like in a messaging app; references and buttons appear at the end. You can follow up: your companion remembers the latest exchanges. **Keep** adds an answer to your library. The button at the top right opens **My conversations** (the last 20, kept on your device and synced if you chose to): each one shows its first question as a title, then the **last question** asked, the day and time and the **number of exchanges**. The two most recent appear the same way under “Pick up a conversation” when you open the chat; the cross next to “I’m chatting about” starts a conversation about something else. AI answers should be checked against the text.
 
 ### 16. Hebrew and Greek words
 - **Find a word**: Bible → More for your reading → “Hebrew and Greek words”, type an English or French word (love, grace, covenant…), a Strong's number (H7225, G26), a transliteration (shalom, agape) or the original word.
@@ -199,6 +199,8 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **Automatic sync (free)** through a “secret” GitHub Gist (not public): create a GitHub token with only the “gist” permission, paste it in My journey → Sync between devices, then “Sync now” and tick “Sync automatically”.
 - **Add a device**: on the device already synced, “Add a device” → “Show the QR code”, to scan with the other device (or “Copy link”). The QR code contains your access: only show it to your own devices.
 - **Indicator** at the top of the screen: “Synced 2 min ago”, “Syncing…”, “Offline”… (just an icon on a phone).
+- **Summary** under “Sync now”: the time of the last sync, what was received from your other devices and sent, the number of conversations and texts in your backup and the short name of your backup space (the same on all your devices). If something goes wrong, the error stays displayed there.
+- While the app is open, it also syncs by itself every 2 minutes; a change made during a sync is sent right after, and if two devices send at the same time, nothing is overwritten.
 - Synced: texts, highlights, notes, summaries, observation grids, treasures meditated, quizzes, flashcards, plans and journals, word notes, level and text size; points and badges are worked out again from your activity. Kept on each device: AI key, token, theme, language.
 - **Export / Import** (My journey → My treasures kept safe): one file holds everything; importing merges without overwriting newer items.
 - **Data**: “Empty the library” (deletes your texts everywhere) or “Erase everything on this device” (this device only).
