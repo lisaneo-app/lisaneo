@@ -15,7 +15,8 @@ export const PROVIDERS = {
       { id: 'claude-sonnet-5-5', label: t('Claude Sonnet 5.5 (rapide, moins cher)') },
       { id: 'claude-haiku-5-5', label: t('Claude Haiku 5.5 (très économique)') }
     ],
-    async call({ key, model, system, prompt, maxTokens }) {
+    async call({ key, model, system, prompt, maxTokens, onText }) {
+      const stream = !!onText && canStream();
       const withFallback = /^claude-(opus-5-5|sonnet-5-5|fable)/.test(model);
       const send = async (fallback) => {
         const headers = {
@@ -25,14 +26,27 @@ export const PROVIDERS = {
           'anthropic-dangerous-direct-browser-access': 'true'
         };
         const body = { model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: prompt }] };
+        if (stream) body.stream = true;
         if (fallback) { headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; body.fallbacks = 'default'; }
         const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers, body: JSON.stringify(body) });
-        const j = await r.json().catch(() => ({}));
+        // En flux (v1.6.2), la réponse est lue morceau par morceau seulement si la demande est acceptée.
+        const j = stream && r.ok ? null : await r.json().catch(() => ({}));
         return { r, j };
       };
       let { r, j } = await send(withFallback);
       if (!r.ok && r.status === 400 && withFallback && /fallback|beta/i.test(JSON.stringify(j))) ({ r, j } = await send(false));
       if (!r.ok) throw new Error(apiError(r.status, j?.error?.message));
+      if (stream) {
+        let text = '', stop = '';
+        await readSSE(r, ev => {
+          if (ev.type === 'content_block_delta' && ev.delta?.type === 'text_delta') { text += ev.delta.text || ''; onText(text); }
+          else if (ev.type === 'message_delta' && ev.delta?.stop_reason) stop = ev.delta.stop_reason;
+          else if (ev.type === 'error') throw new Error(apiError(500, ev.error?.message));
+        });
+        if (stop === 'refusal') throw new Error(t('Le modèle a refusé de traiter cette demande.'));
+        if (!text.trim()) throw new Error(t('Réponse vide du modèle.'));
+        return text.trim();
+      }
       if (j.stop_reason === 'refusal') throw new Error(t('Le modèle a refusé de traiter cette demande.'));
       const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
       if (!text) throw new Error(t('Réponse vide du modèle.'));
@@ -44,14 +58,26 @@ export const PROVIDERS = {
     keyHelp: t('Crée une clé sur platform.openai.com → API keys (payant à l’usage).'),
     keyUrl: 'https://platform.openai.com/api-keys',
     models: [{ id: 'gpt-5-mini', label: 'gpt-5-mini' }, { id: 'gpt-5', label: 'gpt-5' }],
-    async call({ key, model, system, prompt }) {
-      const r = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
-        body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] })
-      });
-      const j = await r.json().catch(() => ({}));
+    async call({ key, model, system, prompt, onText, fast }) {
+      const stream = !!onText && canStream();
+      const send = async (effort) => {
+        const body = { model, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] };
+        if (stream) body.stream = true;
+        if (effort) body.reasoning_effort = 'low';
+        const r = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(body)
+        });
+        return { r, j: stream && r.ok ? null : await r.json().catch(() => ({})) };
+      };
+      // Réponse rapide (chat) : réflexion courte ; si le modèle ne connaît pas ce réglage, on redemande sans.
+      let { r, j } = await send(fast);
+      if (!r.ok && r.status === 400 && fast && /reasoning/i.test(JSON.stringify(j))) ({ r, j } = await send(false));
       if (!r.ok) throw new Error(apiError(r.status, j?.error?.message));
+      if (stream) {
+        let text = '';
+        await readSSE(r, ev => { const d = ev.choices?.[0]?.delta?.content; if (d) { text += d; onText(text); } });
+        return text.trim();
+      }
       return (j.choices?.[0]?.message?.content || '').trim();
     }
   },
@@ -65,29 +91,51 @@ export const PROVIDERS = {
       { id: 'gemini-flash-lite-latest', label: t('Gemini Flash-Lite (gratuit, quota plus large, plus simple)') },
       { id: 'gemini-pro-latest', label: t('Gemini Pro (quota gratuit très réduit)') }
     ],
-    async call({ key, model, system, prompt, maxTokens }) {
+    async call({ key, model, system, prompt, maxTokens, onText, fast, onStatus }) {
       const base = 'https://generativelanguage.googleapis.com/v1beta/';
       const LITE = 'gemini-flash-lite-latest';
-      // Délai maximal par demande : au-delà, on abandonne au lieu de rester bloqué.
+      const stream = !!onText && canStream();
+      // Réponse rapide (chat, v1.6.2) : réflexion « low » au lieu de « medium » par défaut sur Gemini Flash et Pro.
+      // Flash-Lite réfléchit déjà au minimum : on ne touche à rien. Si le modèle refuse ce réglage, on redemande sans.
+      let think = !!fast;
+      // Délai maximal sans nouvelles de Gemini : au-delà, on abandonne au lieu de rester bloqué.
+      // En flux, le délai repart à chaque morceau reçu (une longue réponse qui arrive n'est jamais coupée).
       const send = async (m) => {
-        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 90000);
+        const ctl = new AbortController(); let timer;
+        const idle = () => { clearTimeout(timer); timer = setTimeout(() => ctl.abort(), 90000); };
+        idle();
         try {
-          const r = await fetch(base + 'models/' + encodeURIComponent(m) + ':generateContent', {
+          const gen = { maxOutputTokens: Math.min(maxTokens || 16000, 65536) };
+          if (think && !/lite/.test(m)) gen.thinkingConfig = { thinkingLevel: 'low' };
+          const r = await fetch(base + 'models/' + encodeURIComponent(m) + (stream ? ':streamGenerateContent?alt=sse' : ':generateContent'), {
             method: 'POST', signal: ctl.signal,
             headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: system }] },
               contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: { maxOutputTokens: Math.min(maxTokens || 16000, 65536) }
+              generationConfig: gen
             })
           });
-          return { r, j: await r.json().catch(() => ({})) };
+          if (!(stream && r.ok)) return { r, j: await r.json().catch(() => ({})) };
+          // Flux : on rassemble les morceaux en une seule réponse, du même format qu'une réponse complète.
+          let text = '', last = {}, feedback = null;
+          await readSSE(r, ev => {
+            idle();
+            if (ev.promptFeedback) feedback = ev.promptFeedback;
+            const c = ev.candidates?.[0];
+            if (!c) return;
+            const piece = (c.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+            if (piece) { text += piece; onText(text); }
+            if (c.finishReason) last = c;
+          });
+          return { r, j: { promptFeedback: feedback, candidates: [{ finishReason: last.finishReason, content: { parts: [{ text }] } }] } };
         } catch (e) {
           if (e.name === 'AbortError') return { r: { ok: false, status: 504 }, j: {} };
           throw e;
         } finally { clearTimeout(timer); }
       };
       let { r, j } = await send(model);
+      if (r.status === 400 && think && /think/i.test(j?.error?.message || '')) { think = false; ({ r, j } = await send(model)); }
       // Modèle retiré ou renommé : on choisit automatiquement un modèle Flash disponible pour cette clé.
       if (r.status === 404) {
         const alt = await geminiPickModel(key, base);
@@ -96,10 +144,10 @@ export const PROVIDERS = {
       // Limite par minute de l'offre gratuite : une seule nouvelle tentative après le délai indiqué (20 s maximum).
       if (r.status === 429) {
         const wait = geminiRetryDelay(j);
-        if (wait !== null && wait <= 20) { await new Promise(res => setTimeout(res, wait * 1000)); ({ r, j } = await send(model)); }
+        if (wait !== null && wait <= 20) { onStatus && onStatus(t('Gemini est très demandé : nouvel essai dans {n} s…', { n: wait })); await new Promise(res => setTimeout(res, wait * 1000)); ({ r, j } = await send(model)); }
       }
       // Modèle surchargé ou trop lent : bascule automatique sur Flash-Lite (autre capacité chez Google, très rapide).
-      if ((r.status === 503 || r.status === 504 || r.status === 500) && model !== LITE) ({ r, j } = await send(LITE));
+      if ((r.status === 503 || r.status === 504 || r.status === 500) && model !== LITE) { onStatus && onStatus(t('Gemini est surchargé : je passe par Gemini Flash-Lite…')); ({ r, j } = await send(LITE)); }
       if (!r.ok) {
         if (r.status === 429) throw new Error(t('Quota gratuit Gemini atteint pour le moment : patiente une minute (ou jusqu’à demain si la limite du jour est atteinte), ou choisis Gemini Flash-Lite dans les réglages.'));
         if (r.status === 503 || r.status === 500) throw new Error(t('Gemini est momentanément surchargé chez Google : réessaie dans quelques minutes.'));
@@ -115,6 +163,31 @@ export const PROVIDERS = {
     }
   }
 };
+
+// Affichage progressif (v1.6.2) : possible si le navigateur sait lire une réponse morceau par morceau.
+function canStream() { return typeof ReadableStream !== 'undefined' && typeof TextDecoder !== 'undefined'; }
+
+// Lit un flux « server-sent events » (Gemini, Claude, OpenAI) : chaque bloc « data: {...} » est passé à onEvent.
+async function readSSE(r, onEvent) {
+  if (!r.body || !r.body.getReader) throw new Error(t('Réponse vide du modèle.'));
+  const rd = r.body.getReader(), dec = new TextDecoder();
+  let buf = '';
+  const flush = block => {
+    const data = block.split(/\r?\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trimStart()).join('\n');
+    if (!data || data === '[DONE]') return;
+    let ev; try { ev = JSON.parse(data); } catch { return; }
+    onEvent(ev);
+  };
+  for (;;) {
+    const { value, done } = await rd.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let k;
+    while ((k = buf.search(/\r?\n\r?\n/)) >= 0) { const m = buf.match(/\r?\n\r?\n/); flush(buf.slice(0, k)); buf = buf.slice(k + m[0].length); }
+  }
+  buf += dec.decode();
+  if (buf.trim()) flush(buf);
+}
 
 async function geminiPickModel(key, base) {
   try {
@@ -164,7 +237,9 @@ Quand on te demande du JSON, tu réponds uniquement avec du JSON valide, sans te
 
 const MAX_CHARS = 400000;
 
-export async function ask(prompt, { maxTokens = 16000 } = {}) {
+// onText(texte reçu jusqu'ici) : affichage progressif ; fast : réponse courte (chat), réflexion réduite ;
+// onStatus(message) : informe l'utilisateur d'une attente (nouvel essai, changement de modèle).
+export async function ask(prompt, { maxTokens = 16000, onText = null, fast = false, onStatus = null } = {}) {
   const c = await aiConfig();
   if (!c.key) throw new Error(t('Aucune clé API : ajoute-la dans Mon chemin → Mon compagnon IA.'));
   if (prompt.length > MAX_CHARS) throw new Error(t('Texte trop long pour une seule analyse IA. Découpe-le en plusieurs textes.'));
@@ -173,7 +248,7 @@ export async function ask(prompt, { maxTokens = 16000 } = {}) {
     // Profil de niveau (v0.9.6) : ajouté à la consigne générale pour adapter le ton.
     let system = SYSTEM + '\n' + FRAME();
     try { system += '\n' + await levelInstruction(); } catch {}
-    return await c.p.call({ key: c.key, model: c.model, system, prompt, maxTokens });
+    return await c.p.call({ key: c.key, model: c.model, system, prompt, maxTokens, onText, fast, onStatus });
   } catch (e) {
     if (e instanceof TypeError) throw new Error(t('Impossible de joindre le fournisseur d’IA (connexion ou blocage réseau).'));
     throw e;

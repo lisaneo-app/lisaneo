@@ -88,6 +88,20 @@ export function splitAnswer(raw) {
   return { text: lines.join('\n').replace(/\*\*/g, '').trim(), refs, acts };
 }
 
+// Pendant l'affichage progressif : le texte déjà lisible, sans les lignes finales « Références » et « Actions »
+// (ni le début d'une de ces lignes en train d'arriver), qui deviendront des liens et des boutons à la fin.
+const TAIL = /^\s*\**\s*(Références|References|Actions)\s*\**\s*:/i;
+export function liveText(raw) {
+  const lines = String(raw || '').split('\n');
+  const cut = lines.findIndex(l => TAIL.test(l));
+  if (cut >= 0) lines.length = cut;
+  else {
+    const last = lines[lines.length - 1].replace(/[*\s]/g, '').toLowerCase();
+    if (last && ['références:', 'references:', 'actions:'].some(w => w.startsWith(last) || last.startsWith(w.slice(0, -1)))) lines.pop();
+  }
+  return lines.join('\n').replace(/\*\*/g, '').trim();
+}
+
 function prompt(conv, ctxDoc, question) {
   const parts = [t(`Tu es « Ton compagnon Lisaneo » : tu réponds dans le chat de Lisaneo, une application pour savourer la Bible et tout texte.
 Consignes de réponse :
@@ -111,8 +125,9 @@ function remember(conv, question, a) {
 }
 
 // Pose la question à l'IA, enregistre l'échange et renvoie la réponse découpée (texte, références, actions).
-export async function askChat(conv, ctxDoc, question) {
-  const raw = await ask(prompt(conv, ctxDoc, question), { maxTokens: 2000 });
+// v1.6.2 : onText reçoit le texte au fil de l'eau (affichage progressif), fast réduit la réflexion de l'IA.
+export async function askChat(conv, ctxDoc, question, { onText = null, onStatus = null } = {}) {
+  const raw = await ask(prompt(conv, ctxDoc, question), { maxTokens: 2000, fast: true, onText, onStatus });
   const a = splitAnswer(raw);
   if (!a.text) throw new Error(t('L’IA n’a pas renvoyé de réponse. Réessaie.'));
   remember(conv, question, a);
