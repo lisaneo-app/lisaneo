@@ -5,7 +5,7 @@ import { h, icon, toast } from '../core/ui.js';
 import { splitVerses } from '../core/bible.js';
 import { docRef, docTranslation } from '../core/xref.js';
 import { wordColors } from '../core/wordnotes.js';
-import { bookWords, bookFr, entry, isContentWord, strongLabel, addVocab, verseWords, verseFr, loadShowEn, showEn, setShowEn, translit, FR_SOURCE, frGloss, wordIndex, langLabel, kindLabel } from '../core/words.js';
+import { bookWords, bookFr, entry, isContentWord, strongLabel, addVocab, verseWords, verseFr, loadShowEn, showEn, setShowEn, translit, FR_SOURCE, frGloss, frGlosses, wordIndex, langLabel, kindLabel } from '../core/words.js';
 
 // Bulle d'un mot (v0.9.3) : aperçu sans quitter le passage, puis « Ouvrir la fiche » ou « Flashcard ».
 let bubbleEl = null;
@@ -38,6 +38,10 @@ export async function openBubble(w, frHere, he) {
         toast(n ? t('Ajouté aux flashcards « Vocabulaire biblique »') : t('Ce mot est déjà dans tes flashcards'), n ? 'success' : 'info');
       } }, icon('cards', 16), t('Flashcard')) : null)].filter(Boolean));
 }
+// Première traduction lisible (on saute « m », « l » : élisions de la Segond).
+const firstGloss = s => { const a = String(s).split(', '); return a.find(x => x.length > 1) || a[0]; };
+// La bulle se ferme quand on change d'écran (v1.6.1).
+window.addEventListener('hashchange', () => closeBubble());
 
 // Mots-clés d'un passage (v0.9.3) : noms, verbes et adjectifs répétés dans le passage et rares dans la Bible (score tf-idf).
 async function keywords(all, he) {
@@ -49,6 +53,7 @@ async function keywords(all, he) {
     const x = m.get(w[3]) || { w, r, n: 0, fr: new Map() };
     x.n++; if (fr) x.fr.set(fr, (x.fr.get(fr) || 0) + 1); m.set(w[3], x);
   }
+  const gl = LANG === 'fr' ? await frGlosses(he ? 'H' : 'G') : {};
   const list = [...m.values()].map(x => ({ ...x, s: x.n * Math.log(450000 / Math.max(1, x.r[4])) })).sort((a, b) => b.s - a.s).slice(0, 8);
   if (!list.length) return null;
   return h('div', { class: 'card keywords' }, h('h3', {}, icon('spark', 18), ' ', t('Mots-clés du passage')),
@@ -57,7 +62,7 @@ async function keywords(all, he) {
       const fr = [...x.fr.entries()].sort((a, b) => b[1] - a[1])[0];
       return h('button', { class: 'chip kw-chip', onclick: () => openBubble(x.w, fr ? fr[0] : '', he) },
         h('span', { lang: he ? 'he' : 'grc', dir: he ? 'rtl' : 'ltr' }, x.r[1]), ' ',
-        LANG === 'fr' && fr ? h('b', {}, fr[0]) : h('span', { lang: 'en' }, x.r[3]),
+        LANG === 'fr' && fr ? h('b', {}, fr[0]) : LANG === 'fr' && gl[x.r[0]] ? h('b', {}, firstGloss(gl[x.r[0]])) : h('span', { lang: 'en' }, x.r[3]),
         x.n > 1 ? h('span', { class: 'muted small' }, ' ×' + x.n) : null);
     })));
 }
@@ -81,8 +86,8 @@ export default {
     }
     const box = h('div', {}, h('div', { class: 'spinner-wrap' }, h('div', { class: 'spinner' }), h('span', {}, t('Chargement du texte original…'))));
     el.append(box);
-    let words, fr;
-    try { [words, fr] = await Promise.all([bookWords(r.book), bookFr(r.book), loadShowEn()]); }
+    let words, fr, gl;
+    try { [words, fr, gl] = await Promise.all([bookWords(r.book), bookFr(r.book), r.book <= 39 ? frGlosses('H') : frGlosses('G'), loadShowEn()]); }
     catch (e) { box.replaceChildren(h('div', { class: 'card empty' }, h('p', {}, e.message))); return; }
     const lines = splitVerses(doc.content).filter(l => l.v && (!r.from || (l.v >= r.from && l.v <= r.to)));
     const tr = docTranslation(doc);
@@ -103,7 +108,9 @@ export default {
           onclick: w[3] ? ev => { ev.preventDefault(); openBubble(w, fs[i] || '', he); } : null },
           h('span', { class: 'w-orig', lang: he ? 'he' : 'grc', dir: he ? 'rtl' : 'ltr' }, w[0]),
           h('span', { class: 'w-x', dir: 'ltr' }, translit(w[1], w[3])),
-          LANG === 'fr' ? h('span', { class: 'w-fr', dir: 'ltr' }, fs[i] || '·') : null,
+          // Mot que la Segond ne traduit pas ici (article, pronom collé…) : son sens habituel, en italique.
+          LANG === 'fr' ? (fs[i] ? h('span', { class: 'w-fr', dir: 'ltr' }, fs[i])
+            : h('span', { class: 'w-fr soft', dir: 'ltr', title: t('Sens habituel : ce mot n’a pas d’équivalent propre dans la Segond à cet endroit') }, w[3] && gl[w[3]] ? firstGloss(gl[w[3]]) : '·')) : null,
           showEn() ? h('span', { class: 'w-g', dir: 'ltr', lang: 'en' }, w[2]) : null,
           w[3] ? h('span', { class: 'w-s', dir: 'ltr' }, strongLabel(w[3])) : null)))
           : h('p', { class: 'muted small' }, t('Pas de texte original pour ce verset.'))));
