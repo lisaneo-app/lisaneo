@@ -28,7 +28,7 @@ import { maybeStartTour, helpPop } from './core/tour.js';
 import { maybeWelcome } from './core/privacy.js';
 import { privacyView } from './views/privacy.js';
 
-export const APP_VERSION = '1.6.1';
+export const APP_VERSION = '1.6.2';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // v1.5 : nouveaux noms (Accueil, Bible, Explorer, Retenir, Mon chemin) ; les adresses (#/etudier, #/reviser, #/moi) restent les mêmes.
