@@ -31,6 +31,18 @@ export async function saveConv(c) {
 }
 export async function deleteConv(id) { await remove('kv', id); }
 
+// v1.6.3 : résumé d'une conversation pour « Mes conversations » : nombre d'échanges et dernière question posée
+// (le titre ne reprend que la première question : une question posée ensuite restait invisible).
+export function convInfo(c) {
+  const qs = (c && Array.isArray(c.msgs) ? c.msgs : []).filter(m => m && m.r === 'u' && m.t);
+  const lastQ = qs.length > 1 ? String(qs[qs.length - 1].t).trim() : '';
+  return { n: qs.length, lastQ: lastQ.length > 90 ? lastQ.slice(0, 87) + '…' : lastQ };
+}
+export function convMeta(c) {
+  const { n } = convInfo(c);
+  return n > 1 ? t('{n} échanges', { n }) : '';
+}
+
 // ctx : { type: 'bible', b, c, tr } ou { type: 'doc', id } ; title = libellé affiché (« Jean 8 »).
 export function newConv(ctx, title) {
   return { id: 'chat:' + uid(), title: '', ctx: ctx || null, docId: ctx && ctx.type === 'doc' ? ctx.id : null, docTitle: title || null, msgs: [] };

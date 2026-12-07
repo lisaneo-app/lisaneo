@@ -1,6 +1,7 @@
 // Sauvegarde et synchronisation gratuites.
 // 1) Export / import d'un fichier (manuel, fonctionne partout).
 // 2) Synchronisation automatique via un « Gist » GitHub privé (gratuit) : chaque appareil utilise le même jeton.
+//    v1.6.3 : relecture du Gist juste avant l'envoi, modifications faites pendant un envoi renvoyées ensuite, bilan gardé.
 //    Fusion élément par élément : la version la plus récente (updatedAt) gagne ; les suppressions sont propagées.
 import { t } from './i18n.js';
 import { STORES, all, put, getRaw, getSetting, setSetting, onChange } from './store.js';
@@ -44,7 +45,9 @@ export async function merge(data) {
 async function gh(path, token, opts = {}) {
   let r;
   try {
+    // v1.6.3 : jamais de copie en cache (GitHub autorise 60 s de cache : on pouvait relire une sauvegarde périmée).
     r = await fetch('https://api.github.com' + path, {
+      cache: 'no-store',
       ...opts,
       headers: { accept: 'application/vnd.github+json', authorization: 'Bearer ' + token, 'content-type': 'application/json', ...(opts.headers || {}) }
     });
@@ -69,10 +72,21 @@ async function findGist(token) {
 async function readGist(token, id) {
   const g = await gh('/gists/' + id, token);
   const f = g.files && (g.files[FILE] || g.files[OLD_FILE]);
-  if (!f) return null;
+  const version = (g.history && g.history[0] && g.history[0].version) || g.updated_at || '';
+  if (!f) return { data: null, version };
   let content = f.content;
-  if (f.truncated && f.raw_url) content = await (await fetch(f.raw_url)).text();
-  return JSON.parse(content);
+  if (f.truncated && f.raw_url) content = await (await fetch(f.raw_url, { cache: 'no-store' })).text();
+  return { data: JSON.parse(content), version };
+}
+
+// v1.6.3 : les écritures faites par merge() ne doivent pas relancer une synchronisation.
+let applying = false;
+async function mergeQuiet(data) { applying = true; try { return await merge(data); } finally { applying = false; } }
+const storesKey = d => JSON.stringify(d && d.stores);
+// Résumé lisible de ce que contient une sauvegarde (affiché sous « Synchroniser maintenant »).
+function countOf(d) {
+  const live = s => ((d && d.stores && d.stores[s]) || []).filter(x => x && !x.deleted);
+  return { docs: live('docs').length, convs: live('kv').filter(x => String(x.id).startsWith('chat:')).length };
 }
 
 export async function syncNow() {
@@ -80,26 +94,46 @@ export async function syncNow() {
   if (!token) throw new Error(t('Ajoute d’abord un jeton GitHub dans Réglages → Synchronisation.'));
   let id = await getSetting('local:sync:gistId', '');
   if (!id) id = await findGist(token);
-  let pulled = 0;
+  let pulled = 0, remote = null, version = '', sent = false, snap;
   if (id) {
     try {
-      const remote = await readGist(token, id);
-      if (remote) pulled = await merge(remote);
+      ({ data: remote, version } = await readGist(token, id));
+      if (remote) pulled = await mergeQuiet(remote);
     } catch (e) {
-      if (/Accès refusé/.test(e.message)) { id = await findGist(token); } else throw e;
+      if (/Accès refusé/.test(e.message)) { id = await findGist(token); remote = null; } else throw e;
     }
   }
-  const content = JSON.stringify(await snapshot());
-  if (id) await gh('/gists/' + id, token, { method: 'PATCH', body: JSON.stringify({ description: MARK, files: { [FILE]: { content } } }) });
-  else id = (await gh('/gists', token, { method: 'POST', body: JSON.stringify({ description: MARK, public: false, files: { [FILE]: { content } } }) })).id;
+  // v1.6.3 : au plus 3 tours. À chaque tour : relire la sauvegarde juste avant d'envoyer (un autre appareil a pu
+  // envoyer entre-temps : on fusionne sa version), n'envoyer que si elle diffère, puis vérifier que personne
+  // n'a écrit juste après nous ; sinon, nouveau tour. On n'écrase ainsi jamais ce qu'un autre appareil vient d'envoyer.
+  for (let round = 0; round < 3; round++) {
+    if (id && remote && round === 0) {
+      const again = await readGist(token, id);
+      if (again.data && again.version !== version) { version = again.version; remote = again.data; pulled += await mergeQuiet(remote); }
+    }
+    snap = await snapshot();
+    if (id && remote && storesKey(remote) === storesKey(snap)) break; // déjà à jour : rien à envoyer
+    const content = JSON.stringify(snap);
+    let g;
+    if (id) g = await gh('/gists/' + id, token, { method: 'PATCH', body: JSON.stringify({ description: MARK, files: { [FILE]: { content } } }) });
+    else { g = await gh('/gists', token, { method: 'POST', body: JSON.stringify({ description: MARK, public: false, files: { [FILE]: { content } } }) }); id = g.id; }
+    sent = true;
+    const mine = (g && g.history && g.history[0] && g.history[0].version) || '';
+    const after = await readGist(token, id);
+    if (!after.data || !mine || after.version === mine) break; // personne n'a écrit après nous
+    version = after.version; remote = after.data; pulled += await mergeQuiet(remote);
+  }
+  const at = Date.now();
+  const report = { at, pulled, sent, ...countOf(snap), gist: String(id).slice(0, 7) };
   await setSetting('local:sync:gistId', id);
-  await setSetting('local:sync:last', Date.now());
-  return { pulled, size: content.length };
+  await setSetting('local:sync:last', at);
+  await setSetting('local:sync:report', report);
+  return { ...report, size: JSON.stringify(snap).length };
 }
 
 // ---------- Synchronisation automatique (v0.9.3) ----------
 // Quand « automatique » est coché : à l'ouverture, au retour dans l'application et quelques secondes après chaque modification.
-let running = null, timer = null, lastErr = '';
+let running = null, timer = null, lastErr = '', dirty = false;
 const listeners = new Set();
 export function onSyncStatus(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 async function notify(state) { const last = await getSetting('local:sync:last', 0); for (const fn of listeners) try { fn({ state, last, error: lastErr }); } catch {} }
@@ -109,8 +143,13 @@ export function syncSafe() {
   if (running) return running;
   clearTimeout(timer);
   notify('running');
+  dirty = false;
   running = syncNow().then(r => { lastErr = ''; return r; }, e => { lastErr = e.message; throw e; })
-    .finally(() => { running = null; notify(lastErr ? 'error' : (navigator.onLine === false ? 'offline' : 'ok')); });
+    .finally(() => {
+      running = null; notify(lastErr ? 'error' : (navigator.onLine === false ? 'offline' : 'ok'));
+      // v1.6.3 : une modification faite pendant l'envoi part juste après (avant, elle attendait la modification suivante).
+      if (dirty) { dirty = false; syncEnabled().then(on => { if (on) { notify('pending'); syncSoon(2000); } }); }
+    });
   return running;
 }
 export async function autoSync() {
@@ -123,8 +162,9 @@ let started = false;
 export function startAutoSync(onPulled) {
   if (started) return; started = true;
   onChange((store, obj) => {
-    if (running) return; // modifications reçues pendant une synchronisation
+    if (applying) return; // éléments reçus de l'autre appareil
     if (store === 'kv' && obj && String(obj.id).startsWith('local:')) return;
+    if (running) { dirty = true; return; } // modifiée pendant un envoi : renvoyée juste après
     syncEnabled().then(on => { if (on) { notify('pending'); syncSoon(); } });
   });
   const run = () => autoSync().then(r => { if (r && r.pulled && onPulled) onPulled(r); }).catch(() => {});
@@ -133,6 +173,9 @@ export function startAutoSync(onPulled) {
     if (document.visibilityState === 'hidden' && timer) { clearTimeout(timer); run(); } // envoi avant de quitter
   });
   window.addEventListener('online', run);
+  // v1.6.3 : tant que l'application est ouverte et visible, une synchronisation discrète toutes les 2 minutes
+  // (rien n'est envoyé si rien n'a changé).
+  setInterval(() => { if (document.visibilityState === 'visible' && !running) run(); }, 120000);
   return run();
 }
 export { notify as refreshSyncStatus };
