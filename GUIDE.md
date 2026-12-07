@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.6.1
+# Guide de Lisaneo — version 1.6.2
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -156,7 +156,7 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **Discuter** (bulle violette au centre de la barre du bas ; bouton violet « Discuter » dans la colonne de gauche sur ordinateur) : ton compagnon, comme dans une messagerie. Touche la bulle pendant que tu lis : il sait de quel texte tu parles (« Je discute de : Jean 8 »).
   - **Avec l'IA** (ta clé) : il répond en quelques paragraphes, selon ton niveau biblique. Chaque référence citée est un lien qui ouvre le passage. Sous la réponse, **Continuer avec Lisaneo** propose des boutons vers les bons outils : lire un verset, le mot hébreu ou grec, observer, surligner, faire une fiche, un petit défi, un parcours… Sur ordinateur, le texte reste affiché à côté de la conversation.
   - **Sans IA** : Lisaneo reconnaît le thème de ta question (inquiétude, pardon, deuil, joie, prière, Paul, Moïse… plus de 40 thèmes) ou un passage (« Jean 3 ») et te propose des passages et des outils. Rien ne quitte ton appareil.
-  - Des idées de questions t'attendent à l'ouverture. Tu peux enchaîner : ton compagnon se souvient des derniers échanges. **Garder** ajoute une réponse à ta bibliothèque. Le bouton en haut à droite ouvre **Mes conversations** (les 20 dernières, gardées sur ton appareil et synchronisées si tu l'as choisi) ; la croix à côté de « Je discute de » démarre une conversation sur autre chose. Les réponses de l'IA sont à vérifier dans le texte.
+  - Des idées de questions t'attendent à l'ouverture. La réponse s’écrit sous tes yeux dès les premiers mots, comme dans une messagerie ; les références et les boutons apparaissent à la fin. Tu peux enchaîner : ton compagnon se souvient des derniers échanges. **Garder** ajoute une réponse à ta bibliothèque. Le bouton en haut à droite ouvre **Mes conversations** (les 20 dernières, gardées sur ton appareil et synchronisées si tu l'as choisi) ; la croix à côté de « Je discute de » démarre une conversation sur autre chose. Les réponses de l'IA sont à vérifier dans le texte.
 
 ### 16. Mots hébreux et grecs
 - **Trouver un mot** : Bible → Encore plus pour ta lecture → « Mots hébreux et grecs », tape un mot français (amour, grâce, alliance…), un numéro Strong (H7225, G26), une translittération (shalom, agapê) ou le mot original.
@@ -182,7 +182,7 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 
 ### 19. Mon compagnon IA (facultatif)
 - Mon chemin → Mon compagnon IA : choisis le fournisseur, colle ta clé, « Enregistrer » puis « Tester la connexion ».
-- **Gemini (gratuit, conseillé pour commencer)** : sur aistudio.google.com, « Get API key » → « Create API key » (aucune carte bancaire). Modèle conseillé : **Gemini Flash** ; si le quota gratuit est atteint, patiente une minute ou choisis **Gemini Flash-Lite**.
+- **Gemini (gratuit, conseillé pour commencer)** : sur aistudio.google.com, « Get API key » → « Create API key » (aucune carte bancaire). Modèle conseillé : **Gemini Flash** ; si le quota gratuit est atteint, patiente une minute ou choisis **Gemini Flash-Lite**, encore plus rapide. Gemini Pro, plus lent, n’est utile que pour les analyses longues.
 - **Claude** (console.anthropic.com) et **OpenAI** (platform.openai.com) : facturés à l'usage, séparément des abonnements. Fixe un plafond de dépenses.
 - **Mon profil de lecteur** (Mon chemin) : choisis ton niveau, **Débutant**, **Intermédiaire** ou **Avancé**. L'IA adapte son ton et la profondeur de ses explications. Le niveau suit tes autres appareils ; sans IA, il ne change rien.
 - **Cadre des réponses** : l'IA de Lisaneo observe d'abord le texte (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter, distingue ce que dit le texte de son interprétation, cite uniquement des versets de Bibles protestantes, n'invente rien (elle doit dire quand elle n'est pas sûre) et suit une approche historique et littéraire.

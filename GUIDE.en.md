@@ -1,4 +1,4 @@
-# Lisaneo guide — version 1.6.1
+# Lisaneo guide — version 1.6.2
 
 *Lisaneo - Savour every text, the Bible above all*
 
@@ -156,7 +156,7 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **Chat** (violet bubble in the middle of the bottom bar; violet “Chat” button in the left-hand column on a computer): your companion, like in a messaging app. Tap the bubble while you read: it knows which text you are talking about (“I’m chatting about: John 8”).
   - **With AI** (your key): it answers in a few paragraphs, at your Bible level. Each reference it cites is a link that opens the passage. Under the answer, **Keep going with Lisaneo** offers buttons to the right tools: read a verse, the Hebrew or Greek word, observe, highlight, make a summary sheet, a little challenge, a discovery path… On a computer, the text stays next to the conversation.
   - **Without AI**: Lisaneo recognises the theme of your question (worry, forgiveness, grief, joy, prayer, Paul, Moses… more than 40 themes) or a passage (“John 3”) and suggests passages and tools. Nothing leaves your device.
-  - Question ideas are waiting when you open it. You can follow up: your companion remembers the latest exchanges. **Keep** adds an answer to your library. The button at the top right opens **My conversations** (the last 20, kept on your device and synced if you chose to); the cross next to “I’m chatting about” starts a conversation about something else. AI answers should be checked against the text.
+  - Question ideas are waiting when you open it. The answer is written before your eyes from the very first words, like in a messaging app; references and buttons appear at the end. You can follow up: your companion remembers the latest exchanges. **Keep** adds an answer to your library. The button at the top right opens **My conversations** (the last 20, kept on your device and synced if you chose to); the cross next to “I’m chatting about” starts a conversation about something else. AI answers should be checked against the text.
 
 ### 16. Hebrew and Greek words
 - **Find a word**: Bible → More for your reading → “Hebrew and Greek words”, type an English or French word (love, grace, covenant…), a Strong's number (H7225, G26), a transliteration (shalom, agape) or the original word.
@@ -182,7 +182,7 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 
 ### 19. My AI companion (optional)
 - My journey → My AI companion: choose the provider, paste your key, “Save” then “Test the connection”.
-- **Gemini (free, recommended to start)**: at aistudio.google.com, “Get API key” → “Create API key” (no credit card). Recommended model: **Gemini Flash**; if the free quota is reached, wait a minute or choose **Gemini Flash-Lite**.
+- **Gemini (free, recommended to start)**: at aistudio.google.com, “Get API key” → “Create API key” (no credit card). Recommended model: **Gemini Flash**; if the free quota is reached, wait a minute or choose **Gemini Flash-Lite**, even faster. Gemini Pro, slower, is only useful for long analyses.
 - **Claude** (console.anthropic.com) and **OpenAI** (platform.openai.com): pay-as-you-go, separate from subscriptions. Set a spending limit.
 - **My reader profile** (My journey): choose your level, **Beginner**, **Intermediate** or **Advanced**. The AI adapts its tone and the depth of its explanations. Your level follows your other devices; without AI, it changes nothing.
 - **Answer rules**: Lisaneo's AI first observes the text (who, what, when, where, why, how?) before interpreting it, distinguishes what the text says from its interpretation, quotes only verses from Protestant Bibles, invents nothing (it must say when it is not sure) and follows a historical and literary approach.
