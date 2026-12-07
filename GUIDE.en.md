@@ -1,4 +1,4 @@
-# Lisaneo guide — version 1.6.0
+# Lisaneo guide — version 1.6.1
 
 *Lisaneo - Savour every text, the Bible above all*
 
@@ -160,8 +160,8 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 
 ### 16. Hebrew and Greek words
 - **Find a word**: Bible → More for your reading → “Hebrew and Greek words”, type an English or French word (love, grace, covenant…), a Strong's number (H7225, G26), a transliteration (shalom, agape) or the original word.
-- **Words of a Bible passage** (Read family): the original text word by word; under each word, its transliteration, the Segond 1910 word that translates it and its Strong's number. Tap a word for its **bubble** (translations, occurrences, “Open the word page”, “Flashcard”). The **“Key words of the passage”** box suggests the most striking words.
-- **Word page**: translations, etymology, **root and family**, **semantic field**, **first occurrence**, **Word thread** (timeline from Genesis to Revelation), development through the Old then New Covenant (with the Septuagint), **eschatological perspective**, filterable **concordance**, and an AI synthesis (optional, “to be checked”).
+- **Words of a Bible passage** (Read family): the original text word by word; under each word, its transliteration, the Segond 1910 word that translates it (in French mode, in italics, its usual meaning when the Segond does not translate it at that spot: article, pronoun…) and its Strong's number. Tap a word for its **bubble** (translations, occurrences, “Open the word page”, “Flashcard”). The **“Key words of the passage”** box suggests the most striking words.
+- **Word page**: translations, etymology (in French mode: origin and a French definition, marked “reviewed” or “automatic translation”), **root and family**, **semantic field**, **first occurrence**, **Word thread** (timeline from Genesis to Revelation), development through the Old then New Covenant (with the Septuagint), **eschatological perspective**, filterable **concordance**, and an AI synthesis (optional, “to be checked”).
 - **My notes**: highlight the word in a colour, write notes, mark **key verses** (star) and **compare translations** of a verse.
 - **Add to flashcards**, **Print / PDF**, **Slideshow** (to show to a group) and **Share** (your notes, key verses and synthesis in a link or QR code) buttons.
 - **My words**: your highlighted or annotated words, and “Review my words” (also in Remember → My words).

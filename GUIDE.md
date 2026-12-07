@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.6.0
+# Guide de Lisaneo — version 1.6.1
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -160,12 +160,12 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 
 ### 16. Mots hébreux et grecs
 - **Trouver un mot** : Bible → Encore plus pour ta lecture → « Mots hébreux et grecs », tape un mot français (amour, grâce, alliance…), un numéro Strong (H7225, G26), une translittération (shalom, agapê) ou le mot original.
-- **Mots d'un passage biblique** (famille Lire) : le texte original mot à mot ; sous chaque mot, sa translittération à la française, le mot de la Segond 1910 qui le traduit et son numéro Strong. Touche un mot pour sa **bulle** (traductions, occurrences, « Ouvrir la fiche », « Flashcard »). Le cadre **« Mots-clés du passage »** propose les mots les plus marquants.
-- **Fiche d'un mot** : traductions dans la Segond, étymologie, **racine et famille**, **champ sémantique**, **première occurrence**, **Fil du mot** (frise de la Genèse à l'Apocalypse), évolution dans l'Ancienne puis la Nouvelle Alliance (avec la Septante), **perspective eschatologique**, **concordance** filtrable, et synthèse avec l'IA (facultative, « à vérifier »).
+- **Mots d'un passage biblique** (famille Lire) : le texte original mot à mot ; sous chaque mot, sa translittération à la française, le mot de la Segond 1910 qui le traduit (en italique, son sens habituel quand la Segond ne le traduit pas à cet endroit : article, pronom…) et son numéro Strong. Touche un mot pour sa **bulle** (traductions, occurrences, « Ouvrir la fiche », « Flashcard »). Le cadre **« Mots-clés du passage »** propose les mots les plus marquants.
+- **Fiche d'un mot** : tout en français : traductions dans la Segond, **origine** du mot (d'après le dictionnaire de Strong), **définition** (chaque définition indique si elle a été **relue** ou si c'est une **traduction automatique, non relue**, à lire avec prudence), **racine et famille**, **champ sémantique**, **première occurrence**, **Fil du mot** (frise de la Genèse à l'Apocalypse), évolution dans l'Ancienne puis la Nouvelle Alliance (avec la Septante), **perspective eschatologique**, **concordance** filtrable, et synthèse avec l'IA (facultative, « à vérifier »).
 - **Mes notes** : surligne le mot d'une couleur, écris tes notes, marque des **versets clés** (étoile) et **compare les traductions** d'un verset.
 - Boutons **Ajouter aux flashcards**, **Imprimer / PDF**, **Diaporama** (à projeter en groupe) et **Partager** (tes notes, versets clés et synthèse dans un lien ou un QR code).
 - **Mes mots** : tes mots surlignés ou annotés, et « Revoir mes mots » (aussi dans Retenir → Mes mots).
-- Case **« Afficher l'anglais »** : sens anglais et définitions des lexiques. Sources : STEPBible.org (Tyndale House, CC BY 4.0), dictionnaire de Strong (domaine public, OpenScriptures CC BY-SA), Louis Segond 1910 (domaine public).
+- Case **« Afficher l'anglais »** : ajoute, pour qui le souhaite, le sens anglais, l'origine en anglais et les définitions complètes des lexiques. Sources : STEPBible.org (Tyndale House, CC BY 4.0), dictionnaire de Strong (domaine public, OpenScriptures CC BY-SA), Louis Segond 1910 (domaine public) ; définitions françaises : projet « Bible Strong » (adaptations de STEPBible / Abbott-Smith CC BY 4.0, du LSJ CC BY-SA 4.0 et du dictionnaire de Strong CC BY-SA 3.0).
 
 ### 17. Questions à poser (avec l'IA de ton choix)
 - Six questions prêtes à poser, avec ton passage déjà inséré : **Observer le texte (5 W + H)**, **Contexte historique et culturel**, **Structure et idée principale**, **Mots-clés et traductions**, **Liens avec d'autres passages** et **Méditation ou partage en groupe**.
