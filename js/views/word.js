@@ -7,7 +7,7 @@ import { fetchChapter, defaultTranslation, TRANSLATIONS, bookName } from '../cor
 import { aiButton, runAI, renderSheet } from '../modules/common.js';
 import { entry, normKey, strongLabel, vidParts, vidLabel, wordIndex, searchWords, SECTIONS, isEschato, ESCHATO_NOTE,
   wordLang, langLabel, kindLabel, isContentWord, addVocab, bookWords, localParts, loadVmap,
-  bookFr, frEntry, frGlosses, frGloss, loadShowEn, showEn, frMode, translit, FR_SOURCE, concEntry, VOCAB_ID } from '../core/words.js';
+  bookFr, frEntry, frGlosses, frGloss, frDefs, DEF_SOURCE, loadShowEn, showEn, translit, FR_SOURCE, concEntry, VOCAB_ID } from '../core/words.js';
 import { enToggle } from '../modules/words.js';
 import { COLORS } from '../core/marks.js';
 import { isDue } from '../core/srs.js';
@@ -16,6 +16,7 @@ import { reviewSession } from '../modules/reviewer.js';
 import { getWordNote, saveWordNote, allWordNotes, vocabCards } from '../core/wordnotes.js';
 import { logWordStudy } from '../core/streak.js';
 import { shareWordPanel } from './wordshare.js';
+import { frOrigin, originRefs } from '../core/wordorigin.js';
 
 export async function wordView(el, [key, q]) {
   await loadShowEn();
@@ -138,7 +139,7 @@ async function chips(keys) {
   const out = [];
   for (const k of keys) {
     try {
-      const e = await entry(k), fg = frMode() ? await frGloss(e && e.key) : '';
+      const e = await entry(k), fg = LANG === 'fr' ? await frGloss(e && e.key) : '';
       if (e) out.push(h('a', { class: 'chip word-chip', href: '#/mot/' + k }, h('span', { lang: k[0] === 'H' ? 'he' : 'grc' }, e.l), ' ', translit(e.x, e.key), ' · ', fg ? fg.split(', ')[0] : h('span', { lang: 'en' }, e.g)));
     } catch {}
   }
@@ -224,6 +225,34 @@ function filDuMot(e, groups, fe, rtl) {
 }
 
 const tr0 = () => defaultTranslation();
+
+// Origine (étymologie de Strong) : en français dès que la formule se traduit (v1.6.1), l'anglais d'origine avec la case.
+function originBlock(e) {
+  if (!e.dr) return h('p', { class: 'muted' }, t('Le dictionnaire de Strong ne donne pas d’origine pour ce mot.'));
+  if (LANG !== 'fr') return h('p', {}, h('b', {}, t('Origine : ')), h('span', { lang: 'en' }, linkStrongs(e.dr)));
+  const fo = frOrigin(e.dr), refs = originRefs(e.dr);
+  return [
+    fo ? h('p', {}, h('b', {}, t('Origine : ')), linkStrongs(fo))
+      : refs.length ? h('p', {}, h('b', {}, t('Mots d’origine (Strong) : ')), linkStrongs(refs.join(', ')))
+        : h('p', { class: 'muted small' }, t('Le dictionnaire de Strong ne décrit l’origine de ce mot qu’en anglais : coche « Afficher l’anglais ».')),
+    showEn() ? h('p', { class: 'muted small' }, h('b', {}, t('Origine en anglais (Strong) : ')), h('span', { lang: 'en' }, linkStrongs(e.dr))) : null];
+}
+
+// Définition française (v1.6.1) : fiche relue ou traduction automatique signalée comme telle ; texte long replié.
+function defBlock(defs) {
+  const one = ([d, st], j) => {
+    let txt = h('span', {}, linkStrongs(d));
+    if (d.length > 520) {
+      const short = h('span', {}, linkStrongs(d.slice(0, 480).replace(/\s+\S*$/, '') + '…'));
+      const more = h('details', { class: 'def-more', ontoggle: () => { short.hidden = more.open; } }, h('summary', {}, t('Lire la suite')), h('div', { class: 'def-text' }, linkStrongs(d)));
+      txt = [short, more];
+    }
+    return h('div', { class: 'def-item' }, defs.length > 1 ? h('b', {}, t('Sens {n} : ', { n: j + 1 })) : null,
+      h('div', { class: 'def-text' }, txt),
+      h('span', { class: 'chip def-st ' + (st === 'r' ? 'ok' : 'auto') }, st === 'r' ? t('Fiche relue') : t('Traduction automatique, non relue')));
+  };
+  return h('div', { class: 'def-box' }, h('h3', {}, t('Définition')), defs.slice(0, 4).map(one));
+}
 
 // ---------- Racine et famille (v0.9.3)
 const refsOf = s => [...new Set((String(s || '').match(/\b[HG]\d{1,5}\b/g) || []))];
@@ -487,11 +516,12 @@ function notesCard(e, wn, hero) {
 async function wordSlides(e, fe, groups, wn, sem, saved) {
   const frGl = LANG === 'fr' ? { ...(await frGlosses('H')), ...(await frGlosses('G')) } : {};
   const lang = wordLang(e), L = { lang: lang === 'grc' ? 'grc' : 'he', dir: lang === 'grc' ? 'ltr' : 'rtl' };
-  const gl = LANG === 'fr' && fe ? fe.t.slice(0, 3).map(x => x[0]).join(', ') : e.g;
+  const gl = LANG === 'fr' && fe ? fe.t.slice(0, 3).map(x => x[0]).join(', ') : LANG === 'fr' ? (frGl[e.key] || e.g) : e.g;
   const S = [{ big: true, kicker: t('Découverte d’un mot biblique'), title: e.l,
     body: h('div', {}, h('p', {}, h('b', {}, translit(e.x, e.key)), ' — « ' + gl + ' »'), h('p', { class: 'muted' }, langLabel(e) + ' · Strong ' + strongLabel(e.key) + ' · ' + t('{n} occurrence(s) dans {v} verset(s)', { n: e.n, v: e.occ.length }))) }];
   if (LANG === 'fr' && fe) S.push({ kicker: e.l + ' · ' + translit(e.x, e.key), title: t('Traductions dans la Segond 1910'), body: h('ul', { class: 'slide-list' }, fe.t.map(([w, n]) => h('li', {}, h('b', {}, w), ' — ' + n + '×'))) });
-  if (e.dr) S.push({ kicker: e.l, title: t('Étymologie'), body: h('p', { lang: 'en' }, e.dr) });
+  const fo = LANG === 'fr' ? frOrigin(e.dr) : null;
+  if (e.dr && (LANG !== 'fr' || fo)) S.push({ kicker: e.l, title: t('Étymologie'), body: fo ? h('p', {}, fo.charAt(0).toUpperCase() + fo.slice(1)) : h('p', { lang: 'en' }, e.dr) });
   const first = e.occ[0];
   if (first) { let txt = ''; try { txt = await verseText(first); } catch {} S.push({ kicker: t('Première occurrence'), title: vidLabel(first, tr()), body: markIn(txt, LANG === 'fr' ? await segondWord(first, e.key).catch(() => '') : '') }); }
   S.push({ kicker: e.l, title: t('Le fil du mot dans l’Écriture'), body: h('ul', { class: 'slide-list' }, groups.map((g, i) => {
@@ -564,8 +594,10 @@ async function wordPage(el, rawKey) {
   logWordStudy(e.key).catch(() => {}); // compte dans la série de jours d'étude (v0.9.5)
   const lang = wordLang(e), rtl = lang !== 'grc';
   const ai = await aiReady();
-  const fe = await frEntry(e.key), fm = frMode() && fe;
-  const frTop = fe ? fe.t.slice(0, 3).map(x => x[0]).join(', ') : '';
+  const fe = await frEntry(e.key);
+  // Sans traduction Segond alignée : traduction française rédigée (fr-plus.json), jamais l'anglais seul en français.
+  const frTop = fe ? fe.t.slice(0, 3).map(x => x[0]).join(', ') : LANG === 'fr' ? await frGloss(e.key) : '';
+  const fm = LANG === 'fr' && frTop;
 
   // Répartition par ensembles de livres
   const groups = SECTIONS.map(s => ({ ...s, label: t(s.label), ids: e.occ.filter(id => { const b = vidParts(id).b; return b >= s.from && b <= s.to; }) }));
@@ -624,8 +656,10 @@ async function wordPage(el, rawKey) {
   const variants = e.v.length > 1 ? e.v : [];
   const frList = fe && LANG === 'fr' ? h('div', { class: 'fr-trans' }, h('b', {}, t('Traductions dans la Segond 1910 : ')),
     fe.t.map(([w, n], j) => [j ? ' · ' : '', h('span', { class: 'fr-w' }, w), ' ', h('span', { class: 'muted small' }, n + '×')])) : null;
+  const defs = LANG === 'fr' ? await frDefs(e.key) : [];
   el.append(h('div', { class: 'card' }, h('h2', {}, t('Étymologie et sens')), frList,
-    e.dr ? h('p', {}, h('b', {}, t('Origine : ')), h('span', { lang: 'en' }, linkStrongs(e.dr))) : h('p', { class: 'muted' }, t('Le dictionnaire de Strong ne donne pas d’origine pour ce mot.')),
+    originBlock(e),
+    defs.length ? defBlock(defs) : null,
     showEn() && e.sd ? h('p', {}, h('b', {}, t('Définition de Strong : ')), h('span', { lang: 'en' }, e.sd)) : null,
     showEn() && e.kj ? h('p', {}, h('b', {}, t('Traductions dans la King James : ')), h('span', { lang: 'en' }, e.kj)) : null,
     showEn() && variants.length ? h('p', {}, h('b', {}, t('Sens distingués par le lexique : ')), variants.map((v, j) => [j ? ' · ' : '', h('span', { lang: 'en' }, v[2])])) : null,
@@ -636,7 +670,7 @@ async function wordPage(el, rawKey) {
   el.append(await rootCard(e));
 
   // Champ sémantique (v0.9.4)
-  semRes = await semanticCard(e, fe);
+  semRes = await semanticCard(e, fe || (LANG === 'fr' && frTop ? { t: frTop.split(', ').map(w => [w, 1]) } : null));
   el.append(semRes.card);
 
   // Première occurrence
@@ -678,5 +712,6 @@ async function wordPage(el, rawKey) {
     h('p', { class: 'muted small' }, t('Occurrences dans les passages prophétiques et eschatologiques (liste indicative : {l}).', { l: t(ESCHATO_NOTE) })),
     escha.length ? refList(escha, 400, tools) : h('p', { class: 'muted' }, t('Aucune occurrence dans ces passages.'))));
 
+  if (LANG === 'fr') el.append(h('p', { class: 'muted small' }, t(DEF_SOURCE)));
   el.append(h('p', { class: 'muted small' }, t('Données : STEPBible.org (Tyndale House, CC BY 4.0) ; dictionnaire de Strong (domaine public, version OpenScriptures CC BY-SA). Versets affichés : {v}.', { v: trName() })));
 }

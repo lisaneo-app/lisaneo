@@ -1,8 +1,8 @@
 // Partager l'étude d'un mot avec un groupe (v0.9.5) : panneau d'envoi et page de réception (#/partage-mot/…).
-import { t, locale } from '../core/i18n.js';
+import { t, locale, LANG } from '../core/i18n.js';
 import { h, icon, toast, modal, spinner } from '../core/ui.js';
 import { fetchChapter, defaultTranslation } from '../core/bible.js';
-import { entry, translit, strongLabel, loadVmap, localParts, vidLabel, frGloss, frMode } from '../core/words.js';
+import { entry, translit, strongLabel, loadVmap, localParts, vidLabel, frGloss } from '../core/words.js';
 import { getWordNote } from '../core/wordnotes.js';
 import { QR_MAX, LINK_MAX } from '../core/pack.js';
 import { buildWordShare, shareable, encodeWordShare, decodeWordShare, wordShareLink, mergeWordShare } from '../core/wordshare.js';
@@ -58,7 +58,7 @@ export async function wordShareView(el, args) {
   catch (err) { el.append(h('div', { class: 'card ai-note' }, h('p', {}, err.message), h('a', { class: 'btn', href: '#/' }, t('Retour à l’accueil')))); return; }
   await loadVmap().catch(() => {});
   const tr = defaultTranslation();
-  const gloss = frMode() ? await frGloss(e.key) : e.g;
+  const gloss = LANG === 'fr' ? await frGloss(e.key) : e.g;
   const lang = e.key[0] === 'H' ? 'he' : 'grc';
   const mine = await getWordNote(e.key);
   const verseLine = id => {
