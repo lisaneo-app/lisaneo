@@ -10,7 +10,7 @@ import { textOf } from '../core/mysteries.js';
 import { todayTreasure } from '../core/treasures.js';
 import { BOOKS, fetchChapter, defaultTranslation, TRANSLATIONS } from '../core/bible.js';
 import { refText, localSuggestions } from '../core/themes.js';
-import { listConvs, getConv, newConv, deleteConv, askChat, askLocal, refOf } from '../core/chat.js';
+import { listConvs, getConv, newConv, deleteConv, askChat, askLocal, refOf, liveText } from '../core/chat.js';
 import { chapLabel, ensureDoc, lastPosition } from './bible.js';
 import { companionRows, seal } from '../core/privacy.js';
 
@@ -309,19 +309,42 @@ export async function chatView(el, args) {
     if (!q || busy) return;
     busy = true; send.disabled = true;
     const w = thread.querySelector('.cw-welcome'); if (w) w.remove();
-    thread.append(bubbleU({ t: q, at: Date.now() }));
+    const qEl = bubbleU({ t: q, at: Date.now() });
+    thread.append(qEl);
     const wait = h('div', { class: 'cw-typing', 'aria-label': t('Ton compagnon écrit…') }, h('i'), h('i'), h('i'));
     thread.append(wait); thread.scrollTop = thread.scrollHeight;
     ta.value = ''; grow();
+    // v1.6.2 : la réponse s'écrit sous tes yeux dès les premiers mots, comme dans une messagerie.
+    let live = null, paint = 0, latest = '';
+    const render = () => {
+      paint = 0;
+      const txt = liveText(latest);
+      if (!txt) return;
+      if (!live) {
+        live = h('div', { class: 'cw-b cw-ai cw-live', 'aria-busy': 'true' }, h('div', { class: 'cw-lbl' }, icon('spark', 13), t('Ton compagnon')), h('div', { class: 'cw-live-t' }));
+        wait.replaceWith(live);
+      }
+      live.lastChild.replaceChildren(...txt.split(/\n+/).filter(Boolean).map(p => h('p', {}, p)));
+      // On suit la réponse, sans jamais faire sortir ta question par le haut : tu lis depuis le début.
+      const qTop = Math.max(0, qEl.offsetTop - thread.offsetTop - 8);
+      thread.scrollTop = Math.max(thread.scrollTop, Math.min(qTop, thread.scrollHeight - thread.clientHeight));
+    };
+    const onText = raw => { latest = raw; if (!paint) paint = requestAnimationFrame(render); };
+    const onStatus = msg => {
+      const s = wait.isConnected ? wait : null;
+      if (s) { s.classList.add('note'); s.setAttribute('data-note', msg); }
+    };
     try {
-      if (ai) await askChat(conv, cx, q); else { await new Promise(r => setTimeout(r, 450)); await askLocal(conv, cx, q); }
+      if (ai) await askChat(conv, cx, q, { onText, onStatus }); else { await new Promise(r => setTimeout(r, 450)); await askLocal(conv, cx, q); }
       if (!location.hash.includes(encodeURIComponent(conv.id))) history.replaceState(null, '', '#/question/c/' + encodeURIComponent(conv.id));
       await draw('q');
     } catch (e) {
+      if (paint) cancelAnimationFrame(paint);
+      if (live) live.remove();
       wait.remove(); thread.lastChild && thread.lastChild.remove();
       ta.value = q; grow(); toast(e.message, 'error', 7000);
       if (!conv.msgs.length) draw();
-    } finally { busy = false; send.disabled = false; }
+    } finally { if (paint) cancelAnimationFrame(paint); busy = false; send.disabled = false; }
   }
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); go(ta.value); } });
   const form = h('form', { class: 'cw-form', onsubmit: e => { e.preventDefault(); go(ta.value); } }, ta, send);
