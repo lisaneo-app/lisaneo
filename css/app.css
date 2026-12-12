@@ -951,7 +951,8 @@ a.strong, .strong { font-weight: 700; text-decoration: none; color: var(--primar
 .myst-sub { font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
 .myst-body { margin-top: 0; }
 .myst-body .reading.myst-x { font-size: calc(.98rem * var(--read-scale, 1)); line-height: 1.65; color: var(--text); }
-.myst-cite { font-style: italic; color: var(--muted); }
+/* v1.6.4 : citations bibliques bien lisibles (couleur foncée de la rubrique, contraste de 6,4:1 à 13:1 en clair comme en sombre, contre 4,5:1 avant). */
+.myst-cite { font-style: italic; color: var(--primary-strong); font-weight: 500; }
 @media (max-width: 599px) { .myst-reveal { padding: 12px 13px 13px; } .myst-reveal p { font-size: calc(1.1rem * var(--read-scale, 1)); } }
 
 /* ----- v1.2 : Poser une question (chat biblique) ----- */
@@ -1488,3 +1489,17 @@ a.chip { text-decoration: none; } /* v1.6.3 : pastilles-liens jamais soulignées
 /* v1.6.3 : titres et dernière question sur 2 lignes au plus (lisibles sur téléphone) */
 .cw-recent-t b, .cw-recent-t .cw-lastq { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .cw-recent-t > span:last-child { white-space: normal; }
+
+/* v1.6.4 : sites extérieurs gratuits (fiche d'un mot, recherche des mots, onglet Mots) */
+.ext-links h2 { margin-bottom: 4px; }
+.ext-links > summary { cursor: pointer; }
+.ext-lab { margin: 12px 0 6px; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.ext-links a { text-decoration: none; }
+.ext-chip { gap: 5px; padding: 6px 11px; font-size: .85rem; border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+.ext-chip:hover { border-color: var(--primary); }
+.ext-list { margin: 0; padding-left: 1.1em; line-height: 1.5; }
+.ext-list li { margin-bottom: 6px; }
+.ext-list a { color: var(--primary); }
+.ext-list svg, .ext-chap svg { vertical-align: -2px; }
+.ext-chap { margin: 4px 0 8px; }
+.ext-links > p.muted:last-child { margin: 12px 0 0; }
