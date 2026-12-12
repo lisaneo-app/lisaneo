@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.6.4
+# Guide de Lisaneo — version 1.7.0
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -35,28 +35,36 @@ Sur téléphone, les rubriques sont dans la barre en bas de l'écran ; sur ordin
 - **Bible** (indigo) : lire la Bible en un geste et l'enrichir avec les outils ; plans de lecture, trésors, mots hébreux et grecs, questions à poser.
 - **Explorer** (turquoise) : ta bibliothèque de textes et leurs outils.
 - **Retenir** (framboise) : tes cartes, tes mots, les défis et le défi chrono, quand tu veux.
-- **Mon chemin** (prune clair) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages, ta vie privée et ce guide.
+- **Mon chemin** (prune clair, « **Moi** » dans la barre du bas) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages, ta vie privée et ce guide.
 - **Discuter** (bulle violette au centre de la barre du bas, bouton violet sur ordinateur) : ton compagnon, à tout moment (partie 15).
 
 Dans chaque rubrique, les **pastilles d'icônes** ont une couleur par fonction, la même partout : violet pour les questions à l'IA, ambre pour le trésor du jour et ta série, sarcelle pour les plans et le calendrier, indigo pour les mots hébreux et grecs, rose pour les flashcards, corail pour les quiz, framboise pour les parcours de découverte.
 
-En haut de chaque écran : le titre de la rubrique, le bouton **+** pour ajouter un texte (sur Accueil et Explorer) et le choix de la langue. Ta série et tes points sont dans **Mon chemin**.
+En haut de chaque écran : le titre de la rubrique, le bouton **+** pour ajouter un texte (sur Accueil et Explorer) ; sur l'Accueil, le choix de la langue. Ta série et tes points sont dans **Mon chemin**.
+
+**Revenir là où tu étais** : dès que tu quittes une rubrique (un mot, un trésor, un partage, un réglage…), un bouton **‹ Revenir à …** remplace le titre en haut de l'écran et porte le nom de l'écran précédent (« ‹ Psaume 23 », « ‹ Plans de lecture »). Touche-le : tu retrouves cet écran **à l'endroit exact où tu l'avais quitté**, sans repasser par l'Accueil. Le bouton retour du téléphone fait la même chose. Toucher une rubrique dans la barre du bas repart de zéro.
+
+**Feuilles d'outils** : beaucoup d'outils s'ouvrent dans une **feuille** qui monte du bas de l'écran (sur ordinateur, au centre). Pour la fermer : la croix, toucher à côté, ou la touche Échap.
 
 - **Bouton ?** à côté du titre de chaque rubrique : une bulle explique en quelques mots à quoi elle sert. Dans un texte, chaque outil a aussi son **?** (Observer, Feynman, carte mentale, flashcards et répétition espacée, Parler en public, animation, mots hébreux et grecs…) : à quoi il sert, comment faire en trois étapes et un exemple.
 - **Premier lancement** : deux écrans doux, sans case à cocher : « Ici, tout reste chez toi » (ta vie privée, partie 22), puis « Un compagnon, si tu le souhaites » (l'IA, facultative). Ensuite, la **visite guidée** : des bulles présentent une à une les rubriques, la bulle Discuter et le bouton +. « Suivant » pour avancer, « Passer » pour l'arrêter. Pour la revoir : **Guide → Revoir la visite guidée**, ou « Visite guidée » dans la bulle d'une rubrique.
 
 ### 3. Choisir la langue
-- Boutons **FR | EN** en haut de chaque écran : touche la langue voulue, l'application se recharge aussitôt.
+- Boutons **FR | EN** en haut de l'Accueil : touche la langue voulue, l'application se recharge aussitôt.
 - Le même choix existe dans Mon chemin → Apparence, langue, taille du texte. Au premier lancement, Lisaneo suit la langue de l'appareil.
 - Les nouveaux contenus (fiches, quiz, réponses de l'IA…) sont préparés dans la langue choisie ; ce qui existe déjà n'est pas traduit.
 
 ### 4. Accueil
-L'accueil commence par ce qui donne envie, sans notes ni compteurs :
+L'accueil est aéré et illustré de photos lumineuses ; il commence par ce qui donne envie, sans notes ni compteurs :
 - **Salutation** du moment (bonjour, bon après-midi, bonsoir) et la date.
-- **Trésor du jour**, en premier : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile, avec sa phrase clé ; « Lire l'explication » la déplie (voir partie 15).
-- **Ma lecture** : le dernier chapitre lu dans la Bible, le verset où tu t'es arrêté et « Reprendre la lecture » ; « Autre livre » ouvre les 66 livres. La **lecture du jour** de tes plans s'y ajoute (« Lire », « J'ai lu », « Tous les jours »).
-- **Découvrir** : le **mot du jour** (hébreu ou grec, touche-le pour sa fiche), **un livre à découvrir**, **une question** à poser et ton **parcours de découverte** en cours.
-- **Quand tu veux**, en bas : les cartes qui t'attendent, tes jours de suite avec la Parole, ton petit défi du jour et le dernier texte ouvert. Ton rang et tes points sont dans **Mon chemin**.
+- **Le carrousel** : quatre grandes cartes en photo à faire glisser du doigt (les points dessous indiquent où tu en es) :
+  - le **Trésor du jour** : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile (voir partie 15), avec « Découvrir », « Partager » et « Tous les trésors » ;
+  - le **mot du jour** (hébreu ou grec) ;
+  - ton **parcours de découverte** ;
+  - ton **compagnon** pour discuter.
+- **Reprendre** : le dernier chapitre lu dans la Bible (et le verset où tu t'es arrêté), le dernier texte ouvert et la **lecture du jour** de tes plans.
+- **Pour toi** : des tuiles en photo à faire glisser : **un livre à découvrir**, **Retenir** (les cartes qui t'attendent), **Plans de lecture** et **les trésors de la Bible**.
+- **Quand tu veux**, en bas : tes jours de suite avec la Parole et ton petit défi du jour. Ton rang et tes points sont dans **Mon chemin**.
 
 ### 5. Ton aventure : points, rang et badges
 - Ton aventure avance à chaque moment passé avec un texte : chaque jour de découverte (+10), chaque bonne réponse à un quiz (+2), chaque carte revue (+1), chaque jour d'un plan de lecture (+10), chaque mot hébreu ou grec découvert (+5), chaque explication Feynman (+15), chaque grille d'observation remplie à moitié au moins (+15, une fois par texte), chaque trésor médité (+5, une fois par trésor), chaque étape d'un parcours de découverte (+5) et chaque parcours terminé (+25), chaque texte ajouté (+5).
@@ -138,10 +146,18 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
   - **Partager** : « Copier le lien », « Envoyer… », **QR code** ou « Télécharger le fichier » (.lisaneo). Tes surlignages ne sont joints que si tu coches la case ; où tu en es avec tes cartes n'est jamais partagé. Pour une version biblique sous droits, ne partage qu'avec des personnes qui la possèdent aussi.
 
 ### 15. Bible : lire, discuter, comparer, références, trésor du jour
-- **Lire en un geste** : l'onglet **Bible** s'ouvre directement sur la lecture, au dernier chapitre lu et au verset où tu t'étais arrêté. En haut, toujours visibles : chapitre précédent et suivant, le choix de la version (Segond 1910, Darby, Martin, King James) et le gros bouton du livre.
+- **Lire en un geste** : l'onglet **Bible** s'ouvre directement sur la lecture, au dernier chapitre lu et au verset où tu t'étais arrêté. Le texte s'affiche directement sur le fond, sans cadre. En haut : le gros bouton du livre, le choix de la version (Segond 1910, Darby, Martin, King James) et **Aa** (taille du texte) ; les chapitres précédent et suivant sont en bas du chapitre (et aussi en haut sur ordinateur).
 - **Que veux-tu lire ?** (le bouton du livre) : une recherche rapide (« ps 23 », « jn 3 », « Romains 8 »), des coups de cœur, l'Ancien et le Nouveau Testament, et les **66 livres en pastilles colorées** par groupe : la Loi (or), les Histoires (corail), Poésie et Sagesse (rose), Grands Prophètes (violet), Petits Prophètes (lavande), les Évangiles (indigo), les Actes (ciel), les Lettres (turquoise) et l'Apocalypse (aurore). Chaque livre a une courte accroche et son nombre de chapitres ; le livre en cours est entouré.
 - **Les chapitres** : une grille avec les chapitres **déjà lus** (lus jusqu'au bout), **en cours** et **à découvrir**, et « Reprendre au chapitre… ». Sur ordinateur, livres et chapitres sont côte à côte.
-- **Enrichir ma lecture** : autour du texte (barre en bas sur téléphone, panneau à droite sur ordinateur), **Observer**, **Mots hébreu / grec**, **Surligner**, **Fiche**, **Carte des idées** et **Quiz du chapitre**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
+- **Toucher un verset** : une feuille s'ouvre avec le verset et huit actions : **Partager**, **Note** (une note personnelle ; une petite icône la signale ensuite près du verset), **Copier** (le verset et sa référence), **Demander** (ta question sur ce verset est préparée dans le chat), **Mots hébreux / grecs**, **Comparer**, **Renvois** (les passages qui en parlent ailleurs) et **Observer**. Dessous, **Surligner** en quatre couleurs douces (jaune, bleu, lavande, rose) ; touche la couleur choisie une seconde fois pour l'enlever. Surlignages et notes suivent tes autres appareils si la synchronisation est active.
+- **La petite barre d'outils** flottante, sur téléphone et tablette : **Mots**, **Observer**, **Comparer** et **Plus** (tous les autres outils du chapitre et « Encore plus pour ta lecture »). Elle s'efface quand tu fais défiler le texte vers le bas et revient dès que tu remontes. Sur ordinateur, le panneau **Enrichir ma lecture** reste à droite.
+- **Enrichir ma lecture** : **Observer**, **Mots hébreu / grec**, **Surligner**, **Fiche**, **Carte des idées**, **Quiz du chapitre**, **Comparer** et **Renvois**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
+- **Partager un verset** (Partager, dans la feuille du verset) ou un trésor (Partager, sur l'Accueil) : Lisaneo prépare une **belle image** avec le verset, sa référence et la version. Choisis le **fond** (cinq photos lumineuses ou deux dégradés) et le **format** (**Carré** pour les messages, **Story** pour les statuts). Puis :
+  - **Envoyer l'image** : ouvre le partage de ton téléphone (WhatsApp, Messenger, SMS, e-mail…) ; là où ce n'est pas possible (certains ordinateurs), l'image est enregistrée ;
+  - **Texte seul** : envoie le verset, sa référence et le lien pour le lire dans Lisaneo ;
+  - **Copier** : copie ce texte pour le coller où tu veux ;
+  - **Enregistrer l'image** : la garde sur ton appareil.
+  L'image est fabriquée dans ton appareil : rien n'est envoyé à Lisaneo.
 - **Encore plus pour ta lecture** : plans de lecture, trésors de la Bible, mots hébreux et grecs, parcours de découverte, questions à poser et recherche.
 - Un passage avec des versets précis (« Jean 3:16-21 ») s'ajoute toujours par **+ → Bible**.
 - **Comparer** (famille Lire d'un passage) : le même passage en Segond 1910, Darby, Martin, King James et dans ta propre version (par exemple une Segond 21 que tu as collée). Les mots qui diffèrent sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).

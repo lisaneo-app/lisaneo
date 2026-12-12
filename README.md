@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.6.4
+# Guide de Lisaneo — version 1.7.0
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -35,28 +35,36 @@ Sur téléphone, les rubriques sont dans la barre en bas de l'écran ; sur ordin
 - **Bible** (indigo) : lire la Bible en un geste et l'enrichir avec les outils ; plans de lecture, trésors, mots hébreux et grecs, questions à poser.
 - **Explorer** (turquoise) : ta bibliothèque de textes et leurs outils.
 - **Retenir** (framboise) : tes cartes, tes mots, les défis et le défi chrono, quand tu veux.
-- **Mon chemin** (prune clair) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages, ta vie privée et ce guide.
+- **Mon chemin** (prune clair, « **Moi** » dans la barre du bas) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages, ta vie privée et ce guide.
 - **Discuter** (bulle violette au centre de la barre du bas, bouton violet sur ordinateur) : ton compagnon, à tout moment (partie 15).
 
 Dans chaque rubrique, les **pastilles d'icônes** ont une couleur par fonction, la même partout : violet pour les questions à l'IA, ambre pour le trésor du jour et ta série, sarcelle pour les plans et le calendrier, indigo pour les mots hébreux et grecs, rose pour les flashcards, corail pour les quiz, framboise pour les parcours de découverte.
 
-En haut de chaque écran : le titre de la rubrique, le bouton **+** pour ajouter un texte (sur Accueil et Explorer) et le choix de la langue. Ta série et tes points sont dans **Mon chemin**.
+En haut de chaque écran : le titre de la rubrique, le bouton **+** pour ajouter un texte (sur Accueil et Explorer) ; sur l'Accueil, le choix de la langue. Ta série et tes points sont dans **Mon chemin**.
+
+**Revenir là où tu étais** : dès que tu quittes une rubrique (un mot, un trésor, un partage, un réglage…), un bouton **‹ Revenir à …** remplace le titre en haut de l'écran et porte le nom de l'écran précédent (« ‹ Psaume 23 », « ‹ Plans de lecture »). Touche-le : tu retrouves cet écran **à l'endroit exact où tu l'avais quitté**, sans repasser par l'Accueil. Le bouton retour du téléphone fait la même chose. Toucher une rubrique dans la barre du bas repart de zéro.
+
+**Feuilles d'outils** : beaucoup d'outils s'ouvrent dans une **feuille** qui monte du bas de l'écran (sur ordinateur, au centre). Pour la fermer : la croix, toucher à côté, ou la touche Échap.
 
 - **Bouton ?** à côté du titre de chaque rubrique : une bulle explique en quelques mots à quoi elle sert. Dans un texte, chaque outil a aussi son **?** (Observer, Feynman, carte mentale, flashcards et répétition espacée, Parler en public, animation, mots hébreux et grecs…) : à quoi il sert, comment faire en trois étapes et un exemple.
 - **Premier lancement** : deux écrans doux, sans case à cocher : « Ici, tout reste chez toi » (ta vie privée, partie 22), puis « Un compagnon, si tu le souhaites » (l'IA, facultative). Ensuite, la **visite guidée** : des bulles présentent une à une les rubriques, la bulle Discuter et le bouton +. « Suivant » pour avancer, « Passer » pour l'arrêter. Pour la revoir : **Guide → Revoir la visite guidée**, ou « Visite guidée » dans la bulle d'une rubrique.
 
 ### 3. Choisir la langue
-- Boutons **FR | EN** en haut de chaque écran : touche la langue voulue, l'application se recharge aussitôt.
+- Boutons **FR | EN** en haut de l'Accueil : touche la langue voulue, l'application se recharge aussitôt.
 - Le même choix existe dans Mon chemin → Apparence, langue, taille du texte. Au premier lancement, Lisaneo suit la langue de l'appareil.
 - Les nouveaux contenus (fiches, quiz, réponses de l'IA…) sont préparés dans la langue choisie ; ce qui existe déjà n'est pas traduit.
 
 ### 4. Accueil
-L'accueil commence par ce qui donne envie, sans notes ni compteurs :
+L'accueil est aéré et illustré de photos lumineuses ; il commence par ce qui donne envie, sans notes ni compteurs :
 - **Salutation** du moment (bonjour, bon après-midi, bonsoir) et la date.
-- **Trésor du jour**, en premier : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile, avec sa phrase clé ; « Lire l'explication » la déplie (voir partie 15).
-- **Ma lecture** : le dernier chapitre lu dans la Bible, le verset où tu t'es arrêté et « Reprendre la lecture » ; « Autre livre » ouvre les 66 livres. La **lecture du jour** de tes plans s'y ajoute (« Lire », « J'ai lu », « Tous les jours »).
-- **Découvrir** : le **mot du jour** (hébreu ou grec, touche-le pour sa fiche), **un livre à découvrir**, **une question** à poser et ton **parcours de découverte** en cours.
-- **Quand tu veux**, en bas : les cartes qui t'attendent, tes jours de suite avec la Parole, ton petit défi du jour et le dernier texte ouvert. Ton rang et tes points sont dans **Mon chemin**.
+- **Le carrousel** : quatre grandes cartes en photo à faire glisser du doigt (les points dessous indiquent où tu en es) :
+  - le **Trésor du jour** : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile (voir partie 15), avec « Découvrir », « Partager » et « Tous les trésors » ;
+  - le **mot du jour** (hébreu ou grec) ;
+  - ton **parcours de découverte** ;
+  - ton **compagnon** pour discuter.
+- **Reprendre** : le dernier chapitre lu dans la Bible (et le verset où tu t'es arrêté), le dernier texte ouvert et la **lecture du jour** de tes plans.
+- **Pour toi** : des tuiles en photo à faire glisser : **un livre à découvrir**, **Retenir** (les cartes qui t'attendent), **Plans de lecture** et **les trésors de la Bible**.
+- **Quand tu veux**, en bas : tes jours de suite avec la Parole et ton petit défi du jour. Ton rang et tes points sont dans **Mon chemin**.
 
 ### 5. Ton aventure : points, rang et badges
 - Ton aventure avance à chaque moment passé avec un texte : chaque jour de découverte (+10), chaque bonne réponse à un quiz (+2), chaque carte revue (+1), chaque jour d'un plan de lecture (+10), chaque mot hébreu ou grec découvert (+5), chaque explication Feynman (+15), chaque grille d'observation remplie à moitié au moins (+15, une fois par texte), chaque trésor médité (+5, une fois par trésor), chaque étape d'un parcours de découverte (+5) et chaque parcours terminé (+25), chaque texte ajouté (+5).
@@ -138,10 +146,18 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
   - **Partager** : « Copier le lien », « Envoyer… », **QR code** ou « Télécharger le fichier » (.lisaneo). Tes surlignages ne sont joints que si tu coches la case ; où tu en es avec tes cartes n'est jamais partagé. Pour une version biblique sous droits, ne partage qu'avec des personnes qui la possèdent aussi.
 
 ### 15. Bible : lire, discuter, comparer, références, trésor du jour
-- **Lire en un geste** : l'onglet **Bible** s'ouvre directement sur la lecture, au dernier chapitre lu et au verset où tu t'étais arrêté. En haut, toujours visibles : chapitre précédent et suivant, le choix de la version (Segond 1910, Darby, Martin, King James) et le gros bouton du livre.
+- **Lire en un geste** : l'onglet **Bible** s'ouvre directement sur la lecture, au dernier chapitre lu et au verset où tu t'étais arrêté. Le texte s'affiche directement sur le fond, sans cadre. En haut : le gros bouton du livre, le choix de la version (Segond 1910, Darby, Martin, King James) et **Aa** (taille du texte) ; les chapitres précédent et suivant sont en bas du chapitre (et aussi en haut sur ordinateur).
 - **Que veux-tu lire ?** (le bouton du livre) : une recherche rapide (« ps 23 », « jn 3 », « Romains 8 »), des coups de cœur, l'Ancien et le Nouveau Testament, et les **66 livres en pastilles colorées** par groupe : la Loi (or), les Histoires (corail), Poésie et Sagesse (rose), Grands Prophètes (violet), Petits Prophètes (lavande), les Évangiles (indigo), les Actes (ciel), les Lettres (turquoise) et l'Apocalypse (aurore). Chaque livre a une courte accroche et son nombre de chapitres ; le livre en cours est entouré.
 - **Les chapitres** : une grille avec les chapitres **déjà lus** (lus jusqu'au bout), **en cours** et **à découvrir**, et « Reprendre au chapitre… ». Sur ordinateur, livres et chapitres sont côte à côte.
-- **Enrichir ma lecture** : autour du texte (barre en bas sur téléphone, panneau à droite sur ordinateur), **Observer**, **Mots hébreu / grec**, **Surligner**, **Fiche**, **Carte des idées** et **Quiz du chapitre**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
+- **Toucher un verset** : une feuille s'ouvre avec le verset et huit actions : **Partager**, **Note** (une note personnelle ; une petite icône la signale ensuite près du verset), **Copier** (le verset et sa référence), **Demander** (ta question sur ce verset est préparée dans le chat), **Mots hébreux / grecs**, **Comparer**, **Renvois** (les passages qui en parlent ailleurs) et **Observer**. Dessous, **Surligner** en quatre couleurs douces (jaune, bleu, lavande, rose) ; touche la couleur choisie une seconde fois pour l'enlever. Surlignages et notes suivent tes autres appareils si la synchronisation est active.
+- **La petite barre d'outils** flottante, sur téléphone et tablette : **Mots**, **Observer**, **Comparer** et **Plus** (tous les autres outils du chapitre et « Encore plus pour ta lecture »). Elle s'efface quand tu fais défiler le texte vers le bas et revient dès que tu remontes. Sur ordinateur, le panneau **Enrichir ma lecture** reste à droite.
+- **Enrichir ma lecture** : **Observer**, **Mots hébreu / grec**, **Surligner**, **Fiche**, **Carte des idées**, **Quiz du chapitre**, **Comparer** et **Renvois**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
+- **Partager un verset** (Partager, dans la feuille du verset) ou un trésor (Partager, sur l'Accueil) : Lisaneo prépare une **belle image** avec le verset, sa référence et la version. Choisis le **fond** (cinq photos lumineuses ou deux dégradés) et le **format** (**Carré** pour les messages, **Story** pour les statuts). Puis :
+  - **Envoyer l'image** : ouvre le partage de ton téléphone (WhatsApp, Messenger, SMS, e-mail…) ; là où ce n'est pas possible (certains ordinateurs), l'image est enregistrée ;
+  - **Texte seul** : envoie le verset, sa référence et le lien pour le lire dans Lisaneo ;
+  - **Copier** : copie ce texte pour le coller où tu veux ;
+  - **Enregistrer l'image** : la garde sur ton appareil.
+  L'image est fabriquée dans ton appareil : rien n'est envoyé à Lisaneo.
 - **Encore plus pour ta lecture** : plans de lecture, trésors de la Bible, mots hébreux et grecs, parcours de découverte, questions à poser et recherche.
 - Un passage avec des versets précis (« Jean 3:16-21 ») s'ajoute toujours par **+ → Bible**.
 - **Comparer** (famille Lire d'un passage) : le même passage en Segond 1910, Darby, Martin, King James et dans ta propre version (par exemple une Segond 21 que tu as collée). Les mots qui diffèrent sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
@@ -244,10 +260,11 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **v1.6.2** : réponses du chat plus rapides. `js/core/ai.js` : `ask()` accepte `onText` (affichage progressif : `streamGenerateContent?alt=sse` pour Gemini, `stream: true` pour Claude et OpenAI, lecture par `readSSE()`), `fast` (Gemini Flash et Pro : `thinkingConfig.thinkingLevel = 'low'` au lieu de « medium » par défaut, Flash-Lite inchangé ; OpenAI : `reasoning_effort: 'low'` ; nouvelle demande sans ce réglage si le modèle le refuse) et `onStatus` (message sous les points pendant un nouvel essai ou le passage à Flash-Lite). Délai Gemini de 90 s compté depuis le dernier morceau reçu. `js/core/chat.js` : `askChat()` en mode rapide, `liveText()` masque les lignes « Références » et « Actions » pendant l'écriture. `js/views/chat.js` : bulle `.cw-live` remplacée par la réponse finale (liens et boutons) ; la question ne sort jamais par le haut.
 - **v1.6.3** : synchronisation plus sûre et conversations plus lisibles. `js/core/sync.js` : `syncNow()` relit le Gist juste avant l'envoi et fusionne une version arrivée entre-temps, vérifie après l'envoi que personne n'a écrit juste après (sinon nouveau tour, 3 au plus), lit GitHub sans cache (`cache: 'no-store'`), n'envoie rien si la sauvegarde est déjà à jour (pas de révision inutile), garde un bilan dans `local:sync:report` ; `startAutoSync()` : une modification faite pendant un envoi est renvoyée juste après (`dirty`), les écritures de `merge()` ne relancent rien (`applying`), synchronisation toutes les 2 minutes quand l'application est visible. `js/views/settings.js` : bilan affiché sous « Synchroniser maintenant ». `js/core/chat.js` : `convInfo()` et `convMeta()` (dernière question, nombre d'échanges) ; `js/views/chat.js` : `convCard()`, une seule carte pour une conversation (accueil du chat, « Reprendre une conversation » avec les 2 dernières, et Mes conversations), date et heure par `when()`.
 - **v1.6.4** : citations bibliques des trésors plus lisibles (`.myst-cite` dans `css/app.css` : couleur `--primary-strong` de la rubrique, contraste de 6,4:1 à 13:1 au lieu de 4,5:1). Sites d'étude extérieurs : `js/core/links.js` (tableau `SITES` : nom, page d'accueil, adresse d'une fiche Strong `word()` et d'un chapitre `chapter()` ; `strongNum()` ne garde que les numéros classiques H1-H8674 et G1-G5624 ; liens `target=_blank rel="noopener noreferrer"`, rien de copié), utilisé par la fiche d'un mot (`wordLinksCard`), la page de recherche (`sitesCard`) et l'onglet Mots (`chapterLinks`) ; icône `external` dans `js/core/ui.js` ; ligne ajoutée dans Ta vie privée. IA : `CHARTER()` dans `js/core/prompts.js`, ajoutée par `ask()` (`js/core/ai.js`) à la consigne système de toutes les requêtes (Claude `system`, OpenAI message `system`, Gemini `systemInstruction` ; chat, fiches, quiz, cartes, mots, test de connexion) et par `copyText()` aux requêtes copiées.
+- **v1.7.0** : Lisaneo plus aéré. Navigation : `js/core/nav.js` (pile des écrans dans `sessionStorage` `lisaneo:nav`, 40 au plus ; `enter()` au début de `render()` : reset, same, back, replace pour chapitre → chapitre, push ; position de défilement gardée et rendue au retour ; `backBtn()` « ‹ Revenir à … » dans l'en-tête des écrans secondaires ; `parentLink()` remplace les anciens liens fixes vers la page parente quand un écran précédent existe ; `markTab()` sur les liens de la barre du bas et de la barre latérale). Feuilles du bas : `js/core/sheet.js` (`openSheet`, `actionGrid` ; fermeture par Échap, changement d'adresse ou toucher à côté). Lecture (`js/views/bible.js`) : versets `span.vs` touchables → `verseSheet` (8 actions, surlignage en 4 couleurs et note par verset dans « kv » `bible:hl` = `{ "livre:chap:verset": { c, n } }`, donc synchronisés), barre flottante `.ctx-pill` (Mots, Observer, Comparer, Plus), bouton **Aa** (feuille `readTools()`), flèches de chapitre en haut sur grand écran seulement ; « Demander » passe la question au chat par `sessionStorage` `lisaneo:ask`. Partage en image : `js/views/share.js` (adresses `#/partage/v/<livre>/<chap>/<verset>` et `#/partage/t/<trésor>`, canevas 1080×1080 ou 1080×1920, `navigator.share({ files })` sinon téléchargement, réglage local `local:share:style`). Accueil (`js/views/today.js`) : carrousel `.slides`, Reprendre, Pour toi (`.ptiles`), Quand tu veux. Photos : 15 images WebP dans `img/` (795 Ko, générées pour Lisaneo, mises en cache par `sw.js`), `photoVar()` dans `js/core/ui.js` pour les bandeaux `.hero.photo`. CSS : bloc « v1.7 » en fin de `css/app.css` (texte 15 px, barre du bas flottante, marges plus larges). La rubrique Mon chemin s'appelle « Moi » dans la barre du bas (`short` dans `NAV`).
 
 ---
 
-# Lisaneo guide — version 1.6.4
+# Lisaneo guide — version 1.7.0
 
 *Lisaneo - Savour every text, the Bible above all*
 
@@ -284,28 +301,36 @@ On a phone, the sections are in the bar at the bottom of the screen; on a comput
 - **Bible** (indigo): read the Bible in one tap and enrich it with the tools; reading plans, treasures, Hebrew and Greek words, questions to ask.
 - **Explore** (turquoise): your library of texts and their tools.
 - **Remember** (raspberry): your cards, your words, challenges and the timed challenge, whenever you like.
-- **My journey** (light plum): your adventure, badges to discover, days in a row, your rhythm, settings, your privacy and this guide.
+- **My journey** (light plum, “**Me**” in the bottom bar): your adventure, badges to discover, days in a row, your rhythm, settings, your privacy and this guide.
 - **Chat** (violet bubble in the middle of the bottom bar, violet button on a computer): your companion, any time (part 15).
 
 In every section, the **icon badges** have one colour per function, the same everywhere: violet for questions to the AI, amber for the treasure of the day and your streak, teal for plans and the calendar, indigo for Hebrew and Greek words, pink for flashcards, coral for quizzes, raspberry for discovery paths.
 
-At the top of every screen: the section title, the **+** button to add a text (on Home and Explore) and the language choice. Your streak and points are in **My journey**.
+At the top of every screen: the section title, the **+** button to add a text (on Home and Explore); on Home, the language choice. Your streak and points are in **My journey**.
+
+**Go back to where you were**: as soon as you leave a section (a word, a treasure, a share, a setting…), a **‹ Back to …** button replaces the title at the top of the screen and shows the name of the previous screen (“‹ Psalm 23”, “‹ Reading plans”). Tap it: you return to that screen **exactly where you left it**, without going through Home. Your phone's back button does the same. Tapping a section in the bottom bar starts afresh.
+
+**Tool sheets**: many tools open in a **sheet** that slides up from the bottom of the screen (in the centre on a computer). To close it: the cross, tap beside it, or the Escape key.
 
 - **? button** next to each section's title: a bubble explains in a few words what it is for. In a text, each tool also has its own **?** (Observe, Feynman, mind map, flashcards and spaced repetition, public speaking, group activity, Hebrew and Greek words…): what it is for, how to use it in three steps and an example.
 - **First launch**: two gentle screens, with no box to tick: “Here, everything stays with you” (your privacy, part 22), then “A companion, if you wish” (AI, optional). Then the **guided tour**: bubbles present the sections, the Chat bubble and the + button one by one. “Next” to move on, “Skip” to stop. To replay it: **Guide → Replay the guided tour**, or “Guided tour” in a section's bubble.
 
 ### 3. Choose the language
-- **FR | EN** buttons at the top of every screen: tap the language you want and the app reloads straight away.
+- **FR | EN** buttons at the top of Home: tap the language you want and the app reloads straight away.
 - The same choice is in My journey → Appearance, language, text size. On first launch, Lisaneo follows the device language.
 - New content (summaries, quizzes, AI answers…) is prepared in the chosen language; existing content is not translated.
 
 ### 4. Home
-Home starts with what makes you want to open it, with no scores or counters:
+Home is airy and illustrated with bright photos; it starts with what makes you want to open it, with no scores or counters:
 - A **greeting** for the time of day and the date.
-- **Treasure of the day**, first: a revelation, a Scripture quoted by Jesus, a fulfilled prophecy or a hard verse, with its key sentence; “Read the explanation” unfolds it (see part 15).
-- **My reading**: the last chapter you read in the Bible, the verse where you stopped and “Resume reading”; “Another book” opens all 66 books. The **reading of the day** from your plans is added here (“Read”, “I've read it”, “All days”).
-- **Discover**: the **word of the day** (Hebrew or Greek, tap it for its sheet), **a book to discover**, **a question** to ask and your **discovery path** in progress.
-- **Whenever you like**, at the bottom: the cards waiting for you, your days in a row with the Word, your little daily challenge and the last text you opened. Your rank and points are in **My journey**.
+- **The carousel**: four large photo cards to swipe (the dots below show where you are):
+  - the **Treasure of the day**: a revelation, a Scripture quoted by Jesus, a fulfilled prophecy or a hard verse (see part 15), with “Discover”, “Share” and “All treasures”;
+  - the **word of the day** (Hebrew or Greek);
+  - your **discovery path**;
+  - your **companion** to chat with.
+- **Resume**: the last chapter you read in the Bible (and the verse where you stopped), the last text you opened and the **reading of the day** from your plans.
+- **For you**: photo tiles to swipe: **a book to discover**, **Remember** (the cards waiting for you), **Reading plans** and **the treasures of the Bible**.
+- **Whenever you like**, at the bottom: your days in a row with the Word and your little daily challenge. Your rank and points are in **My journey**.
 
 ### 5. Your adventure: points, rank and badges
 - Your adventure moves forward with every moment spent with a text: each day of discovery (+10), each right quiz answer (+2), each card looked at again (+1), each reading plan day (+10), each Hebrew or Greek word discovered (+5), each Feynman explanation (+15), each observation grid at least half filled in (+15, once per text), each treasure meditated (+5, once per treasure), each discovery path step (+5) and each path completed (+25), each text added (+5).
@@ -387,10 +412,18 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
   - **Share**: “Copy link”, “Send…”, **QR code** or “Download the file” (.lisaneo). Your highlights are only included if you tick the box; where you are with your cards is never shared. For a copyrighted Bible version, share only with people who own it too.
 
 ### 15. Bible: read, chat, compare, references, treasure of the day
-- **Read in one tap**: the **Bible** tab opens straight onto reading, at the last chapter you read and the verse where you stopped. Always visible at the top: previous and next chapter, the version choice (Segond 1910, Darby, Martin, King James) and the big book button.
+- **Read in one tap**: the **Bible** tab opens straight onto reading, at the last chapter you read and the verse where you stopped. The text sits directly on the background, without a frame. At the top: the big book button, the version choice (Segond 1910, Darby, Martin, King James) and **Aa** (text size); previous and next chapter are at the bottom of the chapter (and also at the top on a computer).
 - **What would you like to read?** (the book button): a quick search (“ps 23”, “jn 3”, “Romans 8”), favourites, the Old and New Testaments, and the **66 books as colourful tiles** by group: the Law (gold), History (coral), Poetry and Wisdom (pink), Major Prophets (violet), Minor Prophets (lavender), the Gospels (indigo), Acts (sky blue), the Letters (turquoise) and Revelation (dawn). Each book has a short tagline and its number of chapters; the current book is circled.
 - **The chapters**: a grid showing chapters **already read** (read to the end), **in progress** and **to discover**, and “Resume at chapter…”. On a computer, books and chapters sit side by side.
-- **Enrich my reading**: around the text (bar at the bottom on a phone, panel on the right on a computer), **Observe**, **Hebrew / Greek words**, **Highlight**, **Summary**, **Idea map** and **Chapter quiz**. The first time you use a tool, the chapter joins your library (once per chapter and version), then the tool opens.
+- **Tap a verse**: a sheet opens with the verse and eight actions: **Share**, **Note** (a personal note; a small icon then marks it next to the verse), **Copy** (the verse and its reference), **Ask** (your question about this verse is prepared in the chat), **Hebrew / Greek words**, **Compare**, **Cross-references** (the passages that speak of it elsewhere) and **Observe**. Below, **Highlight** in four soft colours (yellow, blue, lavender, pink); tap the chosen colour a second time to remove it. Highlights and notes follow your other devices if sync is on.
+- **The small floating toolbar**, on phones and tablets: **Words**, **Observe**, **Compare** and **More** (all the other tools for the chapter and “Even more for your reading”). It fades away as you scroll down the text and comes back as soon as you scroll up. On a computer, the **Enrich my reading** panel stays on the right.
+- **Enrich my reading**: **Observe**, **Hebrew / Greek words**, **Highlight**, **Summary**, **Idea map**, **Chapter quiz**, **Compare** and **Cross-references**. The first time you use a tool, the chapter joins your library (once per chapter and version), then the tool opens.
+- **Share a verse** (Share, in the verse sheet) or a treasure (Share, on Home): Lisaneo prepares a **beautiful image** with the verse, its reference and the version. Choose the **background** (five bright photos or two gradients) and the **format** (**Square** for messages, **Story** for statuses). Then:
+  - **Send the image**: opens your phone's sharing (WhatsApp, Messenger, SMS, e-mail…); where this isn't possible (some computers), the image is saved;
+  - **Text only**: sends the verse, its reference and the link to read it in Lisaneo;
+  - **Copy**: copies that text to paste wherever you like;
+  - **Save the image**: keeps it on your device.
+  The image is made on your device: nothing is sent to Lisaneo.
 - **More for your reading**: reading plans, Bible treasures, Hebrew and Greek words, discovery paths, questions to ask and search.
 - A passage with specific verses (“John 3:16-21”) is still added with **+ → Bible**.
 - **Compare** (Read family of a passage): the same passage in Segond 1910, Darby, Martin, King James and your own version (for example a Segond 21 you pasted). Words that differ are underlined. The passage is recognised from the text's title (“John 3:16-18”).
@@ -493,3 +526,4 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **v1.6.2**: faster chat answers. `js/core/ai.js`: `ask()` accepts `onText` (progressive display: `streamGenerateContent?alt=sse` for Gemini, `stream: true` for Claude and OpenAI, read by `readSSE()`), `fast` (Gemini Flash and Pro: `thinkingConfig.thinkingLevel = 'low'` instead of the default “medium”, Flash-Lite unchanged; OpenAI: `reasoning_effort: 'low'`; asked again without it if the model refuses) and `onStatus` (note under the dots during a retry or the switch to Flash-Lite). Gemini 90 s timeout counted from the last chunk received. `js/core/chat.js`: `askChat()` in fast mode, `liveText()` hides the “References” and “Actions” lines while writing. `js/views/chat.js`: `.cw-live` bubble replaced by the final answer (links and buttons); the question never scrolls off the top.
 - **v1.6.3**: safer sync and clearer conversations. `js/core/sync.js`: `syncNow()` re-reads the Gist just before sending and merges a version that arrived in the meantime, checks after sending that nobody wrote right after (otherwise another round, 3 at most), reads GitHub without cache (`cache: 'no-store'`), sends nothing if the backup is already up to date (no needless revision), keeps a summary in `local:sync:report`; `startAutoSync()`: a change made during a sync is sent right after (`dirty`), writes from `merge()` trigger nothing (`applying`), sync every 2 minutes while the app is visible. `js/views/settings.js`: summary shown under “Sync now”. `js/core/chat.js`: `convInfo()` and `convMeta()` (last question, number of exchanges); `js/views/chat.js`: `convCard()`, one card for a conversation everywhere (chat welcome, “Pick up a conversation” with the last 2, and My conversations), day and time from `when()`.
 - **v1.6.4**: more readable Bible quotes in treasures (`.myst-cite` in `css/app.css`: the section's `--primary-strong` colour, contrast 6.4:1 to 13:1 instead of 4.5:1). External study sites: `js/core/links.js` (`SITES` array: name, home page, Strong's entry address `word()` and chapter address `chapter()`; `strongNum()` keeps only classic numbers H1-H8674 and G1-G5624; links `target=_blank rel="noopener noreferrer"`, nothing copied), used by the word page (`wordLinksCard`), the search page (`sitesCard`) and the Words tab (`chapterLinks`); `external` icon in `js/core/ui.js`; line added to Your privacy. AI: `CHARTER()` in `js/core/prompts.js`, added by `ask()` (`js/core/ai.js`) to the system instruction of every request (Claude `system`, OpenAI `system` message, Gemini `systemInstruction`; chat, summaries, quizzes, maps, words, connection test) and by `copyText()` to copied requests.
+- **v1.7.0**: a more airy Lisaneo. Navigation: `js/core/nav.js` (screen stack in `sessionStorage` `lisaneo:nav`, 40 at most; `enter()` at the start of `render()`: reset, same, back, replace for chapter → chapter, push; scroll position kept and restored on return; `backBtn()` “‹ Back to …” in the header of secondary screens; `parentLink()` replaces the old fixed links to the parent page when a previous screen exists; `markTab()` on the bottom bar and sidebar links). Bottom sheets: `js/core/sheet.js` (`openSheet`, `actionGrid`; closed by Escape, an address change or a tap outside). Reading (`js/views/bible.js`): tappable `span.vs` verses → `verseSheet` (8 actions, 4-colour highlight and per-verse note in “kv” `bible:hl` = `{ "book:chap:verse": { c, n } }`, so synced), floating `.ctx-pill` toolbar (Words, Observe, Compare, More), **Aa** button (`readTools()` sheet), chapter arrows at the top on large screens only; “Ask” passes the question to the chat through `sessionStorage` `lisaneo:ask`. Image sharing: `js/views/share.js` (addresses `#/partage/v/<book>/<chap>/<verse>` and `#/partage/t/<treasure>`, 1080×1080 or 1080×1920 canvas, `navigator.share({ files })` otherwise download, local setting `local:share:style`). Home (`js/views/today.js`): `.slides` carousel, Resume, For you (`.ptiles`), Whenever you like. Photos: 15 WebP images in `img/` (795 KB, generated for Lisaneo, cached by `sw.js`), `photoVar()` in `js/core/ui.js` for `.hero.photo` banners. CSS: “v1.7” block at the end of `css/app.css` (15 px text, floating bottom bar, wider margins). The My journey section is called “Me” in the bottom bar (`short` in `NAV`).
