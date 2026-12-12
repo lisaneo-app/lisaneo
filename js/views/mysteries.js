@@ -1,4 +1,5 @@
 // Trésor du jour (v1.3) : carte sur « Aujourd'hui » et page #/mysteres (les quatre séries, filtre par série).
+import { parentLink } from '../core/nav.js';
 import { h, icon, toast } from '../core/ui.js';
 import { t, tn } from '../core/i18n.js';
 import { all, logActivity } from '../core/store.js';
@@ -73,7 +74,7 @@ export async function mysteriesView(el, args = []) {
   const cur = SERIES.find(s => s.id === args[0]) || seriesOf(tm);
   const n = ALL_TREASURES.filter(m => done.has(m.id)).length;
   const sn = cur.items.filter(m => done.has(m.id)).length;
-  el.append(h('a', { class: 'btn ghost small no-print', href: '#/bible' }, icon('back', 18), t('Bible')),
+  el.append(parentLink('#/bible', t('Bible')),
     h('h1', {}, t('Les trésors de la Bible')),
     h('p', { class: 'muted' }, t('Chaque jour, un trésor de la Bible t’est expliqué, à tour de rôle : une révélation, une Écriture citée par Jésus, une prophétie accomplie, un verset difficile.')),
     h('div', { class: 'card soft row between' }, h('span', {}, tn(n, '{n} trésor médité sur {N}', '{n} trésors médités sur {N}', { N: ALL_TREASURES.length })),

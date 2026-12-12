@@ -13,6 +13,7 @@ import { GROUPS, FAVORITES, bookAbbr, bookGroup, bookHook, bookShort, groupName,
 import { normalize } from '../core/text.js';
 import { readTools } from '../core/readsize.js';
 import { tileIc } from './today.js';
+import { openSheet, actionGrid } from '../core/sheet.js';
 
 const POS = 'bible:pos';             // dernier chapitre ouvert { tr, b, c } (synchronisé)
 const VERSE = 'local:bible:verse';   // dernier verset visible { b, c, v } (cet appareil seulement)
@@ -66,8 +67,12 @@ const TOOLS = [
   ['surligner', 'pen', 'Surligner', 'Surligner', 'Couleurs et notes sur les versets', 'ambre', id => '#/doc/' + id + '/lire'],
   ['fiche', 'doc', 'Fiche', 'Fiche', 'Les idées clés du chapitre', 'sarcelle', id => '#/doc/' + id + '/fiche'],
   ['carte', 'map', 'Carte', 'Carte des idées', 'Le chapitre en carte mentale', 'rose', id => '#/doc/' + id + '/carte'],
-  ['quiz', 'quiz', 'Quiz', 'Quiz du chapitre', 'Quelques questions, pour le plaisir', 'corail', id => '#/doc/' + id + '/quiz']
+  ['quiz', 'quiz', 'Quiz', 'Quiz du chapitre', 'Quelques questions, pour le plaisir', 'corail', id => '#/doc/' + id + '/quiz'],
+  ['comparer', 'columns', 'Comparer', 'Comparer les versions', 'Le chapitre dans plusieurs traductions', 'ciel', id => '#/doc/' + id + '/comparer']
 ];
+
+const PILL = ['mots', 'observer', 'comparer'];
+const REFS = ['references', 'link', 'Renvois', 'Renvois', 'Les passages qui en parlent ailleurs', 'indigo', id => '#/doc/' + id + '/references'];
 
 // ---------- Lecture ----------
 async function readerView(el, b, c) {
@@ -82,12 +87,16 @@ async function readerView(el, b, c) {
   const next = c < n ? [b, c + 1] : b < 66 ? [b + 1, 1] : null;
   const go = x => '#/bible/' + x[0] + '/' + x[1];
 
+  // v1.7 : barre allégée (livre, version, « Aa ») ; chapitres précédent/suivant sur grand écran et en fin de texte.
+  const sizeBtn = h('button', { type: 'button', class: 'circle-btn aa-btn', title: t('Taille du texte'), 'aria-label': t('Taille du texte'),
+    onclick: () => openSheet({ title: t('Taille du texte'), cls: 'bs-small', body: [h('div', { class: 'aa-row' }, readTools())] }) }, h('span', { 'aria-hidden': 'true' }, 'Aa'));
   const bar = h('div', { class: 'reader-bar' },
-    prev ? h('a', { class: 'circle-btn', href: go(prev), title: chapLabel(...prev), 'aria-label': t('Chapitre précédent') }, icon('back')) : h('span', { class: 'circle-btn off', 'aria-hidden': 'true' }, icon('back')),
+    prev ? h('a', { class: 'circle-btn wide-only', href: go(prev), title: chapLabel(...prev), 'aria-label': t('Chapitre précédent') }, icon('back')) : null,
     h('a', { class: 'picker-btn', href: '#/bible/livres/' + b, title: t('Choisir un livre et un chapitre') }, bookBadge(b - 1),
       h('span', { class: 'pb-t' }, h('b', {}, chapLabel(b, c)), h('span', {}, groupName(g), h('i', { class: 'pb-n' }, ' · ' + t('{n} ch.', { n })))), icon('down')),
     h('label', { class: 'ver-btn', title: t('Version') }, verSel, icon('down', 16)),
-    next ? h('a', { class: 'circle-btn nx', href: go(next), title: chapLabel(...next), 'aria-label': t('Chapitre suivant') }, icon('next')) : null);
+    sizeBtn,
+    next ? h('a', { class: 'circle-btn nx wide-only', href: go(next), title: chapLabel(...next), 'aria-label': t('Chapitre suivant') }, icon('next')) : null);
 
   const text = h('div', { class: 'reading bible-text' }, spinner(t('Récupération du passage…')));
   const end = h('div', { class: 'ch-nav no-print' },
@@ -96,7 +105,7 @@ async function readerView(el, b, c) {
   const card = h('article', { class: 'card text-card' },
     h('h1', { class: 'tc-title' }, chapLabel(b, c)),
     h('div', { class: 'tc-hook' }, h('span', { class: 'chip hook-chip', style: groupVars(g) }, icon('spark', 14), bookHook(b - 1))),
-    h('div', { class: 'row tc-tools no-print' }, readTools()),
+    h('p', { class: 'muted small tc-tip no-print' }, t('Touche un verset pour le partager, le surligner ou l’approfondir.')),
     text, h('p', { class: 'muted small tc-ver' }, trName(tr)), end);
 
   let verses = null;
@@ -105,21 +114,42 @@ async function readerView(el, b, c) {
     try { const d = await ensureDoc(tr, b, c, verses); location.hash = tool[6](d.id); }
     catch (e) { toast(e.message, 'error'); }
   };
-  const dock = h('nav', { class: 'dock no-print', 'aria-label': t('Enrichir ma lecture') }, TOOLS.map(x => h('button', { type: 'button', class: 'dock-btn', 'data-tool': x[0], onclick: () => useTool(x), title: t(x[3]) },
-    h('span', { class: 'd-ic', 'data-tone': x[5] }, icon(x[1], 18)), h('span', { class: 'd-l' }, t(x[2])))));
+  const tool = id => TOOLS.find(x => x[0] === id);
+  // v1.7 : sur téléphone et tablette, une petite barre de 4 outils (au lieu de 6 pastilles de couleur),
+  // qui s'efface pendant la lecture vers le bas et revient dès qu'on remonte.
+  const plusSheet = () => openSheet({ title: chapLabel(b, c), sub: t('Tous les outils de ce chapitre'), body: [
+    actionGrid(TOOLS.filter(x => !PILL.includes(x[0])).map(x => [x[1], t(x[3]), 'indigo', () => useTool(x)])
+      .concat([['link', t('Renvois'), 'indigo', () => useTool(REFS)], ['chat', t('Demander'), 'ciel', () => { location.hash = '#/question/b/' + b + '/' + c; }]])),
+    h('div', { class: 'bs-more' }, moreCard())] });
+  const pill = h('nav', { class: 'ctx-pill no-print', 'aria-label': t('Enrichir ma lecture') },
+    PILL.map(id => { const x = tool(id); return h('button', { type: 'button', 'data-tool': id, onclick: () => useTool(x), title: t(x[4]) }, icon(x[1], 17), h('span', {}, t(x[2]))); }),
+    h('button', { type: 'button', class: 'more', onclick: plusSheet, title: t('Tous les outils de ce chapitre') }, icon('spark', 17), h('span', {}, t('Plus'))));
   const panel = h('aside', { class: 'tools-panel no-print' },
     h('div', { class: 'card' }, h('div', { class: 'kicker-s' }, t('Enrichir ma lecture')),
-      TOOLS.map(x => h('button', { type: 'button', class: 'tool', 'data-tool': x[0], onclick: () => useTool(x) }, h('span', { class: 'd-ic', 'data-tone': x[5] }, icon(x[1], 20)),
+      [...TOOLS, REFS].map(x => h('button', { type: 'button', class: 'tool', 'data-tool': x[0], onclick: () => useTool(x) }, h('span', { class: 'd-ic', 'data-tone': x[5] }, icon(x[1], 20)),
         h('span', { class: 'tool-t' }, h('b', {}, t(x[3])), h('span', {}, t(x[4])))))),
     moreCard());
 
   el.classList.add('bible-view');
-  el.append(bar, h('div', { class: 'bible-grid' }, h('div', { class: 'stack-col' }, card, h('div', { class: 'more-phone no-print' }, moreCard())), panel), dock);
+  el.append(bar, h('div', { class: 'bible-grid' }, h('div', { class: 'stack-col' }, card), panel), pill);
   document.body.classList.add('has-dock');
+  autoHide(pill);
 
   try {
     verses = await fetchChapter(tr, b, c);
-    text.replaceChildren(...verses.map(v => h('span', { class: 'vs', 'data-v': v.v }, h('sup', { class: 'verse-n' }, v.v), v.t + ' ')));
+    const hl = await highlights();
+    text.replaceChildren(...verses.map(v => {
+      const m = hl[b + ':' + c + ':' + v.v];
+      return h('span', { class: 'vs', 'data-v': v.v, 'data-hl': m && m.c || null, role: 'button', tabindex: '0' },
+        h('sup', { class: 'verse-n' }, v.v), m && m.n ? h('span', { class: 'vs-note', title: m.n, 'aria-label': t('Note') }, icon('edit', 12)) : null, v.t + ' ');
+    }));
+    const pickVerse = e => {
+      const vs = e.target.closest('.vs');
+      if (!vs || (window.getSelection && String(window.getSelection()).length > 2)) return;
+      verseSheet({ tr, b, c, v: +vs.dataset.v, verses, el: vs, useTool });
+    };
+    text.addEventListener('click', pickVerse);
+    text.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickVerse(e); } });
     // Reprendre au verset où l'on s'était arrêté.
     const v0 = await lastVerse({ b, c });
     if (v0 && v0 > 1) {
@@ -136,6 +166,97 @@ async function readerView(el, b, c) {
     text.replaceChildren(h('div', { class: 'ai-note' }, h('p', {}, e.message),
       h('button', { class: 'btn small', type: 'button', onclick: () => window.dispatchEvent(new HashChangeEvent('hashchange')) }, icon('sync', 16), t('Réessayer'))));
   }
+}
+
+// ---------- v1.7 : un verset touché ----------
+// Surlignages et notes des versets lus dans la Bible : « bible:hl » = { "<livre>:<chap>:<verset>": { c: couleur, n: note } }
+// (synchronisé, indépendant de la version lue).
+const HL = 'bible:hl';
+export const HL_COLORS = [['jaune', 'Jaune'], ['bleu', 'Bleu'], ['lavande', 'Lavande'], ['rose', 'Rose']];
+async function highlights() { return (await getSetting(HL, null)) || {}; }
+async function setMark(key, patch) {
+  const all = await highlights();
+  const m = { ...(all[key] || {}), ...patch };
+  if (!m.c) delete m.c;
+  if (!m.n) delete m.n;
+  if (Object.keys(m).length) all[key] = m; else delete all[key];
+  await setSetting(HL, all);
+  return m;
+}
+export const verseText = (verses, v) => ((verses.find(x => x.v === v) || {}).t || '').trim();
+export const verseRef = (b, c, v) => chapLabel(b, c) + ':' + v;
+export const shareLine = (tr, b, c, v, txt) => '« ' + txt + ' »\n' + verseRef(b, c, v) + ' (' + trName(tr) + ')';
+
+function verseSheet({ tr, b, c, v, verses, el, useTool }) {
+  const key = b + ':' + c + ':' + v, txt = verseText(verses, v), ref = verseRef(b, c, v);
+  document.querySelectorAll('.vs.sel').forEach(x => x.classList.remove('sel'));
+  el.classList.add('sel');
+  const paint = m => {
+    el.dataset.hl = m.c || '';
+    if (!m.c) delete el.dataset.hl;
+    const n = el.querySelector('.vs-note');
+    if (m.n && !n) el.querySelector('.verse-n').after(h('span', { class: 'vs-note', title: m.n, 'aria-label': t('Note') }, icon('edit', 12)));
+    if (!m.n && n) n.remove();
+    if (n && m.n) n.title = m.n;
+  };
+  const noteBox = h('div', { class: 'bs-note', hidden: true });
+  const swatches = h('div', { class: 'bs-swatches', role: 'group', 'aria-label': t('Surligner') }, h('span', {}, t('Surligner :')),
+    HL_COLORS.map(([id, name]) => h('button', { type: 'button', class: 'sw', 'data-c': id, title: t(name), 'aria-label': t(name), 'aria-pressed': el.dataset.hl === id ? 'true' : 'false',
+      onclick: async e => {
+        const on = el.dataset.hl === id;
+        const m = await setMark(key, { c: on ? '' : id });
+        paint(m);
+        swatches.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === m.c ? 'true' : 'false'));
+        toast(on ? t('Surlignage retiré') : t('Verset surligné'), 'success', 1500);
+      } })));
+  const openNote = async () => {
+    const cur = ((await highlights())[key] || {}).n || '';
+    const ta = h('textarea', { rows: 3, placeholder: t('Ce que ce verset me dit…'), 'aria-label': t('Ma note') }, cur);
+    noteBox.replaceChildren(ta, h('div', { class: 'row' },
+      h('button', { type: 'button', class: 'btn primary small', onclick: async () => { paint(await setMark(key, { n: ta.value.trim() })); noteBox.hidden = true; toast(t('Note enregistrée'), 'success', 1500); } }, icon('check', 16), t('Enregistrer')),
+      cur ? h('button', { type: 'button', class: 'btn ghost small', onclick: async () => { paint(await setMark(key, { n: '' })); noteBox.hidden = true; } }, icon('trash', 16), t('Effacer la note')) : null));
+    noteBox.hidden = false;
+    ta.focus();
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(shareLine(tr, b, c, v, txt)); toast(t('Verset copié'), 'success', 1500); }
+    catch { toast(t('Copie impossible sur cet appareil.'), 'error'); }
+  };
+  const ask = () => {
+    try { sessionStorage.setItem('lisaneo:ask', t('Que veut dire {r} : « {x} » ?', { r: ref, x: txt })); } catch {}
+    location.hash = '#/question/b/' + b + '/' + c;
+  };
+  const byId = id => TOOLS.find(x => x[0] === id) || REFS;
+  openSheet({ title: ref, sub: '« ' + (txt.length > 120 ? txt.slice(0, 118) + '…' : txt) + ' »', cls: 'verse-sheet', body: [
+    actionGrid([
+      ['share', t('Partager'), 'ciel', () => { location.hash = '#/partage/v/' + b + '/' + c + '/' + v; }],
+      ['edit', t('Note'), '', openNote],
+      ['copy', t('Copier'), '', copy],
+      ['chat', t('Demander'), 'ciel', ask],
+      ['alpha', t('Mots hébreux / grecs'), 'indigo', () => useTool(byId('mots'))],
+      ['columns', t('Comparer'), 'indigo', () => useTool(byId('comparer'))],
+      ['link', t('Renvois'), 'indigo', () => useTool(REFS)],
+      ['eye', t('Observer'), 'indigo', () => useTool(byId('observer'))]]),
+    swatches, noteBox],
+    onClose: () => el.classList.remove('sel') });
+}
+
+// La petite barre d'outils s'efface quand on lit vers le bas, revient quand on remonte ou en fin de page.
+function autoHide(bar) {
+  let last = window.scrollY, ticking = false;
+  const on = () => {
+    if (!bar.isConnected) { window.removeEventListener('scroll', on); return; }
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const y = window.scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80;
+      if (Math.abs(y - last) < 8) return;
+      bar.classList.toggle('hide', y > last && y > 120 && !end);
+      last = y;
+    });
+  };
+  window.addEventListener('scroll', on, { passive: true });
 }
 
 // Mémorise le premier verset visible (sous la barre du haut), sans déclencher de synchronisation.

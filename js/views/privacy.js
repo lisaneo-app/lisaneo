@@ -8,6 +8,7 @@ export async function privacyView(el) {
   const item = (ic, tone, title, ...body) => h('div', { class: 'pv-row' }, h('span', { class: 'd-ic', 'data-tone': tone }, icon(ic, 18)),
     h('div', {}, h('b', {}, title), ...body.map(p => h('span', {}, p))));
   el.append(
+    h('div', { class: 'photo-band' }, h('img', { src: 'img/maison-jardin.webp', alt: '', loading: 'lazy' })),
     h('section', { class: 'card pv-card' },
       seal('shield', 'heart'),
       h('h1', { class: 'pv-title' }, t('Ici, tout reste chez toi')),

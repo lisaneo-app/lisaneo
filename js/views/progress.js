@@ -1,4 +1,5 @@
 import { h, icon } from '../core/ui.js';
+import { parentLink } from '../core/nav.js';
 import { t, tn, locale } from '../core/i18n.js';
 import { all } from '../core/store.js';
 import { mastery, isDue } from '../core/srs.js';
@@ -21,7 +22,7 @@ export async function progressView(el) {
   const avg = quizzes.length ? Math.round(quizzes.reduce((s, a) => s + a.score / a.total, 0) / quizzes.length * 100) : null;
   const m = [0, 0, 0]; liveCards.forEach(c => m[mastery(c)]++);
 
-  el.append(h('a', { class: 'btn ghost small no-print', href: '#/moi' }, icon('back', 18), t('Mon chemin')), h('h1', {}, t('Mon aventure')), streakCard(st),
+  el.append(parentLink('#/moi', t('Mon chemin')), h('h1', {}, t('Mon aventure')), streakCard(st),
     h('div', { class: 'grid stats', style: { marginBottom: '14px' } },
       h('div', { class: 'card stat' }, h('b', {}, [...st.days].filter(d => d >= dayKey(Date.now() - 29 * DAY)).length), h('span', { class: 'muted small' }, t('jour(s) de découverte sur 30 jours'))),
       h('div', { class: 'card stat' }, h('b', {}, docs.length), h('span', { class: 'muted small' }, t('texte(s) exploré(s)'))),

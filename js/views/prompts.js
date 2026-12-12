@@ -1,4 +1,5 @@
 // Requêtes d'étude (v0.9.6) : onglet « Requêtes IA » des passages bibliques et page #/requetes.
+import { parentLink } from '../core/nav.js';
 import { h, icon, toast } from '../core/ui.js';
 import { t } from '../core/i18n.js';
 import { all } from '../core/store.js';
@@ -73,7 +74,7 @@ export async function promptsView(el) {
   const update = () => cards.querySelectorAll('.prompt-card').forEach(c => c.refresh && c.refresh());
   pick.addEventListener('change', () => { doc = docs.find(d => d.id === pick.value) || null; if (doc) ref.value = doc.title; update(); });
   ref.addEventListener('input', () => { if (doc && ref.value !== doc.title) { doc = null; pick.value = ''; } update(); });
-  el.append(h('a', { class: 'btn ghost small no-print', href: '#/bible' }, icon('back', 18), t('Bible')),
+  el.append(parentLink('#/bible', t('Bible')),
     h('h1', {}, t('Questions à poser')),
     h('div', { class: 'card' },
       docs.length ? h('label', { class: 'field' }, h('span', {}, t('Un passage de ma bibliothèque')), pick) : null,

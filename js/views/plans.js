@@ -76,7 +76,7 @@ export async function plansView(el) {
   const draw = async () => {
     const act = await activePlans();
     const on = new Set(act.map(a => a.plan.id));
-    const blocks = [h('h1', {}, t('Plans de lecture')),
+    const blocks = [h('div', { class: 'photo-band' }, h('img', { src: 'img/grand-pere-fille.webp', alt: '', loading: 'lazy', style: { objectPosition: '50% 30%' } })), h('h1', {}, t('Plans de lecture')),
       h('p', { class: 'muted' }, t('Lis la Bible à ton rythme : chaque jour, quelques chapitres, suivis d’une courte méditation guidée (réfléchir, vivre, prier) et d’un carnet personnel. Coche « J’ai lu » ; chaque lecture compte dans ta série de jours d’étude.'))];
     for (const a of act) {
       const days = planDays(a.plan);

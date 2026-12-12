@@ -1,5 +1,5 @@
 // Rubrique « Retenir » (v1.0, renommée en v1.5) : cartes à revoir (répétition espacée), mots, défis et défi chrono, semaine. Ton doux, sans pression.
-import { h, icon } from '../core/ui.js';
+import { h, icon, photoVar } from '../core/ui.js';
 import { t, tn, locale } from '../core/i18n.js';
 import { all } from '../core/store.js';
 import { isDue } from '../core/srs.js';
@@ -29,20 +29,20 @@ export async function reviewView(el) {
 
   // Carte principale
   if (due.length) {
-    hub.append(h('section', { class: 'hero' },
+    hub.append(h('section', { class: 'hero photo', style: photoVar('cartes-pastel') },
       h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
       h('h1', {}, t('Tes cartes t’attendent, quand tu veux')),
       h('p', { class: 'hero-sub' }, t('Cinq minutes suffisent. Ce que tu retiens aujourd’hui t’accompagnera demain.')),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: start }, icon('play'), t('Commencer en douceur')))));
   } else if (live.length) {
     const next = live.reduce((m, c) => Math.min(m, c.due), Infinity);
-    hub.append(h('section', { class: 'hero' },
+    hub.append(h('section', { class: 'hero photo', style: photoVar('cartes-pastel') },
       h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
       h('h1', {}, t('Tout est à jour, bravo !')),
       h('p', {}, t('Tes cartes reviendront : ') + new Date(next).toLocaleString(locale(), { weekday: 'long', hour: '2-digit', minute: '2-digit' }) + '.'),
       h('p', { class: 'small', style: { margin: 0 } }, t('La répétition espacée fait revenir chaque carte juste avant l’oubli : reviens demain.'))));
   } else {
-    hub.append(h('section', { class: 'hero' },
+    hub.append(h('section', { class: 'hero photo', style: photoVar('cartes-pastel') },
       h('span', { class: 'kicker' }, icon('leaf', 16), t('Un petit moment pour toi')),
       h('h1', {}, t('Aucune carte pour l’instant')),
       h('p', {}, t('Ouvre un texte puis « Mémoriser » › « Flashcards » pour créer tes premières cartes.')),

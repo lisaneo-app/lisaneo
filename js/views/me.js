@@ -1,5 +1,5 @@
 // Rubrique « Mon chemin » (v1.0, adoucie en v1.5.1) : ton aventure, badges à découvrir, réglages et guide.
-import { h, icon } from '../core/ui.js';
+import { h, icon, photoVar } from '../core/ui.js';
 import { t, tn, LANGS, LANG } from '../core/i18n.js';
 import { all } from '../core/store.js';
 import { getScore, fmtPts, POINTS } from '../core/level.js';
@@ -14,7 +14,7 @@ export async function meView(el) {
 
   // v1.5.1 : bandeau chaleureux, le rang reste discret (une petite ligne).
   const started = sc.points > 0 || c.days > 0;
-  el.append(h('section', { class: 'hero' },
+  el.append(h('section', { class: 'hero photo', style: photoVar('collines-fleuries') },
     h('span', { class: 'kicker' }, icon('route', 16), t('Pas à pas')),
     h('h1', {}, started ? t('Ton aventure continue') : t('Ton aventure commence')),
     h('p', { class: 'rank-soft' }, r.name + ' · ' + (r.next ? t('{p} points · encore {d} pour devenir {next}', { p: fmtPts(sc.points), d: fmtPts(r.next - sc.points), next: r.nextName })

@@ -1,6 +1,7 @@
 // Discuter (v1.6, façon messagerie) : #/question (nouvelle conversation), #/question/b/<livre>/<chap> (à propos d'un
 // chapitre de la Bible), #/question/b (dernier chapitre lu), #/question/d/<texte> (à propos d'un texte de la bibliothèque),
 // #/question/c/<conversation> (reprendre), #/question/ia (présentation du compagnon IA, avec tact).
+import { parentLink, previous } from '../core/nav.js';
 import { h, icon, toast, confirmBox, modal, uid } from '../core/ui.js';
 import { t, locale } from '../core/i18n.js';
 import { get, put, getSetting, setSetting } from '../core/store.js';
@@ -224,7 +225,7 @@ async function historyBox(cur, cx, ai, cfg) {
 async function companionPage(el) {
   const ai = await aiReady();
   const cfg = ai ? await aiConfig() : null;
-  el.append(h('a', { class: 'btn ghost small no-print', href: '#/question' }, icon('back', 18), t('Discuter')),
+  el.append(parentLink('#/question', t('Discuter')),
     h('section', { class: 'card pv-card' },
       seal('chat', 'spark'),
       h('h1', { class: 'pv-title' }, t('Un compagnon, si tu le souhaites')),
@@ -266,7 +267,7 @@ export async function chatView(el, args) {
 
   // En-tête façon messagerie
   const top = h('header', { class: 'cw-top' },
-    h('a', { class: 'cw-back', href: cx ? cx.href : '#/', title: t('Retour'), 'aria-label': t('Retour') }, icon(wide() && cx ? 'x' : 'back', 22)),
+    h('a', { class: 'cw-back', href: previous() ? previous().h : cx ? cx.href : '#/', title: t('Retour'), 'aria-label': t('Retour') }, icon(wide() && cx ? 'x' : 'back', 22)),
     logo(),
     h('div', { class: 'cw-who' }, h('b', {}, t('Ton compagnon Lisaneo')),
       h('span', {}, ai ? [h('i', { class: 'cw-dot' }), t('IA {p} · réponses à vérifier', { p: SHORT[cfg.provider] || cfg.p.name })] : t('Sans IA pour l’instant'))),
@@ -389,4 +390,6 @@ export async function chatView(el, args) {
   };
   fit(); vv && vv.addEventListener('resize', fit);
   if (args[0] === 'b' || args[0] === 'd' || !args.length) { if (!matchMedia('(pointer: coarse)').matches) setTimeout(() => ta.focus(), 50); }
+  // v1.7 : question préparée depuis un verset (« Demander » dans la feuille du verset).
+  try { const pre = sessionStorage.getItem('lisaneo:ask'); if (pre) { sessionStorage.removeItem('lisaneo:ask'); ta.value = pre; grow(); setTimeout(() => ta.focus(), 60); } } catch {}
 }

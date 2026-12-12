@@ -29,7 +29,7 @@ export async function libraryView(el) {
     t('Aperçu de démonstration : ici, la Bible en ligne, l’IA, la synchronisation, l’impression et l’installation sont bloquées par la page d’aperçu. Essaie le texte d’exemple ou colle un texte : tout le reste fonctionne. Toutes les fonctions marchent une fois l’application hébergée (voir le Guide).'))));
 
   if (!allDocs.length) {
-    el.append(h('div', { class: 'card empty' }, icon('book', 44),
+    el.append(h('div', { class: 'card empty' }, h('img', { class: 'empty-photo', src: 'img/table-fenetre.webp', alt: '', loading: 'lazy' }),
       h('h2', {}, t('Ta bibliothèque est vide')),
       h('p', {}, t('Ajoute un passage de la Bible (Segond 1910, Darby, Martin) ou colle n’importe quel texte : un cours, un article, des notes…')),
       h('div', { class: 'row', style: { justifyContent: 'center' } },
@@ -37,6 +37,7 @@ export async function libraryView(el) {
         h('a', { class: 'btn', href: '#/ajouter/demo' }, t('Essayer avec un texte d’exemple')))));
     return;
   }
+  el.append(h('div', { class: 'photo-band slim' }, h('img', { src: 'img/amies-lecture.webp', alt: '', loading: 'lazy', style: { objectPosition: '50% 28%' } })));
   let kind = 'all';
   const kinds = [['all', t('Tout')], ['bible', t('Bible')], ['text', t('Autres textes')]];
   const filters = h('div', { class: 'row filters', role: 'radiogroup', 'aria-label': t('Filtrer') });

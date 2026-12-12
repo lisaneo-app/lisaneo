@@ -1,5 +1,5 @@
 // Parcours guidés d'étude (v1.4.0) : #/parcours (mes parcours, en commencer un) et #/parcours/<texte> (les cinq étapes).
-import { h, icon, toast, confirmBox } from '../core/ui.js';
+import { h, icon, toast, confirmBox, photoVar } from '../core/ui.js';
 import { t, tn } from '../core/i18n.js';
 import { get, all } from '../core/store.js';
 import { BOOKS, bookName, parseRef } from '../core/bible.js';
@@ -46,7 +46,7 @@ export async function parcoursView(el, args) {
   const used = new Set(list.map(p => p.docId));
   const free = docs.filter(d => !used.has(d.id)).sort((a, b) => (b.kind === 'bible') - (a.kind === 'bible') || (b.lastOpened || b.updatedAt) - (a.lastOpened || a.updatedAt));
 
-  el.append(h('section', { class: 'hero' },
+  el.append(h('section', { class: 'hero photo', style: photoVar('pont-ruisseau') },
     h('span', { class: 'kicker' }, icon('route', 16), t('Parcours de découverte')),
     h('h1', {}, t('Explore un texte pas à pas')),
     h('p', { class: 'hero-sub' }, t('Cinq étapes simples sur un passage biblique ou n’importe quel texte : lire, observer, comprendre, mémoriser, appliquer. Chaque étape te rapporte des points.')),

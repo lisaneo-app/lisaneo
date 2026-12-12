@@ -1,4 +1,5 @@
 // Étude d'un mot biblique (v0.9) : « #/mot » = recherche (numéro Strong, translittération, sens) ; « #/mot/H7225 » = fiche du mot.
+import { parentLink } from '../core/nav.js';
 import { t, locale, LANG } from '../core/i18n.js';
 import { h, icon, toast } from '../core/ui.js';
 import { get, put } from '../core/store.js';
@@ -545,7 +546,7 @@ async function wordSlides(e, fe, groups, wn, sem, saved) {
 
 // Révision espacée des mots (v0.9.4) : « #/mot/revision ».
 async function reviewWordsPage(el) {
-  el.append(h('div', { class: 'row no-print', style: { marginBottom: '6px' } }, h('a', { class: 'btn ghost small', href: '#/mot' }, icon('back', 18), t('Mots'))),
+  el.append(h('div', { class: 'row no-print', style: { marginBottom: '6px' } }, parentLink('#/mot', t('Mots'), 'btn ghost small')),
     h('h1', {}, t('Revoir mes mots')));
   const cards = await vocabCards();
   const due = cards.filter(c => isDue(c)).sort((a, b) => a.due - b.due);
@@ -585,7 +586,7 @@ async function myWordsCard() {
 
 async function wordPage(el, rawKey) {
   const back = h('div', { class: 'row no-print', style: { marginBottom: '6px' } },
-    h('button', { class: 'btn ghost small', onclick: () => (history.length > 1 ? history.back() : (location.hash = '#/mot')) }, icon('back', 18), t('Retour')),
+    parentLink('#/mot', t('Mots'), 'btn ghost small'),
     h('a', { class: 'btn ghost small', href: '#/mot' }, icon('search', 18), t('Chercher un autre mot')));
   el.append(back);
   let e;
