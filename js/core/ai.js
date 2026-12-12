@@ -3,7 +3,7 @@
 import { t } from './i18n.js';
 import { getSetting, setSetting } from './store.js';
 import { levelInstruction } from './profile.js';
-import { FRAME } from './prompts.js';
+import { FRAME, CHARTER } from './prompts.js';
 
 export const PROVIDERS = {
   anthropic: {
@@ -232,7 +232,7 @@ export async function aiReady() { const c = await aiConfig(); return !!c.key; }
 
 const SYSTEM = t(`Tu es un assistant pédagogique francophone intégré à une application d'étude de textes.
 Tu écris en français clair, structuré et bienveillant. Pour un texte biblique, tu restes fidèle au texte,
-dans une perspective protestante respectueuse, sans inventer de versets : cite seulement des références réelles.
+dans une perspective protestante évangélique respectueuse, sans inventer de versets : cite seulement des références réelles.
 Quand on te demande du JSON, tu réponds uniquement avec du JSON valide, sans texte autour.`);
 
 const MAX_CHARS = 400000;
@@ -246,7 +246,8 @@ export async function ask(prompt, { maxTokens = 16000, onText = null, fast = fal
   if (!navigator.onLine) throw new Error(t('Pas de connexion Internet : l’IA est indisponible hors ligne.'));
   try {
     // Profil de niveau (v0.9.6) : ajouté à la consigne générale pour adapter le ton.
-    let system = SYSTEM + '\n' + FRAME();
+    // v1.6.4 : la charte évangélique de Lisaneo accompagne chaque requête, pour tous les fournisseurs et tous les outils.
+    let system = SYSTEM + '\n' + CHARTER() + '\n' + FRAME();
     try { system += '\n' + await levelInstruction(); } catch {}
     return await c.p.call({ key: c.key, model: c.model, system, prompt, maxTokens, onText, fast, onStatus });
   } catch (e) {
