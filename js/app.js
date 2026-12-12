@@ -27,18 +27,20 @@ import { parcoursView } from './views/parcours.js';
 import { maybeStartTour, helpPop } from './core/tour.js';
 import { maybeWelcome } from './core/privacy.js';
 import { privacyView } from './views/privacy.js';
+import { enter as navEnter, settle as navSettle, markTab, backBtn } from './core/nav.js';
+import { shareView } from './views/share.js';
 
-export const APP_VERSION = '1.6.4';
+export const APP_VERSION = '1.7.0';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // v1.5 : nouveaux noms (Accueil, Bible, Explorer, Retenir, Mon chemin) ; les adresses (#/etudier, #/reviser, #/moi) restent les mêmes.
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
   { href: '#/', rub: 'sun', label: 'Accueil', sub: 'Ton rendez-vous du jour', icon: 'sun', routes: [''] },
-  { href: '#/bible', rub: 'bib', label: 'Bible', sub: 'Lire en un geste', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres'] },
+  { href: '#/bible', rub: 'bib', label: 'Bible', sub: 'Lire en un geste', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres', 'partage'] },
   { href: '#/etudier', rub: 'stu', label: 'Explorer', sub: 'Ma bibliothèque', icon: 'compass', routes: ['etudier', 'doc', 'recherche', 'ajouter', 'recevoir', 'parcours'] },
   { href: '#/reviser', rub: 'rev', label: 'Retenir', sub: 'Cartes et défis', icon: 'cards', routes: ['reviser'] },
-  { href: '#/moi', rub: 'me', label: 'Mon chemin', sub: 'Mes pas, mes badges', icon: 'route', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer', 'confidentialite'] }
+  { href: '#/moi', rub: 'me', label: 'Mon chemin', short: 'Moi', sub: 'Mes pas, mes badges', icon: 'route', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer', 'confidentialite'] }
 ];
 // v1.6 : « Discuter » (ton compagnon) : bulle au centre de la barre du bas, bouton dans la barre latérale.
 const TALK = { href: '#/question', rub: 'bib', label: 'Discuter', sub: 'Ton compagnon', icon: 'chat', routes: ['question'] };
@@ -121,10 +123,10 @@ function buildNav() {
   const talk = talkHref(parse()), talkOn = cur === TALK;
   NAV.forEach((n, i) => {
     const active = n === cur;
-    side.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
+    side.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null, onclick: markTab },
       h('span', { class: 'nav-ic' }, icon(n.icon)), h('span', { class: 'nav-txt' }, t(n.label), h('small', {}, t(n.sub)))));
-    bottom.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
-      h('span', { class: 'nav-ic' }, icon(n.icon, 22)), h('span', { class: 'nav-l' }, t(n.label))));
+    bottom.append(h('a', { href: n.href, 'data-rub': n.rub, class: active ? 'active' : '', 'aria-current': active ? 'page' : null, onclick: markTab },
+      h('span', { class: 'nav-ic' }, icon(n.icon, 22)), h('span', { class: 'nav-l' }, t(n.short || n.label))));
     if (i === 1) bottom.append(h('a', { href: talk, class: 'talk' + (talkOn ? ' active' : ''), 'aria-current': talkOn ? 'page' : null, title: t('Discuter avec ton compagnon') },
       h('span', { class: 'talk-btn' }, icon('chat', 25)), h('span', { class: 'nav-l' }, t('Discuter'))));
   });
@@ -140,17 +142,19 @@ function buildNav() {
 async function topBar(route) {
   const n = rubOf(route);
   const home = n.href === '#/';
-  const score = null;
-  const add = (home || route === 'etudier') ? h('a', { class: 'top-add', href: '#/ajouter', title: t('Ajouter un texte'), 'aria-label': t('Ajouter un texte') }, icon('plus', 20)) : null;
-  return h('div', { class: 'topbar' },
+  // v1.7 : en-tête allégé. Écran d'une rubrique : titre et aide. Écran secondaire : « ‹ écran précédent ».
+  // Le choix de la langue et la synchronisation restent à l'accueil (et dans Mon chemin pour la synchronisation).
+  const root = home || NAV.some(x => x.href === '#/' + route) || (route === 'bible');
+  const back = root && route !== 'bible' ? null : backBtn();
+  const add = home || route === 'etudier' ? h('a', { class: 'top-add', href: '#/ajouter', title: t('Ajouter un texte'), 'aria-label': t('Ajouter un texte') }, icon('plus', 20)) : null;
+  return h('div', { class: 'topbar' + (back ? ' has-back' : '') },
     home ? logoEl('logo', 'top') : null,
-    // v1.5.1 : sur l'accueil du téléphone, le nom et le slogan à côté du logo.
-    home ? h('span', { class: 'top-brand' }, h('b', { class: 'wordmark' }, 'Lisaneo'), h('small', {}, SLOGAN())) : null,
-    h('span', { class: 'title' }, t(n.label)),
-    // Bulle d'aide de la rubrique (v1.1).
-    h('button', { class: 'help-btn', type: 'button', title: t('Aide : {r}', { r: t(n.label) }), 'aria-label': t('Aide : {r}', { r: t(n.label) }), 'aria-expanded': 'false',
+    home ? h('span', { class: 'top-brand' }, h('b', { class: 'wordmark' }, 'Lisaneo')) : null,
+    back,
+    back ? null : h('span', { class: 'title' }, t(n.label)),
+    back ? null : h('button', { class: 'help-btn', type: 'button', title: t('Aide : {r}', { r: t(n.label) }), 'aria-label': t('Aide : {r}', { r: t(n.label) }), 'aria-expanded': 'false',
       onclick: e => helpPop(e.currentTarget, n.rub) }, '?'),
-    h('span', { class: 'spacer' }), syncPill, add, langSwitch());
+    h('span', { class: 'spacer' }), home || route === 'moi' ? syncPill : null, add, home ? langSwitch() : null);
 }
 
 // Pastille sur l'icône de l'application installée (Android, ordinateur ; ignoré ailleurs).
@@ -167,13 +171,14 @@ let renderToken = 0;
 async function render() {
   const token = ++renderToken;
   const { name, args } = parse();
+  const kind = navEnter(); // v1.7 : pile de retour
   buildNav(); // v1.5.1 : plus aucun compteur de cartes dans la navigation
   setBadge(0); // v1.5 : plus de compteur sur l'icône de l'application (accueil sans pression)
   const view = h('div', { class: 'view' });
   document.body.classList.remove('has-dock', 'chat-mode'); // v1.6 : écran de discussion plein écran // barre d'outils de la Bible (v1.5) : seulement sur la lecture
   const top = await topBar(name);
   try {
-    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView, mysteres: mysteriesView, question: chatView, parcours: parcoursView, confidentialite: privacyView };
+    const views = { '': todayView, etudier: libraryView, bible: bibleView, moi: meView, ajouter: importView, doc: docView, reviser: reviewView, progres: progressView, reglages: settingsView, guide: guideView, recherche: searchView, recevoir: receiveView, mot: wordView, appairer: pairView, plans: plansView, 'partage-mot': wordShareView, requetes: promptsView, mysteres: mysteriesView, question: chatView, parcours: parcoursView, confidentialite: privacyView, partage: shareView };
     const fn = views[name] || todayView;
     await fn(view, args);
   } catch (e) {
@@ -183,7 +188,11 @@ async function render() {
   if (token !== renderToken) return; // une navigation plus récente a eu lieu
   document.body.dataset.rub = rubOf(name).rub;
   clear(main).append(top, view);
-  window.scrollTo(0, 0);
+  if (kind !== 'back' && kind !== 'same') window.scrollTo(0, 0);
+  // Titre de l'écran, repris par le bouton retour de l'écran suivant.
+  const h1 = view.querySelector('h1, .rb-title, .cw-who b');
+  const isRoot = NAV.some(x => x.href === '#/' + name) && !args.length;
+  navSettle(view.dataset.navTitle || (isRoot ? t(rubOf(name).label) : (h1 && h1.textContent)) || t(rubOf(name).label));
 }
 
 async function applyTheme() {
