@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.6.3
+# Guide de Lisaneo — version 1.6.4
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -166,6 +166,7 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - Boutons **Ajouter aux flashcards**, **Imprimer / PDF**, **Diaporama** (à projeter en groupe) et **Partager** (tes notes, versets clés et synthèse dans un lien ou un QR code).
 - **Mes mots** : tes mots surlignés ou annotés, et « Revoir mes mots » (aussi dans Retenir → Mes mots).
 - Case **« Afficher l'anglais »** : ajoute, pour qui le souhaite, le sens anglais, l'origine en anglais et les définitions complètes des lexiques. Sources : STEPBible.org (Tyndale House, CC BY 4.0), dictionnaire de Strong (domaine public, OpenScriptures CC BY-SA), Louis Segond 1910 (domaine public) ; définitions françaises : projet « Bible Strong » (adaptations de STEPBible / Abbott-Smith CC BY 4.0, du LSJ CC BY-SA 4.0 et du dictionnaire de Strong CC BY-SA 3.0).
+- **Approfondir sur d'autres sites** : en bas de la fiche d'un mot, des liens ouvrent directement ce mot sur des sites gratuits spécialisés, en français (Concordance.bible, Lueur.org, Bible.audio, EMCI TV) et en anglais (Bible Hub, Blue Letter Bible, STEP Bible). L'onglet Mots propose aussi le chapitre en interlinéaire (Bible Hub, STEP Bible), et la page « Mots hébreux et grecs » présente tous ces sites, avec BiblIndex. Ils s'ouvrent dans un nouvel onglet ; Lisaneo n'en copie rien.
 
 ### 17. Questions à poser (avec l'IA de ton choix)
 - Six questions prêtes à poser, avec ton passage déjà inséré : **Observer le texte (5 W + H)**, **Contexte historique et culturel**, **Structure et idée principale**, **Mots-clés et traductions**, **Liens avec d'autres passages** et **Méditation ou partage en groupe**.
@@ -185,7 +186,7 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **Gemini (gratuit, conseillé pour commencer)** : sur aistudio.google.com, « Get API key » → « Create API key » (aucune carte bancaire). Modèle conseillé : **Gemini Flash** ; si le quota gratuit est atteint, patiente une minute ou choisis **Gemini Flash-Lite**, encore plus rapide. Gemini Pro, plus lent, n’est utile que pour les analyses longues.
 - **Claude** (console.anthropic.com) et **OpenAI** (platform.openai.com) : facturés à l'usage, séparément des abonnements. Fixe un plafond de dépenses.
 - **Mon profil de lecteur** (Mon chemin) : choisis ton niveau, **Débutant**, **Intermédiaire** ou **Avancé**. L'IA adapte son ton et la profondeur de ses explications. Le niveau suit tes autres appareils ; sans IA, il ne change rien.
-- **Cadre des réponses** : l'IA de Lisaneo observe d'abord le texte (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter, distingue ce que dit le texte de son interprétation, cite uniquement des versets de Bibles protestantes, n'invente rien (elle doit dire quand elle n'est pas sûre) et suit une approche historique et littéraire.
+- **Cadre des réponses** : l'IA de Lisaneo observe d'abord le texte (qui, quoi, quand, où, pourquoi, comment ?) avant de l'interpréter, distingue ce que dit le texte de son interprétation, cite uniquement des versets de Bibles protestantes, n'invente rien (elle doit dire quand elle n'est pas sûre) et suit une approche historique et littéraire. Une **charte** fixe ces règles et les valeurs chrétiennes protestantes de Lisaneo : elle accompagne chaque demande, quel que soit le fournisseur (Gemini, Claude, OpenAI) et quel que soit l'outil (discussion, fiches, quiz, cartes, mots…), et elle est ajoutée aux questions que tu copies vers une autre IA.
 - La clé reste sur l'appareil, n'est jamais synchronisée et n'est envoyée qu'au fournisseur choisi : colle-la sur chaque appareil. Les réponses de l'IA peuvent contenir des erreurs : vérifie toujours avec le texte.
 
 ### 20. Mon chemin : ton aventure, ton rythme et tes réglages
@@ -212,4 +213,5 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **La synchronisation** (si tu l'actives) : tes données, sans tes clés, vont dans un « Gist secret » de ton propre compte GitHub, non public ; garde son adresse pour toi.
 - **Les PDF et photos** sont lus sur ton appareil (les outils de lecture sont téléchargés une fois depuis jsDelivr).
 - **Un lien de partage** contient le texte lui-même, après le signe « # » de l'adresse : cette partie n'est jamais transmise au site. Toute personne qui a le lien peut lire le texte.
+- **Les sites d'étude extérieurs** (fiche d'un mot, onglet Mots) : un lien ouvre le site dans un nouvel onglet ; seul le numéro du mot ou du chapitre figure dans l'adresse.
 - **L'application** est servie par GitHub Pages, qui voit l'adresse IP de l'appareil (comme tout site) mais rien de ce que tu écris. Les polices sont incluses dans l'application.

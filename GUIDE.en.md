@@ -1,4 +1,4 @@
-# Lisaneo guide — version 1.6.3
+# Lisaneo guide — version 1.6.4
 
 *Lisaneo - Savour every text, the Bible above all*
 
@@ -166,6 +166,7 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **Add to flashcards**, **Print / PDF**, **Slideshow** (to show to a group) and **Share** (your notes, key verses and synthesis in a link or QR code) buttons.
 - **My words**: your highlighted or annotated words, and “Review my words” (also in Remember → My words).
 - **“Show English”** box: English meanings and lexicon definitions. Sources: STEPBible.org (Tyndale House, CC BY 4.0), Strong's dictionary (public domain, OpenScriptures CC BY-SA), Louis Segond 1910 (public domain).
+- **Go deeper on other sites**: at the bottom of a word page, links open that word directly on free specialist sites, in English (Bible Hub, Blue Letter Bible, STEP Bible) and in French (Concordance.bible, Lueur.org, Bible.audio, EMCI TV). The Words tab also offers the chapter as an interlinear (Bible Hub, STEP Bible), and the “Hebrew and Greek words” page presents all these sites, with BiblIndex. They open in a new tab; Lisaneo copies nothing from them.
 
 ### 17. Questions to ask (with the AI of your choice)
 - Six ready-made questions to ask, with your passage already filled in: **Observe the text (5 W + H)**, **Historical and cultural context**, **Structure and main idea**, **Key words and translations**, **Links with other passages** and **Reflection or group sharing**.
@@ -185,7 +186,7 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **Gemini (free, recommended to start)**: at aistudio.google.com, “Get API key” → “Create API key” (no credit card). Recommended model: **Gemini Flash**; if the free quota is reached, wait a minute or choose **Gemini Flash-Lite**, even faster. Gemini Pro, slower, is only useful for long analyses.
 - **Claude** (console.anthropic.com) and **OpenAI** (platform.openai.com): pay-as-you-go, separate from subscriptions. Set a spending limit.
 - **My reader profile** (My journey): choose your level, **Beginner**, **Intermediate** or **Advanced**. The AI adapts its tone and the depth of its explanations. Your level follows your other devices; without AI, it changes nothing.
-- **Answer rules**: Lisaneo's AI first observes the text (who, what, when, where, why, how?) before interpreting it, distinguishes what the text says from its interpretation, quotes only verses from Protestant Bibles, invents nothing (it must say when it is not sure) and follows a historical and literary approach.
+- **Answer rules**: Lisaneo's AI first observes the text (who, what, when, where, why, how?) before interpreting it, distinguishes what the text says from its interpretation, quotes only verses from Protestant Bibles, invents nothing (it must say when it is not sure) and follows a historical and literary approach. A **charter** sets these rules and Lisaneo's Protestant Christian values: it goes with every request, whatever the provider (Gemini, Claude, OpenAI) and whatever the tool (chat, summaries, quizzes, maps, words…), and it is added to the questions you copy to another AI.
 - The key stays on the device, is never synced and is only sent to the chosen provider: paste it on each device. AI answers can contain mistakes: always check against the text.
 
 ### 20. My journey: your adventure, your rhythm and your settings
@@ -212,4 +213,5 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **Sync** (if you turn it on): your data, without your keys, goes to a “secret Gist” in your own GitHub account, which is not public; keep its address to yourself.
 - **PDFs and photos** are read on your device (the reading tools are downloaded once from jsDelivr).
 - **A share link** contains the text itself, after the “#” sign of the address: this part is never sent to the website. Anyone with the link can read the text.
+- **External study sites** (word page, Words tab): a link opens the site in a new tab; only the word or chapter number appears in the address.
 - **The app** is served by GitHub Pages, which sees the device's IP address (like any website) but nothing you write. The fonts are included in the app.
