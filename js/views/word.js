@@ -17,6 +17,7 @@ import { getWordNote, saveWordNote, allWordNotes, vocabCards } from '../core/wor
 import { logWordStudy } from '../core/streak.js';
 import { shareWordPanel } from './wordshare.js';
 import { frOrigin, originRefs } from '../core/wordorigin.js';
+import { wordLinksCard, sitesCard } from '../core/links.js';
 
 export async function wordView(el, [key, q]) {
   await loadShowEn();
@@ -87,6 +88,7 @@ async function searchPage(el, initial = '') {
       h('button', { class: 'btn ghost', onclick: e => top('H', 50, e.currentTarget) }, icon('cards', 18), t('Flashcards : 50 mots hébreux fréquents')),
       h('button', { class: 'btn ghost', onclick: e => top('G', 50, e.currentTarget) }, icon('cards', 18), t('Flashcards : 50 mots grecs fréquents'))),
     out,
+    sitesCard(),
     h('p', { class: 'muted small' }, t('Données : STEPBible.org (Tyndale House, CC BY 4.0) et dictionnaire de Strong (domaine public). Les définitions des lexiques sont en anglais.'), LANG === 'fr' ? [' ', t(FR_SOURCE)] : null));
   setTimeout(() => input.focus(), 50);
   if (initial) run();
@@ -711,6 +713,9 @@ async function wordPage(el, rawKey) {
   el.append(h('div', { class: 'card' }, h('h2', {}, t('Perspective eschatologique')),
     h('p', { class: 'muted small' }, t('Occurrences dans les passages prophétiques et eschatologiques (liste indicative : {l}).', { l: t(ESCHATO_NOTE) })),
     escha.length ? refList(escha, 400, tools) : h('p', { class: 'muted' }, t('Aucune occurrence dans ces passages.'))));
+
+  // Sites extérieurs gratuits (v1.6.4) : liens directs vers ce mot.
+  el.append(wordLinksCard(e, first ? vidParts(first) : null));
 
   if (LANG === 'fr') el.append(h('p', { class: 'muted small' }, t(DEF_SOURCE)));
   el.append(h('p', { class: 'muted small' }, t('Données : STEPBible.org (Tyndale House, CC BY 4.0) ; dictionnaire de Strong (domaine public, version OpenScriptures CC BY-SA). Versets affichés : {v}.', { v: trName() })));

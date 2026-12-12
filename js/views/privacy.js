@@ -23,6 +23,7 @@ export async function privacyView(el) {
       item('sync', 'sarcelle', t('La synchronisation (si tu l’actives)'), t('Tes données, sans tes clés, sont copiées dans un « Gist secret » de ton propre compte GitHub. Il n’est pas public ni listé, mais une personne qui aurait son adresse exacte pourrait le lire : garde-la pour toi.')),
       item('image', 'ambre', t('Lire un PDF ou une photo'), t('Les outils de lecture (pdf.js et Tesseract) sont téléchargés une fois depuis jsDelivr. Tes fichiers, eux, sont lus sur ton appareil et ne sont envoyés nulle part.')),
       item('share', 'rose', t('Partager un texte'), t('Le lien ou le QR code contient le texte lui-même, après le « # » de l’adresse : cette partie n’est jamais envoyée à un serveur. Seules les personnes à qui tu le donnes peuvent l’ouvrir.')),
+      item('external', 'ambre', t('Les sites d’étude extérieurs'), t('Depuis la fiche d’un mot ou l’onglet Mots, des liens ouvrent des sites gratuits (Lueur.org, Bible Hub…) dans un nouvel onglet. Seul le numéro du mot ou du chapitre figure dans l’adresse ; rien d’autre ne leur est envoyé.')),
       item('globe', 'ciel', t('L’application elle-même'), t('Lisaneo est servi par GitHub Pages. Comme pour tout site, GitHub voit l’adresse IP de l’appareil qui télécharge l’application, mais rien de ce que tu y écris. Les polices sont incluses dans l’application.'))),
     h('h2', { class: 'sec-h' }, t('Tu gardes la main')),
     h('section', { class: 'card' },
