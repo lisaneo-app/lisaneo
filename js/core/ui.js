@@ -18,6 +18,9 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
+// v1.7 : photo de fond d'un bandeau (adresse complète : une adresse relative dans une variable CSS serait lue depuis css/).
+export const photoVar = name => '--ph:url("' + new URL('img/' + name + '.webp', document.baseURI).href + '")';
+
 export function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
 
 // action (facultatif, v0.9.1) : { label, onClick } affiche un bouton dans le message (ex. « Annuler »).
