@@ -4,6 +4,7 @@ import { t, LANG } from '../core/i18n.js';
 import { h, icon, toast } from '../core/ui.js';
 import { splitVerses } from '../core/bible.js';
 import { docRef, docTranslation } from '../core/xref.js';
+import { chapterLinks } from '../core/links.js';
 import { wordColors } from '../core/wordnotes.js';
 import { bookWords, bookFr, entry, isContentWord, strongLabel, addVocab, verseWords, verseFr, loadShowEn, showEn, setShowEn, translit, FR_SOURCE, frGloss, frGlosses, wordIndex, langLabel, kindLabel } from '../core/words.js';
 
@@ -135,6 +136,7 @@ export default {
       kw,
       ...cards,
       nums.length > 60 ? h('p', { class: 'muted small' }, t('Seuls les 60 premiers versets sont affichés.')) : null,
+      chapterLinks(r.book, r.chapter),
       h('p', { class: 'muted small' }, t('Texte original et analyse : STEPBible.org (Tyndale House, licence CC BY 4.0).'), LANG === 'fr' ? [' ', t(FR_SOURCE)] : null)].filter(Boolean));
   }
 };
