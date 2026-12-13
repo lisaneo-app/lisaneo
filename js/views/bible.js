@@ -304,7 +304,6 @@ function moreCard() {
   const tile = (href, ic, tone, title, sub) => h('a', { class: 'more-row', href }, tileIc(ic, null, true, tone), h('span', { class: 'tool-t' }, h('b', {}, t(title)), h('span', {}, t(sub))), icon('next', 18));
   return h('div', { class: 'card more-card' }, h('div', { class: 'kicker-s' }, t('Encore plus pour ta lecture')),
     tile('#/plans', 'calendar', 'sarcelle', 'Plans de lecture', 'Un peu chaque jour, avec une méditation'),
-    tile('#/mysteres', 'gift', 'violet', 'Les trésors de la Bible', 'Révélations, prophéties, versets difficiles'),
     tile('#/mot', 'alpha', 'indigo', 'Mots hébreux et grecs', 'Chercher un mot, mes mots'),
     tile('#/parcours', 'route', 'framboise', 'Parcours de découverte', 'Pas à pas : lire, observer, comprendre…'),
     tile('#/requetes', 'spark', 'lavande', 'Questions à poser', 'Des questions prêtes pour l’IA'),

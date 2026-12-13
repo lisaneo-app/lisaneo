@@ -106,7 +106,7 @@ export async function todayView(el) {
   const path = paths.find(p => nextStep(p));
   const slides = [
     slide({ img: 'lavande-soleil', pos: '50% 18%', kicker: t('Trésor du jour') + ' · ' + t(seriesOf(tm).name), title: x.t, sub: refText(mainRef(tm)) + (done.has(tm.id) ? ' · ' + t('Médité') : ''), href: '#/mysteres',
-      acts: [['book', t('Découvrir'), '#/mysteres'], ['share', t('Partager'), '#/partage/t/' + tm.id], ['gift', t('Tous les trésors'), '#/mysteres']] }),
+      acts: [['book', t('Découvrir'), '#/mysteres'], ['share', t('Partager'), '#/partage/t/' + tm.id]] }),
     slide({ img: 'carnet-plume', pos: '50% 50%', kicker: t('Mot du jour'), title: [h('span', { class: 'orig', lang: w.he ? 'he' : 'grc', dir: w.he ? 'rtl' : null }, w.orig), ' ', w.tr],
       sub: w.gloss, href: '#/mot/' + w.key, acts: [['alpha', t('Découvrir le mot'), '#/mot/' + w.key], ['search', t('Mes mots'), '#/mot']] }),
     path ? slide({ img: 'sentier-soleil', kicker: t('Mon parcours'), title: path.title || t('Texte'), sub: t('étape {n} sur {m}', { n: STEPS.indexOf(nextStep(path)) + 1, m: STEPS.length }), href: '#/parcours/' + path.docId,
@@ -155,7 +155,7 @@ export async function todayView(el) {
       tile('#/bible/livres/' + (bk + 1), 'cerisier-verset', t('Un livre à découvrir'), bookName(bk)),
       tile('#/reviser', 'cartes-pastel', t('Retenir'), due ? tn(due, '{n} carte t’attend', '{n} cartes t’attendent') : t('Cartes et défis')),
       tile('#/plans', 'plage-story', t('Plans de lecture'), t('Un peu chaque jour')),
-      tile('#/mysteres', 'ciel-verset', t('Les trésors de la Bible'), tn(done.size, '{n} médité', '{n} médités'))));
+      tile('#/mot', 'ciel-verset', t('Mots hébreux et grecs'), t('Chercher un mot, mes mots'))));
 
   // Quand tu veux : sans pression.
   const soft = [];

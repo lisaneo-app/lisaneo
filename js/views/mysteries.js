@@ -1,10 +1,12 @@
-// Trésor du jour (v1.3) : carte sur « Aujourd'hui » et page #/mysteres (les quatre séries, filtre par série).
+// Trésor du jour (v1.3) : carte sur « Aujourd'hui » et écran #/mysteres.
+// v1.8.1 : plus de liste des trésors. Seul le trésor du jour est visible (les quatre séries alternent, le cycle de 364 jours reboucle) ;
+// rien ne permet de lire les trésors à venir.
 import { parentLink } from '../core/nav.js';
 import { h, icon, toast } from '../core/ui.js';
-import { t, tn } from '../core/i18n.js';
+import { t } from '../core/i18n.js';
 import { all, logActivity } from '../core/store.js';
 import { textOf, refText, mainRef, crossRefs, readHref } from '../core/mysteries.js';
-import { SERIES, todayTreasure, seriesOf, ALL_TREASURES } from '../core/treasures.js';
+import { todayTreasure, seriesOf } from '../core/treasures.js';
 import { tileIc } from './today.js';
 
 // v1.1.5 : les citations bibliques (« … » ou “…”) en italique discret, pour que l'essentiel ressorte.
@@ -19,7 +21,7 @@ export async function meditated() {
 
 // Carte d'un trésor. « full » : texte complet ; sinon le texte se déplie au clic.
 export function mysteryCard(m, { done, today = false, full = true, onDone } = {}) {
-  const s = seriesOf(m), x = textOf(m), i = s.items.indexOf(m), N = s.items.length, ref = mainRef(m);
+  const s = seriesOf(m), x = textOf(m), ref = mainRef(m);
   const btn = h('button', { class: 'btn small' + (done ? ' ghost' : ' primary'), type: 'button', disabled: done || null,
     onclick: async () => {
       btn.disabled = true;
@@ -38,11 +40,12 @@ export function mysteryCard(m, { done, today = false, full = true, onDone } = {}
     h('div', { class: 'row' },
       h('a', { class: 'btn small', href: readHref(ref) }, icon('book', 16), t('Lire le passage')),
       btn));
+  // v1.8.1 : partager directement, en bas de l'explication (seulement le trésor du jour)
+  if (today) body.append(h('a', { class: 'btn primary myst-share', href: '#/partage/t/' + m.id }, icon('share', 18), t('Partager ce trésor')));
   const card = h('article', { class: 'card myst-card' + (today ? ' today' : '') + (done ? ' done' : ''), 'data-rub': s.rub, 'data-serie': s.id, id: 'm-' + m.id },
     h('div', { class: 'myst-head' }, tileIc(s.icon, s.rub),
       h('div', { style: { flex: 1, minWidth: 0 } },
-        h('div', { class: 'kicker-s' }, today ? t('Trésor du jour') + ' · ' + t(s.name) : t(s.name),
-          h('span', { class: 'muted' }, ' · ' + t('{n} sur {N}', { n: i + 1, N }))),
+        h('div', { class: 'kicker-s' }, today ? t('Trésor du jour') + ' · ' + t(s.name) : t(s.name)),
         h('h3', {}, x.t),
         h('div', { class: 'muted small' }, refText(ref))),
       done ? h('span', { class: 'chip accent', title: t('Médité') }, icon('check', 14)) : null));
@@ -62,29 +65,15 @@ export function mysteryCard(m, { done, today = false, full = true, onDone } = {}
 export async function todayMystery() {
   const m = todayTreasure();
   const done = (await meditated()).has(m.id);
-  return [h('div', { class: 'sec-h row between' }, h('h2', { style: { margin: 0 } }, t('Trésor du jour')),
-    h('a', { class: 'small strong', href: '#/mysteres', 'data-rub': 'bib' }, t('Tous les trésors'))),
+  return [h('div', { class: 'sec-h' }, h('h2', { style: { margin: 0 } }, t('Trésor du jour'))),
     mysteryCard(m, { done, today: true })];
 }
 
-// Page #/mysteres[/<série>] : le trésor du jour, puis une série au choix (par défaut celle du jour).
-export async function mysteriesView(el, args = []) {
-  const done = await meditated();
+// Écran #/mysteres (aussi les anciens liens #/mysteres/<série>) : uniquement le trésor du jour.
+export async function mysteriesView(el) {
   const tm = todayTreasure();
-  const cur = SERIES.find(s => s.id === args[0]) || seriesOf(tm);
-  const n = ALL_TREASURES.filter(m => done.has(m.id)).length;
-  const sn = cur.items.filter(m => done.has(m.id)).length;
-  el.append(parentLink('#/bible', t('Bible')),
-    h('h1', {}, t('Les trésors de la Bible')),
-    h('p', { class: 'muted' }, t('Chaque jour, un trésor de la Bible t’est expliqué, à tour de rôle : une révélation, une Écriture citée par Jésus, une prophétie accomplie, un verset difficile.')),
-    h('div', { class: 'card soft row between' }, h('span', {}, tn(n, '{n} trésor médité sur {N}', '{n} trésors médités sur {N}', { N: ALL_TREASURES.length })),
-      h('div', { class: 'progress', style: { flex: '1 1 140px', margin: 0 } }, h('i', { style: { width: Math.round(n / Math.max(1, ALL_TREASURES.length) * 100) + '%' } }))),
-    h('h2', { class: 'sec-h' }, t('Aujourd’hui')),
-    mysteryCard(tm, { done: done.has(tm.id), today: true }),
-    h('div', { class: 'row myst-filter', role: 'tablist' }, SERIES.filter(s => s.items.length).map(s => h('a', {
-      class: 'chip' + (s === cur ? ' on' : ''), href: '#/mysteres/' + s.id, 'data-rub': s.rub, role: 'tab', 'aria-selected': s === cur ? 'true' : 'false'
-    }, icon(s.icon, 14), t(s.plural), h('span', { class: 'muted' }, ' ' + s.items.length)))),
-    h('div', { class: 'row between sec-h' }, h('h2', { style: { margin: 0 } }, t(cur.plural)),
-      h('span', { class: 'muted small' }, tn(sn, '{n} médité sur {N}', '{n} médités sur {N}', { N: cur.items.length }))),
-    ...cur.items.filter(m => m !== tm).map(m => mysteryCard(m, { done: done.has(m.id), full: false })));
+  el.append(parentLink('#/', t('Accueil')),
+    h('h1', {}, t('Trésor du jour')),
+    h('p', { class: 'muted' }, t('Chaque jour, un nouveau trésor de la Bible t’est expliqué, à tour de rôle : une révélation, une Écriture citée par Jésus, une prophétie accomplie, un verset difficile. Reviens demain pour découvrir le suivant.')),
+    mysteryCard(tm, { done: (await meditated()).has(tm.id), today: true }));
 }

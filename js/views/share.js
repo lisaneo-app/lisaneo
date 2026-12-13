@@ -7,7 +7,7 @@ import { h, icon, toast, spinner } from '../core/ui.js';
 import { t } from '../core/i18n.js';
 import { getSetting, setSetting } from '../core/store.js';
 import { TRANSLATIONS, BOOKS, defaultTranslation, fetchChapter } from '../core/bible.js';
-import { treasureById } from '../core/treasures.js';
+import { treasureById, todayTreasure } from '../core/treasures.js';
 import { textOf, mainRef, refText, readHref } from '../core/mysteries.js';
 import { chapLabel, verseText, verseRef } from './bible.js';
 
@@ -128,7 +128,7 @@ export async function shareView(el, args = []) {
   el.classList.add('share-view');
   const box = h('div', {}, spinner(t('Préparation…')));
   el.append(h('h1', { class: 'share-h1' }, t('Partager')), box);
-  let quote = '', ref = '', text = '', link = SITE, name = 'lisaneo';
+  let quote = '', ref = '', text = '', link = SITE, name = 'lisaneo', title = '';
   try {
     if (args[0] === 'v') {
       const b = +args[1], c = +args[2], v = +args[3];
@@ -142,13 +142,15 @@ export async function shareView(el, args = []) {
       text = '« ' + quote + ' »\n' + verseRef(b, c, v) + ' (' + trName(tr) + ')';
       name = 'lisaneo-' + chapLabel(b, c).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-') + '-' + v;
       el.querySelector('h1').textContent = t('Partager ce verset');
-    } else if (args[0] === 't' && treasureById(args[1])) {
+    } else if (args[0] === 't' && treasureById(args[1]) && args[1] === todayTreasure().id) { // v1.8.1 : seulement le trésor du jour
       const m = treasureById(args[1]), x = textOf(m), r = mainRef(m);
       quote = x.rv ? x.rv : x.t;
       if (quote.length > 260) quote = quote.slice(0, 257).replace(/\s+\S*$/, '') + '…';
       ref = x.t + ' · ' + refText(r);
-      link = SITE + readHref(r);
-      text = x.t + '\n' + (x.rv || '') + '\n' + refText(r);
+      // v1.8.1 : un message chaleureux ; l'adresse (courte) seulement à la fin, pour ouvrir Lisaneo.
+      link = SITE;
+      title = t('Je te partage le trésor du jour');
+      text = t('Je te partage le trésor du jour ✨') + '\n« ' + x.t + ' » (' + refText(r) + ')' + (x.rv ? '\n' + x.rv : '') + '\n\n' + t('À découvrir sur Lisaneo :');
       name = 'lisaneo-tresor-' + m.id;
       el.querySelector('h1').textContent = t('Partager ce trésor');
     } else throw new Error(t('Rien à partager ici.'));
@@ -183,13 +185,13 @@ export async function shareView(el, args = []) {
   const sendImage = async () => {
     try {
       const file = new File([await blob()], name + '.png', { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + '\n' + link }); return; }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + '\n' + link, ...(title ? { title } : {}) }); return; }
       await save();
       toast(t('Image enregistrée. Tu peux l’envoyer depuis tes photos ou tes fichiers.'), 'success', 6000);
     } catch (e) { if (e && e.name !== 'AbortError') toast(t('Partage impossible : ') + e.message, 'error'); }
   };
   const sendText = async () => {
-    if (navigator.share) { try { await navigator.share({ text, url: link }); } catch (e) { if (e && e.name !== 'AbortError') copyText(); } }
+    if (navigator.share) { try { await navigator.share({ text: text + '\n' + link, ...(title ? { title } : {}) }); } catch (e) { if (e && e.name !== 'AbortError') copyText(); } }
     else copyText();
   };
 
