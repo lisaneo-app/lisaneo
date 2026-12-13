@@ -1758,3 +1758,6 @@ body.home-tint { background-image: linear-gradient(180deg, color-mix(in srgb, va
 :root[data-theme="dark"] body.home-tint { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint) 30%, var(--bg)) 0px, color-mix(in srgb, var(--tint) 12%, var(--bg)) 320px, var(--bg) 640px); }
 @media (prefers-reduced-motion: reduce) { body.home-tint { transition: none; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.home-tint { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint) 30%, var(--bg)) 0px, color-mix(in srgb, var(--tint) 12%, var(--bg)) 320px, var(--bg) 640px); } }
+
+/* v1.8.1 : bouton Partager en bas du trésor du jour */
+.myst-share { display: flex; width: 100%; justify-content: center; margin-top: 14px; }
