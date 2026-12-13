@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.7.0
+# Guide de Lisaneo — version 1.8.0
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -57,7 +57,7 @@ En haut de chaque écran : le titre de la rubrique, le bouton **+** pour ajouter
 ### 4. Accueil
 L'accueil est aéré et illustré de photos lumineuses ; il commence par ce qui donne envie, sans notes ni compteurs :
 - **Salutation** du moment (bonjour, bon après-midi, bonsoir) et la date.
-- **Le carrousel** : quatre grandes cartes en photo à faire glisser du doigt (les points dessous indiquent où tu en es) :
+- **Le carrousel** : quatre grandes cartes en photo à faire glisser du doigt (les points dessous indiquent où tu en es). Le haut de l'écran prend, en léger dégradé, la couleur de la carte affichée :
   - le **Trésor du jour** : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile (voir partie 15), avec « Découvrir », « Partager » et « Tous les trésors » ;
   - le **mot du jour** (hébreu ou grec) ;
   - ton **parcours de découverte** ;
@@ -102,7 +102,7 @@ Lisaneo se souvient du dernier outil utilisé dans chaque famille. Le bouton **P
 - **Surligner un verset** : dans un passage biblique, **touche le numéro du verset** : il est surligné en entier, dans la dernière couleur choisie. Touche ensuite le verset surligné pour changer sa couleur (jaune, vert, bleu, rose), écrire une note ou le supprimer.
 - **Surligner un passage** : sélectionne quelques mots ou plusieurs versets (appui long sur téléphone), puis touche une couleur ou « Note ».
 - Tes surlignages et notes sont listés sous le texte (touches-en un pour y aller), se synchronisent avec tes autres appareils et apparaissent à l'impression.
-- **Écouter** : lecture à voix haute avec la voix de ton appareil (gratuite, souvent hors ligne), verset par verset ou phrase par phrase, le passage en cours surligné ; pause, vitesse et voix réglables.
+- **Écouter** : lecture à voix haute avec la voix de ton appareil (gratuite, souvent hors ligne), verset par verset ou phrase par phrase, le passage en cours surligné ; pause, vitesse et voix (femme ou homme) réglables.
 - **Modifier**, **Imprimer**, **Supprimer** : boutons sous le texte.
 
 ### 10. Comprendre : observer, fiche, carte mentale, Feynman
@@ -147,12 +147,13 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 
 ### 15. Bible : lire, discuter, comparer, références, trésor du jour
 - **Lire en un geste** : l'onglet **Bible** s'ouvre directement sur la lecture, au dernier chapitre lu et au verset où tu t'étais arrêté. Le texte s'affiche directement sur le fond, sans cadre. En haut : le gros bouton du livre, le choix de la version (Segond 1910, Darby, Martin, King James) et **Aa** (taille du texte) ; les chapitres précédent et suivant sont en bas du chapitre (et aussi en haut sur ordinateur).
+- **Écouter la Bible** : le bouton **Écouter**, à côté du titre du chapitre, lit le chapitre à voix haute avec la voix de ton appareil (gratuit, sans compte, souvent même sans Internet). Le verset lu est surligné et suit la lecture ; un petit lecteur flotte au-dessus de la barre du bas : pause ou lecture, verset précédent ou suivant, réglages de la voix (**voix de femme** ou **voix d'homme**, vitesse) et fermeture. Lisaneo choisit automatiquement la voix la plus naturelle de ton appareil (voix « naturelles » de Microsoft Edge, voix « améliorées » d'iPhone, voix Google d'Android) et fait une petite pause entre les versets, comme un lecteur. À la fin du chapitre, la lecture continue au chapitre suivant (réglable). La lecture commence au premier verset visible à l'écran. Si l'appareil n'a pas de voix d'homme (ou de femme), la voix la plus naturelle est utilisée et Lisaneo te le dit.
 - **Que veux-tu lire ?** (le bouton du livre) : une recherche rapide (« ps 23 », « jn 3 », « Romains 8 »), des coups de cœur, l'Ancien et le Nouveau Testament, et les **66 livres en pastilles colorées** par groupe : la Loi (or), les Histoires (corail), Poésie et Sagesse (rose), Grands Prophètes (violet), Petits Prophètes (lavande), les Évangiles (indigo), les Actes (ciel), les Lettres (turquoise) et l'Apocalypse (aurore). Chaque livre a une courte accroche et son nombre de chapitres ; le livre en cours est entouré.
 - **Les chapitres** : une grille avec les chapitres **déjà lus** (lus jusqu'au bout), **en cours** et **à découvrir**, et « Reprendre au chapitre… ». Sur ordinateur, livres et chapitres sont côte à côte.
 - **Toucher un verset** : une feuille s'ouvre avec le verset et huit actions : **Partager**, **Note** (une note personnelle ; une petite icône la signale ensuite près du verset), **Copier** (le verset et sa référence), **Demander** (ta question sur ce verset est préparée dans le chat), **Mots hébreux / grecs**, **Comparer**, **Renvois** (les passages qui en parlent ailleurs) et **Observer**. Dessous, **Surligner** en quatre couleurs douces (jaune, bleu, lavande, rose) ; touche la couleur choisie une seconde fois pour l'enlever. Surlignages et notes suivent tes autres appareils si la synchronisation est active.
 - **La petite barre d'outils** flottante, sur téléphone et tablette : **Mots**, **Observer**, **Comparer** et **Plus** (tous les autres outils du chapitre et « Encore plus pour ta lecture »). Elle s'efface quand tu fais défiler le texte vers le bas et revient dès que tu remontes. Sur ordinateur, le panneau **Enrichir ma lecture** reste à droite.
 - **Enrichir ma lecture** : **Observer**, **Mots hébreu / grec**, **Surligner**, **Fiche**, **Carte des idées**, **Quiz du chapitre**, **Comparer** et **Renvois**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
-- **Partager un verset** (Partager, dans la feuille du verset) ou un trésor (Partager, sur l'Accueil) : Lisaneo prépare une **belle image** avec le verset, sa référence et la version. Choisis le **fond** (cinq photos lumineuses ou deux dégradés) et le **format** (**Carré** pour les messages, **Story** pour les statuts). Puis :
+- **Partager un verset** (Partager, dans la feuille du verset) ou un trésor (Partager, sur l'Accueil) : Lisaneo prépare une **belle image** avec le verset, sa référence et la version. Choisis le **fond** (treize photos lumineuses de printemps, d'été et d'hiver, ou deux dégradés ; un voile s'adapte à la photo pour que le texte reste toujours lisible) et le **format** (**Carré** pour les messages, **Story** pour les statuts). Puis :
   - **Envoyer l'image** : ouvre le partage de ton téléphone (WhatsApp, Messenger, SMS, e-mail…) ; là où ce n'est pas possible (certains ordinateurs), l'image est enregistrée ;
   - **Texte seul** : envoie le verset, sa référence et le lien pour le lire dans Lisaneo ;
   - **Copier** : copie ce texte pour le coller où tu veux ;
@@ -210,6 +211,7 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **Mon aventure** (ton calendrier, tes découvertes, ce que tu retiens) : jours de suite, ton plus beau, prochain palier (3, 7, 14, 30, 50, 100, 365 jours), **calendrier des 12 dernières semaines**, bonnes réponses aux quiz, ce que tu retiens et activité des 14 derniers jours. Compte comme jour de découverte : des cartes revues, un quiz, la méthode Feynman, une grille d'observation, un trésor médité, une lecture d'un plan ou l'ouverture de la fiche d'un mot.
 - **Mon rythme** : **mon petit défi du jour** (cartes revues + questions de quiz ; 0 pour ne pas en avoir) et **rappel quotidien** : choisis l'heure → « Ajouter le rappel à mon agenda », puis ouvre le fichier téléchargé.
 - **Apparence, langue, taille du texte** : langue, thème (automatique, clair, sombre), taille du texte.
+- **Lecture audio de la Bible** : voix de femme ou voix d'homme, vitesse (lente à très rapide), enchaînement automatique du chapitre suivant, « Essayer la voix » ; « Voix plus naturelles » explique comment installer gratuitement une voix de meilleure qualité sur ton appareil et permet de choisir une voix précise.
 - **Synchronisation entre appareils**, **Mes trésors à l'abri** (sauvegarde et données), **Bien démarrer** (ce guide).
 
 ### 21. Synchroniser et sauvegarder

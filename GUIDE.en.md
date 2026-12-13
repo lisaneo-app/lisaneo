@@ -1,4 +1,4 @@
-# Lisaneo guide — version 1.7.0
+# Lisaneo guide — version 1.8.0
 
 *Lisaneo - Savour every text, the Bible above all*
 
@@ -57,7 +57,7 @@ At the top of every screen: the section title, the **+** button to add a text (o
 ### 4. Home
 Home is airy and illustrated with bright photos; it starts with what makes you want to open it, with no scores or counters:
 - A **greeting** for the time of day and the date.
-- **The carousel**: four large photo cards to swipe (the dots below show where you are):
+- **The carousel**: four large photo cards to swipe (the dots below show where you are). The top of the screen takes on, in a soft gradient, the colour of the card on show:
   - the **Treasure of the day**: a revelation, a Scripture quoted by Jesus, a fulfilled prophecy or a hard verse (see part 15), with “Discover”, “Share” and “All treasures”;
   - the **word of the day** (Hebrew or Greek);
   - your **discovery path**;
@@ -102,7 +102,7 @@ Lisaneo remembers the last tool you used in each family. The **Discovery path** 
 - **Highlight a verse**: in a Bible passage, **tap the verse number**: the whole verse is highlighted in the last colour you chose. Then tap the highlighted verse to change its colour (yellow, green, blue, pink), write a note or delete it.
 - **Highlight a passage**: select a few words or several verses (long press on a phone), then tap a colour or “Note”.
 - Your highlights and notes are listed under the text (tap one to jump to it), sync with your other devices and appear when printing.
-- **Listen**: read aloud with your device's voice (free, often offline), verse by verse or sentence by sentence, with the current part highlighted; pause, speed and voice can be adjusted.
+- **Listen**: read aloud with your device's voice (free, often offline), verse by verse or sentence by sentence, with the current part highlighted; pause, speed and voice (female or male) can be adjusted.
 - **Edit**, **Print**, **Delete**: buttons under the text.
 
 ### 10. Understand: observe, sheet, mind map, Feynman
@@ -147,12 +147,13 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 
 ### 15. Bible: read, chat, compare, references, treasure of the day
 - **Read in one tap**: the **Bible** tab opens straight onto reading, at the last chapter you read and the verse where you stopped. The text sits directly on the background, without a frame. At the top: the big book button, the version choice (Segond 1910, Darby, Martin, King James) and **Aa** (text size); previous and next chapter are at the bottom of the chapter (and also at the top on a computer).
+- **Listen to the Bible**: the **Listen** button, next to the chapter title, reads the chapter aloud with your device's voice (free, no account, often even offline). The verse being read is highlighted and followed on screen; a small player floats above the bottom bar: play or pause, previous or next verse, voice settings (**female voice** or **male voice**, speed) and close. Lisaneo automatically picks your device's most natural voice (Microsoft Edge “natural” voices, iPhone “enhanced” voices, Android Google voices) and pauses briefly between verses, like a reader. At the end of the chapter, reading goes on to the next one (can be turned off). Reading starts at the first verse visible on screen. If the device has no male (or female) voice, the most natural voice is used and Lisaneo tells you.
 - **What would you like to read?** (the book button): a quick search (“ps 23”, “jn 3”, “Romans 8”), favourites, the Old and New Testaments, and the **66 books as colourful tiles** by group: the Law (gold), History (coral), Poetry and Wisdom (pink), Major Prophets (violet), Minor Prophets (lavender), the Gospels (indigo), Acts (sky blue), the Letters (turquoise) and Revelation (dawn). Each book has a short tagline and its number of chapters; the current book is circled.
 - **The chapters**: a grid showing chapters **already read** (read to the end), **in progress** and **to discover**, and “Resume at chapter…”. On a computer, books and chapters sit side by side.
 - **Tap a verse**: a sheet opens with the verse and eight actions: **Share**, **Note** (a personal note; a small icon then marks it next to the verse), **Copy** (the verse and its reference), **Ask** (your question about this verse is prepared in the chat), **Hebrew / Greek words**, **Compare**, **Cross-references** (the passages that speak of it elsewhere) and **Observe**. Below, **Highlight** in four soft colours (yellow, blue, lavender, pink); tap the chosen colour a second time to remove it. Highlights and notes follow your other devices if sync is on.
 - **The small floating toolbar**, on phones and tablets: **Words**, **Observe**, **Compare** and **More** (all the other tools for the chapter and “Even more for your reading”). It fades away as you scroll down the text and comes back as soon as you scroll up. On a computer, the **Enrich my reading** panel stays on the right.
 - **Enrich my reading**: **Observe**, **Hebrew / Greek words**, **Highlight**, **Summary**, **Idea map**, **Chapter quiz**, **Compare** and **Cross-references**. The first time you use a tool, the chapter joins your library (once per chapter and version), then the tool opens.
-- **Share a verse** (Share, in the verse sheet) or a treasure (Share, on Home): Lisaneo prepares a **beautiful image** with the verse, its reference and the version. Choose the **background** (five bright photos or two gradients) and the **format** (**Square** for messages, **Story** for statuses). Then:
+- **Share a verse** (Share, in the verse sheet) or a treasure (Share, on Home): Lisaneo prepares a **beautiful image** with the verse, its reference and the version. Choose the **background** (thirteen bright spring, summer and winter photos, or two gradients; a veil adapts to the photo so the text always stays readable) and the **format** (**Square** for messages, **Story** for statuses). Then:
   - **Send the image**: opens your phone's sharing (WhatsApp, Messenger, SMS, e-mail…); where this isn't possible (some computers), the image is saved;
   - **Text only**: sends the verse, its reference and the link to read it in Lisaneo;
   - **Copy**: copies that text to paste wherever you like;
@@ -210,6 +211,7 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **My adventure** (your calendar, your discoveries, what you remember): days in a row, your best, next milestone (3, 7, 14, 30, 50, 100, 365 days), **12-week calendar**, right answers in quizzes, what you remember and activity over the last 14 days. A day of discovery counts: cards looked at, a quiz, the Feynman technique, an observation grid, a treasure meditated, a reading from a plan or opening a word page.
 - **My rhythm**: **my little daily challenge** (cards looked at + quiz questions; 0 for none) and **daily reminder**: choose the time → “Add the reminder to my calendar”, then open the downloaded file.
 - **Appearance, language, text size**: language, theme (automatic, light, dark), text size.
+- **Listening to the Bible**: female or male voice, speed (slow to very fast), go straight on to the next chapter, “Try the voice”; “More natural voices” explains how to install a better voice on your device for free and lets you pick a specific voice.
 - **Sync between devices**, **My treasures kept safe** (backup and data), **Getting started** (this guide).
 
 ### 21. Sync and back up
