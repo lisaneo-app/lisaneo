@@ -1,4 +1,4 @@
-# Lisaneo guide — version 1.8.0
+# Lisaneo guide — version 1.8.1
 
 *Lisaneo - Savour every text, the Bible above all*
 
@@ -32,7 +32,7 @@ Lisaneo is a free app for **working on any literary text, the Bible in particula
 ### 2. Finding your way: five sections, five colours
 On a phone, the sections are in the bar at the bottom of the screen; on a computer or a tablet in landscape, in the left-hand column. Each section has its own colour, used on its titles, buttons and cards:
 - **Home** (sky blue): your daily meeting, starting with what makes you want to read (treasure of the day, reading, discoveries).
-- **Bible** (indigo): read the Bible in one tap and enrich it with the tools; reading plans, treasures, Hebrew and Greek words, questions to ask.
+- **Bible** (indigo): read the Bible in one tap and enrich it with the tools; reading plans, Hebrew and Greek words, questions to ask.
 - **Explore** (turquoise): your library of texts and their tools.
 - **Remember** (raspberry): your cards, your words, challenges and the timed challenge, whenever you like.
 - **My journey** (light plum, “**Me**” in the bottom bar): your adventure, badges to discover, days in a row, your rhythm, settings, your privacy and this guide.
@@ -58,12 +58,12 @@ At the top of every screen: the section title, the **+** button to add a text (o
 Home is airy and illustrated with bright photos; it starts with what makes you want to open it, with no scores or counters:
 - A **greeting** for the time of day and the date.
 - **The carousel**: four large photo cards to swipe (the dots below show where you are). The top of the screen takes on, in a soft gradient, the colour of the card on show:
-  - the **Treasure of the day**: a revelation, a Scripture quoted by Jesus, a fulfilled prophecy or a hard verse (see part 15), with “Discover”, “Share” and “All treasures”;
+  - the **Treasure of the day**: a revelation, a Scripture quoted by Jesus, a fulfilled prophecy or a hard verse (see part 15), with “Discover” and “Share”;
   - the **word of the day** (Hebrew or Greek);
   - your **discovery path**;
   - your **companion** to chat with.
 - **Resume**: the last chapter you read in the Bible (and the verse where you stopped), the last text you opened and the **reading of the day** from your plans.
-- **For you**: photo tiles to swipe: **a book to discover**, **Remember** (the cards waiting for you), **Reading plans** and **the treasures of the Bible**.
+- **For you**: photo tiles to swipe: **a book to discover**, **Remember** (the cards waiting for you), **Reading plans** and **Hebrew and Greek words**.
 - **Whenever you like**, at the bottom: your days in a row with the Word and your little daily challenge. Your rank and points are in **My journey**.
 
 ### 5. Your adventure: points, rank and badges
@@ -153,13 +153,13 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
 - **Tap a verse**: a sheet opens with the verse and eight actions: **Share**, **Note** (a personal note; a small icon then marks it next to the verse), **Copy** (the verse and its reference), **Ask** (your question about this verse is prepared in the chat), **Hebrew / Greek words**, **Compare**, **Cross-references** (the passages that speak of it elsewhere) and **Observe**. Below, **Highlight** in four soft colours (yellow, blue, lavender, pink); tap the chosen colour a second time to remove it. Highlights and notes follow your other devices if sync is on.
 - **The small floating toolbar**, on phones and tablets: **Words**, **Observe**, **Compare** and **More** (all the other tools for the chapter and “Even more for your reading”). It fades away as you scroll down the text and comes back as soon as you scroll up. On a computer, the **Enrich my reading** panel stays on the right.
 - **Enrich my reading**: **Observe**, **Hebrew / Greek words**, **Highlight**, **Summary**, **Idea map**, **Chapter quiz**, **Compare** and **Cross-references**. The first time you use a tool, the chapter joins your library (once per chapter and version), then the tool opens.
-- **Share a verse** (Share, in the verse sheet) or a treasure (Share, on Home): Lisaneo prepares a **beautiful image** with the verse, its reference and the version. Choose the **background** (thirteen bright spring, summer and winter photos, or two gradients; a veil adapts to the photo so the text always stays readable) and the **format** (**Square** for messages, **Story** for statuses). Then:
+- **Share a verse** (Share, in the verse sheet) or a treasure (Share, on Home or at the end of the treasure of the day; your message starts with “Sharing today’s treasure with you” and Lisaneo's address only comes at the end, with a nice preview): Lisaneo prepares a **beautiful image** with the verse, its reference and the version. Choose the **background** (thirteen bright spring, summer and winter photos, or two gradients; a veil adapts to the photo so the text always stays readable) and the **format** (**Square** for messages, **Story** for statuses). Then:
   - **Send the image**: opens your phone's sharing (WhatsApp, Messenger, SMS, e-mail…); where this isn't possible (some computers), the image is saved;
   - **Text only**: sends the verse, its reference and the link to read it in Lisaneo;
   - **Copy**: copies that text to paste wherever you like;
   - **Save the image**: keeps it on your device.
   The image is made on your device: nothing is sent to Lisaneo.
-- **More for your reading**: reading plans, Bible treasures, Hebrew and Greek words, discovery paths, questions to ask and search.
+- **More for your reading**: reading plans, Hebrew and Greek words, discovery paths, questions to ask and search.
 - A passage with specific verses (“John 3:16-21”) is still added with **+ → Bible**.
 - **Compare** (Read family of a passage): the same passage in Segond 1910, Darby, Martin, King James and your own version (for example a Segond 21 you pasted). Words that differ are underlined. The passage is recognised from the text's title (“John 3:16-18”).
 - **References**: for each verse, related passages from the whole Bible, most relevant first. Tap a reference to read it, then “Add to my library” (source: OpenBible.info, CC-BY).
@@ -169,7 +169,7 @@ A discovery path takes you through a text step by step, in **five steps**: **Rea
   - **Jesus quotes Scripture**: an Old Testament passage quoted by Jesus, and what he draws from it.
   - **Fulfilled prophecy**: an Old Testament announcement, and how it was fulfilled.
   - **Hard verse**: an often misunderstood passage, with the common interpretations, presented without taking sides where Christians differ.
-  Each treasure opens with one clear sentence (**What is revealed**, **What Jesus draws from it**, **How it was fulfilled** or **Common interpretations**), then gives the explanation, the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this passage” ticks it. **Bible → More for your reading → Bible treasures** (or “All treasures” on Home) shows the four series, with a filter by series and your progress. Quotations come from the King James Version (Louis Segond 1910 in French). The texts are built into the app: no AI or connection needed.
+  Each treasure opens with one clear sentence (**What is revealed**, **What Jesus draws from it**, **How it was fulfilled** or **Common interpretations**), then gives the explanation, the passage to read, a few references to go further and a question **To meditate on**. “I've meditated on this passage” ticks it, and the **Share this treasure** button, at the end of the explanation, shares it without going back. Only the treasure of the day is visible: the next ones are discovered day after day, with no list or preview in advance. Quotations come from the King James Version (Louis Segond 1910 in French). The texts are built into the app: no AI or connection needed.
 - **Chat** (violet bubble in the middle of the bottom bar; violet “Chat” button in the left-hand column on a computer): your companion, like in a messaging app. Tap the bubble while you read: it knows which text you are talking about (“I’m chatting about: John 8”).
   - **With AI** (your key): it answers in a few paragraphs, at your Bible level. Each reference it cites is a link that opens the passage. Under the answer, **Keep going with Lisaneo** offers buttons to the right tools: read a verse, the Hebrew or Greek word, observe, highlight, make a summary sheet, a little challenge, a discovery path… On a computer, the text stays next to the conversation.
   - **Without AI**: Lisaneo recognises the theme of your question (worry, forgiveness, grief, joy, prayer, Paul, Moses… more than 40 themes) or a passage (“John 3”) and suggests passages and tools. Nothing leaves your device.

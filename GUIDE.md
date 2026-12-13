@@ -1,4 +1,4 @@
-# Guide de Lisaneo — version 1.8.0
+# Guide de Lisaneo — version 1.8.1
 
 *Lisaneo - Savoure tout texte, la Bible en tête*
 
@@ -32,7 +32,7 @@ Lisaneo est une application gratuite pour **travailler sur n'importe quel texte 
 ### 2. Se repérer : cinq rubriques, cinq couleurs
 Sur téléphone, les rubriques sont dans la barre en bas de l'écran ; sur ordinateur et tablette en paysage, dans la colonne de gauche. Chaque rubrique a sa couleur, que tu retrouves sur ses titres, ses boutons et ses cartes :
 - **Accueil** (bleu ciel) : ton rendez-vous du jour, d'abord ce qui donne envie (trésor du jour, lecture, découvertes).
-- **Bible** (indigo) : lire la Bible en un geste et l'enrichir avec les outils ; plans de lecture, trésors, mots hébreux et grecs, questions à poser.
+- **Bible** (indigo) : lire la Bible en un geste et l'enrichir avec les outils ; plans de lecture, mots hébreux et grecs, questions à poser.
 - **Explorer** (turquoise) : ta bibliothèque de textes et leurs outils.
 - **Retenir** (framboise) : tes cartes, tes mots, les défis et le défi chrono, quand tu veux.
 - **Mon chemin** (prune clair, « **Moi** » dans la barre du bas) : ton aventure, tes badges à découvrir, tes jours de suite, ton rythme, les réglages, ta vie privée et ce guide.
@@ -58,12 +58,12 @@ En haut de chaque écran : le titre de la rubrique, le bouton **+** pour ajouter
 L'accueil est aéré et illustré de photos lumineuses ; il commence par ce qui donne envie, sans notes ni compteurs :
 - **Salutation** du moment (bonjour, bon après-midi, bonsoir) et la date.
 - **Le carrousel** : quatre grandes cartes en photo à faire glisser du doigt (les points dessous indiquent où tu en es). Le haut de l'écran prend, en léger dégradé, la couleur de la carte affichée :
-  - le **Trésor du jour** : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile (voir partie 15), avec « Découvrir », « Partager » et « Tous les trésors » ;
+  - le **Trésor du jour** : une révélation, une Écriture citée par Jésus, une prophétie accomplie ou un verset difficile (voir partie 15), avec « Découvrir » et « Partager » ;
   - le **mot du jour** (hébreu ou grec) ;
   - ton **parcours de découverte** ;
   - ton **compagnon** pour discuter.
 - **Reprendre** : le dernier chapitre lu dans la Bible (et le verset où tu t'es arrêté), le dernier texte ouvert et la **lecture du jour** de tes plans.
-- **Pour toi** : des tuiles en photo à faire glisser : **un livre à découvrir**, **Retenir** (les cartes qui t'attendent), **Plans de lecture** et **les trésors de la Bible**.
+- **Pour toi** : des tuiles en photo à faire glisser : **un livre à découvrir**, **Retenir** (les cartes qui t'attendent), **Plans de lecture** et **les mots hébreux et grecs**.
 - **Quand tu veux**, en bas : tes jours de suite avec la Parole et ton petit défi du jour. Ton rang et tes points sont dans **Mon chemin**.
 
 ### 5. Ton aventure : points, rang et badges
@@ -153,13 +153,13 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
 - **Toucher un verset** : une feuille s'ouvre avec le verset et huit actions : **Partager**, **Note** (une note personnelle ; une petite icône la signale ensuite près du verset), **Copier** (le verset et sa référence), **Demander** (ta question sur ce verset est préparée dans le chat), **Mots hébreux / grecs**, **Comparer**, **Renvois** (les passages qui en parlent ailleurs) et **Observer**. Dessous, **Surligner** en quatre couleurs douces (jaune, bleu, lavande, rose) ; touche la couleur choisie une seconde fois pour l'enlever. Surlignages et notes suivent tes autres appareils si la synchronisation est active.
 - **La petite barre d'outils** flottante, sur téléphone et tablette : **Mots**, **Observer**, **Comparer** et **Plus** (tous les autres outils du chapitre et « Encore plus pour ta lecture »). Elle s'efface quand tu fais défiler le texte vers le bas et revient dès que tu remontes. Sur ordinateur, le panneau **Enrichir ma lecture** reste à droite.
 - **Enrichir ma lecture** : **Observer**, **Mots hébreu / grec**, **Surligner**, **Fiche**, **Carte des idées**, **Quiz du chapitre**, **Comparer** et **Renvois**. Au premier outil utilisé, le chapitre rejoint ta bibliothèque (une seule fois par chapitre et par version), puis l'outil s'ouvre.
-- **Partager un verset** (Partager, dans la feuille du verset) ou un trésor (Partager, sur l'Accueil) : Lisaneo prépare une **belle image** avec le verset, sa référence et la version. Choisis le **fond** (treize photos lumineuses de printemps, d'été et d'hiver, ou deux dégradés ; un voile s'adapte à la photo pour que le texte reste toujours lisible) et le **format** (**Carré** pour les messages, **Story** pour les statuts). Puis :
+- **Partager un verset** (Partager, dans la feuille du verset) ou un trésor (Partager, sur l'Accueil ou en bas du trésor du jour ; ton message commence par « Je te partage le trésor du jour » et l'adresse de Lisaneo n'apparaît qu'à la fin, avec un joli aperçu) : Lisaneo prépare une **belle image** avec le verset, sa référence et la version. Choisis le **fond** (treize photos lumineuses de printemps, d'été et d'hiver, ou deux dégradés ; un voile s'adapte à la photo pour que le texte reste toujours lisible) et le **format** (**Carré** pour les messages, **Story** pour les statuts). Puis :
   - **Envoyer l'image** : ouvre le partage de ton téléphone (WhatsApp, Messenger, SMS, e-mail…) ; là où ce n'est pas possible (certains ordinateurs), l'image est enregistrée ;
   - **Texte seul** : envoie le verset, sa référence et le lien pour le lire dans Lisaneo ;
   - **Copier** : copie ce texte pour le coller où tu veux ;
   - **Enregistrer l'image** : la garde sur ton appareil.
   L'image est fabriquée dans ton appareil : rien n'est envoyé à Lisaneo.
-- **Encore plus pour ta lecture** : plans de lecture, trésors de la Bible, mots hébreux et grecs, parcours de découverte, questions à poser et recherche.
+- **Encore plus pour ta lecture** : plans de lecture, mots hébreux et grecs, parcours de découverte, questions à poser et recherche.
 - Un passage avec des versets précis (« Jean 3:16-21 ») s'ajoute toujours par **+ → Bible**.
 - **Comparer** (famille Lire d'un passage) : le même passage en Segond 1910, Darby, Martin, King James et dans ta propre version (par exemple une Segond 21 que tu as collée). Les mots qui diffèrent sont soulignés. Le passage est reconnu grâce au titre du texte (« Jean 3:16-18 »).
 - **Références** : pour chaque verset, les passages liés de toute la Bible, les plus pertinents d'abord. Touche une référence pour la lire, puis « Ajouter à ma bibliothèque » (source : OpenBible.info, CC-BY).
@@ -169,7 +169,7 @@ Un parcours de découverte t'emmène pas à pas dans un texte, en **cinq étapes
   - **Jésus cite l'Écriture** : un passage de l'Ancien Testament cité par Jésus, et ce qu'il en tire.
   - **Prophétie accomplie** : une annonce de l'Ancien Testament, et comment elle s'est accomplie.
   - **Verset difficile** : un passage souvent mal compris, avec les interprétations courantes, présentées sans trancher là où les chrétiens divergent.
-  Chaque trésor commence par une phrase bien visible (**Ce qui est révélé**, **Ce que Jésus en tire**, **Comment elle s'est accomplie** ou **Les interprétations courantes**), puis donne l'explication, le passage à lire, quelques références pour aller plus loin et une question **À méditer**. « J'ai médité ce passage » le coche. **Bible → Encore plus pour ta lecture → Les trésors de la Bible** (ou « Tous les trésors » sur l'Accueil) montre les quatre séries, avec un filtre par série et ta progression. Les citations viennent de la Segond 1910 (King James en anglais). Les textes sont inclus dans l'application : pas besoin d'IA ni de connexion.
+  Chaque trésor commence par une phrase bien visible (**Ce qui est révélé**, **Ce que Jésus en tire**, **Comment elle s'est accomplie** ou **Les interprétations courantes**), puis donne l'explication, le passage à lire, quelques références pour aller plus loin et une question **À méditer**. « J'ai médité ce passage » le coche, et le bouton **Partager ce trésor**, en bas de l'explication, le partage sans revenir en arrière. Seul le trésor du jour est visible : les suivants se découvrent au fil des jours, sans liste ni aperçu à l'avance. Les citations viennent de la Segond 1910 (King James en anglais). Les textes sont inclus dans l'application : pas besoin d'IA ni de connexion.
 - **Discuter** (bulle violette au centre de la barre du bas ; bouton violet « Discuter » dans la colonne de gauche sur ordinateur) : ton compagnon, comme dans une messagerie. Touche la bulle pendant que tu lis : il sait de quel texte tu parles (« Je discute de : Jean 8 »).
   - **Avec l'IA** (ta clé) : il répond en quelques paragraphes, selon ton niveau biblique. Chaque référence citée est un lien qui ouvre le passage. Sous la réponse, **Continuer avec Lisaneo** propose des boutons vers les bons outils : lire un verset, le mot hébreu ou grec, observer, surligner, faire une fiche, un petit défi, un parcours… Sur ordinateur, le texte reste affiché à côté de la conversation.
   - **Sans IA** : Lisaneo reconnaît le thème de ta question (inquiétude, pardon, deuil, joie, prière, Paul, Moïse… plus de 40 thèmes) ou un passage (« Jean 3 ») et te propose des passages et des outils. Rien ne quitte ton appareil.
