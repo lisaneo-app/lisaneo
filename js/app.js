@@ -30,7 +30,7 @@ import { privacyView } from './views/privacy.js';
 import { enter as navEnter, settle as navSettle, markTab, backBtn } from './core/nav.js';
 import { shareView } from './views/share.js';
 
-export const APP_VERSION = '1.7.0';
+export const APP_VERSION = '1.8.0';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // v1.5 : nouveaux noms (Accueil, Bible, Explorer, Retenir, Mon chemin) ; les adresses (#/etudier, #/reviser, #/moi) restent les mêmes.
