@@ -30,14 +30,14 @@ import { privacyView } from './views/privacy.js';
 import { enter as navEnter, settle as navSettle, markTab, backBtn } from './core/nav.js';
 import { shareView } from './views/share.js';
 
-export const APP_VERSION = '1.8.0';
+export const APP_VERSION = '1.8.1';
 
 // Navigation v1.0 : cinq rubriques, chacune avec sa couleur (attribut data-rub, voir css/app.css).
 // v1.5 : nouveaux noms (Accueil, Bible, Explorer, Retenir, Mon chemin) ; les adresses (#/etudier, #/reviser, #/moi) restent les mêmes.
 // Les libellés sont traduits au moment de l'affichage (t()).
 const NAV = [
-  { href: '#/', rub: 'sun', label: 'Accueil', sub: 'Ton rendez-vous du jour', icon: 'sun', routes: [''] },
-  { href: '#/bible', rub: 'bib', label: 'Bible', sub: 'Lire en un geste', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'mysteres', 'partage'] },
+  { href: '#/', rub: 'sun', label: 'Accueil', sub: 'Ton rendez-vous du jour', icon: 'sun', routes: ['', 'mysteres'] },
+  { href: '#/bible', rub: 'bib', label: 'Bible', sub: 'Lire en un geste', icon: 'book', routes: ['bible', 'plans', 'mot', 'partage-mot', 'requetes', 'partage'] },
   { href: '#/etudier', rub: 'stu', label: 'Explorer', sub: 'Ma bibliothèque', icon: 'compass', routes: ['etudier', 'doc', 'recherche', 'ajouter', 'recevoir', 'parcours'] },
   { href: '#/reviser', rub: 'rev', label: 'Retenir', sub: 'Cartes et défis', icon: 'cards', routes: ['reviser'] },
   { href: '#/moi', rub: 'me', label: 'Mon chemin', short: 'Moi', sub: 'Mes pas, mes badges', icon: 'route', routes: ['moi', 'progres', 'reglages', 'guide', 'appairer', 'confidentialite'] }
