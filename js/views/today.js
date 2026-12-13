@@ -40,6 +40,23 @@ export function rankCard(sc, { compact = false } = {}) {
 }
 
 // v1.7 : photos ensoleillées (générées pour Lisaneo, libres d'usage, gardées hors ligne dans img/).
+// Couleur douce d'une photo (moyenne du haut de l'image, saturation et clarté ramenées dans une plage agréable).
+export function photoTint(img) {
+  try {
+    const c = document.createElement('canvas'); c.width = 24; c.height = 12;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight * 0.55, 0, 0, 24, 12);
+    const d = x.getImageData(0, 0, 24, 12).data;
+    let r = 0, g = 0, b = 0;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    const n = d.length / 4; r /= n * 255; g /= n * 255; b /= n * 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+    let hh = 0, ss = 0;
+    if (mx !== mn) { const dd = mx - mn; ss = dd / (1 - Math.abs(2 * l - 1));
+      hh = mx === r ? ((g - b) / dd + 6) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; hh *= 60; }
+    return `hsl(${Math.round(hh)} ${Math.round(Math.max(0.42, Math.min(0.7, ss)) * 100)}% 62%)`;
+  } catch { return null; }
+}
 export const photo = name => 'img/' + name + '.webp';
 
 // Grande carte photo (accueil) : titre, petite ligne, deux ou trois actions.
@@ -101,9 +118,19 @@ export async function todayView(el) {
   ];
   const track = h('div', { class: 'slides', tabindex: '0', 'aria-label': t('Le jour en images') }, slides);
   const dots = h('div', { class: 'dots', 'aria-hidden': 'true' }, slides.map((_, i) => h('i', { class: i ? '' : 'on' })));
+  // v1.8 : le haut de l'accueil prend en léger dégradé la couleur de la carte affichée.
+  const tints = slides.map(() => null);
+  let cur = 0;
+  const applyTint = () => { if (tints[cur] && el.isConnected) document.body.style.setProperty('--tint', tints[cur]); };
+  slides.forEach((s, k) => { const im = s.querySelector('.slide-img'); if (!im) return;
+    const go = () => { tints[k] = photoTint(im); if (k === cur) applyTint(); };
+    if (im.complete && im.naturalWidth) go(); else { im.loading = 'eager'; im.addEventListener('load', go, { once: true }); } });
+  document.body.classList.add('home-tint');
+  window.addEventListener('hashchange', () => { document.body.classList.remove('home-tint'); }, { once: true });
   track.addEventListener('scroll', () => {
     const i = Math.round(track.scrollLeft / Math.max(1, slides[0].offsetWidth + 12));
     dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i));
+    if (i !== cur && i >= 0 && i < slides.length) { cur = i; applyTint(); }
   }, { passive: true });
   el.append(track, dots);
 

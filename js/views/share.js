@@ -18,6 +18,15 @@ const BGS = [
   { id: 'lavande', src: 'img/lavande-soleil.webp', y: 0.35 },
   { id: 'plage', src: 'img/plage-story.webp', y: 0.45 },
   { id: 'sentier', src: 'img/sentier-soleil.webp', y: 0.4 },
+  // v1.8 : été et hiver, lumineux et joyeux (générés avec Gemini)
+  { id: 'tournesols', src: 'img/tournesols-ete.webp', y: 0.5 },
+  { id: 'plage-turquoise', src: 'img/plage-turquoise.webp', y: 0.5 },
+  { id: 'ble', src: 'img/ble-coquelicots.webp', y: 0.5 },
+  { id: 'lac', src: 'img/lac-montagne.webp', y: 0.5 },
+  { id: 'montagne-neige', src: 'img/montagne-neige.webp', y: 0.5 },
+  { id: 'sapins', src: 'img/sapins-neige.webp', y: 0.5 },
+  { id: 'givre', src: 'img/givre-aurore.webp', y: 0.5 },
+  { id: 'chalet', src: 'img/chalet-neige.webp', y: 0.5 },
   { id: 'aube', grad: ['#8B7BEA', '#4FA3E0'] },
   { id: 'prune', grad: ['#B866AC', '#6D5BD0'] }
 ];
@@ -41,6 +50,23 @@ function wrap(ctx, text, w) {
   return lines;
 }
 
+
+// Clarté moyenne (0 à 1) de la zone centrale déjà dessinée → densité du voile (0,20 à 0,44) : la photo reste lumineuse.
+function veilAlpha(ctx, W, H) {
+  try {
+    const x = Math.round(W * 0.1), y = Math.round(H * 0.22), w = Math.round(W * 0.8), hh = Math.round(H * 0.56);
+    const d = ctx.getImageData(x, y, w, hh).data;
+    let sum = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4 * 37) { sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; n++; }
+    const L = n ? sum / n : 0.5;
+    return Math.max(0.2, Math.min(0.44, 0.2 + (L - 0.4) * 0.6));
+  } catch { return 0.45; }
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
 async function draw(canvas, { quote, ref, bg, format }) {
   const [W, H] = FORMATS[format];
   canvas.width = W; canvas.height = H;
@@ -56,9 +82,11 @@ async function draw(canvas, { quote, ref, bg, format }) {
     const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, bg.grad[0]); g.addColorStop(1, bg.grad[1]);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
-  // Voile doux au centre pour que le texte blanc reste bien lisible.
+  // v1.8 : voile adapté à la clarté de la photo derrière le texte (plus la zone est claire, plus il est dense),
+  // pour que le texte blanc reste lisible sur n'importe quel fond (ciel blanc, neige, sable…).
+  const a = veilAlpha(ctx, W, H);
   const v = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.62);
-  v.addColorStop(0, 'rgba(30,40,95,0.42)'); v.addColorStop(1, 'rgba(30,40,95,0.10)');
+  v.addColorStop(0, `rgba(30,36,90,${a.toFixed(2)})`); v.addColorStop(0.7, `rgba(30,36,90,${(a * 0.7).toFixed(2)})`); v.addColorStop(1, `rgba(30,36,90,${(a * 0.35).toFixed(2)})`);
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   try { await Promise.all([document.fonts.load('500 60px Lora'), document.fonts.load('700 30px Inter')]); } catch {}
   // Citation : taille adaptée à la longueur.
@@ -72,11 +100,21 @@ async function draw(canvas, { quote, ref, bg, format }) {
   const lh = size * 1.4, total = lines.length * lh + 70;
   let y = (H - total) / 2 + size;
   ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-  ctx.shadowColor = 'rgba(15,25,70,0.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 2;
+  // Ombre double (contour net + halo doux) : texte blanc lisible même sur la neige ou un ciel blanc.
+  ctx.shadowColor = 'rgba(12,18,60,0.55)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 2;
+  const y0 = y;
   for (const l of lines) { ctx.fillText(l, W / 2, y); y += lh; }
+  ctx.shadowColor = 'rgba(12,18,60,0.6)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1; y = y0;
+  for (const l of lines) { ctx.fillText(l, W / 2, y); y += lh; }
+  // Référence sur une pastille sombre translucide : toujours lisible.
   ctx.font = '700 30px Inter, system-ui, sans-serif';
   ctx.letterSpacing = '3px';
-  ctx.fillText(ref.toUpperCase(), W / 2, y + 26);
+  let refTxt = ref.toUpperCase();
+  while (ctx.measureText(refTxt).width > W * 0.84 && refTxt.length > 12) refTxt = refTxt.slice(0, -2).trimEnd() + '…';
+  const rw = ctx.measureText(refTxt).width + 56, ry = y + 26;
+  ctx.save(); ctx.shadowColor = 'transparent'; ctx.fillStyle = 'rgba(24,22,62,0.5)';
+  roundRect(ctx, W / 2 - rw / 2, ry - 40, rw, 58, 29); ctx.fill(); ctx.restore();
+  ctx.fillText(refTxt, W / 2, ry);
   // Petite marque en bas.
   ctx.letterSpacing = '0px';
   ctx.font = '700 28px Inter, system-ui, sans-serif';

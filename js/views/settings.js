@@ -1,3 +1,4 @@
+import { voicePanel } from '../core/speech.js';
 import { h, icon, toast, confirmBox, download } from '../core/ui.js';
 import { parentLink } from '../core/nav.js';
 import { t, locale, LANG, LANGS, setLang } from '../core/i18n.js';
@@ -30,6 +31,11 @@ export async function settingsView(el, [sec] = []) {
     h('p', { class: 'muted small' }, t('Les nouvelles fiches, quiz et réponses de l’IA sont préparés dans cette langue. Ce qui existe déjà n’est pas traduit.')),
     h('label', { class: 'field' }, h('span', {}, t('Thème')), theme),
     readTools()));
+
+  // Lecture audio (v1.8) : voix de femme ou d'homme, vitesse, chapitre suivant.
+  el.append(h('section', { class: 'card', id: 'set-audio' }, h('h2', {}, t('Lecture audio de la Bible')),
+    h('p', { class: 'muted small' }, t('Le bouton « Écouter » d’un chapitre lit la Bible à voix haute avec la voix de ton appareil : gratuit, sans compte, souvent même sans Internet.')),
+    await voicePanel({ lang: LANG })));
 
   // Profil de niveau biblique (v0.9.6)
   const lvl = await getLevel();

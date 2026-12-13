@@ -14,6 +14,7 @@ import { normalize } from '../core/text.js';
 import { readTools } from '../core/readsize.js';
 import { tileIc } from './today.js';
 import { openSheet, actionGrid } from '../core/sheet.js';
+import { biblePlayer, ttsAvailable, notAvailable } from '../core/speech.js';
 
 const POS = 'bible:pos';             // dernier chapitre ouvert { tr, b, c } (synchronisé)
 const VERSE = 'local:bible:verse';   // dernier verset visible { b, c, v } (cet appareil seulement)
@@ -102,8 +103,28 @@ async function readerView(el, b, c) {
   const end = h('div', { class: 'ch-nav no-print' },
     prev ? h('a', { class: 'btn', href: go(prev) }, icon('back', 18), chapLabel(...prev)) : h('span'),
     next ? h('a', { class: 'btn primary', href: go(next) }, chapLabel(...next), icon('next', 18)) : null);
+  // v1.8 : écouter le chapitre (voix de l'appareil, femme ou homme).
+  let player = null;
+  const firstVisible = () => {
+    if (window.scrollY < 150) return null;
+    const top = (document.querySelector('.reader-bar')?.getBoundingClientRect().bottom || 0) + 10;
+    const vs = [...text.querySelectorAll('.vs')].find(x => x.getBoundingClientRect().bottom > top);
+    return vs ? +vs.dataset.v : null;
+  };
+  const listen = h('button', { type: 'button', class: 'btn small listen-btn no-print', title: t('Écouter ce chapitre'), onclick: () => {
+    if (!ttsAvailable()) return notAvailable();
+    if (!verses) return toast(t('Le chapitre n’est pas encore chargé.'), 'error');
+    if (player && player.state === 'playing') return;
+    player = player || biblePlayer({ verses, textEl: text, lang: tr === 'kjv' ? 'en' : 'fr', label: chapLabel(b, c), onEnd: () => {
+      if (!next) return player.stop();
+      try { sessionStorage.setItem('lisaneo:tts:go', '1'); } catch {}
+      location.hash = go(next);
+    } });
+    player.start(firstVisible());
+  } }, icon('headphones', 17), h('span', {}, t('Écouter')));
+  window.addEventListener('hashchange', () => { if (player) player.stop(); }, { once: true });
   const card = h('article', { class: 'card text-card' },
-    h('h1', { class: 'tc-title' }, chapLabel(b, c)),
+    h('div', { class: 'tc-head' }, h('h1', { class: 'tc-title' }, chapLabel(b, c)), listen),
     h('div', { class: 'tc-hook' }, h('span', { class: 'chip hook-chip', style: groupVars(g) }, icon('spark', 14), bookHook(b - 1))),
     h('p', { class: 'muted small tc-tip no-print' }, t('Touche un verset pour le partager, le surligner ou l’approfondir.')),
     text, h('p', { class: 'muted small tc-ver' }, trName(tr)), end);
@@ -157,6 +178,10 @@ async function readerView(el, b, c) {
       if (target) setTimeout(() => { if (!target.isConnected) return; const bh = document.querySelector('.reader-bar')?.offsetHeight || 0; window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - bh - 12); }, 60);
     }
     trackVerse(text, b, c);
+    // Lecture enchaînée depuis le chapitre précédent.
+    let goOn = false;
+    try { goOn = sessionStorage.getItem('lisaneo:tts:go') === '1'; sessionStorage.removeItem('lisaneo:tts:go'); } catch {}
+    if (goOn && ttsAvailable()) { window.scrollTo(0, 0); listen.click(); }
     // Chapitre lu : quand la fin du texte apparaît.
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); markRead(b, c); } });
