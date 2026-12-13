@@ -1684,6 +1684,77 @@ h1 { font-size: 1.45rem; }
 .photo-band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .empty-photo { width: 100%; max-width: 360px; height: 150px; object-fit: cover; border-radius: 18px; margin: 0 auto 12px; display: block; }
 @media print { .ctx-pill, .slides, .dots, .ptiles, .bsheet, .bs-dim, .photo-band { display: none !important; } }
-@media (prefers-reduced-motion: reduce) { .bsheet, .bs-dim, .ctx-pill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bsheet, .bs-dim, .ctx-pill { transition: none; } .tts-player { animation: none; } }
 .photo-band.slim { height: 120px; }
 .aa-row .read-size > .muted { display: none; }
+
+/* ---------- v1.8 : lecture audio de la Bible ---------- */
+.tc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.tc-head .tc-title { margin: 0; }
+.listen-btn { border-radius: 999px; padding: 7px 14px 7px 11px; gap: 6px; color: var(--primary); background: var(--primary-soft); border-color: transparent; font-weight: 750; box-shadow: 0 6px 14px -10px rgba(63,81,181,.7); }
+.listen-btn svg { flex-shrink: 0; }
+.bible-text .vs.reading-now { background: color-mix(in srgb, #2EC4B6 20%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, #2EC4B6 20%, transparent); border-radius: 6px; }
+.tts-player { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + 34px + env(safe-area-inset-bottom)); z-index: 21;
+  display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 6px; width: min(520px, calc(100vw - 20px)); box-sizing: border-box;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 14px 30px -12px rgba(31,35,51,.5); animation: tts-in .22s ease-out; }
+@keyframes tts-in { from { opacity: 0; transform: translate(-50%, 14px); } }
+@media (min-width: 900px) { .tts-player { bottom: 22px; } }
+@media (max-height: 500px) and (orientation: landscape) { .tts-player { bottom: calc(var(--nav-h) + 14px); padding: 4px; } }
+.tp-play { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: #fff;
+  background: linear-gradient(135deg, #5B6CD6, #3F51B5); box-shadow: 0 6px 14px -6px rgba(63,81,181,.8); }
+.tts-player.playing .tp-play { background: linear-gradient(135deg, #2EC4B6, #1F8FAE); box-shadow: 0 6px 14px -6px rgba(31,143,174,.8); }
+.tp-info { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 6px 0 8px; line-height: 1.2; }
+.tp-where { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-voice { font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-btn { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; color: var(--text); display: grid; place-items: center; cursor: pointer; }
+.tp-btn:hover, .tp-btn:active { background: var(--surface-2); }
+@media (max-width: 359px) { .tp-btn { width: 32px; } .tp-play { width: 42px; height: 42px; } }
+body.tts-on .ctx-pill { display: none !important; }
+:root[data-theme="dark"] .tts-player { box-shadow: 0 12px 30px -8px rgba(0,0,0,.75); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tts-player { box-shadow: 0 12px 30px -8px rgba(0,0,0,.75); } }
+@media print { .tts-player, .listen-btn { display: none !important; } }
+.tts-panel { display: grid; gap: 10px; }
+.tts-row { display: grid; gap: 6px; }
+.tts-seg button { white-space: nowrap; padding: 8px 6px; }
+.tts-info { margin: 0; }
+.tts-info .block { display: block; margin-top: 2px; }
+.tts-info.warn { color: #9A5B00; }
+:root[data-theme="dark"] .tts-info.warn { color: #FFCF7A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tts-info.warn { color: #FFCF7A; } }
+.tts-more summary { cursor: pointer; font-weight: 650; color: var(--primary); font-size: .9rem; }
+.tts-help { padding-left: 1.1em; margin: 4px 0 0; }
+.tts-help li { margin-bottom: 4px; }
+.tts-next { margin: 0; }
+
+/* ---------- v1.8 : titres lisibles sur toutes les photos (clair et sombre) ---------- */
+.slide-veil { background: linear-gradient(180deg, rgba(18,16,48,0) 26%, rgba(22,18,58,.34) 50%, rgba(20,16,52,.68) 72%, rgba(18,14,48,.9) 100%); }
+.slide-kick, .hero.photo .kicker { background: rgba(24,22,62,.6); color: #fff; border: 1px solid rgba(255,255,255,.34); box-shadow: 0 4px 14px -6px rgba(10,10,30,.55);
+  backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); text-shadow: none; }
+.slide h2 { text-shadow: 0 1px 2px rgba(10,10,30,.6), 0 2px 18px rgba(10,10,30,.5); }
+.slide p, .slide-acts a, .pt-in b, .pt-in small { text-shadow: 0 1px 2px rgba(10,10,30,.65), 0 1px 12px rgba(10,10,30,.45); }
+.slide-acts svg { filter: drop-shadow(0 1px 2px rgba(10,10,30,.6)); }
+.pt-veil { background: linear-gradient(180deg, rgba(20,16,52,0) 30%, rgba(22,18,58,.42) 58%, rgba(20,16,52,.88) 100%); }
+.hero.photo h1, .hero.photo p { text-shadow: 0 1px 2px rgba(10,10,30,.55), 0 2px 16px rgba(10,10,30,.45); }
+
+/* ---------- v1.8 : barre d'outils du chapitre entièrement visible sur petit téléphone ---------- */
+@media (max-width: 899px) { .ctx-pill { overflow-x: auto; scrollbar-width: none; } .ctx-pill::-webkit-scrollbar { display: none; } }
+@media (max-width: 400px) {
+  .ctx-pill { gap: 0; padding: 4px; }
+  .ctx-pill button { padding: 8px 10px; gap: 4px; font-size: .8rem; }
+  .ctx-pill button:not(.more) svg { display: none; }
+}
+@media (max-width: 345px) { .ctx-pill button.more svg { display: none; } .ctx-pill button { padding: 8px 9px; } }
+@media (prefers-reduced-motion: reduce) { .tts-player { animation: none; } }
+/* v1.8 : nouveau logo (bulle-livre « Vague ») : la bulle apparaît en douceur, les étincelles scintillent */
+.logo-anim .bub { transform-box: fill-box; transform-origin: 30% 100%; animation: lisBub .7s cubic-bezier(.2,.8,.25,1.2) .1s both; }
+.logo-anim .spark.s2 { animation-delay: .75s; }
+@keyframes lisBub { from { transform: scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .logo-anim .bub, .logo-anim .spark { animation: none; } }
+
+/* v1.8 : fond de l'accueil en léger dégradé, à la couleur de la carte affichée (doux en clair, profond en sombre) */
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #9DB8E6; }
+body.home-tint { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint) 46%, var(--bg)) 0px, color-mix(in srgb, var(--tint) 20%, var(--bg)) 340px, var(--bg) 640px);
+  background-repeat: no-repeat; transition: --tint .7s ease; }
+:root[data-theme="dark"] body.home-tint { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint) 30%, var(--bg)) 0px, color-mix(in srgb, var(--tint) 12%, var(--bg)) 320px, var(--bg) 640px); }
+@media (prefers-reduced-motion: reduce) { body.home-tint { transition: none; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.home-tint { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint) 30%, var(--bg)) 0px, color-mix(in srgb, var(--tint) 12%, var(--bg)) 320px, var(--bg) 640px); } }
